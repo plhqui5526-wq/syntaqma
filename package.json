@@ -8,6 +8,13 @@
   ],
   "scripts": {
     "check:toolchain": "bun --version && node --version && git --version",
-    "check:repo": "git status --short && git diff --check"
+    "check:repo": "git status --short && git diff --check",
+    "dev:web": "bun run --filter web dev",
+    "dev:api": "bun run --filter api start:dev",
+    "lint:web": "bun run --filter web lint",
+    "lint:api": "bun run --filter api lint",
+    "test:api": "bun run --filter api test",
+    "build:web": "bun run --filter web build",
+    "build:api": "bun run --filter api build"
   }
 }
