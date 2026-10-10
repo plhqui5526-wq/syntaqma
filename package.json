@@ -1,12 +1,13 @@
 {
   "name": "syntaqma",
-  "module": "index.ts",
-  "type": "module",
   "private": true,
-  "devDependencies": {
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^7"
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "check:toolchain": "bun --version && node --version && git --version",
+    "check:repo": "git status --short && git diff --check"
   }
 }
