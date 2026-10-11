@@ -14,7 +14,7 @@ test("counter starts at zero", () => {
 });
 
 test('counter increases after clicking', async() => {
-    const user = userEvent.setUp();
+    const user = userEvent.setup();
 
     render(<App />);
 
@@ -23,4 +23,8 @@ test('counter increases after clicking', async() => {
     });
 
     await user.click(button);
-})
+
+    expect(screen.getByRole('button', {
+        name: /count is 1/i,
+    })).toBeInTheDocument();
+});
