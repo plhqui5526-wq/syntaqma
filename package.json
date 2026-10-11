@@ -15,6 +15,7 @@
     "lint:api": "bun run --filter api lint",
     "test:api": "bun run --filter api test",
     "build:web": "bun run --filter web build",
-    "build:api": "bun run --filter api build"
+    "build:api": "bun run --filter api build",
+    "test:web": "bun run --filter web test"
   }
 }
