@@ -8,7 +8,7 @@ export function HomeHero() {
             <BrandMark />
             <h1>Syntaqma</h1>
             <StartOrb />
-            <ExplorePrompt />
+            <ExplorePrompt targetId="explore"/>
         </section>
     );
 }

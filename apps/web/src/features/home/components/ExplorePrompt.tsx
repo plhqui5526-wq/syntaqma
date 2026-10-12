@@ -1,8 +1,11 @@
+interface ExplorePromptProps {
+    targetId: string
+}
 
-export function ExplorePrompt() {
+export function ExplorePrompt({ targetId }: ExplorePromptProps) {
     return (
         <div>
-            <a href="#explore">Khám phá</a>
+            <a href={`#${targetId}`}>Khám phá</a>
         </div>
     );
 }
