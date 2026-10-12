@@ -1,5 +1,5 @@
 export function BrandMark() {
-    return (<a>
+    return (<a href="#home-start">
         Syntaqma
     </a>);
 }

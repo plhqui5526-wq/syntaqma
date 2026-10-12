@@ -1,10 +1,6 @@
-interface StartOrbProps {
-    isOpen: boolean
-}
-
-export function StartOrb({ isOpen }: StartOrbProps) {
+export function StartOrb() {
     return (
-        <button type="button" onClick={() => !isOpen ? isOpen = true : isOpen = false}>
+        <button type="button">
             <span>Bắt đầu</span>
         </button>
     );
