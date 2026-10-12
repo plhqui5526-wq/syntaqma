@@ -14,5 +14,12 @@ test('homepage has a main heading', () => {
 });
 
 test('homepage has a start button', () => {
-    render
-})
+    render(<App />);
+
+    const button = screen.getByRole('button', {
+        name: /bắt đầu/i,
+    });
+
+    expect(button).toBeInTheDocument();
+});
+
