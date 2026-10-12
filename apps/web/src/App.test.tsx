@@ -31,10 +31,20 @@ test('homepage has three explore sections', () => {
     expect(headings).toHaveLength(3);
 });
 
-test('homepage link returns to homepage', () => {
+test('homepage link exists and link to homepage', () => {
     render(<App />);
 
     const link = screen.getByRole('link', {name: /syntaqma/i});
 
     expect(link).toHaveAttribute('href', '#home-start');
+    expect(document.getElementById('home-start')).toBeInTheDocument();
 });
+
+test('explore link exists and link to exploration', () => {
+    render(<App />);
+
+    const link = screen.getByRole('link', {name: /khám phá/i});
+
+    expect(link).toHaveAttribute('href', '#explore');
+    expect(document.getElementById('explore')).toBeInTheDocument();
+})

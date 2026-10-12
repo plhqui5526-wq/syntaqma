@@ -1,5 +1,6 @@
 import { StartOrb } from "./StartOrb";
 import { BrandMark } from "./BrandMark";
+import { ExplorePrompt } from "./ExplorePrompt";
 
 export function HomeHero() {
     return (
@@ -7,6 +8,7 @@ export function HomeHero() {
             <BrandMark />
             <h1>Syntaqma</h1>
             <StartOrb />
+            <ExplorePrompt />
         </section>
     );
 }

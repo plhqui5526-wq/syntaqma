@@ -2,7 +2,7 @@ import { ExploreSection } from "./ExploreSection";
 
 export function HomeExploration() {
     return (
-      <section>
+      <section id='explore'>
         <ExploreSection
           marker="01 · Syntaqma là gì?"
           title="Một nơi để học viết chậm, rõ và có chủ đích."
