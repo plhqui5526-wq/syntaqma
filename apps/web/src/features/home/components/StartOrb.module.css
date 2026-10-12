@@ -1,0 +1,21 @@
+.orb {
+  width: 16rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  border: 1px solid rgba(59, 91, 255, 0.09);
+}
+
+.outerRing {
+    inset: -10%;
+
+    border: 10px solid rgba(59, 91, 255, 0.36);
+    border-radius: 50%;
+}
+
+.innerRing {
+    inset: 10%;
+
+    border: 1px solid rgba(59, 91, 255, 0.36);
+    border-radius: 50%;
+}

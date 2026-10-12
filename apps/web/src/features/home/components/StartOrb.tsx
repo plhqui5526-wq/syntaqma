@@ -1,7 +1,10 @@
+import styles from "./StartOrb.module.css";
+
 export function StartOrb() {
     return (
-        <button type="button">
-            <span>Bắt đầu</span>
-        </button>
+      <button type="button" className={styles.orb} aria-label="Bắt đầu">
+        <span className={styles.outerRing} aria-hidden="true"></span>
+        <span className={styles.innerRing} aria-hidden="true"></span>
+      </button>
     );
 }
