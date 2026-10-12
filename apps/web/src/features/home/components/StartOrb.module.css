@@ -3,19 +3,36 @@
   aspect-ratio: 1;
   border-radius: 50%;
 
-  border: 1px solid rgba(59, 91, 255, 0.09);
+  position: relative;
+
+  background: #f1f5fb;
+  border: 2px solid #6694F3;
+  cursor: pointer;
 }
 
 .outerRing {
-    inset: -10%;
+    inset: -5%;
 
-    border: 10px solid rgba(59, 91, 255, 0.36);
+    border: 2px solid rgba(59, 91, 255, 0.36);
     border-radius: 50%;
+
+    position: absolute;
+
+    pointer-events: none;
 }
 
 .innerRing {
-    inset: 10%;
+    inset: 4%;
 
-    border: 1px solid rgba(59, 91, 255, 0.36);
+    border: 2px solid rgba(59, 91, 255, 0.36);
     border-radius: 50%;
+
+    position: absolute;
+
+    pointer-events: none;
+}
+
+.orb:focus-visible {
+  outline: 3px solid #054FCE;
+  outline-offset: 6px;
 }
