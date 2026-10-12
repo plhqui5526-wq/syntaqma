@@ -1,0 +1,33 @@
+:root {
+    --font-heading: 'Bricolage Grotesque', sans-serif;
+    --font-body: 'Nunito Sans', sans-serif;
+
+    --color-page: #fcfdff;
+    --color-ink: #26558B;
+    --color-primary: #054FCE;
+    --color-primary-soft: #93B9FC;
+    --color-accent: #CBFFFF;
+
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background: var(--color-page);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+}
+
+button {
+    font: inherit;
+}
+
