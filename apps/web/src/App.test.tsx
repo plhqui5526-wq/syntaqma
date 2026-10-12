@@ -23,3 +23,18 @@ test('homepage has a start button', () => {
     expect(button).toBeInTheDocument();
 });
 
+test('homepage has three explore sections', () => {
+    render(<App />);
+
+    const headings = screen.getAllByRole('heading', {level: 2});
+
+    expect(headings).toHaveLength(3);
+});
+
+test('homepage link returns to homepage', () => {
+    render(<App />);
+
+    const link = screen.getByRole('link', {name: /syntaqma/i});
+
+    expect(link).toHaveAttribute('href', '#home-start');
+});
