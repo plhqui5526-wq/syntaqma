@@ -1,0 +1,14 @@
+.hero {
+    min-height: 100svh;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 1.5rem;
+    padding: 2rem 1rem;
+}
+
+.title {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    font-size: clamp(2rem, 5vw, 4rem);
+}

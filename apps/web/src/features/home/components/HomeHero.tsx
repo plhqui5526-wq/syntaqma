@@ -1,12 +1,13 @@
 import { StartOrb } from "./StartOrb";
 import { BrandMark } from "./BrandMark";
 import { ExplorePrompt } from "./ExplorePrompt";
+import styles from "./HomeHero.module.css";;
 
 export function HomeHero() {
     return (
-        <section>
+        <section className={styles.hero}>
             <BrandMark />
-            <h1>Syntaqma</h1>
+            <h1 className={styles.title}>Syntaqma</h1>
             <StartOrb />
             <ExplorePrompt targetId="explore"/>
         </section>
