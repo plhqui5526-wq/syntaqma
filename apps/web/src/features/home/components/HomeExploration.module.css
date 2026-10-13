@@ -76,15 +76,36 @@
 }
 
 .spacesObject {
+    position: relative;
 
+    aspect-ratio: 1;
+}
+
+.learningSpace,
+.practiceSpace  {
+    position: absolute;
+
+    display: grid;
+    place-items: center;
+
+    inline-size: 58%;
+    aspect-ratio: 1;
+
+    font-weight: 750;
+    letter-spacing: -0.02em;
+
+    border: 1px solid rgba(59, 91, 255, 0.22);
+    border-radius: 50%;
 }
 
 .learningSpace {
-
+    inset-block-start: 7%;
+    inset-inline-start: 4%
 }
 
 .practiceSpace {
-
+    inset-block-end: 7%;
+    inset-inline-end: 4%
 }
 
 .flowObject {
