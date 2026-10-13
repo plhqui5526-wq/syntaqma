@@ -109,13 +109,32 @@
 }
 
 .flowObject {
+    position: relative;
 
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    place-items: center;
+
+    aspect-ratio: 1;
 }
 
 .flowNumbering {
+    font-weight: 800;
+    font-size: 2rem;
+    display: block;
+}
 
+.flowLineContainer { 
+    display: grid;
+    gap: 10px;
 }
 
 .flowLine {
+    inline-size: 2.75rem;
+    block-size: 0.5rem;
 
+    background: var(--color-primary);
+    border-radius: 999px;
+    display: block;
 }

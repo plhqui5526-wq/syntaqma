@@ -60,7 +60,7 @@ function FlowVisual() {
         <span className={styles.flowNumbering}>1</span>
         <span className={styles.flowNumbering}>2</span>
       </div>
-      <div>
+      <div className={styles.flowLineContainer}>
         <span className={styles.flowLine}></span>
         <span className={styles.flowLine}></span>
         <span className={styles.flowLine}></span>
