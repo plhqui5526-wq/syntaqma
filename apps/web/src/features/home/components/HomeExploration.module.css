@@ -1,0 +1,100 @@
+.exploration {
+    position: relative;
+}
+
+.pageObject,
+.spacesObject,
+.flowObject {
+  inline-size: min(100%, 29rem);
+}
+
+.paperObject {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    aspect-ratio: 1;
+}
+
+.paper {
+    position: relative;
+
+    display: grid;
+    align-content: center;
+    gap: 1.125rem;
+
+    inline-size: 25%;
+    aspect-ratio: 0.80;
+    border-radius: 2.5rem;
+
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(59, 91, 255, 0.16);
+
+    transform: rotate(-5deg);
+
+    padding: 2rem;
+}
+
+.paper::after {
+  position: absolute;
+  inset-block-start: 0.85rem;
+  inset-inline-end: 0.85rem;
+
+  inline-size: 1.75rem;
+  aspect-ratio: 1;
+
+  content: "";
+
+  background: rgba(203, 214, 255, 0.46);
+  border-radius: 50%;
+}
+
+.paperMark {
+    inline-size: 2.75rem;
+    block-size: 0.5rem;
+
+    background: var(--color-primary);
+    border-radius: 999px;
+}
+
+.paperLine {
+    block-size: 1px;
+    background: rgba(59, 91, 255, 0.22);
+}
+
+.paperLine:nth-child(2) {
+    inline-size: 80%;
+}
+
+.paperLine:nth-child(3) {
+  inline-size: 70%;
+}
+
+.paperLine:nth-child(4) {
+    inline-size: 60%
+}
+
+.spacesObject {
+
+}
+
+.learningSpace {
+
+}
+
+.practiceSpace {
+
+}
+
+.flowObject {
+
+}
+
+.flowNumbering {
+
+}
+
+.flowLine {
+
+}
