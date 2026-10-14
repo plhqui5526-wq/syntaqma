@@ -16,7 +16,7 @@ export function HomeExploration() {
           id="learning-spaces"
           marker="02 · Hai không gian"
           title="Học tập và luyện tập song hành."
-          description="Không gian học dành cho bài học theo lộ trình. Không gian luyện tập sẽ là nơi quay lại một kỹ năng đã gặp, thử thêm và sửa lại."
+          description="Không còn sợ việc quên đi kiến thức vừa mới học do đã có hai không gian học tập và luyện tập, giúp người học vừa tích lũy vừa củng cố kiến thức."
           visual={<LearningSpacesVisual />}
         />
 
@@ -24,7 +24,7 @@ export function HomeExploration() {
           id="lesson-rhythms"
           marker="03 · Nhịp của một bài học"
           title="Đi từ nhận biết đến tự viết."
-          description="Tùy mục tiêu, một bài có thể dùng một phần hoặc toàn bộ nhịp này. Bài đầu tiên hiện tập trung vào dự đoán, đọc, tìm ý chính, ghép thông tin và phản tư; những bài viết đầy đủ sẽ được bổ sung theo cùng cấu trúc có chủ đích."
+          description="Mỗi chương và từng bài học sẽ có một cấu trúc nhất định, từ đó giúp người học đi từ cơ bản đến nâng cao mà không cảm thấy bị quá tải hay mất động lực."
           visual={<FlowVisual />}
         />
       </section>
@@ -56,7 +56,7 @@ function LearningSpacesVisual() {
 function FlowVisual() {
   return (
     <div className={styles.flowObject}>
-      <div>
+      <div className={styles.flowNumberingContainer}>
         <span className={styles.flowNumbering}>1</span>
         <span className={styles.flowNumbering}>2</span>
       </div>

@@ -2,7 +2,7 @@
     position: relative;
 }
 
-.pageObject,
+.paperObject,
 .spacesObject,
 .flowObject {
   inline-size: min(100%, 29rem);
@@ -24,7 +24,7 @@
     align-content: center;
     gap: 1.125rem;
 
-    inline-size: 25%;
+    inline-size: 50%;
     aspect-ratio: 0.80;
     border-radius: 2.5rem;
 
@@ -83,6 +83,7 @@
 
 .learningSpace,
 .practiceSpace  {
+    margin-left: 40px;
     position: absolute;
 
     display: grid;
@@ -100,12 +101,12 @@
 
 .learningSpace {
     inset-block-start: 7%;
-    inset-inline-start: 4%
+    inset-inline-start: 4%;
 }
 
 .practiceSpace {
-    inset-block-end: 7%;
-    inset-inline-end: 4%
+    inset-block-end: 4%;
+    inset-inline-end: 1%;
 }
 
 .flowObject {
@@ -113,27 +114,38 @@
 
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    place-items: center;
+    align-items: center;
 
     aspect-ratio: 1;
 }
 
+.flowNumberingContainer {
+    margin: 10px;
+    display: grid;
+    justify-content: end;
+}
+
 .flowNumbering {
+    margin: 0;
     font-weight: 800;
-    font-size: 2rem;
+    font-size: 2.83rem;
+    gap: -5px;
     display: block;
+    width:fit-content;
+
+    justify-content: end;
 }
 
 .flowLineContainer { 
+    margin: 0;
     display: grid;
     gap: 10px;
 }
 
 .flowLine {
-    inline-size: 2.75rem;
-    block-size: 0.5rem;
-
+    inline-size: 7.75rem;
+    block-size: 1.5rem;
+    justify-content: start;
     background: var(--color-primary);
     border-radius: 999px;
     display: block;
