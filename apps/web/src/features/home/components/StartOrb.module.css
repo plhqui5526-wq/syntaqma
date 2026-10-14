@@ -15,9 +15,9 @@
 .outerRing {
     inset: -3%;
 
-    border: 1px solid rgba(59, 91, 255, 0.36);
-    border-block-start-color: rgba(59, 91, 255, 0.90);
-    border-inline-end-color: rgba(122, 146, 255, 0.15);
+    border: 1px solid rgba(5, 79, 206, 0.36);
+    border-block-start-color: rgba(5, 79, 206, 0.90);
+    border-inline-end-color: rgba(147, 185, 252, 0.15);
     border-radius: 50%;
 
     position: absolute;
@@ -28,10 +28,10 @@
 .innerRing {
     inset: 2%;
 
-    border: 1px solid rgba(59, 91, 255, 0.36);
+    border: 1px solid rgba(5, 79, 206, 0.36);
     border-radius: 50%;
-    border-block-end-color: rgba(59, 91, 255, 0.90);
-    border-inline-start-color: rgba(155, 174, 255, 0.15);
+    border-block-end-color: rgba(5, 79, 206, 0.90);
+    border-inline-start-color: rgba(147, 185, 252, 0.15);
 
     position: absolute;
 

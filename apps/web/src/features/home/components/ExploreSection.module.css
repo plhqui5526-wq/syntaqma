@@ -16,7 +16,7 @@
 }
 
 .copy {
-  max-inline-size: 60vw; 
+  max-inline-size: 35rem; 
 }
 
 .marker {
@@ -42,10 +42,10 @@
 }
 
 .description {
-  max-inline-size: 50vw;
+  max-inline-size: 34rem;
   margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
 
-  color: var(--color-ink-muted);
+  color: var(--color-ink);
   font-size: clamp(1rem, 1.5vw, 1.15rem);
   line-height: 1.8;
 }

@@ -95,7 +95,7 @@
     font-weight: 750;
     letter-spacing: -0.02em;
 
-    border: 1px solid rgba(59, 91, 255, 0.22);
+    border: 1px solid rgba(5, 79, 206, 0.32);
     border-radius: 50%;
 }
 
@@ -129,9 +129,9 @@
     margin: 0;
     font-weight: 800;
     font-size: 2.83rem;
-    gap: -5px;
     display: block;
     width:fit-content;
+    color: var(--color-primary);
 
     justify-content: end;
 }
@@ -139,12 +139,12 @@
 .flowLineContainer { 
     margin: 0;
     display: grid;
-    gap: 10px;
+    gap: 15px;
 }
 
 .flowLine {
     inline-size: 7.75rem;
-    block-size: 1.5rem;
+    block-size: 1.25rem;
     justify-content: start;
     background: var(--color-primary);
     border-radius: 999px;
