@@ -1,5 +1,6 @@
 .brandMark {
     position: absolute;
+    left: 4vw;
     color: var(--color-primary);
     text-decoration: none;
 }
@@ -7,7 +8,7 @@
 .wordMark {
   font-family: var(--font-heading);
   font-size: clamp(1.45rem, 2.4vw, 2rem);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1;
-  letter-spacing: -0.035em;
 }
+
