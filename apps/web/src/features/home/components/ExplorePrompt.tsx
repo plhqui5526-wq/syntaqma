@@ -1,11 +1,17 @@
+import styles from "./ExplorePrompt.module.css";
+
 interface ExplorePromptProps {
     targetId: string
 }
 
 export function ExplorePrompt({ targetId }: ExplorePromptProps) {
     return (
-        <div>
-            <a href={`#${targetId}`}>Khám phá</a>
-        </div>
+        <a href={`#${targetId}`} className={styles.prompt}>
+            <span className={styles.label}>Khám phá</span>
+            <span className={styles.arrows}>
+                <span className={styles.arrow}></span>
+                <span className={styles.arrow}></span>
+            </span>
+        </a>
     );
 }
