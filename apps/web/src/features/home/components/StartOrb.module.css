@@ -1,19 +1,23 @@
 .orb {
-  width: 16rem;
+  --orb-size: clamp(16rem, 25vw, 20rem);
+
+  inline-size: var(--orb-size);
   aspect-ratio: 1;
   border-radius: 50%;
 
   position: relative;
 
-  background: #f1f5fb;
-  border: 2px solid #6694F3;
+  background: transparent;
+  border: 0;
   cursor: pointer;
 }
 
 .outerRing {
-    inset: -5%;
+    inset: -3%;
 
-    border: 2px solid rgba(59, 91, 255, 0.36);
+    border: 1px solid rgba(59, 91, 255, 0.36);
+    border-block-start-color: rgba(59, 91, 255, 0.90);
+    border-inline-end-color: rgba(122, 146, 255, 0.15);
     border-radius: 50%;
 
     position: absolute;
@@ -22,10 +26,12 @@
 }
 
 .innerRing {
-    inset: 4%;
+    inset: 2%;
 
-    border: 2px solid rgba(59, 91, 255, 0.36);
+    border: 1px solid rgba(59, 91, 255, 0.36);
     border-radius: 50%;
+    border-block-end-color: rgba(59, 91, 255, 0.90);
+    border-inline-start-color: rgba(155, 174, 255, 0.15);
 
     position: absolute;
 
@@ -35,4 +41,8 @@
 .orb:focus-visible {
   outline: 3px solid #054FCE;
   outline-offset: 6px;
+}
+
+.orb:active {
+  transform: scale(0.975);
 }
