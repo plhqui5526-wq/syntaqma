@@ -8,6 +8,9 @@
 
     color: var(--color-primary-soft);
     text-decoration: none;
+
+    position: absolute;
+    bottom: 2vw;
 }
 
 .label {

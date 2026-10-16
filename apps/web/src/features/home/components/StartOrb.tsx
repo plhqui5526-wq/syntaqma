@@ -1,5 +1,10 @@
 import styles from "./StartOrb.module.css";
 
+interface StartOrbProps {
+  isOpen: boolean;
+  onToggle: () => void;
+}
+
 export function StartOrb() {
     return (
       <button type="button" className={styles.orb} aria-label="Bắt đầu">
