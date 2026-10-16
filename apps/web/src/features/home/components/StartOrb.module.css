@@ -14,7 +14,6 @@
   transition: transform 180ms ease;
 }
 
-
 .outerRing,
 .innerRing {
   transition: transform 460ms ease;
@@ -44,6 +43,15 @@
     position: absolute;
 
     pointer-events: none;
+}
+
+.startPrompt {
+    font-family: var(--font-body);
+    font-weight: 800;
+    color: var(--color-primary);
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
 }
 
 .orb:focus-visible {
