@@ -5,4 +5,5 @@
     align-content: center;
     gap: 1.5rem;
     padding: 2rem 1rem;
+    position: relative;
 }

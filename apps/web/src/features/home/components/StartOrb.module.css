@@ -10,6 +10,14 @@
   background: transparent;
   border: 0;
   cursor: pointer;
+
+  transition: transform 180ms ease;
+}
+
+
+.outerRing,
+.innerRing {
+  transition: transform 460ms ease;
 }
 
 .outerRing {
@@ -45,4 +53,34 @@
 
 .orb:active {
   transform: scale(0.975);
+}
+
+@media (hover: hover) {
+  .orb:hover .outerRing {
+    transform: rotate(180deg);
+  }
+
+  .orb:hover .innerRing {
+    transform: rotate(-180deg);
+  }
+
+  .orb:focus-visible .outerRing {
+    transform: rotate(15deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .outerRing,
+  .innerRing {
+    transition: none;
+    animation: none;
+  }
+
+  .orb:hover .outerRing,
+  .orb:hover .innerRing,
+  .orb:focus-visible .outerRing,
+  .orb.active {
+    transform: none;
+  }
 }
