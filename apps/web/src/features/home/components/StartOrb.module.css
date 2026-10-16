@@ -16,7 +16,7 @@
 
 .outerRing,
 .innerRing {
-  transition: transform 460ms ease;
+  transition: transform 500ms ease;
 }
 
 .outerRing {
@@ -65,15 +65,23 @@
 
 @media (hover: hover) {
   .orb:hover .outerRing {
-    transform: rotate(180deg);
+    transform: rotate(30deg);
   }
 
   .orb:hover .innerRing {
-    transform: rotate(-180deg);
+    transform: rotate(-30deg);
   }
 
   .orb:focus-visible .outerRing {
     transform: rotate(15deg);
+  }
+
+  .orb[data-state="open"] .outerRing {
+    transform: rotate(360deg);
+  }
+
+  .orb[data-state="open"] .innerRing {
+    transform: rotate(-360deg);
   }
 }
 
