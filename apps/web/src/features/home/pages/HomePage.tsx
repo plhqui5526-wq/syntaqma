@@ -11,7 +11,7 @@ export function HomePage() {
 
     return (
     <main id="home-start">
-        <HomeHero />
+        <HomeHero isMenuOpen={isMenuOpen} onToggleMenu={handleToggleMenu} />
         <HomeExploration />
     </main>
         
