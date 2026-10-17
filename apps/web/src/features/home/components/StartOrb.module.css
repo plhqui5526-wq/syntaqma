@@ -12,11 +12,12 @@
   cursor: pointer;
 
   transition: transform 180ms ease;
+  animation: spin 3s linear infinite;
 }
 
 .outerRing,
 .innerRing {
-  transition: transform 500ms ease;
+  transition: transform 400ms ease;
 }
 
 .outerRing {
@@ -46,12 +47,14 @@
 }
 
 .startPrompt {
+    display: inline-block; 
     font-family: var(--font-body);
     font-weight: 800;
     color: var(--color-primary);
     font-size: 1rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
+    animation: spin-counter 3s linear infinite;
 }
 
 .orb:focus-visible {
@@ -64,17 +67,17 @@
 }
 
 @media (hover: hover) {
-  .orb:hover .outerRing {
+  /* .orb:hover .outerRing {
     transform: rotate(30deg);
   }
 
   .orb:hover .innerRing {
     transform: rotate(-30deg);
-  }
+  } */
 
-  .orb:focus-visible .outerRing {
+  /* .orb:focus-visible .outerRing {
     transform: rotate(15deg);
-  }
+  } */
 
   .orb[data-state="open"] .outerRing {
     transform: rotate(360deg);
@@ -101,3 +104,12 @@
   }
 }
 
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-counter {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}

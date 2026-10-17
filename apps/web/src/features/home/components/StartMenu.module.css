@@ -9,11 +9,22 @@
     grid-template-columns: 1fr 1fr;
     place-items: center;
     gap: 2rem;
+
+    transform: translateY(-0.625rem) scale(0.97);
 }
 
 .menu[data-state="open"] {
     opacity: 1;
     visibility: visible;
+
+    transform: translateY(0) scale(1);
+    transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.menu[data-state="closed"] {
+    transition: opacity 220ms ease, transform 220ms ease;
 }
 
 .visuallyHidden {
@@ -38,10 +49,19 @@
     box-shadow: 0 0.75rem 2rem rgba(62, 84, 145, 0.08);
 
     cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .startOption {
     color: var(--color-primary);
     font-weight: 700;
     line-height: 1.35;
+}
+
+@media (hover: hover) {
+  .startOptionButtons:hover {
+    background: rgba(255, 255, 255, 1);
+
+    transform: translateY(-0.125rem);
+  }
 }
