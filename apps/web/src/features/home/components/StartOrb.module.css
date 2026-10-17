@@ -17,7 +17,7 @@
 
 .outerRing,
 .innerRing {
-  transition: transform 400ms ease;
+  transition: transform 600ms ease;
 }
 
 .outerRing {

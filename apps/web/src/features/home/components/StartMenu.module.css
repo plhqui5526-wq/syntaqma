@@ -11,6 +11,10 @@
     gap: 2rem;
 
     transform: translateY(-0.625rem) scale(0.97);
+    transition:
+    opacity 220ms ease,
+    transform 220ms ease,
+    visibility 0s linear 220ms;
 }
 
 .menu[data-state="open"] {
@@ -20,11 +24,8 @@
     transform: translateY(0) scale(1);
     transition:
     opacity 220ms ease,
-    transform 220ms ease;
-}
-
-.menu[data-state="closed"] {
-    transition: opacity 220ms ease, transform 220ms ease;
+    transform 220ms ease,
+    visibility 0s;
 }
 
 .visuallyHidden {
@@ -62,6 +63,13 @@
   .startOptionButtons:hover {
     background: rgba(255, 255, 255, 1);
 
-    transform: translateY(-0.125rem);
+    transform: translateY(-0.2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .startOptionButtons {
+    transition: none;
   }
 }
