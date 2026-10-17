@@ -90,6 +90,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .orb,
+  .startPrompt
   .outerRing,
   .innerRing {
     transition: none;

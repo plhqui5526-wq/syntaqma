@@ -6,7 +6,7 @@ interface StartMenuProps {
 
 export function StartMenu({isOpen}: StartMenuProps) {
     return (
-        <section id="start-options" className={styles.menu} data-state={isOpen ? "open" : "closed"} aria-hidden={!isOpen} inert={!isOpen} >
+        <div id="start-options" className={styles.menu} data-state={isOpen ? "open" : "closed"} aria-hidden={!isOpen} inert={!isOpen} >
             <h2 className={styles.visuallyHidden} >Chọn cách bắt đầu</h2>
             <button className={styles.startOptionButtons} >
                 <span className={styles.startOption} >Người mới</span>
@@ -14,6 +14,6 @@ export function StartMenu({isOpen}: StartMenuProps) {
             <button className={styles.startOptionButtons} >
                 <span className={styles.startOption} >Đã có tài khoản</span>
             </button>
-        </section>
+        </div>
     );
 }
