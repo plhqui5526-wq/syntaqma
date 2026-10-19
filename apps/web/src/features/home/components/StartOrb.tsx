@@ -1,13 +1,16 @@
 import styles from "./StartOrb.module.css";
+import type { Ref } from "react";
 
 interface StartOrbProps {
   isOpen: boolean;
   onToggle: () => void;
+  buttonRef: Ref<HTMLButtonElement>;
 }
 
-export function StartOrb({isOpen, onToggle}: StartOrbProps) {
+export function StartOrb({isOpen, onToggle, buttonRef}: StartOrbProps) {
     return (
-      <button type="button" 
+      <button ref={buttonRef}
+      type="button"
       className={styles.orb} 
       aria-label="Bắt đầu" 
       onClick={onToggle} 
