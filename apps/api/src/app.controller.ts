@@ -9,4 +9,11 @@ export class AppController {
   getIntroduction(): string {
     return this.appService.getIntroduction();
   }
+
+  @Get('api/introduction')
+  getIntroductionApi(): { message: string } {
+    return {
+      message: this.appService.getIntroduction(),
+    };
+  }
 }
