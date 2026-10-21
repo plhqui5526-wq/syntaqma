@@ -32,3 +32,12 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
 # Finder (MacOS) folder config
 .DS_Store
+
+# Prisma generated client
+/apps/api/generated/prisma/
+
+# Local AI development tools
+/apps/api/.agents/
+/apps/api/.claude/
+/apps/api/.windsurf/
+/apps/api/skills-lock.json
