@@ -1,37 +1,37 @@
 export const surveyPurposes = [
-    'foundations',
-    'study',
-    'work',
-    'exams',
-    'independence',
-    'hobby',
-    'unsure',
+  'foundations',
+  'study',
+  'work',
+  'exam',
+  'independence',
+  'unsure',
 ] as const;
 
 export const surveyConfidences = [
-    'not-yet',
-    'a-little',
-    'fairly',
-    'very',
+  'not-yet',
+  'a-little',
+  'fairly',
+  'very',
+  'prefer-not',
 ] as const;
 
 export const surveyStudyTimes = [
-    'under-30',
-    '30-60',
-    '1-2-hours',
-    'over-2-hours',
-    'may-vary',
+  'under-30',
+  '30-60',
+  '1-2-hours',
+  'over-2-hours',
+  'unscheduled',
 ] as const;
 
 export const surveyTopics = [
-    'daily-life',
-    'study',
-    'work',
-    'relationships',
-    'travel',
-    'technology',
-    'community',
-    'others',
+  'daily-life',
+  'study',
+  'work',
+  'relationships',
+  'travel',
+  'technology',
+  'community',
+  'unsure',
 ] as const;
 
 export const roleNames = [
@@ -57,51 +57,52 @@ export type RoleName = (typeof roleNames)[number];
 export type PermissionName = (typeof permissionNames)[number];
 
 export interface SurveyInput {
-    purpose: SurveyPurpose | null;
-    confidence: SurveyConfidence | null;
-    studyTime: SurveyStudyTime | null;
-    topic: SurveyTopic[];
+  purpose: SurveyPurpose | null;
+  confidence: SurveyConfidence | null;
+  studyTime: SurveyStudyTime | null;
+  topic: SurveyTopic[];
 }
 
 export interface RegisterInput {
-    displayName: string;
-    email: string;
-    password: string;
-    survey?: SurveyInput;
+  displayName: string;
+  email: string;
+  password: string;
+  survey?: SurveyInput;
 }
 
 export interface LoginInput {
-    email: string;
-    password: string;
+  email: string;
+  password: string;
 }
 
 export interface AccountUserResponse {
-    id: string;
-    displayName: string;
-    email: string;
-    roles: RoleName[];
-    permissions: PermissionName[];
-    survey?: SurveyInput;
+  id: string;
+  displayName: string;
+  email: string;
+  roles: RoleName[];
+  permissions: PermissionName[];
+  survey?: SurveyInput;
 }
 
 export interface AnonymousSessionResponse {
-    status: "anonymous",
-    user: null,
+  status: 'anonymous';
+  user: null;
 }
 
 export interface AuthenticatedSessionResponse {
-    status: "authenticated",
-    user: AccountUserResponse;
+  status: 'authenticated';
+  user: AccountUserResponse;
 }
 
-export type SessionResponse = | AnonymousSessionResponse | AuthenticatedSessionResponse;
+export type SessionResponse =
+  AnonymousSessionResponse | AuthenticatedSessionResponse;
 
 export const anonymousSessionResponse: AnonymousSessionResponse = {
-    status: "anonymous",
-    user: null,
-}
+  status: 'anonymous',
+  user: null,
+};
 
 export interface SessionMetadata {
-    ipAddress?: string;
-    userAgent?: string;
+  ipAddress?: string;
+  userAgent?: string;
 }
