@@ -1,4 +1,5 @@
 export const surveyPurposes = [
+    'foundations',
     'study',
     'work',
     'exams',
