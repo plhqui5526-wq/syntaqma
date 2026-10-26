@@ -54,3 +54,8 @@ export interface RegisterInput {
     password: string;
     survey?: SurveyInput;
 }
+
+export interface LoginInput {
+    email: string;
+    password: string;
+}
