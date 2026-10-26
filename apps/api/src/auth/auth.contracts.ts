@@ -60,7 +60,7 @@ export interface SurveyInput {
   purpose: SurveyPurpose | null;
   confidence: SurveyConfidence | null;
   studyTime: SurveyStudyTime | null;
-  topic: SurveyTopic[];
+  topics: SurveyTopic[];
 }
 
 export interface RegisterInput {
