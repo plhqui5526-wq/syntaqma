@@ -34,19 +34,33 @@ export const surveyTopics = [
     'others',
 ] as const;
 
+export const roleNames = [
+  'NguoiHoc',
+  'GiaoVien',
+  'BienTapVien',
+  'QuanTriVien',
+] as const;
+
+export const permissionNames = [
+  'HOC_KHOA_HOC',
+  'BIEN_SOAN_NOI_DUNG',
+  'KIEM_DUYET_NOI_DUNG',
+  'DANH_GIA_BAI_VIET',
+  'VAN_HANH_HE_THONG',
+] as const;
+
 export type SurveyPurpose = (typeof surveyPurposes)[number];
 export type SurveyConfidence = (typeof surveyConfidences)[number];
 export type SurveyStudyTime = (typeof surveyStudyTimes)[number];
 export type SurveyTopic = (typeof surveyTopics)[number];
-
-//Theo mình hiểu thì (typeof surveyPurposes)[number] có nghĩa là lấy một giá trị bất kì từ trong mảng surveyPurposes. Nhưng lý do vì sao lại có typeof thì mình chưa hiểu rõ lắm. Mình đoán rằng mảng [number] đang yêu cầu nhập một giá trị số, tức là tương ứng với index trong mảng. 
-//Lý do phải tạo một array, sau đó mới tạo type là để có thể linh hoạt hơn trong quá trình thay đổi các giá trị enum sau này hả? Vì lúc đó mình chỉ cần thêm một phần tử vào mảng thôi.
+export type RoleName = (typeof roleNames)[number];
+export type PermissionName = (typeof permissionNames)[number];
 
 export interface SurveyInput {
     purpose: SurveyPurpose | null;
     confidence: SurveyConfidence | null;
     studyTime: SurveyStudyTime | null;
-    topic: SurveyTopic | null;
+    topic: SurveyTopic[];
 }
 
 export interface RegisterInput {
@@ -59,4 +73,35 @@ export interface RegisterInput {
 export interface LoginInput {
     email: string;
     password: string;
+}
+
+export interface AccountUserResponse {
+    id: string;
+    displayName: string;
+    email: string;
+    roles: RoleName[];
+    permissions: PermissionName[];
+    survey?: SurveyInput;
+}
+
+export interface AnonymousSessionResponse {
+    status: "anonymous",
+    user: null,
+}
+
+export interface AuthenticatedSessionResponse {
+    status: "authenticated",
+    user: AccountUserResponse;
+}
+
+export type SessionResponse = | AnonymousSessionResponse | AuthenticatedSessionResponse;
+
+export const anonymousSessionResponse: AnonymousSessionResponse = {
+    status: "anonymous",
+    user: null,
+}
+
+export interface SessionMetadata {
+    ipAddress?: string;
+    userAgent?: string;
 }
