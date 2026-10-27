@@ -1,5 +1,5 @@
 import { surveyPurposes, surveyConfidences, surveyStudyTimes, surveyTopics } from "./auth.contracts.js";
-import type { SurveyPurpose, SurveyConfidence, SurveyStudyTime, SurveyTopic, SurveyInput } from "./auth.contracts.js";
+import type { RegisterInput, LoginInput, SurveyTopic, SurveyInput } from "./auth.contracts.js";
 import { BadRequestException } from "@nestjs/common";
 
 function isRecord(value: unknown,): value is Record<string, unknown> {
@@ -115,5 +115,57 @@ function parseSurvey(value: unknown): SurveyInput | undefined {
         ),
 
         topics,
+    };
+}
+
+function parseEmail(source: Record<string, unknown>,): string {
+    const email = requiredString(source, "email", "email", 3, 254,).toLowerCase();
+
+    if(!/^[^\s@]+@[\s@]+\.[\s@]+$/.test(email)) {
+        throw validationError("Thông tin gửi lên chưa hợp lệ.", {
+            email: "Email chưa đúng định dạng",
+        },);
+    }
+
+    return email;
+}
+
+function parsePassword(source: Record<string, unknown>,): string {
+    const password = source.password;
+
+    if(typeof password !== "string" || password.length < 8 || password.length > 128) {
+        throw validationError("Thông tin gửi lên chưa hợp lệ.", {
+            password: "Mật khẩu cần có từ 8 đến 128 ký tự.",
+        },);
+    }
+
+    return password;
+}
+
+export function parseRegisterInput(body: unknown): RegisterInput {
+    if(!isRecord(body)) {
+        throw validationError("Thông tin đăng ký chưa hợp lệ.", {
+            body: "Request body phải là một object.",
+        },);
+    }
+
+    return {
+        displayName: requiredString(body, "displayName", "tên hiển thị", 2, 50),
+        email: parseEmail(body),
+        password: parsePassword(body),
+        survey: parseSurvey(body.survey),
+    };
+}
+
+export function parseLoginInput(body: unknown): LoginInput {
+    if(!isRecord(body)) {
+        throw validationError("Thông tin đăng nhập chưa hợp lệ.", {
+            body: "Request body phải là một object.",
+        },);
+    }
+
+    return {
+        email: parseEmail(body),
+        password: parsePassword(body),
     };
 }
