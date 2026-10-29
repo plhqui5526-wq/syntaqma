@@ -41,7 +41,7 @@ export class AuthService {
   }
 
   async register(input: RegisterInput): Promise<string> {
-    // 1. Chưa hỗ trợ đăng ký khi phải xác minh email.
+    // 1. Kiểm tra chính sách xác minh email.
 
     if (
       process.env.NODE_ENV === 'production' ||
@@ -73,104 +73,141 @@ export class AuthService {
       );
     }
 
-    const roleId = role.maVaiTro;
-
-    // 4. Băm mật khẩu trước khi bắt đầu transaction.
+    // 4. Băm mật khẩu.
 
     const passwordHash = await this.passwordHasher.hash(input.password);
 
-    // 5. Chuẩn bị các ID và thời gian.
+    // 5. Chuẩn bị ID và thời gian.
 
     const accountId = randomUUID();
     const profileId = randomUUID();
     const assignmentId = randomUUID();
     const now = new Date();
 
-    // 6. Lấy một connection riêng cho transaction.
-
-    const connection = await pool.getConnection();
+    // 6. Quản lý lỗi MySQL ngoài transaction.
 
     try {
-      await connection.beginTransaction();
+      const connection = await pool.getConnection();
+      let shouldRelease = true;
 
-      // 7. Tạo tài khoản.
+      // 7. Transaction.
 
-      await connection.execute(
-        `INSERT INTO TaiKhoan (
-          maTaiKhoan,
-          email,
-          matKhauBam,
-          trangThai,
-          thoiDiemCapNhat,
-          thoiDiemXacMinhEmail
-        ) VALUES (?, ?, ?, ?, ?, ?)`,
-        [accountId, input.email, passwordHash, 'DangHoatDong', now, now],
-      );
+      try {
+        await connection.beginTransaction();
 
-      // 8. Tạo hồ sơ người dùng.
+        // Tạo tài khoản.
 
-      await connection.execute(
-        `INSERT INTO HoSoNguoiDung (
-          maHoSoNguoiDung,
-          taiKhoanId,
-          tenHienThi,
-          mucTieuHocTap,
-          mucDoTuTin,
-          thoiLuongHocTuan,
-          thoiDiemCapNhat
-        ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-        [
-          profileId,
-          accountId,
-          input.displayName,
-          input.survey?.purpose ?? null,
-          input.survey?.confidence ?? null,
-          input.survey?.studyTime ?? null,
-          now,
-        ],
-      );
+        await connection.execute(
+          `INSERT INTO TaiKhoan (
+            maTaiKhoan,
+            email,
+            matKhauBam,
+            trangThai,
+            thoiDiemCapNhat,
+            thoiDiemXacMinhEmail
+          ) VALUES (?, ?, ?, ?, ?, ?)`,
+          [accountId, input.email, passwordHash, 'DangHoatDong', now, now],
+        );
 
-      // 9. Lưu các chủ đề khảo sát nếu có.
+        // Tạo hồ sơ.
 
-      if (input.survey) {
-        for (const topic of input.survey.topics) {
-          await connection.execute(
-            `INSERT INTO LuaChonChuDeNguoiDung (
-              hoSoNguoiDungId,
-              chuDe
-            ) VALUES (?, ?)`,
-            [profileId, topic],
-          );
+        await connection.execute(
+          `INSERT INTO HoSoNguoiDung (
+            maHoSoNguoiDung,
+            taiKhoanId,
+            tenHienThi,
+            mucTieuHocTap,
+            mucDoTuTin,
+            thoiLuongHocTuan,
+            thoiDiemCapNhat
+          ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+          [
+            profileId,
+            accountId,
+            input.displayName,
+            input.survey?.purpose ?? null,
+            input.survey?.confidence ?? null,
+            input.survey?.studyTime ?? null,
+            now,
+          ],
+        );
+
+        // Lưu các chủ đề khảo sát.
+
+        if (input.survey) {
+          for (const topic of input.survey.topics) {
+            await connection.execute(
+              `INSERT INTO LuaChonChuDeNguoiDung (
+                hoSoNguoiDungId,
+                chuDe
+              ) VALUES (?, ?)`,
+              [profileId, topic],
+            );
+          }
+        }
+
+        // Gán vai trò NguoiHoc.
+
+        await connection.execute(
+          `INSERT INTO PhanCongVaiTro (
+            maPhanCong,
+            taiKhoanId,
+            vaiTroId,
+            khoaDangHieuLuc
+          ) VALUES (?, ?, ?, ?)`,
+          [
+            assignmentId,
+            accountId,
+            role.maVaiTro,
+            `${accountId}:${role.maVaiTro}`,
+          ],
+        );
+
+        // Xác nhận transaction.
+
+        await connection.commit();
+      } catch (error) {
+        // Xử lý lỗi transaction.
+
+        try {
+          await connection.rollback();
+        } catch (rollbackError) {
+          shouldRelease = false;
+
+          console.error('Rollback thất bại:', rollbackError);
+
+          connection.destroy();
+        }
+
+        throw error;
+      } finally {
+        // Chỉ trả lại connection còn có thể sử dụng.
+
+        if (shouldRelease) {
+          connection.release();
         }
       }
-
-      // 10. Gán vai trò NguoiHoc cho tài khoản.
-
-      await connection.execute(
-        `INSERT INTO PhanCongVaiTro (
-          maPhanCong,
-          taiKhoanId,
-          vaiTroId,
-          khoaDangHieuLuc
-        ) VALUES (?, ?, ?, ?)`,
-        [assignmentId, accountId, roleId, `${accountId}:${roleId}`],
-      );
-
-      // 11. Xác nhận toàn bộ transaction.
-
-      await connection.commit();
     } catch (error) {
-      // Nếu thất bại, hủy các thay đổi chưa commit.
-      await connection.rollback();
+      // Connection đã được giải phóng hoặc hủy
+      // trước khi đi đến khối catch này.
 
-      // Chuyển lỗi lên nơi gọi phương thức register().
+      if (
+        error instanceof Error &&
+        'code' in error &&
+        error.code === 'ER_DUP_ENTRY'
+      ) {
+        // Kiểm tra xem lỗi trùng khóa
+        // thực sự có liên quan đến email không.
+
+        await this.assertEmailAvailable(input.email);
+      }
+
+      // Không phải email trùng:
+      // giữ nguyên nguyên nhân lỗi.
+
       throw error;
-    } finally {
-      // Trả connection về pool.
-      connection.release();
     }
 
-    // 12. Trả về mã tài khoản vừa tạo.
     return accountId;
   }
 }
