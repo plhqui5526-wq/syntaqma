@@ -43,25 +43,9 @@ export class AuthService {
   async register(input: RegisterInput): Promise<string> {
     // 1. Kiểm tra chính sách xác minh email.
 
-    const verificationSetting = process.env.REQUIRE_EMAIL_VERIFICATION?.trim();
-
-    if (
-      verificationSetting &&
-      verificationSetting !== 'true' &&
-      verificationSetting !== 'false'
-    ) {
-      throw new InternalServerErrorException(
-        'Cấu hình REQUIRE_EMAIL_VERIFICATION không hợp lệ.',
-      );
-    }
-
-    const requiresVerification =
-      verificationSetting === 'true' ||
-      (!verificationSetting && process.env.NODE_ENV === 'production');
-
-    if (requiresVerification) {
+    if (process.env.NODE_ENV === 'production') {
       throw new ServiceUnavailableException(
-        'Đăng ký cần dịch vụ xác minh email trước khi được bật.',
+        'Chưa hỗ trợ đăng ký trên môi trường production.',
       );
     }
 
