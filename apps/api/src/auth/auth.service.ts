@@ -2,7 +2,6 @@ import {
   ConflictException,
   Injectable,
   InternalServerErrorException,
-  ServiceUnavailableException,
 } from '@nestjs/common';
 
 import { randomUUID } from 'node:crypto';
@@ -41,21 +40,13 @@ export class AuthService {
   }
 
   async register(input: RegisterInput): Promise<string> {
-    // 1. Kiểm tra chính sách xác minh email.
-
-    if (process.env.NODE_ENV === 'production') {
-      throw new ServiceUnavailableException(
-        'Chưa hỗ trợ đăng ký trên môi trường production.',
-      );
-    }
-
-    // 2. Kiểm tra email.
+    // 1. Kiểm tra email.
 
     await this.assertEmailAvailable(input.email);
 
     const pool = this.databaseService.getPool();
 
-    // 3. Tìm vai trò người học.
+    // 2. Tìm vai trò NguoiHoc.
 
     const [rows] = await pool.execute<RoleRow[]>(
       'SELECT maVaiTro FROM VaiTro WHERE tenVaiTro = ?',
@@ -70,11 +61,11 @@ export class AuthService {
       );
     }
 
-    // 4. Băm mật khẩu trước transaction.
+    // 3. Băm mật khẩu.
 
     const passwordHash = await this.passwordHasher.hash(input.password);
 
-    // 5. Tạo ID và thời gian.
+    // 4. Chuẩn bị ID và thời gian.
 
     const accountId = randomUUID();
     const profileId = randomUUID();
@@ -83,18 +74,16 @@ export class AuthService {
 
     let duringAccountInsert = false;
 
-    // 6. Quản lý lỗi ngoài transaction.
+    // 5. Xử lý lỗi MySQL.
 
     try {
       const connection = await pool.getConnection();
       let shouldRelease = true;
 
       try {
-        // 7. Bắt đầu transaction.
-
         await connection.beginTransaction();
 
-        // 8. Tạo tài khoản.
+        // 6. Tạo tài khoản ở trạng thái chờ xác minh.
 
         duringAccountInsert = true;
 
@@ -107,12 +96,12 @@ export class AuthService {
             thoiDiemCapNhat,
             thoiDiemXacMinhEmail
           ) VALUES (?, ?, ?, ?, ?, ?)`,
-          [accountId, input.email, passwordHash, 'DangHoatDong', now, now],
+          [accountId, input.email, passwordHash, 'ChoXacMinhEmail', now, null],
         );
 
         duringAccountInsert = false;
 
-        // 9. Tạo hồ sơ.
+        // 7. Tạo hồ sơ người dùng.
 
         await connection.execute(
           `INSERT INTO HoSoNguoiDung (
@@ -135,7 +124,7 @@ export class AuthService {
           ],
         );
 
-        // 10. Lưu chủ đề khảo sát.
+        // 8. Lưu những chủ đề đã chọn.
 
         if (input.survey) {
           for (const topic of input.survey.topics) {
@@ -149,7 +138,7 @@ export class AuthService {
           }
         }
 
-        // 11. Phân công vai trò NguoiHoc.
+        // 9. Phân công vai trò NguoiHoc.
 
         await connection.execute(
           `INSERT INTO PhanCongVaiTro (
@@ -166,12 +155,10 @@ export class AuthService {
           ],
         );
 
-        // 12. Xác nhận transaction.
+        // 10. Xác nhận transaction.
 
         await connection.commit();
       } catch (error) {
-        // 13. Nếu lỗi, rollback trước khi release.
-
         try {
           await connection.rollback();
         } catch (rollbackError) {
@@ -184,14 +171,13 @@ export class AuthService {
 
         throw error;
       } finally {
-        // 14. Trả connection có thể tái sử dụng về pool.
-
         if (shouldRelease) {
           connection.release();
         }
       }
     } catch (error) {
-      // 15. Connection đã được xử lý trước khi tới đây.
+      // Xử lý email trùng trong trường hợp
+      // nhiều request đăng ký đồng thời.
 
       if (
         duringAccountInsert &&
@@ -205,7 +191,8 @@ export class AuthService {
       throw error;
     }
 
-    // 16. Chỉ trả ID sau khi commit thành công.
+    // Chưa tạo session.
+    // Tài khoản vẫn cần được xác minh email.
 
     return accountId;
   }
