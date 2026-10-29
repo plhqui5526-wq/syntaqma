@@ -43,10 +43,23 @@ export class AuthService {
   async register(input: RegisterInput): Promise<string> {
     // 1. Kiểm tra chính sách xác minh email.
 
+    const verificationSetting = process.env.REQUIRE_EMAIL_VERIFICATION?.trim();
+
     if (
-      process.env.NODE_ENV === 'production' ||
-      process.env.REQUIRE_EMAIL_VERIFICATION === 'true'
+      verificationSetting &&
+      verificationSetting !== 'true' &&
+      verificationSetting !== 'false'
     ) {
+      throw new InternalServerErrorException(
+        'Cấu hình REQUIRE_EMAIL_VERIFICATION không hợp lệ.',
+      );
+    }
+
+    const requiresVerification =
+      verificationSetting === 'true' ||
+      (!verificationSetting && process.env.NODE_ENV === 'production');
+
+    if (requiresVerification) {
       throw new ServiceUnavailableException(
         'Đăng ký cần dịch vụ xác minh email trước khi được bật.',
       );
@@ -56,9 +69,9 @@ export class AuthService {
 
     await this.assertEmailAvailable(input.email);
 
-    // 3. Tìm vai trò NguoiHoc.
-
     const pool = this.databaseService.getPool();
+
+    // 3. Tìm vai trò người học.
 
     const [rows] = await pool.execute<RoleRow[]>(
       'SELECT maVaiTro FROM VaiTro WHERE tenVaiTro = ?',
@@ -73,29 +86,33 @@ export class AuthService {
       );
     }
 
-    // 4. Băm mật khẩu.
+    // 4. Băm mật khẩu trước transaction.
 
     const passwordHash = await this.passwordHasher.hash(input.password);
 
-    // 5. Chuẩn bị ID và thời gian.
+    // 5. Tạo ID và thời gian.
 
     const accountId = randomUUID();
     const profileId = randomUUID();
     const assignmentId = randomUUID();
     const now = new Date();
 
-    // 6. Quản lý lỗi MySQL ngoài transaction.
+    let duringAccountInsert = false;
+
+    // 6. Quản lý lỗi ngoài transaction.
 
     try {
       const connection = await pool.getConnection();
       let shouldRelease = true;
 
-      // 7. Transaction.
-
       try {
+        // 7. Bắt đầu transaction.
+
         await connection.beginTransaction();
 
-        // Tạo tài khoản.
+        // 8. Tạo tài khoản.
+
+        duringAccountInsert = true;
 
         await connection.execute(
           `INSERT INTO TaiKhoan (
@@ -109,7 +126,9 @@ export class AuthService {
           [accountId, input.email, passwordHash, 'DangHoatDong', now, now],
         );
 
-        // Tạo hồ sơ.
+        duringAccountInsert = false;
+
+        // 9. Tạo hồ sơ.
 
         await connection.execute(
           `INSERT INTO HoSoNguoiDung (
@@ -132,7 +151,7 @@ export class AuthService {
           ],
         );
 
-        // Lưu các chủ đề khảo sát.
+        // 10. Lưu chủ đề khảo sát.
 
         if (input.survey) {
           for (const topic of input.survey.topics) {
@@ -146,7 +165,7 @@ export class AuthService {
           }
         }
 
-        // Gán vai trò NguoiHoc.
+        // 11. Phân công vai trò NguoiHoc.
 
         await connection.execute(
           `INSERT INTO PhanCongVaiTro (
@@ -163,11 +182,11 @@ export class AuthService {
           ],
         );
 
-        // Xác nhận transaction.
+        // 12. Xác nhận transaction.
 
         await connection.commit();
       } catch (error) {
-        // Xử lý lỗi transaction.
+        // 13. Nếu lỗi, rollback trước khi release.
 
         try {
           await connection.rollback();
@@ -181,32 +200,28 @@ export class AuthService {
 
         throw error;
       } finally {
-        // Chỉ trả lại connection còn có thể sử dụng.
+        // 14. Trả connection có thể tái sử dụng về pool.
 
         if (shouldRelease) {
           connection.release();
         }
       }
     } catch (error) {
-      // Connection đã được giải phóng hoặc hủy
-      // trước khi đi đến khối catch này.
+      // 15. Connection đã được xử lý trước khi tới đây.
 
       if (
+        duringAccountInsert &&
         error instanceof Error &&
         'code' in error &&
         error.code === 'ER_DUP_ENTRY'
       ) {
-        // Kiểm tra xem lỗi trùng khóa
-        // thực sự có liên quan đến email không.
-
         await this.assertEmailAvailable(input.email);
       }
 
-      // Không phải email trùng:
-      // giữ nguyên nguyên nhân lỗi.
-
       throw error;
     }
+
+    // 16. Chỉ trả ID sau khi commit thành công.
 
     return accountId;
   }
