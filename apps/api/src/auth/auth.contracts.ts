@@ -1,37 +1,37 @@
 export const surveyPurposes = [
-  'foundations',
-  'study',
-  'work',
-  'exam',
-  'independence',
-  'unsure',
+  'NenTang',
+  'HocTap',
+  'CongViec',
+  'KyThi',
+  'TuLap',
+  'ChuaXacDinh',
 ] as const;
 
 export const surveyConfidences = [
-  'not-yet',
-  'a-little',
-  'fairly',
-  'very',
-  'prefer-not',
+  'ChuaTuTin',
+  'HoiTuTin',
+  'KhaTuTin',
+  'RatTuTin',
+  'KhongMuonTraLoi',
 ] as const;
 
 export const surveyStudyTimes = [
-  'under-30',
-  '30-60',
-  '1-2-hours',
-  'over-2-hours',
-  'unscheduled',
+  'Duoi30Phut',
+  'Tu30Den60Phut',
+  'Tu1Den2Gio',
+  'Tren2Gio',
+  'ChuaCoLich',
 ] as const;
 
 export const surveyTopics = [
-  'daily-life',
-  'study',
-  'work',
-  'relationships',
-  'travel',
-  'technology',
-  'community',
-  'unsure',
+  'CuocSongHangNgay',
+  'HocTap',
+  'CongViec',
+  'MoiQuanHe',
+  'DuLich',
+  'CongNghe',
+  'CongDong',
+  'ChuaXacDinh',
 ] as const;
 
 export const roleNames = [
@@ -50,10 +50,15 @@ export const permissionNames = [
 ] as const;
 
 export type SurveyPurpose = (typeof surveyPurposes)[number];
+
 export type SurveyConfidence = (typeof surveyConfidences)[number];
+
 export type SurveyStudyTime = (typeof surveyStudyTimes)[number];
+
 export type SurveyTopic = (typeof surveyTopics)[number];
+
 export type RoleName = (typeof roleNames)[number];
+
 export type PermissionName = (typeof permissionNames)[number];
 
 export interface SurveyInput {
