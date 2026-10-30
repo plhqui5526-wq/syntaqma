@@ -41,6 +41,9 @@
 }
 
 .startOptionButtons {
+    text-decoration: none;
+    display: grid;
+    place-items: center;
     inline-size: 100%;
     min-block-size: 3rem;
 
