@@ -8,6 +8,10 @@
     --color-primary-soft: #93B9FC;
     --color-accent: #CBFFFF;
 
+    --color-border: #C8DBFB;
+    --color-muted: #557297;
+    --color-primary-hover: #26558B;
+
     font-family: var(--font-body);
     color: var(--color-ink);
     background: var(--color-page);
