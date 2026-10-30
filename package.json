@@ -7,6 +7,13 @@
     "packages/*"
   ],
   "scripts": {
+    "db:status": "bun run --filter api db:status",
+    "db:migrate": "bun run --filter api db:migrate",
+    "db:baseline": "bun run --filter api db:baseline",
+    "db:seed": "bun run --filter api db:seed",
+    "test:database": "bun run --filter api test:database",
+    "test:database:integration": "bun run --filter api test:database:integration",
+    "test:e2e": "bun run --filter api test:e2e",
     "check:toolchain": "bun --version && node --version && git --version",
     "check:repo": "git status --short && git diff --check",
     "dev:web": "bun run --filter web dev",

@@ -15,8 +15,10 @@ describe('AppController', () => {
   });
 
   describe('root', () => {
-    it('should return "Hello World!"', () => {
-      expect(appController.getIntroduction()).toBe('Hello World!');
+    it('returns the Syntaqma introduction', () => {
+      expect(appController.getIntroduction()).toBe(
+        'Syntaqma là nền tảng học viết tiếng Anh thông qua các khóa học.',
+      );
     });
   });
 });

@@ -121,7 +121,7 @@ function parseSurvey(value: unknown): SurveyInput | undefined {
 function parseEmail(source: Record<string, unknown>,): string {
     const email = requiredString(source, "email", "email", 3, 254,).toLowerCase();
 
-    if(!/^[^\s@]+@[\s@]+\.[\s@]+$/.test(email)) {
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         throw validationError("Thông tin gửi lên chưa hợp lệ.", {
             email: "Email chưa đúng định dạng",
         },);

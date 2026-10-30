@@ -1,6 +1,15 @@
 import { render, screen } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import App from "./App";
+
+beforeEach(() => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ message: 'Syntaqma' }),
+    }));
+});
+
+afterEach(() => vi.unstubAllGlobals());
 
 test('homepage has a main heading', () => {
     render(<App />);
@@ -36,7 +45,7 @@ test('homepage link exists and link to homepage', () => {
 
     const link = screen.getByRole('link', {name: /syntaqma/i});
 
-    expect(link).toHaveAttribute('href', '#home-start');
+    expect(link).toHaveAttribute('href', '/');
     expect(document.getElementById('home-start')).toBeInTheDocument();
 });
 

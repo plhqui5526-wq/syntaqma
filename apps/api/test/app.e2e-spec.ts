@@ -3,6 +3,7 @@ import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { App } from 'supertest/types.js';
 import { AppModule } from './../src/app.module.js';
+import { DatabaseService } from './../src/database/database.service.js';
 
 describe('AppController (e2e)', () => {
   let app: INestApplication<App>;
@@ -10,7 +11,10 @@ describe('AppController (e2e)', () => {
   beforeEach(async () => {
     const moduleFixture: TestingModule = await Test.createTestingModule({
       imports: [AppModule],
-    }).compile();
+    })
+      .overrideProvider(DatabaseService)
+      .useValue({ getPool: () => { throw new Error('Introduction must not query MySQL'); } })
+      .compile();
 
     app = moduleFixture.createNestApplication();
     await app.init();
@@ -20,7 +24,14 @@ describe('AppController (e2e)', () => {
     return request(app.getHttpServer())
       .get('/')
       .expect(200)
-      .expect('Hello World!');
+      .expect('Syntaqma là nền tảng học viết tiếng Anh thông qua các khóa học.');
+  });
+
+  it('/api/introduction (GET) returns JSON for the homepage', () => {
+    return request(app.getHttpServer())
+      .get('/api/introduction')
+      .expect(200)
+      .expect({ message: 'Syntaqma là nền tảng học viết tiếng Anh thông qua các khóa học.' });
   });
 
   afterEach(async () => {

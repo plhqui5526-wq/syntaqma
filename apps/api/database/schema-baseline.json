@@ -1,0 +1,9 @@
+{
+  "migrations": [
+    {
+      "name": "001_initial.sql",
+      "checksum": "889da20697c1f1a20f55fcbbdad93c15414a6cc548b4d647e15e81b7f59fd1d5"
+    }
+  ],
+  "schemaHash": "7df266d0ca59874a30115baac936dc5eb814f63b9cb33b521c4aaf7a8b396bcb"
+}
