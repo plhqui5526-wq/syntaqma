@@ -42,12 +42,25 @@ bun run dev:web
 
 Mở địa chỉ Vite hiển thị, thường là `http://localhost:5173`. API mặc định ở cổng 3000.
 
+## Tài khoản và xác minh email
+
+Đã có các trang đăng ký, đăng nhập, xác minh/gửi lại email và tài khoản cá nhân. Đăng ký cần SMTP thật; tài khoản chưa xác minh không đăng nhập được. Mật khẩu mới dùng argon2, thư gửi qua Nodemailer.
+
+Điền cấu hình SMTP riêng theo `docs/smtp-setup.md`, giữ bí mật trong `.env`, rồi kiểm tra kết nối:
+
+```powershell
+bun run mail:check
+```
+
+Đăng nhập SMTP thành công chưa chứng minh thư đã vào hộp thư. Cần đăng ký bằng địa chỉ bạn sở hữu và thử mở thư xác minh. Chi tiết luồng và cấu trúc mã: `docs/account-flow.md`.
+
 ## Kiểm tra
 
 ```powershell
 bun run test:database
 bun run test:api
 bun run test:e2e
+bun run test:auth:integration
 bun run test:web
 bun run lint:api
 bun run lint:web
@@ -67,4 +80,4 @@ Chi tiết: đọc `docs/sql-foundation.md` và `docs/feature-map.md` trong dự
 
 ## Trạng thái
 
-Đã có trang chủ, khảo sát và nền SQL. Đăng ký có xử lý service nhưng chưa nối thành API/giao diện tài khoản hoàn chỉnh. Đăng nhập, học tập, biên soạn, kiểm duyệt, viết và phản hồi đang được chuyển theo danh sách đối chiếu; nền SQL chưa phải toàn bộ sản phẩm.
+Đã có trang chủ, khảo sát, nền SQL và luồng tài khoản với xác minh email bắt buộc. API tài khoản được kiểm tra với MySQL thật và adapter thư kiểm thử; kết quả SMTP thật được ghi riêng theo cấu hình thực tế. Học tập, biên soạn, kiểm duyệt, viết, phản hồi và quản trị vẫn đang được chuyển theo danh sách đối chiếu.

@@ -7,6 +7,8 @@
     "packages/*"
   ],
   "scripts": {
+    "mail:check": "bun run --filter api mail:check",
+    "test:auth:integration": "bun run --filter api test:auth:integration",
     "db:status": "bun run --filter api db:status",
     "db:migrate": "bun run --filter api db:migrate",
     "db:baseline": "bun run --filter api db:baseline",
