@@ -118,7 +118,7 @@ function parseSurvey(value: unknown): SurveyInput | undefined {
     };
 }
 
-function parseEmail(source: Record<string, unknown>,): string {
+export function parseEmail(source: Record<string, unknown>,): string {
     const email = requiredString(source, "email", "email", 3, 254,).toLowerCase();
 
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -128,6 +128,18 @@ function parseEmail(source: Record<string, unknown>,): string {
     }
 
     return email;
+}
+
+export function parseEmailInput(body: unknown): string {
+    if (!isRecord(body)) throw new BadRequestException('Thông tin gửi lên chưa hợp lệ.');
+    return parseEmail(body);
+}
+
+export function parseVerificationInput(body: unknown): { id: string; token: string } {
+    if (!isRecord(body) || typeof body.id !== 'string' || typeof body.token !== 'string') {
+        throw new BadRequestException('Liên kết xác minh không hợp lệ.');
+    }
+    return { id: body.id, token: body.token };
 }
 
 function parsePassword(source: Record<string, unknown>,): string {

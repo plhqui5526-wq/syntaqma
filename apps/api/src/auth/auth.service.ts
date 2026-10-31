@@ -1,199 +1,73 @@
-import {
-  ConflictException,
-  Injectable,
-  InternalServerErrorException,
-} from '@nestjs/common';
-
+import { ConflictException, ForbiddenException, Injectable, InternalServerErrorException, UnauthorizedException } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
-import type { RowDataPacket } from 'mysql2';
-
+import type { RowDataPacket } from 'mysql2/promise';
 import { DatabaseService } from '../database/database.service.js';
-import type { RegisterInput } from './auth.contracts.js';
+import type { LoginInput, RegisterInput, SessionMetadata } from './auth.contracts.js';
 import { PasswordHasherService } from './password-hasher.service.js';
+import { EmailVerificationService } from './email-verification.service.js';
+import { MailService } from './mail.service.js';
+import { SessionService } from './session.service.js';
 
-interface AccountRow extends RowDataPacket {
-  maTaiKhoan: string;
-}
-
-interface RoleRow extends RowDataPacket {
-  maVaiTro: string;
+interface LoginRow extends RowDataPacket {
+  maTaiKhoan: string; matKhauBam: string; trangThai: string; thoiDiemXacMinhEmail: Date | null;
 }
 
 @Injectable()
 export class AuthService {
   constructor(
-    private readonly databaseService: DatabaseService,
-    private readonly passwordHasher: PasswordHasherService,
+    private readonly database: DatabaseService,
+    private readonly passwords: PasswordHasherService,
+    private readonly verification: EmailVerificationService,
+    private readonly mail: MailService,
+    private readonly sessions: SessionService,
   ) {}
 
-  async assertEmailAvailable(email: string): Promise<void> {
-    const pool = this.databaseService.getPool();
-
-    const [rows] = await pool.execute<AccountRow[]>(
-      'SELECT maTaiKhoan FROM TaiKhoan WHERE email = ? LIMIT 1',
-      [email],
-    );
-
-    if (rows.length > 0) {
-      throw new ConflictException('Email này đã được sử dụng.');
-    }
-  }
-
-  async register(input: RegisterInput): Promise<string> {
-    // 1. Kiểm tra email.
-
-    await this.assertEmailAvailable(input.email);
-
-    const pool = this.databaseService.getPool();
-
-    // 2. Tìm vai trò NguoiHoc.
-
-    const [rows] = await pool.execute<RoleRow[]>(
-      'SELECT maVaiTro FROM VaiTro WHERE tenVaiTro = ?',
-      ['NguoiHoc'],
-    );
-
-    const role = rows[0];
-
-    if (!role) {
-      throw new InternalServerErrorException(
-        'Dữ liệu vai trò nền chưa được seed.',
-      );
-    }
-
-    // 3. Băm mật khẩu.
-
-    const passwordHash = await this.passwordHasher.hash(input.password);
-
-    // 4. Chuẩn bị ID và thời gian.
-
+  async register(input: RegisterInput) {
+    this.mail.assertConfigured();
+    const passwordHash = await this.passwords.hash(input.password);
     const accountId = randomUUID();
     const profileId = randomUUID();
-    const assignmentId = randomUUID();
-    const now = new Date();
-
-    let duringAccountInsert = false;
-
-    // 5. Xử lý lỗi MySQL.
-
-    try {
-      const connection = await pool.getConnection();
-      let shouldRelease = true;
-
+    const verification = await this.database.transaction(async (connection) => {
+      const [roles] = await connection.execute<RowDataPacket[]>('SELECT maVaiTro FROM VaiTro WHERE tenVaiTro = ?', ['NguoiHoc']);
+      if (!roles[0]) throw new InternalServerErrorException('Dữ liệu vai trò nền chưa được chuẩn bị.');
       try {
-        await connection.beginTransaction();
-
-        // 6. Tạo tài khoản ở trạng thái chờ xác minh.
-
-        duringAccountInsert = true;
-
-        await connection.execute(
-          `INSERT INTO TaiKhoan (
-            maTaiKhoan,
-            email,
-            matKhauBam,
-            trangThai,
-            thoiDiemCapNhat,
-            thoiDiemXacMinhEmail
-          ) VALUES (?, ?, ?, ?, ?, ?)`,
-          [accountId, input.email, passwordHash, 'ChoXacMinhEmail', now, null],
-        );
-
-        duringAccountInsert = false;
-
-        // 7. Tạo hồ sơ người dùng.
-
-        await connection.execute(
-          `INSERT INTO HoSoNguoiDung (
-            maHoSoNguoiDung,
-            taiKhoanId,
-            tenHienThi,
-            mucTieuHocTap,
-            mucDoTuTin,
-            thoiLuongHocTuan,
-            thoiDiemCapNhat
-          ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-          [
-            profileId,
-            accountId,
-            input.displayName,
-            input.survey?.purpose ?? null,
-            input.survey?.confidence ?? null,
-            input.survey?.studyTime ?? null,
-            now,
-          ],
-        );
-
-        // 8. Lưu những chủ đề đã chọn.
-
-        if (input.survey) {
-          for (const topic of input.survey.topics) {
-            await connection.execute(
-              `INSERT INTO LuaChonChuDeNguoiDung (
-                hoSoNguoiDungId,
-                chuDe
-              ) VALUES (?, ?)`,
-              [profileId, topic],
-            );
-          }
-        }
-
-        // 9. Phân công vai trò NguoiHoc.
-
-        await connection.execute(
-          `INSERT INTO PhanCongVaiTro (
-            maPhanCong,
-            taiKhoanId,
-            vaiTroId,
-            khoaDangHieuLuc
-          ) VALUES (?, ?, ?, ?)`,
-          [
-            assignmentId,
-            accountId,
-            role.maVaiTro,
-            `${accountId}:${role.maVaiTro}`,
-          ],
-        );
-
-        // 10. Xác nhận transaction.
-
-        await connection.commit();
+        await connection.execute(`INSERT INTO TaiKhoan
+          (maTaiKhoan, email, matKhauBam, trangThai, thoiDiemCapNhat)
+          VALUES (?, ?, ?, 'ChoXacMinhEmail', NOW(3))`, [accountId, input.email, passwordHash]);
       } catch (error) {
-        try {
-          await connection.rollback();
-        } catch (rollbackError) {
-          shouldRelease = false;
-
-          console.error('Rollback thất bại:', rollbackError);
-
-          connection.destroy();
+        if (error instanceof Error && 'code' in error && error.code === 'ER_DUP_ENTRY') {
+          throw new ConflictException('Email này đã được sử dụng. Nếu chưa xác minh, hãy yêu cầu gửi lại thư.');
         }
-
         throw error;
-      } finally {
-        if (shouldRelease) {
-          connection.release();
-        }
       }
-    } catch (error) {
-      // Xử lý email trùng trong trường hợp
-      // nhiều request đăng ký đồng thời.
-
-      if (
-        duringAccountInsert &&
-        error instanceof Error &&
-        'code' in error &&
-        error.code === 'ER_DUP_ENTRY'
-      ) {
-        await this.assertEmailAvailable(input.email);
+      await connection.execute(`INSERT INTO HoSoNguoiDung
+        (maHoSoNguoiDung, taiKhoanId, tenHienThi, mucTieuHocTap, mucDoTuTin, thoiLuongHocTuan, thoiDiemCapNhat)
+        VALUES (?, ?, ?, ?, ?, ?, NOW(3))`,
+      [profileId, accountId, input.displayName, input.survey?.purpose ?? null, input.survey?.confidence ?? null, input.survey?.studyTime ?? null]);
+      for (const topic of input.survey?.topics ?? []) {
+        await connection.execute('INSERT INTO LuaChonChuDeNguoiDung (hoSoNguoiDungId, chuDe) VALUES (?, ?)', [profileId, topic]);
       }
+      await connection.execute(`INSERT INTO PhanCongVaiTro (maPhanCong, taiKhoanId, vaiTroId, khoaDangHieuLuc)
+        VALUES (?, ?, ?, ?)`, [randomUUID(), accountId, roles[0].maVaiTro, `${accountId}:${roles[0].maVaiTro}`]);
+      return this.verification.issue(connection, accountId);
+    });
+    // SMTP runs after commit. A delivery failure keeps the pending account recoverable by resend.
+    return { status: 'verification-required' as const, emailSent: await this.verification.deliver(input.email, verification) };
+  }
 
-      throw error;
+  async login(input: LoginInput, metadata: SessionMetadata) {
+    const pool = this.database.getPool();
+    const [rows] = await pool.execute<LoginRow[]>(`SELECT maTaiKhoan, matKhauBam, trangThai, thoiDiemXacMinhEmail
+      FROM TaiKhoan WHERE email = ? LIMIT 1`, [input.email]);
+    const account = rows[0];
+    const valid = await this.passwords.verify(input.password, account?.matKhauBam);
+    if (!account || !valid) throw new UnauthorizedException('Email hoặc mật khẩu chưa đúng.');
+    if (account.trangThai === 'ChoXacMinhEmail') throw new ForbiddenException({ message: 'Bạn cần xác minh email trước khi đăng nhập.', code: 'EMAIL_UNVERIFIED' });
+    if (account.trangThai !== 'DangHoatDong' || !account.thoiDiemXacMinhEmail) throw new ForbiddenException('Tài khoản hiện chưa thể đăng nhập.');
+    if (this.passwords.needsUpgrade(account.matKhauBam)) {
+      await pool.execute('UPDATE TaiKhoan SET matKhauBam = ?, thoiDiemCapNhat = NOW(3) WHERE maTaiKhoan = ? AND matKhauBam = ?',
+        [await this.passwords.hash(input.password), account.maTaiKhoan, account.matKhauBam]);
     }
-
-    // Chưa tạo session.
-    // Tài khoản vẫn cần được xác minh email.
-
-    return accountId;
+    return this.sessions.create(account.maTaiKhoan, metadata);
   }
 }
