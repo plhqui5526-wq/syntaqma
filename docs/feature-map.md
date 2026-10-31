@@ -7,8 +7,8 @@ Ngày kiểm tra mã: 30/10/2026. Nguồn đối chiếu: C:\Users\lenovo\englis
 | Nhóm | Hành vi cần giữ | Trạng thái bản mới sau bước nền SQL |
 | --- | --- | --- |
 | Trang công khai | Trang chủ, giới thiệu, menu, khảo sát và điều hướng | Trang chủ và khảo sát đã có; mới kiểm tra tự động, chưa QA trình duyệt |
-| Tài khoản | Khảo sát vào hồ sơ; đăng ký, đăng nhập, đăng xuất, kiểm tra phiên | Service đăng ký đã có, sửa kiểm tra email; API/giao diện tài khoản còn thiếu |
-| Phân quyền | Bốn vai trò, năm quyền, quyền sở hữu và thu hồi quyền trên phiên hiện tại | Đã có dữ liệu nền; guard và quản trị chưa chuyển |
+| Tài khoản | Khảo sát vào hồ sơ; đăng ký, đăng nhập, đăng xuất, kiểm tra phiên | Đã triển khai API/giao diện đăng ký, xác minh, gửi lại, đăng nhập, phiên và đăng xuất; SMTP thật đã gửi, chủ hộp thư đã nhận/xác minh, đăng nhập và đăng xuất đạt |
+| Phân quyền | Bốn vai trò, năm quyền, quyền sở hữu và thu hồi quyền trên phiên hiện tại | Đã có dữ liệu nền và guard; kiểm tra MySQL xác nhận thu hồi quyền trên phiên; quản trị vai trò chưa chuyển |
 | Khóa học/bài học | Danh mục, phiên bản, học phần, bài học và các loại hoạt động | Có cấu trúc bảng; API/giao diện chưa chuyển |
 | Tiến độ/chấm | Vị trí học, câu trả lời, số lượt, chấm trên server, hoàn thành, phục hồi và chống gửi trùng | Có cấu trúc bảng; chưa chuyển nghiệp vụ |
 | Viết của người học | Đề, dàn ý, nội dung, lưu nháp, giới hạn từ, nộp, lịch sử và trạng thái | Có cấu trúc bảng; chưa chuyển nghiệp vụ |
@@ -45,10 +45,10 @@ Ngày kiểm tra mã: 30/10/2026. Nguồn đối chiếu: C:\Users\lenovo\englis
 
 | Phương thức | Đường dẫn | Trạng thái |
 | --- | --- | --- |
-| POST | `/api/auth/register` | Chưa chuyển |
-| POST | `/api/auth/login` | Chưa chuyển |
-| GET | `/api/auth/session` | Chưa chuyển |
-| POST | `/api/auth/logout` | Chưa chuyển |
+| POST | `/api/auth/register` | Đã triển khai, kiểm tra tích hợp và xác minh thư SMTP thật |
+| POST | `/api/auth/login` | Đã triển khai và kiểm tra tích hợp |
+| GET | `/api/auth/session` | Đã triển khai và kiểm tra tích hợp |
+| POST | `/api/auth/logout` | Đã triển khai và kiểm tra tích hợp |
 
 ### authoring/authoring.controller.ts — /api/authoring/lesson-drafts
 
@@ -154,3 +154,7 @@ Gửi email, đặt lại mật khẩu, danh mục luyện tập thật, biên s
 ## Cách cập nhật trạng thái
 
 Một chức năng đi qua các trạng thái: đã đối chiếu → đã triển khai → kiểm thử đạt → kiểm tra trình duyệt đạt. Ghi rõ môi trường và giới hạn. Trước khi bỏ/chuyển một mục phải đối chiếu với yêu cầu người dùng, không tự giảm phạm vi để khớp lịch.
+
+## Bổ sung bước tài khoản
+
+Có thêm API xác minh email, gửi lại thư và hồ sơ được bảo vệ. Chi tiết nằm trong tài liệu account-flow.md; đã có thêm kiểm tra SMTP thật và xác nhận của chủ hộp thư, tách biệt kết quả kiểm thử adapter.
