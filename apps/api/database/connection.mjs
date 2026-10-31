@@ -12,8 +12,10 @@ export function databaseUrl() {
   return url;
 }
 
-export function openDatabase(url = databaseUrl()) {
-  return mysql.createConnection({ uri: url.toString(), connectTimeout: 5000, multipleStatements: false });
+export async function openDatabase(url = databaseUrl()) {
+  const connection = await mysql.createConnection({ uri: url.toString(), timezone: 'Z', connectTimeout: 5000, multipleStatements: false });
+  await connection.query("SET time_zone = '+00:00'");
+  return connection;
 }
 
 export async function openTestDatabase() {
