@@ -13,7 +13,11 @@ describe('AppController (e2e)', () => {
       imports: [AppModule],
     })
       .overrideProvider(DatabaseService)
-      .useValue({ getPool: () => { throw new Error('Introduction must not query MySQL'); } })
+      .useValue({
+        getPool: () => {
+          throw new Error('Introduction must not query MySQL');
+        },
+      })
       .compile();
 
     app = moduleFixture.createNestApplication();
@@ -24,14 +28,19 @@ describe('AppController (e2e)', () => {
     return request(app.getHttpServer())
       .get('/')
       .expect(200)
-      .expect('Syntaqma là nền tảng học viết tiếng Anh thông qua các khóa học.');
+      .expect(
+        'Syntaqma là nền tảng học viết tiếng Anh thông qua các khóa học.',
+      );
   });
 
   it('/api/introduction (GET) returns JSON for the homepage', () => {
     return request(app.getHttpServer())
       .get('/api/introduction')
       .expect(200)
-      .expect({ message: 'Syntaqma là nền tảng học viết tiếng Anh thông qua các khóa học.' });
+      .expect({
+        message:
+          'Syntaqma là nền tảng học viết tiếng Anh thông qua các khóa học.',
+      });
   });
 
   afterEach(async () => {

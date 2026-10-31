@@ -17,9 +17,13 @@ export class PasswordHasherService {
       await argon2.verify(await this.dummyHash, password);
       return false;
     }
-    if (encoded.startsWith('scrypt$')) return verifyLegacyPassword(password, encoded);
-    try { return await argon2.verify(encoded, password); }
-    catch { return false; }
+    if (encoded.startsWith('scrypt$'))
+      return verifyLegacyPassword(password, encoded);
+    try {
+      return await argon2.verify(encoded, password);
+    } catch {
+      return false;
+    }
   }
 
   needsUpgrade(encoded: string): boolean {

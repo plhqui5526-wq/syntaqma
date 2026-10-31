@@ -1,12 +1,12 @@
 .inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    align-items: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
 
-    position: relative;
+  position: relative;
 
-    padding: 10vw;
+  padding: 10vw;
 }
 
 @media (max-width: 48rem) {
@@ -16,7 +16,7 @@
 }
 
 .copy {
-  max-inline-size: 35rem; 
+  max-inline-size: 35rem;
 }
 
 .marker {

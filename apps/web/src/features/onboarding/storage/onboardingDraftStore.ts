@@ -2,9 +2,9 @@ import {
   emptyOnboardingDraft,
   onboardingDraftSchema,
   type OnboardingDraft,
-} from "../model/survey";
+} from '../model/survey';
 
-const STORAGE_KEY = "syntaqma:onboarding-draft:v1";
+const STORAGE_KEY = 'syntaqma:onboarding-draft:v1';
 
 export function readOnboardingDraft(): OnboardingDraft {
   try {

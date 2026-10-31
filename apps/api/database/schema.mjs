@@ -1,13 +1,23 @@
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 
-export async function readMigrations(directory = new URL('./migrations/', import.meta.url)) {
-  const files = (await readdir(directory)).filter((name) => /^\d+_[\w-]+\.sql$/.test(name)).sort();
+export async function readMigrations(
+  directory = new URL('./migrations/', import.meta.url),
+) {
+  const files = (await readdir(directory))
+    .filter((name) => /^\d+_[\w-]+\.sql$/.test(name))
+    .sort();
   const migrations = [];
   for (const name of files) {
     // Normalize CRLF so the same SQL has the same checksum on Windows and Linux.
-    const sql = (await readFile(new URL(name, directory), 'utf8')).replace(/^\uFEFF/, '').replaceAll('\r\n', '\n');
-    migrations.push({ name, sql, checksum: createHash('sha256').update(sql).digest('hex') });
+    const sql = (await readFile(new URL(name, directory), 'utf8'))
+      .replace(/^\uFEFF/, '')
+      .replaceAll('\r\n', '\n');
+    migrations.push({
+      name,
+      sql,
+      checksum: createHash('sha256').update(sql).digest('hex'),
+    });
   }
   if (!migrations.length) throw new Error('Không tìm thấy migration SQL.');
   return migrations;
@@ -15,7 +25,11 @@ export async function readMigrations(directory = new URL('./migrations/', import
 
 export function sqlStatements(sql) {
   // These migrations contain table/index/constraint DDL only, not procedures or literal semicolons.
-  return sql.replace(/^\s*--[^\n]*/gm, '').split(';').map((statement) => statement.trim()).filter(Boolean);
+  return sql
+    .replace(/^\s*--[^\n]*/gm, '')
+    .split(';')
+    .map((statement) => statement.trim())
+    .filter(Boolean);
 }
 
 export async function applySql(connection, sql) {
@@ -50,20 +64,31 @@ export async function schemaDescription(connection, database) {
   const description = [];
   for (const query of queries) {
     const [rows] = await connection.execute(query, [database]);
-    description.push(rows.filter((row) => !ignored.includes(row.TABLE_NAME.toLowerCase())));
+    description.push(
+      rows.filter((row) => !ignored.includes(row.TABLE_NAME.toLowerCase())),
+    );
   }
   return description;
 }
 
 export async function verifyExistingSchema(connection, database, migrations) {
   // Generated only after applying the SQL to an empty test database.
-  const reference = JSON.parse(await readFile(new URL('./schema-baseline.json', import.meta.url), 'utf8'));
-  if (JSON.stringify(reference.migrations) !== JSON.stringify(migrations.map(({ name, checksum }) => ({ name, checksum })))) {
-    throw new Error('Mốc cấu trúc không khớp các tệp SQL. Cần tạo lại bằng database kiểm thử trống.');
+  const reference = JSON.parse(
+    await readFile(new URL('./schema-baseline.json', import.meta.url), 'utf8'),
+  );
+  if (
+    JSON.stringify(reference.migrations) !==
+    JSON.stringify(migrations.map(({ name, checksum }) => ({ name, checksum })))
+  ) {
+    throw new Error(
+      'Mốc cấu trúc không khớp các tệp SQL. Cần tạo lại bằng database kiểm thử trống.',
+    );
   }
   const actual = await schemaDescription(connection, database);
   if (schemaHash(actual) !== reference.schemaHash) {
-    throw new Error('Cấu trúc hiện có khác SQL: giữ nguyên dữ liệu, chưa ghi baseline. Cần đối chiếu cột/chỉ mục/khóa ngoại.');
+    throw new Error(
+      'Cấu trúc hiện có khác SQL: giữ nguyên dữ liệu, chưa ghi baseline. Cần đối chiếu cột/chỉ mục/khóa ngoại.',
+    );
   }
 }
 

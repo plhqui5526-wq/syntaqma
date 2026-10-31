@@ -1,5 +1,5 @@
 .exploration {
-    position: relative;
+  position: relative;
 }
 
 .paperObject,
@@ -9,31 +9,31 @@
 }
 
 .paperObject {
-    position: relative;
+  position: relative;
 
-    display: grid;
-    place-items: center;
+  display: grid;
+  place-items: center;
 
-    aspect-ratio: 1;
+  aspect-ratio: 1;
 }
 
 .paper {
-    position: relative;
+  position: relative;
 
-    display: grid;
-    align-content: center;
-    gap: 1.125rem;
+  display: grid;
+  align-content: center;
+  gap: 1.125rem;
 
-    inline-size: 50%;
-    aspect-ratio: 0.80;
-    border-radius: 2.5rem;
+  inline-size: 50%;
+  aspect-ratio: 0.8;
+  border-radius: 2.5rem;
 
-    background: rgba(255, 255, 255, 0.78);
-    border: 1px solid rgba(59, 91, 255, 0.16);
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(59, 91, 255, 0.16);
 
-    transform: rotate(-5deg);
+  transform: rotate(-5deg);
 
-    padding: 2rem;
+  padding: 2rem;
 }
 
 .paper::after {
@@ -44,27 +44,27 @@
   inline-size: 1.75rem;
   aspect-ratio: 1;
 
-  content: "";
+  content: '';
 
   background: rgba(203, 214, 255, 0.46);
   border-radius: 50%;
 }
 
 .paperMark {
-    inline-size: 2.75rem;
-    block-size: 0.5rem;
+  inline-size: 2.75rem;
+  block-size: 0.5rem;
 
-    background: var(--color-primary);
-    border-radius: 999px;
+  background: var(--color-primary);
+  border-radius: 999px;
 }
 
 .paperLine {
-    block-size: 1px;
-    background: rgba(59, 91, 255, 0.22);
+  block-size: 1px;
+  background: rgba(59, 91, 255, 0.22);
 }
 
 .paperLine:nth-child(2) {
-    inline-size: 80%;
+  inline-size: 80%;
 }
 
 .paperLine:nth-child(3) {
@@ -72,81 +72,81 @@
 }
 
 .paperLine:nth-child(4) {
-    inline-size: 60%
+  inline-size: 60%;
 }
 
 .spacesObject {
-    position: relative;
+  position: relative;
 
-    aspect-ratio: 1;
+  aspect-ratio: 1;
 }
 
 .learningSpace,
-.practiceSpace  {
-    margin-left: 40px;
-    position: absolute;
+.practiceSpace {
+  margin-left: 40px;
+  position: absolute;
 
-    display: grid;
-    place-items: center;
+  display: grid;
+  place-items: center;
 
-    inline-size: 58%;
-    aspect-ratio: 1;
+  inline-size: 58%;
+  aspect-ratio: 1;
 
-    font-weight: 750;
-    letter-spacing: -0.02em;
+  font-weight: 750;
+  letter-spacing: -0.02em;
 
-    border: 1px solid rgba(5, 79, 206, 0.32);
-    border-radius: 50%;
+  border: 1px solid rgba(5, 79, 206, 0.32);
+  border-radius: 50%;
 }
 
 .learningSpace {
-    inset-block-start: 7%;
-    inset-inline-start: 4%;
+  inset-block-start: 7%;
+  inset-inline-start: 4%;
 }
 
 .practiceSpace {
-    inset-block-end: 4%;
-    inset-inline-end: 1%;
+  inset-block-end: 4%;
+  inset-inline-end: 1%;
 }
 
 .flowObject {
-    position: relative;
+  position: relative;
 
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
 
-    aspect-ratio: 1;
+  aspect-ratio: 1;
 }
 
 .flowNumberingContainer {
-    margin: 10px;
-    display: grid;
-    justify-content: end;
+  margin: 10px;
+  display: grid;
+  justify-content: end;
 }
 
 .flowNumbering {
-    margin: 0;
-    font-weight: 800;
-    font-size: 2.83rem;
-    display: block;
-    width:fit-content;
-    color: var(--color-primary);
+  margin: 0;
+  font-weight: 800;
+  font-size: 2.83rem;
+  display: block;
+  width: fit-content;
+  color: var(--color-primary);
 
-    justify-content: end;
+  justify-content: end;
 }
 
-.flowLineContainer { 
-    margin: 0;
-    display: grid;
-    gap: 15px;
+.flowLineContainer {
+  margin: 0;
+  display: grid;
+  gap: 15px;
 }
 
 .flowLine {
-    inline-size: 7.75rem;
-    block-size: 1.25rem;
-    justify-content: start;
-    background: var(--color-primary);
-    border-radius: 999px;
-    display: block;
+  inline-size: 7.75rem;
+  block-size: 1.25rem;
+  justify-content: start;
+  background: var(--color-primary);
+  border-radius: 999px;
+  display: block;
 }

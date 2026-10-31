@@ -11,29 +11,48 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   const generation = useRef(0);
   const acceptSession = useCallback((next: Session) => {
     generation.current++;
-    setSession(next); setLoading(false); setError('');
+    setSession(next);
+    setLoading(false);
+    setError('');
   }, []);
   const refresh = useCallback(async () => {
     const current = ++generation.current;
-    setLoading(true); setError('');
+    setLoading(true);
+    setError('');
     try {
       const next = await accountApi.session();
       if (current === generation.current) setSession(next);
     } catch {
-      if (current === generation.current) setError('Chưa kiểm tra được phiên đăng nhập. Hãy thử lại.');
-    } finally { if (current === generation.current) setLoading(false); }
+      if (current === generation.current)
+        setError('Chưa kiểm tra được phiên đăng nhập. Hãy thử lại.');
+    } finally {
+      if (current === generation.current) setLoading(false);
+    }
   }, []);
   useEffect(() => {
     let cancelled = false;
     const current = ++generation.current;
-    accountApi.session().then(next => {
-      if (!cancelled && current === generation.current) setSession(next);
-    }).catch(() => {
-      if (!cancelled && current === generation.current) setError('Chưa kiểm tra được phiên đăng nhập. Hãy thử lại.');
-    }).finally(() => {
-      if (!cancelled && current === generation.current) setLoading(false);
-    });
-    return () => { cancelled = true; };
+    accountApi
+      .session()
+      .then((next) => {
+        if (!cancelled && current === generation.current) setSession(next);
+      })
+      .catch(() => {
+        if (!cancelled && current === generation.current)
+          setError('Chưa kiểm tra được phiên đăng nhập. Hãy thử lại.');
+      })
+      .finally(() => {
+        if (!cancelled && current === generation.current) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
-  return <AccountContext.Provider value={{ session, loading, error, acceptSession, refresh }}>{children}</AccountContext.Provider>;
+  return (
+    <AccountContext.Provider
+      value={{ session, loading, error, acceptSession, refresh }}
+    >
+      {children}
+    </AccountContext.Provider>
+  );
 }

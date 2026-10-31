@@ -1,10 +1,29 @@
-import { Body, Controller, Get, Header, HttpCode, Post, Req, Res, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Header,
+  HttpCode,
+  Post,
+  Req,
+  Res,
+  UseGuards,
+} from '@nestjs/common';
 import type { Request, Response } from 'express';
 import { AuthService } from './auth.service.js';
 import { EmailVerificationService } from './email-verification.service.js';
 import { SessionService } from './session.service.js';
-import { parseEmailInput, parseLoginInput, parseRegisterInput, parseVerificationInput } from './auth.validation.js';
-import { cookieOptions, readSessionCookie, SESSION_COOKIE } from './session-cookie.js';
+import {
+  parseEmailInput,
+  parseLoginInput,
+  parseRegisterInput,
+  parseVerificationInput,
+} from './auth.validation.js';
+import {
+  cookieOptions,
+  readSessionCookie,
+  SESSION_COOKIE,
+} from './session-cookie.js';
 import { AuthRequestGuard } from './request.guard.js';
 import { SessionAuthGuard } from './access.guard.js';
 import type { AuthenticatedRequest } from './access.guard.js';
@@ -12,36 +31,59 @@ import type { AuthenticatedRequest } from './access.guard.js';
 @Controller('api/auth')
 @UseGuards(AuthRequestGuard)
 export class AuthController {
-  constructor(private readonly auth: AuthService, private readonly sessions: SessionService,
-    private readonly verification: EmailVerificationService) {}
+  constructor(
+    private readonly auth: AuthService,
+    private readonly sessions: SessionService,
+    private readonly verification: EmailVerificationService,
+  ) {}
 
   @Post('register')
   @Header('Cache-Control', 'no-store')
-  register(@Body() body: unknown) { return this.auth.register(parseRegisterInput(body)); }
+  register(@Body() body: unknown) {
+    return this.auth.register(parseRegisterInput(body));
+  }
 
   @Post('login')
   @HttpCode(200)
   @Header('Cache-Control', 'no-store')
-  async login(@Body() body: unknown, @Req() request: Request, @Res({ passthrough: true }) response: Response) {
-    const result = await this.auth.login(parseLoginInput(body), { ipAddress: request.ip, userAgent: request.get('user-agent') });
+  async login(
+    @Body() body: unknown,
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const result = await this.auth.login(parseLoginInput(body), {
+      ipAddress: request.ip,
+      userAgent: request.get('user-agent'),
+    });
     await this.sessions.revoke(readSessionCookie(request.headers.cookie));
-    response.cookie(SESSION_COOKIE, result.token, cookieOptions(result.expiresAt));
+    response.cookie(
+      SESSION_COOKIE,
+      result.token,
+      cookieOptions(result.expiresAt),
+    );
     return result.response;
   }
 
   @Get('session')
   @Header('Cache-Control', 'no-store')
-  session(@Req() request: Request) { return this.sessions.get(readSessionCookie(request.headers.cookie)); }
+  session(@Req() request: Request) {
+    return this.sessions.get(readSessionCookie(request.headers.cookie));
+  }
 
   @Get('me')
   @UseGuards(SessionAuthGuard)
   @Header('Cache-Control', 'no-store')
-  me(@Req() request: AuthenticatedRequest) { return request.authenticatedUser; }
+  me(@Req() request: AuthenticatedRequest) {
+    return request.authenticatedUser;
+  }
 
   @Post('logout')
   @HttpCode(204)
   @Header('Cache-Control', 'no-store')
-  async logout(@Req() request: Request, @Res({ passthrough: true }) response: Response) {
+  async logout(
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response,
+  ) {
     await this.sessions.revoke(readSessionCookie(request.headers.cookie));
     response.cookie(SESSION_COOKIE, '', cookieOptions(new Date(0)));
   }
@@ -60,6 +102,9 @@ export class AuthController {
   @Header('Cache-Control', 'no-store')
   async resend(@Body() body: unknown) {
     await this.verification.resend(parseEmailInput(body));
-    return { message: 'Nếu tài khoản còn chờ xác minh, thư sẽ được gửi tới email này. Bạn có thể yêu cầu lại sau một phút.' };
+    return {
+      message:
+        'Nếu tài khoản còn chờ xác minh, thư sẽ được gửi tới email này. Bạn có thể yêu cầu lại sau một phút.',
+    };
   }
 }

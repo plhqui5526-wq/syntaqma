@@ -1,17 +1,17 @@
-import react from "@vitejs/plugin-react";
-import { defineConfig } from "vitest/config";
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   plugins: [react()],
   test: {
-    environment: "jsdom",
-    setupFiles: ["./src/test/setup.ts"],
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.ts'],
   },
   server: {
     port: 5173,
     strictPort: true,
     proxy: {
-      "/api": process.env.API_PROXY_TARGET ?? "http://localhost:3000",
-    }
+      '/api': process.env.API_PROXY_TARGET ?? 'http://localhost:3000',
+    },
   },
 });

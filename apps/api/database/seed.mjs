@@ -25,22 +25,34 @@ export async function seedAccess(connection) {
   await connection.beginTransaction();
   try {
     for (const [name, description] of Object.entries(roles)) {
-      await connection.execute(`INSERT INTO VaiTro (maVaiTro, tenVaiTro, moTa) VALUES (?, ?, ?)
-        ON DUPLICATE KEY UPDATE tenVaiTro = tenVaiTro`, [randomUUID(), name, description]);
+      await connection.execute(
+        `INSERT INTO VaiTro (maVaiTro, tenVaiTro, moTa) VALUES (?, ?, ?)
+        ON DUPLICATE KEY UPDATE tenVaiTro = tenVaiTro`,
+        [randomUUID(), name, description],
+      );
     }
     for (const [name, description] of Object.entries(permissions)) {
-      await connection.execute(`INSERT INTO QuyenHan (maQuyen, tenQuyen, moTa) VALUES (?, ?, ?)
-        ON DUPLICATE KEY UPDATE tenQuyen = tenQuyen`, [randomUUID(), name, description]);
+      await connection.execute(
+        `INSERT INTO QuyenHan (maQuyen, tenQuyen, moTa) VALUES (?, ?, ?)
+        ON DUPLICATE KEY UPDATE tenQuyen = tenQuyen`,
+        [randomUUID(), name, description],
+      );
     }
     for (const [role, names] of Object.entries(rolePermissions)) {
       for (const permission of names) {
-        await connection.execute(`INSERT INTO VaiTroQuyenHan (vaiTroId, quyenHanId)
+        await connection.execute(
+          `INSERT INTO VaiTroQuyenHan (vaiTroId, quyenHanId)
           SELECT v.maVaiTro, q.maQuyen FROM VaiTro v JOIN QuyenHan q ON q.tenQuyen = ?
-          WHERE v.tenVaiTro = ? ON DUPLICATE KEY UPDATE vaiTroId = vaiTroId`, [permission, role]);
+          WHERE v.tenVaiTro = ? ON DUPLICATE KEY UPDATE vaiTroId = vaiTroId`,
+          [permission, role],
+        );
       }
     }
     await connection.commit();
-    return { roles: Object.keys(roles).length, permissions: Object.keys(permissions).length };
+    return {
+      roles: Object.keys(roles).length,
+      permissions: Object.keys(permissions).length,
+    };
   } catch (error) {
     await connection.rollback();
     throw error;

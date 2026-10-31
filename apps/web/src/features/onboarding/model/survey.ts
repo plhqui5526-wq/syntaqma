@@ -1,39 +1,39 @@
-import { z } from "zod";
+import { z } from 'zod';
 
 export const surveyPurposeSchema = z.enum([
-  "NenTang",
-  "HocTap",
-  "CongViec",
-  "KyThi",
-  "TuLap",
-  "ChuaXacDinh",
+  'NenTang',
+  'HocTap',
+  'CongViec',
+  'KyThi',
+  'TuLap',
+  'ChuaXacDinh',
 ]);
 
 export const surveyConfidenceSchema = z.enum([
-  "ChuaTuTin",
-  "HoiTuTin",
-  "KhaTuTin",
-  "RatTuTin",
-  "KhongMuonTraLoi",
+  'ChuaTuTin',
+  'HoiTuTin',
+  'KhaTuTin',
+  'RatTuTin',
+  'KhongMuonTraLoi',
 ]);
 
 export const surveyStudyTimeSchema = z.enum([
-  "Duoi30Phut",
-  "Tu30Den60Phut",
-  "Tu1Den2Gio",
-  "Tren2Gio",
-  "ChuaCoLich",
+  'Duoi30Phut',
+  'Tu30Den60Phut',
+  'Tu1Den2Gio',
+  'Tren2Gio',
+  'ChuaCoLich',
 ]);
 
 export const surveyTopicSchema = z.enum([
-  "CuocSongHangNgay",
-  "HocTap",
-  "CongViec",
-  "MoiQuanHe",
-  "DuLich",
-  "CongNghe",
-  "CongDong",
-  "ChuaXacDinh",
+  'CuocSongHangNgay',
+  'HocTap',
+  'CongViec',
+  'MoiQuanHe',
+  'DuLich',
+  'CongNghe',
+  'CongDong',
+  'ChuaXacDinh',
 ]);
 
 export const surveyResponsesSchema = z.object({

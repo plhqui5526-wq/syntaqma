@@ -1,19 +1,96 @@
-.page { min-height: 100svh; display: grid; place-items: center; padding: 2rem 1rem; }
-.layout { width: min(100%, 32rem); display: grid; gap: 2rem; }
-.card { padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid var(--color-border); border-radius: 1.5rem; background: white; }
-.card h1 { margin: 0 0 1.5rem; font-size: 1.75rem; }
-.form { display: grid; gap: 1.2rem; }
-.field { display: grid; gap: .5rem; font-weight: 650; }
-.field input { width: 100%; min-width: 0; border: 1px solid var(--color-border); border-radius: .65rem; padding: .8rem; color: var(--color-ink); font: inherit; }
-.field input:focus-visible, .button:focus-visible, .secondary:focus-visible { outline: 3px solid var(--color-primary-soft); outline-offset: 3px; }
-.button, .secondary { padding: .85rem 1rem; border-radius: .65rem; cursor: pointer; font: inherit; }
-.button { border: 1px solid var(--color-primary); background: var(--color-primary); color: white; }
-.secondary { border: 1px solid var(--color-border); background: white; color: var(--color-primary); }
-.button:disabled, .secondary:disabled { cursor: wait; opacity: .65; }
-.error { color: #a52626; font-weight: 500; }
-.hint { color: var(--color-muted); line-height: 1.6; }
-.actions { display: grid; gap: 1rem; margin-top: 1.5rem; }
-.card a { color: var(--color-primary); text-underline-offset: .2em; }
-.details { display: grid; gap: .75rem; overflow-wrap: anywhere; }
-.details dt { font-size: .85rem; color: var(--color-muted); }
-.details dd { margin: .2rem 0 .5rem; }
+.page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+}
+.layout {
+  width: min(100%, 32rem);
+  display: grid;
+  gap: 2rem;
+}
+.card {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: 1.5rem;
+  background: white;
+}
+.card h1 {
+  margin: 0 0 1.5rem;
+  font-size: 1.75rem;
+}
+.form {
+  display: grid;
+  gap: 1.2rem;
+}
+.field {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 650;
+}
+.field input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 0.65rem;
+  padding: 0.8rem;
+  color: var(--color-ink);
+  font: inherit;
+}
+.field input:focus-visible,
+.button:focus-visible,
+.secondary:focus-visible {
+  outline: 3px solid var(--color-primary-soft);
+  outline-offset: 3px;
+}
+.button,
+.secondary {
+  padding: 0.85rem 1rem;
+  border-radius: 0.65rem;
+  cursor: pointer;
+  font: inherit;
+}
+.button {
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: white;
+}
+.secondary {
+  border: 1px solid var(--color-border);
+  background: white;
+  color: var(--color-primary);
+}
+.button:disabled,
+.secondary:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+.error {
+  color: #a52626;
+  font-weight: 500;
+}
+.hint {
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+.actions {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.card a {
+  color: var(--color-primary);
+  text-underline-offset: 0.2em;
+}
+.details {
+  display: grid;
+  gap: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.details dt {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+.details dd {
+  margin: 0.2rem 0 0.5rem;
+}

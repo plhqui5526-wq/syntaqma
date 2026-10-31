@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
+import { Link } from 'react-router-dom';
 
-import styles from "./NoticePage.module.css";
+import styles from './NoticePage.module.css';
 
 interface NoticePageProps {
   title: string;
@@ -17,7 +17,10 @@ export function NoticePage({ title, description }: NoticePageProps) {
 
         <p className={styles.description}>{description}</p>
 
-        <Link className={styles.backLink} to="/">
+        <Link
+          className={styles.backLink}
+          to="/"
+        >
           Về trang chủ
         </Link>
       </section>
