@@ -25,6 +25,9 @@
     "test:api": "bun run --filter api test",
     "build:web": "bun run --filter web build",
     "build:api": "bun run --filter api build",
-    "test:web": "bun run --filter web test"
+    "test:web": "bun run --filter web test",
+    "content:check": "bun run --filter api content:check",
+    "content:import": "bun run --filter api content:import",
+    "test:learning:integration": "bun run --filter api test:learning:integration"
   }
 }

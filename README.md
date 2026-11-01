@@ -81,3 +81,7 @@ Chi tiết: đọc `docs/sql-foundation.md` và `docs/feature-map.md` trong dự
 ## Trạng thái
 
 Đã có trang chủ, khảo sát, nền SQL và luồng tài khoản với xác minh email bắt buộc. API tài khoản được kiểm tra với MySQL thật và adapter thư kiểm thử; kết quả SMTP thật được ghi riêng theo cấu hình thực tế. Học tập, biên soạn, kiểm duyệt, viết, phản hồi và quản trị vẫn đang được chuyển theo danh sách đối chiếu.
+
+## Học Writing 1 Unit 1
+
+Đã có luồng học với ngữ liệu chung, bảy bài và tiến độ riêng theo tài khoản. Xem [hướng dẫn học và nhập nội dung](docs/learning-unit-one.md).
