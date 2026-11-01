@@ -20,6 +20,12 @@ import { AuthRequestGuard } from './request.guard.js';
     PermissionGuard,
     AuthRequestGuard,
   ],
-  exports: [AuthService, SessionService, SessionAuthGuard, PermissionGuard],
+  exports: [
+    AuthService,
+    SessionService,
+    SessionAuthGuard,
+    PermissionGuard,
+    AuthRequestGuard,
+  ],
 })
 export class AuthModule {}

@@ -25,11 +25,13 @@ export class AuthRequestGuard implements CanActivate {
       throw new HttpException('Hệ thống đang bận. Hãy thử lại sau.', 429);
     const key = `${request.ip}:${request.path}`;
     const entry = this.attempts.get(key) ?? { count: 0, until: now + 60000 };
-    const limit = request.path.endsWith('/verify-email')
-      ? 30
-      : request.path.endsWith('/resend-verification')
-        ? 5
-        : 10;
+    const limit = request.path.startsWith('/api/learning/')
+      ? 120
+      : request.path.endsWith('/verify-email')
+        ? 30
+        : request.path.endsWith('/resend-verification')
+          ? 5
+          : 10;
     if (++entry.count > limit)
       throw new HttpException(
         'Bạn đã thử quá nhiều lần. Vui lòng chờ một phút.',

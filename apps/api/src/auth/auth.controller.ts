@@ -42,7 +42,7 @@ export class AuthController {
   register(@Body() body: unknown) {
     return this.auth.register(parseRegisterInput(body));
   }
-
+  
   @Post('login')
   @HttpCode(200)
   @Header('Cache-Control', 'no-store')

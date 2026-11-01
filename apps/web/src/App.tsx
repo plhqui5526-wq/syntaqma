@@ -9,12 +9,31 @@ import {
   ResendVerificationPage,
 } from './features/account/VerificationPage';
 import { NoticePage } from './shared/pages/NoticePage';
+import { LearningGate } from './features/learning/LearningLayout';
+import { CatalogPage } from './features/learning/CatalogPage';
+import { LessonPage } from './features/learning/LessonPage';
 
 export default function App() {
   return (
     <BrowserRouter>
       <AccountProvider>
         <Routes>
+          <Route
+            path="/learn"
+            element={
+              <LearningGate>
+                <CatalogPage />
+              </LearningGate>
+            }
+          />
+          <Route
+            path="/learn/lessons/:id"
+            element={
+              <LearningGate>
+                <LessonPage />
+              </LearningGate>
+            }
+          />
           <Route
             path="/"
             element={<HomePage />}

@@ -9,8 +9,8 @@ Ngày kiểm tra mã: 30/10/2026. Nguồn đối chiếu: C:\Users\lenovo\englis
 | Trang công khai | Trang chủ, giới thiệu, menu, khảo sát và điều hướng | Trang chủ và khảo sát đã có; mới kiểm tra tự động, chưa QA trình duyệt |
 | Tài khoản | Khảo sát vào hồ sơ; đăng ký, đăng nhập, đăng xuất, kiểm tra phiên | Đã triển khai API/giao diện đăng ký, xác minh, gửi lại, đăng nhập, phiên và đăng xuất; SMTP thật đã gửi, chủ hộp thư đã nhận/xác minh, đăng nhập và đăng xuất đạt |
 | Phân quyền | Bốn vai trò, năm quyền, quyền sở hữu và thu hồi quyền trên phiên hiện tại | Đã có dữ liệu nền và guard; kiểm tra MySQL xác nhận thu hồi quyền trên phiên; quản trị vai trò chưa chuyển |
-| Khóa học/bài học | Danh mục, phiên bản, học phần, bài học và các loại hoạt động | Có cấu trúc bảng; API/giao diện chưa chuyển |
-| Tiến độ/chấm | Vị trí học, câu trả lời, số lượt, chấm trên server, hoàn thành, phục hồi và chống gửi trùng | Có cấu trúc bảng; chưa chuyển nghiệp vụ |
+| Khóa học/bài học | Danh mục, phiên bản, học phần, bài học và các loại hoạt động | Đã triển khai Unit 1 từ Word: 7 bài, ngữ liệu chung, 77 hoạt động gồm 56 câu hỏi; Unit 2–9 chưa nhập, ghép cặp chưa chuyển |
+| Tiến độ/chấm | Vị trí học, câu trả lời, số lượt, chấm trên server, hoàn thành, phục hồi và chống gửi trùng | Đã triển khai cho Unit 1, kiểm tra revision/gửi trùng, tách tài khoản và khôi phục bản nháp trong tab |
 | Viết của người học | Đề, dàn ý, nội dung, lưu nháp, giới hạn từ, nộp, lịch sử và trạng thái | Có cấu trúc bảng; chưa chuyển nghiệp vụ |
 | Biên soạn bài học | Bản nháp, hoạt động theo thứ tự, xem trước, kiểm tra sẵn sàng, hai phiên bản riêng, gửi duyệt | Có cấu trúc bảng; chưa chuyển nghiệp vụ |
 | Biên soạn đề viết | Đề, bộ tiêu chí, ngữ cảnh khóa/bài, kế thừa phiên bản, xem ghi chú duyệt | Có cấu trúc bảng; chưa chuyển nghiệp vụ |

@@ -84,6 +84,9 @@ export function AccountPage() {
         </p>
       )}
       <div className={styles.actions}>
+        {session.user.permissions.includes('HOC_KHOA_HOC') && (
+          <Link to="/learn">Vào không gian học →</Link>
+        )}
         <button
           className={styles.secondary}
           disabled={busy}
