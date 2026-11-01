@@ -36,10 +36,22 @@ try {
     );
   owned = true;
   assert.equal((await migrationStatus(connection)).tables.length, 0);
-  assert.equal((await runMigrations(connection)).applied, 1);
-  assert.equal((await migrationStatus(connection)).tables.length, 38);
+  const expectedMigrations = await readMigrations();
+  const expectedTables = expectedMigrations.flatMap(({ sql }) => [
+    ...sql.matchAll(/CREATE TABLE `([^`]+)`/g),
+  ]).length;
+  assert.equal(
+    (await runMigrations(connection)).applied,
+    expectedMigrations.length,
+  );
+  assert.equal(
+    (await migrationStatus(connection)).tables.length,
+    expectedTables,
+  );
   assert.equal((await runMigrations(connection)).applied, 0);
-  check('create all 38 tables; a second migration run makes no changes');
+  check(
+    `create all ${expectedTables} tables; a second migration run makes no changes`,
+  );
 
   if (process.argv.includes('--write-baseline')) {
     const migrations = await readMigrations();
@@ -128,7 +140,10 @@ try {
     'baseline refuses a schema mismatch without recording a successful migration',
   );
 
-  assert.equal((await runMigrations(connection, true)).baselined, 1);
+  assert.equal(
+    (await runMigrations(connection, true)).baselined,
+    expectedMigrations.length,
+  );
   const [[{ countAfter }]] = await connection.execute(
     'SELECT COUNT(*) AS countAfter FROM TaiKhoan WHERE maTaiKhoan = ?',
     [accountId],

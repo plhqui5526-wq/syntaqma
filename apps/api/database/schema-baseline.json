@@ -3,7 +3,11 @@
     {
       "name": "001_initial.sql",
       "checksum": "889da20697c1f1a20f55fcbbdad93c15414a6cc548b4d647e15e81b7f59fd1d5"
+    },
+    {
+      "name": "002_unit_content.sql",
+      "checksum": "6b6386ac55180f23f5bdc96622e95d4f783af56984507119b4d1ceb0eb4e0221"
     }
   ],
-  "schemaHash": "7df266d0ca59874a30115baac936dc5eb814f63b9cb33b521c4aaf7a8b396bcb"
+  "schemaHash": "bfae2d02bbd0e1af667e59db38a9943020a5289a0bbbec7ebc48437d67d1f295"
 }
