@@ -9,6 +9,7 @@ export interface Activity {
   title: string;
   prompt?: string;
   paragraphs?: string[];
+  pages?: string[];
   references?: number[];
   options?: Option[];
   groups?: Option[];
@@ -46,14 +47,19 @@ export interface LessonProgress {
   completedActivityIds: string[];
   answers: Record<string, AnswerState>;
   completed: boolean;
+  queueOrder: string[];
+  readingPositions: Record<string, number>;
+  navigationHistory: string[];
+  awaitingContinue: boolean;
 }
 
 export interface ProgressInput {
   revision: number;
   requestId: string;
-  action: 'visit' | 'read' | 'answer';
+  action: 'visit' | 'read' | 'answer' | 'continue' | 'reading-part' | 'back';
   activityId: string;
   value?: string | string[];
+  readingPart?: number;
 }
 
 export function jsonValue<T>(value: unknown): T {

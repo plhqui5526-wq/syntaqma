@@ -3,6 +3,7 @@ import type { RowDataPacket } from 'mysql2/promise';
 import { DatabaseService } from '../database/database.service.js';
 import { jsonValue } from './learning.contracts.js';
 import type { Activity, Lesson } from './learning.contracts.js';
+import { readingPages } from './lesson-flow.js';
 
 @Injectable()
 export class CatalogService {
@@ -144,6 +145,10 @@ export class CatalogService {
           kind: content.kind,
           prompt: content.prompt,
           paragraphs: content.paragraphs,
+          pages:
+            content.kind === 'reading'
+              ? readingPages(content.paragraphs)
+              : undefined,
           references: content.references,
           options: content.options,
           groups: content.groups,

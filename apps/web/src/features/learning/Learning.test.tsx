@@ -34,6 +34,10 @@ const initial: Progress = {
   completedActivityIds: [],
   answers: {},
   completed: false,
+  queueOrder: ['fill'],
+  readingPositions: {},
+  navigationHistory: [],
+  awaitingContinue: false,
 };
 
 describe('learning journey', () => {
@@ -61,9 +65,17 @@ describe('learning journey', () => {
     const save = vi
       .spyOn(learningApi, 'save')
       .mockRejectedValueOnce(new ApiError('Mạng bị ngắt.', 0))
-      .mockResolvedValue({
+      .mockResolvedValueOnce({
         ...initial,
         revision: 1,
+        completedActivityIds: ['fill'],
+        completed: true,
+        awaitingContinue: true,
+        answers: { fill: { value: 'from', correct: true, attempts: 1 } },
+      })
+      .mockResolvedValue({
+        ...initial,
+        revision: 2,
         completedActivityIds: ['fill'],
         completed: true,
         answers: { fill: { value: 'from', correct: true, attempts: 1 } },
@@ -72,14 +84,15 @@ describe('learning journey', () => {
     const user = userEvent.setup();
     const input = await screen.findByLabelText('Phần điền vào chỗ trống');
     await user.type(input, 'from');
-    await user.click(
-      screen.getByRole('button', { name: 'Kiểm tra câu trả lời' }),
-    );
+    await user.click(screen.getByRole('button', { name: 'Kiểm tra' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Mạng bị ngắt.');
     expect(input).toHaveValue('from');
-    await user.click(
-      screen.getByRole('button', { name: 'Kiểm tra câu trả lời' }),
-    );
+    await user.click(screen.getByRole('button', { name: 'Kiểm tra' }));
+    expect(await screen.findByText('Chính xác')).toBeInTheDocument();
+    expect(
+      screen.queryByText('Bạn đã hoàn thành bài học này.'),
+    ).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Tiếp tục' }));
     expect(
       await screen.findByText('Bạn đã hoàn thành bài học này.'),
     ).toBeInTheDocument();
@@ -110,9 +123,7 @@ describe('learning journey', () => {
     expect(await screen.findByLabelText('Phần điền vào chỗ trống')).toHaveValue(
       'from',
     );
-    await user.click(
-      screen.getByRole('button', { name: 'Kiểm tra câu trả lời' }),
-    );
+    await user.click(screen.getByRole('button', { name: 'Kiểm tra' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('tab khác');
     expect(screen.getByLabelText('Phần điền vào chỗ trống')).toHaveValue(
       'from',
@@ -136,23 +147,148 @@ describe('learning journey', () => {
         },
       ],
     });
-    const save = vi
-      .spyOn(learningApi, 'save')
-      .mockResolvedValue({
-        ...initial,
-        revision: 1,
-        completedActivityIds: ['fill'],
-        completed: true,
-        answers: { fill: { value: ['a', 'b'], correct: true, attempts: 1 } },
-      });
+    const save = vi.spyOn(learningApi, 'save').mockResolvedValue({
+      ...initial,
+      revision: 1,
+      completedActivityIds: ['fill'],
+      completed: true,
+      answers: { fill: { value: ['a', 'b'], correct: true, attempts: 1 } },
+    });
     render(<App />);
     const user = userEvent.setup();
     await user.click(await screen.findByRole('button', { name: 'Bao' }));
     await user.click(screen.getByRole('button', { name: 'is here.' }));
-    await user.click(
-      screen.getByRole('button', { name: 'Kiểm tra câu trả lời' }),
-    );
+    await user.click(screen.getByRole('button', { name: 'Kiểm tra' }));
     await waitFor(() => expect(save).toHaveBeenCalled());
     expect(save.mock.calls[0][1].value).toEqual(['a', 'b']);
+  });
+
+  it('keeps wrong-answer feedback until Continue and only retries after the next activity', async () => {
+    vi.mocked(learningApi.lesson).mockResolvedValue({
+      ...lesson,
+      activities: [
+        lesson.activities[0],
+        {
+          id: 'later',
+          title: 'Kiến thức tiếp theo',
+          kind: 'reading',
+          pages: ['A short explanation.'],
+        },
+      ],
+    });
+    vi.mocked(learningApi.open).mockResolvedValue({
+      ...initial,
+      queueOrder: ['fill', 'later'],
+    });
+    const wrong = { value: 'at', correct: false, attempts: 1 };
+    const save = vi
+      .spyOn(learningApi, 'save')
+      .mockResolvedValueOnce({
+        ...initial,
+        revision: 1,
+        queueOrder: ['later', 'fill'],
+        answers: { fill: wrong },
+        awaitingContinue: true,
+      })
+      .mockResolvedValueOnce({
+        ...initial,
+        revision: 2,
+        currentActivityId: 'later',
+        queueOrder: ['later', 'fill'],
+        answers: { fill: wrong },
+        readingPositions: { later: 0 },
+        navigationHistory: ['fill'],
+      })
+      .mockResolvedValueOnce({
+        ...initial,
+        revision: 3,
+        queueOrder: ['later', 'fill'],
+        completedActivityIds: ['later'],
+        answers: { fill: wrong },
+        navigationHistory: ['fill', 'later'],
+      });
+    const { container } = render(<App />);
+    const user = userEvent.setup();
+    await user.type(
+      await screen.findByLabelText('Phần điền vào chỗ trống'),
+      'at',
+    );
+    await user.click(screen.getByRole('button', { name: 'Kiểm tra' }));
+    expect(await screen.findByText('Chưa đúng')).toBeInTheDocument();
+    expect(screen.queryByText('A short explanation.')).not.toBeInTheDocument();
+    expect(container.querySelector('[data-feedback="wrong"]')).not.toBeNull();
+    expect(screen.getByLabelText('Phần điền vào chỗ trống')).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'Tiếp tục' }));
+    await screen.findByText('A short explanation.');
+    await user.click(screen.getByRole('button', { name: 'Tiếp tục' }));
+    expect(await screen.findByLabelText('Phần điền vào chỗ trống')).toHaveValue(
+      '',
+    );
+    expect(save.mock.calls.map((call) => call[1].action)).toEqual([
+      'answer',
+      'continue',
+      'continue',
+    ]);
+    expect(
+      screen.queryByRole('navigation', { name: 'Hoạt động trong bài' }),
+    ).not.toBeInTheDocument();
+  });
+
+  it('shows one short reading part at a time and keeps drafts across both modes', async () => {
+    vi.mocked(learningApi.lesson).mockResolvedValue({
+      ...lesson,
+      activities: [
+        {
+          id: 'read',
+          kind: 'reading',
+          title: 'Kiến thức',
+          pages: ['First short part.', 'Second short part.'],
+        },
+        lesson.activities[0],
+      ],
+    });
+    vi.mocked(learningApi.open).mockResolvedValue({
+      ...initial,
+      currentActivityId: 'read',
+      queueOrder: ['read', 'fill'],
+      readingPositions: { read: 0 },
+    });
+    vi.spyOn(learningApi, 'save')
+      .mockResolvedValueOnce({
+        ...initial,
+        revision: 1,
+        currentActivityId: 'read',
+        queueOrder: ['read', 'fill'],
+        readingPositions: { read: 1 },
+      })
+      .mockResolvedValue({
+        ...initial,
+        revision: 2,
+        queueOrder: ['read', 'fill'],
+        completedActivityIds: ['read'],
+        readingPositions: { read: 1 },
+        navigationHistory: ['read'],
+      });
+    render(<App />);
+    const user = userEvent.setup();
+    await screen.findByText('First short part.');
+    expect(screen.queryByText('Second short part.')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Tiếp tục' }));
+    await screen.findByText('Second short part.');
+    expect(screen.queryByText('First short part.')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Tiếp tục' }));
+    await user.type(
+      await screen.findByLabelText('Phần điền vào chỗ trống'),
+      'from',
+    );
+    await user.click(screen.getByRole('tab', { name: 'Ngữ liệu' }));
+    await screen.findByRole('heading', { name: 'Meet Bao' });
+    expect(
+      screen.queryByLabelText('Phần điền vào chỗ trống'),
+    ).not.toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: 'Hoạt động' }));
+    expect(await screen.findByLabelText('Phần điền vào chỗ trống')).toHaveValue(
+      'from',
+    );
   });
 });

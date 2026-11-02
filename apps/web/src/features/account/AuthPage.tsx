@@ -5,14 +5,8 @@ import { AccountLayout } from './AccountLayout';
 import { useAccount } from './AccountContext';
 import { accountApi } from './api';
 import { ApiError } from '../../shared/api/request';
-import {
-  hasSurveyResponses,
-  responsesFromDraft,
-} from '../onboarding/model/survey';
-import {
-  clearOnboardingDraft,
-  readOnboardingDraft,
-} from '../onboarding/storage/onboardingDraftStore';
+import { hasSurveyResponses, responsesFromDraft } from '../onboarding/model/survey';
+import { clearOnboardingDraft, readOnboardingDraft } from '../onboarding/storage/onboardingDraftStore';
 import styles from './Account.module.css';
 
 export function AuthPage({ mode }: { mode: 'login' | 'register' }) {

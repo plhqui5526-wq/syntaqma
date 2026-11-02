@@ -51,7 +51,7 @@ Tất cả API học yêu cầu phiên hợp lệ và quyền HOC_KHOA_HOC. POST
 
 ## Chấm và giữ dữ liệu
 
-Đáp án nằm trong ChinhSachChamDiemHoatDong, tách khỏi noiDungCongKhai. Máy chủ tính đúng/sai và số lượt; không nhận kết quả hoàn thành do client tự khai. Câu đúng được khóa kết quả; câu sai có thể thử lại không giới hạn trong phiên bản nguồn này. Không tự mở đáp án sau hai lần: tài liệu không quy định chính sách đó.
+Đáp án nằm trong ChinhSachChamDiemHoatDong, tách khỏi noiDungCongKhai. Máy chủ tính đúng/sai và số lượt; không nhận kết quả hoàn thành do client tự khai. Câu đúng được khóa kết quả. Câu sai được đưa về cuối lượt học, sau các hoạt động chưa hoàn thành khác, rồi mới được làm lại; số lần thử không giới hạn trong phiên bản nguồn này. Không tự mở đáp án sau hai lần: tài liệu không quy định chính sách đó.
 
 So sánh văn bản giữ chữ hoa và dấu câu, chuẩn hóa Unicode, dấu nháy thẳng/cong và khoảng trắng thừa. Không bỏ dấu câu hoặc chuyển toàn bộ thành chữ thường vì có bài đang kiểm tra chính các điểm đó. Các biến thể trả lời chưa có trong đáp án nguồn cần được rà soát trước khi bổ sung.
 
@@ -60,6 +60,8 @@ Mọi lần ghi dùng cùng một transaction, khóa tiến độ của tài kho
 Câu chưa gửi được lưu trong sessionStorage theo tài khoản/bài/phiên bản. Rời trang rồi mở lại trong cùng tab vẫn đọc được bản nháp. Tải lại/đóng trang có cảnh báo khi còn bản nháp. Nếu trình duyệt chặn lưu nháp, giao diện báo rõ để giữ trang mở. Đây chưa phải hoàn tất P9 cho các trình soạn viết, biên soạn và phản hồi.
 
 Hoàn thành bài cần xác nhận đọc và trả lời đúng các câu luyện tập. Hoàn thành bảy bài của Unit 1 không tự đánh dấu hoàn thành toàn bộ Writing 1 hoặc nhiệm vụ viết.
+
+Từ 02/11/2026, màn học hiển thị một hoạt động, có hai chế độ Hoạt động/Ngữ liệu và chia lý thuyết thành đoạn ngắn. Luồng giao diện, hàng đợi câu sai và cách phục hồi tiến độ cũ được ghi trong `lesson-screen.md`.
 
 ## Kiểm tra
 

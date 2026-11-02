@@ -15,6 +15,14 @@ import type {
   ProgressInput,
 } from './learning.contracts.js';
 import { gradeAnswer } from './grading.js';
+import {
+  restoreFlow,
+  firstPending,
+  requireCurrentTurn,
+  markRead,
+  deferQuestion,
+  continueFlow,
+} from './lesson-flow.js';
 
 @Injectable()
 export class ProgressService {
@@ -24,14 +32,7 @@ export class ProgressService {
   ) {}
 
   private initial(lesson: Lesson): LessonProgress {
-    return {
-      revision: 0,
-      contentVersion: lesson.contentVersion,
-      currentActivityId: lesson.activities[0].id,
-      completedActivityIds: [],
-      answers: {},
-      completed: false,
-    };
+    return restoreFlow(lesson, {});
   }
 
   private async lockProgress(
@@ -75,7 +76,10 @@ export class ProgressService {
       );
     return {
       row: progress,
-      state: jsonValue<LessonProgress>(progress.duLieuPhien),
+      state: restoreFlow(
+        lesson,
+        jsonValue<LessonProgress>(progress.duLieuPhien),
+      ),
       journeyId: journey.maHanhTrinh as string,
     };
   }
@@ -114,12 +118,14 @@ export class ProgressService {
         action: input.action,
         value: input.value ?? null,
         revision: input.revision,
+        readingPart: input.readingPart ?? null,
       };
       if (previous[0]) {
         const saved = jsonValue<typeof submitted>(previous[0].cauTraLoi);
         if (
           saved.action !== submitted.action ||
           saved.revision !== submitted.revision ||
+          (saved.readingPart ?? null) !== submitted.readingPart ||
           JSON.stringify(saved.value) !== JSON.stringify(submitted.value)
         )
           throw new ConflictException(
@@ -135,11 +141,11 @@ export class ProgressService {
         });
       let correct: boolean | null = null;
       if (input.action === 'read') {
-        if (activity.kind !== 'reading')
-          throw new BadRequestException('Câu hỏi cần được trả lời.');
-        if (!state.completedActivityIds.includes(activity.id))
-          state.completedActivityIds.push(activity.id);
+        requireCurrentTurn(state, activity);
+        markRead(state, activity);
+        state.awaitingContinue = true;
       } else if (input.action === 'answer') {
+        requireCurrentTurn(state, activity);
         if (activity.kind === 'reading')
           throw new BadRequestException('Hoạt động đọc không có đáp án chấm.');
         if (state.answers[activity.id]?.correct)
@@ -159,8 +165,45 @@ export class ProgressService {
         };
         if (correct && !state.completedActivityIds.includes(activity.id))
           state.completedActivityIds.push(activity.id);
+        if (!correct) deferQuestion(state, activity.id);
+        state.awaitingContinue = true;
+      } else if (input.action === 'continue') {
+        continueFlow(state, activity);
+      } else if (input.action === 'reading-part') {
+        if (
+          state.currentActivityId !== activity.id ||
+          activity.kind !== 'reading' ||
+          state.awaitingContinue
+        )
+          throw new BadRequestException('Không thể đổi phần đọc ở vị trí này.');
+        const position = state.readingPositions[activity.id] ?? 0;
+        if (
+          input.readingPart === undefined ||
+          Math.abs(input.readingPart - position) !== 1 ||
+          input.readingPart < 0 ||
+          input.readingPart >= (activity.pages?.length ?? 1)
+        )
+          throw new BadRequestException('Vị trí phần đọc chưa hợp lệ.');
+        state.readingPositions[activity.id] = input.readingPart;
+      } else if (input.action === 'back') {
+        if (state.currentActivityId !== activity.id || state.awaitingContinue)
+          throw new BadRequestException(
+            'Hãy hoàn tất lượt hiện tại trước khi quay lại.',
+          );
+        const previousId = state.navigationHistory.pop();
+        if (previousId) state.currentActivityId = previousId;
+      } else if (input.action === 'visit') {
+        if (
+          !state.completedActivityIds.includes(activity.id) &&
+          firstPending(state) !== activity.id
+        )
+          throw new BadRequestException('Hoạt động chưa đến lượt thực hiện.');
+        if (state.awaitingContinue)
+          throw new BadRequestException(
+            'Hãy hoàn tất lượt hiện tại trước khi chuyển hoạt động.',
+          );
+        state.currentActivityId = activity.id;
       }
-      state.currentActivityId = activity.id;
       state.completed = lesson.activities.every((item) =>
         state.completedActivityIds.includes(item.id),
       );
@@ -192,12 +235,16 @@ export class ProgressService {
           (answer) => answer.correct,
         ).length,
       };
+      const [[cursor]] = await connection.execute<RowDataPacket[]>(
+        'SELECT maHoatDong FROM HoatDongBaiHoc WHERE baiHocId = ? AND maCongKhai = ?',
+        [row.baiHocId, state.currentActivityId],
+      );
       await connection.execute(
         `UPDATE TienDoBaiHoc SET hoatDongHienTaiId = ?, duLieuPhien = ?, phienBanChinhSua = ?, trangThai = ?,
         ketQuaThongThao = ?, thoiDiemCapNhat = NOW(3), thoiDiemHoanThanh = IF(?, COALESCE(thoiDiemHoanThanh, NOW(3)), NULL)
         WHERE maTienDoBaiHoc = ?`,
         [
-          activityId,
+          cursor.maHoatDong,
           JSON.stringify(state),
           state.revision,
           state.completed ? 'DaHoanThanh' : 'DangHoc',

@@ -1,5 +1,5 @@
 import type { Activity } from './api';
-import styles from './Learning.module.css';
+import styles from './Lesson.module.css';
 
 export function ActivityAnswer({
   activity,
@@ -39,9 +39,7 @@ export function ActivityAnswer({
     const selected = Array.isArray(value) ? value : [];
     return (
       <div className={styles.order}>
-        <p>
-          Chọn các nhóm theo thứ tự bạn muốn. Bấm nhóm đã chọn để bỏ và xếp lại.
-        </p>
+        <p>Sắp xếp các nhóm theo yêu cầu.</p>
         <div className={styles.groups}>
           {activity.groups?.map((group) => (
             <button

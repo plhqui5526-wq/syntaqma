@@ -13,6 +13,7 @@ const activity = z.object({
   kind: z.enum(['reading', 'choice', 'identify', 'fill', 'correct', 'order']),
   prompt: z.string().optional(),
   paragraphs: z.array(z.string()).optional(),
+  pages: z.array(z.string()).optional(),
   references: z.array(z.number()).optional(),
   options: z.array(option).optional(),
   groups: z.array(option).optional(),
@@ -37,6 +38,10 @@ const progress = z.object({
   currentActivityId: z.string(),
   completedActivityIds: z.array(z.string()),
   completed: z.boolean(),
+  queueOrder: z.array(z.string()),
+  readingPositions: z.record(z.string(), z.number()),
+  navigationHistory: z.array(z.string()),
+  awaitingContinue: z.boolean(),
   answers: z.record(
     z.string(),
     z.object({
@@ -87,9 +92,10 @@ export type Catalog = z.infer<typeof catalog>;
 export interface Mutation {
   revision: number;
   requestId: string;
-  action: 'visit' | 'read' | 'answer';
+  action: 'visit' | 'read' | 'answer' | 'continue' | 'reading-part' | 'back';
   activityId: string;
   value?: string | string[];
+  readingPart?: number;
 }
 
 export const learningApi = {

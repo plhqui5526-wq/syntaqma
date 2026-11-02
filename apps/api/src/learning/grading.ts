@@ -45,8 +45,13 @@ export function parseProgressInput(body: unknown): ProgressInput {
   if (
     !Number.isSafeInteger(input.revision) ||
     input.revision < 0 ||
-    !/^[a-f0-9-]{36}$/i.test(input.requestId ?? '') ||
-    !['visit', 'read', 'answer'].includes(input.action) ||
+    typeof input.requestId !== 'string' ||
+    !/^[a-f0-9-]{36}$/i.test(input.requestId) ||
+    !['visit', 'read', 'answer', 'continue', 'reading-part', 'back'].includes(
+      input.action,
+    ) ||
+    (input.readingPart !== undefined &&
+      (!Number.isSafeInteger(input.readingPart) || input.readingPart < 0)) ||
     typeof input.activityId !== 'string' ||
     input.activityId.length > 100
   ) {

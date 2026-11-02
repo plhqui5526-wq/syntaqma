@@ -147,6 +147,49 @@ try {
 
   let state = (await call(path + '/open', {})).data;
   assert.equal(state.revision, 0);
+  const publicActivities = publicLesson.data.activities;
+  async function change(lessonPath, current, action, activityId, extra = {}) {
+    const response = await call(lessonPath + '/progress', {
+      revision: current.revision,
+      requestId: randomUUID(),
+      action,
+      activityId,
+      ...extra,
+    });
+    assert.equal(response.status, 200, JSON.stringify(response.data));
+    return response.data;
+  }
+  assert.equal(
+    (
+      await call(path + '/progress', {
+        revision: state.revision,
+        requestId: randomUUID(),
+        action: 'answer',
+        activityId: 'question-1',
+        value: 'A',
+      })
+    ).status,
+    400,
+  );
+  while (
+    publicActivities.find((a) => a.id === state.currentActivityId).kind ===
+    'reading'
+  ) {
+    const current = publicActivities.find(
+      (a) => a.id === state.currentActivityId,
+    );
+    while (
+      (state.readingPositions[current.id] ?? 0) <
+      current.pages.length - 1
+    ) {
+      state = await change(path, state, 'reading-part', current.id, {
+        readingPart: state.readingPositions[current.id] + 1,
+      });
+      assert.deepEqual((await call(path + '/open', {})).data, state);
+    }
+    state = await change(path, state, 'continue', current.id);
+  }
+  const beforeWrong = state.revision;
   const wrong = {
     revision: state.revision,
     requestId: randomUUID(),
@@ -160,7 +203,7 @@ try {
   const replay = await call(path + '/progress', wrong);
   assert.equal(replay.status, 200);
   assert.equal(replay.data.answers['question-1'].attempts, 1);
-  assert.equal(replay.data.revision, 1);
+  assert.equal(replay.data.revision, beforeWrong + 1);
   assert.equal(
     (await call(path + '/progress', { ...wrong, value: 'C' })).status,
     409,
@@ -183,19 +226,28 @@ try {
     value: 'Z',
   });
   assert.equal(invalid.status, 400);
-  assert.equal((await call(path + '/open', {})).data.revision, 1);
+  assert.equal((await call(path + '/open', {})).data.revision, beforeWrong + 1);
   check(
     'wrong answers persist; a lost-response retry does not consume attempts; stale or changed retries cannot overwrite progress',
   );
 
-  const right = await call(path + '/progress', {
-    ...wrong,
-    revision: state.revision,
-    requestId: randomUUID(),
-    value: 'A',
-  });
-  assert.equal(right.data.answers['question-1'].correct, true);
-  state = right.data;
+  assert.equal(state.queueOrder.at(-1), 'question-1');
+  assert.equal(state.currentActivityId, 'question-1');
+  assert.equal(state.awaitingContinue, true);
+  state = await change(path, state, 'continue', 'question-1');
+  assert.equal(state.currentActivityId, 'question-2');
+  assert.equal(
+    (
+      await call(path + '/progress', {
+        revision: state.revision,
+        requestId: randomUUID(),
+        action: 'answer',
+        activityId: 'question-1',
+        value: 'A',
+      })
+    ).status,
+    400,
+  );
   const concurrent = await Promise.all(
     [1, 2].map(() =>
       call(path + '/progress', {
@@ -213,32 +265,67 @@ try {
     'concurrent tabs serialize one save; another account has independent progress',
   );
 
+  const legacy = {
+    revision: 8,
+    contentVersion: content.version,
+    currentActivityId: 'question-3',
+    completedActivityIds: ['reading-1', 'reading-2', 'reading-3', 'question-2'],
+    answers: {
+      'question-1': { value: 'B', correct: false, attempts: 2 },
+      'question-2': { value: 'B', correct: true, attempts: 1 },
+    },
+    completed: false,
+  };
+  await connection.execute(
+    `UPDATE TienDoBaiHoc t JOIN HanhTrinhHocTap j ON j.maHanhTrinh = t.hanhTrinhId
+    SET t.duLieuPhien = ?, t.phienBanChinhSua = 8 WHERE j.taiKhoanId = ?`,
+    [JSON.stringify(legacy), other.id],
+  );
+  const recovered = (await call(path + '/open', {}, other.cookie)).data;
+  assert.equal(recovered.revision, 8);
+  assert.deepEqual(recovered.answers, legacy.answers);
+  assert.deepEqual(recovered.completedActivityIds, legacy.completedActivityIds);
+  assert.equal(recovered.currentActivityId, legacy.currentActivityId);
+  assert.equal(recovered.queueOrder.at(-1), 'question-1');
+  check(
+    'older saved progress opens with a retry queue while preserving answers, attempts and completed activities',
+  );
+
   for (const lesson of content.lessons) {
     const lessonPath = `/lessons/${lesson.id}`;
     state = (await call(lessonPath + '/open', {})).data;
-    for (const activity of lesson.activities) {
-      if (state.completedActivityIds.includes(activity.id)) continue;
-      const result = await call(lessonPath + '/progress', {
-        revision: state.revision,
-        requestId: randomUUID(),
-        action: activity.kind === 'reading' ? 'read' : 'answer',
-        activityId: activity.id,
-        ...(activity.answer
-          ? {
-              value:
-                activity.kind === 'order'
-                  ? activity.answer.accepted
-                  : activity.answer.accepted[0],
-            }
-          : {}),
-      });
-      assert.equal(
-        result.status,
-        200,
-        `${lesson.id}/${activity.id}: ${JSON.stringify(result.data)}`,
+    const publicData = (await call(lessonPath)).data;
+    let turns = 0;
+    while (!state.completed || state.awaitingContinue) {
+      assert.ok(++turns < 200, 'Lesson did not terminate');
+      const activity = lesson.activities.find(
+        (item) => item.id === state.currentActivityId,
       );
-      state = result.data;
+      const display = publicData.activities.find(
+        (item) => item.id === activity.id,
+      );
+      if (state.awaitingContinue)
+        state = await change(lessonPath, state, 'continue', activity.id);
+      else if (activity.kind === 'reading') {
+        const part = state.readingPositions[activity.id] ?? 0;
+        state = await change(
+          lessonPath,
+          state,
+          part < display.pages.length - 1 ? 'reading-part' : 'continue',
+          activity.id,
+          part < display.pages.length - 1 ? { readingPart: part + 1 } : {},
+        );
+      } else {
+        state = await change(lessonPath, state, 'answer', activity.id, {
+          value:
+            activity.kind === 'order'
+              ? activity.answer.accepted
+              : activity.answer.accepted[0],
+        });
+      }
     }
+    if (lesson.id === content.lessons[0].id)
+      assert.equal(state.answers['question-1'].attempts, 2);
     assert.equal(state.completed, true);
     assert.equal(state.completedActivityIds.length, 11);
     assert.deepEqual((await call(lessonPath + '/open', {})).data, state);
