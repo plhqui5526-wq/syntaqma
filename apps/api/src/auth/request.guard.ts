@@ -1,3 +1,6 @@
+/**
+ * Kiểm tra origin/header và giới hạn request ghi trong bộ nhớ tiến trình API.
+ */
 import { ForbiddenException, HttpException, Injectable } from '@nestjs/common';
 import type { CanActivate, ExecutionContext } from '@nestjs/common';
 import type { Request } from 'express';
@@ -7,6 +10,10 @@ import { webOrigin } from './auth.config.js';
 export class AuthRequestGuard implements CanActivate {
   private attempts = new Map<string, { count: number; until: number }>();
 
+  /**
+   * GET/HEAD/OPTIONS đi qua; request ghi phải có header nhận diện và origin được phép nếu có Origin.
+   * Dọn cửa sổ hết hạn khi xử lý request, rồi giới hạn theo IP/path; không có cron hay retry tự động.
+   */
   canActivate(context: ExecutionContext): boolean {
     const request = context.switchToHttp().getRequest<Request>();
     if (['GET', 'HEAD', 'OPTIONS'].includes(request.method)) return true;
@@ -25,13 +32,15 @@ export class AuthRequestGuard implements CanActivate {
       throw new HttpException('Hệ thống đang bận. Hãy thử lại sau.', 429);
     const key = `${request.ip}:${request.path}`;
     const entry = this.attempts.get(key) ?? { count: 0, until: now + 60000 };
-    const limit = request.path.startsWith('/api/learning/')
-      ? 120
-      : request.path.endsWith('/verify-email')
-        ? 30
-        : request.path.endsWith('/resend-verification')
-          ? 5
-          : 10;
+    const limit =
+      request.path.startsWith('/api/learning/') ||
+      request.path.startsWith('/api/writing/')
+        ? 120
+        : request.path.endsWith('/verify-email')
+          ? 30
+          : request.path.endsWith('/resend-verification')
+            ? 5
+            : 10;
     if (++entry.count > limit)
       throw new HttpException(
         'Bạn đã thử quá nhiều lần. Vui lòng chờ một phút.',
