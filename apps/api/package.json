@@ -7,6 +7,9 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
+    "test:ai-feedback:integration": "bun run build && node database/ai-feedback.integration.mjs",
+    "ai:evaluate": "node database/ai-evaluate.mjs",
+    "ai:check": "node database/ai-check.mjs",
     "mail:check": "node database/mail-check.mjs",
     "test:auth:integration": "bun run build && node database/auth.integration.mjs",
     "db:status": "node database/cli.mjs status",
@@ -30,7 +33,16 @@
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "content:check": "node database/import-unit.mjs",
     "content:import": "node database/import-unit.mjs --apply",
-    "test:learning:integration": "bun run build && node database/learning.integration.mjs"
+    "test:learning:integration": "bun run build && node database/learning.integration.mjs",
+    "admin:bootstrap": "node database/bootstrap-admin.mjs",
+    "test:administration:integration": "bun run build && node database/administration.integration.mjs",
+    "content:rubric": "node database/import-writing-rubric.mjs",
+    "test:writing:integration": "bun run build && node database/writing.integration.mjs",
+    "test:feedback:integration": "bun run build && node database/feedback.integration.mjs",
+    "test:authoring:integration": "bun run build && node database/authoring.integration.mjs",
+    "test:writing-authoring:integration": "bun run build && node database/writing-authoring.integration.mjs",
+    "test:reports:integration": "bun run build && node database/reports.integration.mjs",
+    "test:acceptance:integration": "bun run build && node database/acceptance.integration.mjs"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

@@ -7,6 +7,9 @@
     "packages/*"
   ],
   "scripts": {
+    "test:ai-feedback:integration": "bun run --filter api test:ai-feedback:integration",
+    "ai:evaluate": "bun run --filter api ai:evaluate",
+    "ai:check": "bun run --filter api ai:check",
     "mail:check": "bun run --filter api mail:check",
     "test:auth:integration": "bun run --filter api test:auth:integration",
     "db:status": "bun run --filter api db:status",
@@ -28,6 +31,17 @@
     "test:web": "bun run --filter web test",
     "content:check": "bun run --filter api content:check",
     "content:import": "bun run --filter api content:import",
-    "test:learning:integration": "bun run --filter api test:learning:integration"
+    "test:learning:integration": "bun run --filter api test:learning:integration",
+    "admin:bootstrap": "bun run --filter api admin:bootstrap",
+    "test:administration:integration": "bun run --filter api test:administration:integration",
+    "content:rubric": "bun run --filter api content:rubric",
+    "test:writing:integration": "bun run --filter api test:writing:integration",
+    "test:feedback:integration": "bun run --filter api test:feedback:integration",
+    "test:authoring:integration": "bun run --filter api test:authoring:integration",
+    "test:writing-authoring:integration": "bun run --filter api test:writing-authoring:integration",
+    "test:reports:integration": "bun run --filter api test:reports:integration",
+    "verify:demo": "node tools/verify-demo.mjs",
+    "demo:local": "bun run build:api && bun run build:web && node apps/api/database/demo.mjs",
+    "test:acceptance:integration": "bun run --filter api test:acceptance:integration"
   }
 }
