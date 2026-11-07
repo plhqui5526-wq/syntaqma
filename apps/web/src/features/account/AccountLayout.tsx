@@ -5,19 +5,23 @@ import styles from './Account.module.css';
 export function AccountLayout({
   title,
   children,
+  showBrand = true,
 }: {
   title: string;
   children: ReactNode;
+  showBrand?: boolean;
 }) {
   return (
-    <main className={styles.page}>
-      <div className={styles.layout}>
-        <BrandMark />
-        <section className={styles.card}>
-          <h1>{title}</h1>
-          {children}
-        </section>
-      </div>
-    </main>
+    <div className={styles.shell}>
+      <main className={styles.page}>
+        <div className={styles.layout}>
+          {showBrand && <BrandMark />}
+          <section className={styles.card}>
+            <h1>{title}</h1>
+            {children}
+          </section>
+        </div>
+      </main>
+    </div>
   );
 }

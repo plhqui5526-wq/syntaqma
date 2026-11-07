@@ -1,3 +1,5 @@
+import { Button } from '../../shared/components/Button';
+import { Input } from '../../shared/components/FormControls';
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link } from 'react-router-dom';
@@ -55,22 +57,20 @@ export function VerificationPage() {
               : 'Hãy mở liên kết trong thư xác minh. Nếu liên kết bị thiếu hoặc đã hết hạn, bạn có thể yêu cầu thư mới.'}
           </p>
           {status === 'error' && (
-            <p
-              className={styles.error}
-              role="alert"
-            >
+            <p className={styles.error} role="alert">
               {error}
             </p>
           )}
           <div className={styles.actions}>
             {id && token && (
-              <button
-                className={styles.button}
+              <Button
+                loading={status === 'busy'}
+                variant="primary"
                 disabled={status === 'busy'}
                 onClick={() => void confirm()}
               >
                 {status === 'busy' ? 'Đang xác minh…' : 'Xác minh email'}
-              </button>
+              </Button>
             )}
             <Link to="/resend-verification">Gửi lại thư xác minh</Link>
           </div>
@@ -112,13 +112,10 @@ export function ResendVerificationPage() {
         Nhập email đã dùng để tạo tài khoản. Mỗi liên kết mới có hiệu lực 30
         phút và thay thế liên kết cũ.
       </p>
-      <form
-        className={styles.form}
-        onSubmit={resend}
-      >
+      <form className={styles.form} onSubmit={resend}>
         <label className={styles.field}>
           Email
-          <input
+          <Input
             name="email"
             type="email"
             autoComplete="email"
@@ -130,20 +127,14 @@ export function ResendVerificationPage() {
           />
         </label>
         {error && (
-          <p
-            className={styles.error}
-            role="alert"
-          >
+          <p className={styles.error} role="alert">
             {error}
           </p>
         )}
         {message && <p role="status">{message}</p>}
-        <button
-          className={styles.button}
-          disabled={busy}
-        >
+        <Button type="submit" loading={busy} variant="primary" disabled={busy}>
           {busy ? 'Đang gửi…' : 'Gửi thư xác minh'}
-        </button>
+        </Button>
       </form>
       <p>
         <Link to="/login">Về trang đăng nhập</Link>

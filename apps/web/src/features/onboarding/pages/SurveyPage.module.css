@@ -187,11 +187,30 @@
   }
 
   .actions {
-    flex-direction: column-reverse;
+    flex-direction: column;
   }
 
   .primaryButton,
   .secondaryButton {
     width: 100%;
+  }
+}
+
+.skipButton {
+  min-height: 44px;
+}
+.choice {
+  transition:
+    background-color var(--motion-control),
+    border-color var(--motion-control);
+}
+@media (max-width: 38rem) {
+  .actions > button {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .choice {
+    transition: none;
   }
 }

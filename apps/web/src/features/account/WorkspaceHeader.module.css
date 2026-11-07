@@ -1,0 +1,291 @@
+/**
+ * Style pill/avatar dùng chung; data/aria từ component quyết định trạng thái.
+ */
+.workspace,
+.workspaceContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.workspace {
+  min-height: 100svh;
+}
+
+.workspaceContent,
+.workspaceContent > :last-child {
+  flex: 1;
+  min-height: 0;
+}
+
+/**
+ * Ba cột đặt thương hiệu, pill ở giữa và avatar; giữ vùng chạm tối thiểu cho điều khiển.
+ */
+.header {
+  --pill-item: 108px;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding: 12px max(12px, env(safe-area-inset-right), 4vw) 12px
+    max(12px, env(safe-area-inset-left), 4vw);
+  border-bottom: 1px solid #dce5ef;
+  background: white;
+  color: var(--color-ink);
+  line-height: 1.4;
+}
+
+.header :focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--color-primary);
+  font-size: 1.35rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.monogram {
+  display: none;
+}
+
+/**
+ * Hai tab giữ vị trí cố định; nền cursor nằm dưới và trượt thay vì hoán đổi thứ tự link.
+ */
+.pill {
+  --pill-gap: 4px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--pill-gap);
+  padding: 4px;
+  border: 1px solid #dce5ef;
+  border-radius: 999px;
+  background: #f5f8fd;
+}
+
+.pill :focus-visible {
+  outline-offset: -3px;
+}
+
+/**
+ * Nền chỉ phản ánh data-active-index, không nhận pointer và không điều hướng riêng.
+ */
+.cursor {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: var(--pill-item);
+  border-radius: 999px;
+  background: var(--color-primary);
+  pointer-events: none;
+  transform: translateX(0);
+  transition: transform 320ms cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.pill[data-active-index='1'] .cursor {
+  transform: translateX(calc(var(--pill-item) + var(--pill-gap)));
+}
+
+.tab {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--pill-item);
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 750;
+  white-space: nowrap;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition:
+    color 170ms ease,
+    background-color 170ms ease;
+}
+
+.tab[aria-current],
+.tab[data-current] {
+  color: white;
+}
+
+.avatar {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .tab[href]:not([aria-current]):hover {
+    background: #eaf1ff;
+  }
+}
+
+.links a:hover {
+  background: #eaf1ff;
+}
+
+/**
+ * Popup hồ sơ được component đóng/mở; CSS bố trí panel cạnh avatar.
+ */
+.profile {
+  justify-self: end;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #d3e1fa;
+  border-radius: 50%;
+  background: #eaf1ff;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: 800;
+}
+
+.panel {
+  position: absolute;
+  top: calc(100% - 3px);
+  right: max(12px, env(safe-area-inset-right), 4vw);
+  width: min(22rem, calc(100% - 2rem));
+  max-height: min(75dvh, 38rem);
+  overflow: auto;
+  padding: 16px;
+  border: 1px solid #dce5ef;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 12px 36px #243a5326;
+  overflow-wrap: anywhere;
+}
+
+.name,
+.email,
+.verified {
+  margin: 0 0 4px;
+}
+
+.name {
+  font-weight: 800;
+}
+
+.verified {
+  color: #236045;
+  font-size: 0.875rem;
+}
+
+.details {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+  font-size: 0.875rem;
+}
+
+.details dt {
+  color: #50617a;
+}
+
+.details dd {
+  margin: 2px 0 0;
+}
+
+.links {
+  display: grid;
+  border-top: 1px solid #dce5ef;
+  padding-top: 6px;
+}
+
+.links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/**
+ * Thu chiều rộng tab và dùng monogram để header vừa màn hình nhỏ, không ẩn tab còn lại.
+ */
+@media (max-width: 600px) {
+  .header {
+    --pill-item: 82px;
+  }
+
+  .wordmark {
+    display: none;
+  }
+
+  .monogram {
+    display: inline;
+  }
+}
+
+/**
+ * Giảm chuyển động bằng CSS, giữ nguyên trạng thái tab và hành vi bàn phím.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .cursor,
+  .tab {
+    transition: none;
+  }
+}
+
+/**
+ * Cùng ProfileMenu đặt ở sidebar mở panel lên phía trên thay vì dùng vị trí của header.
+ */
+.profile[data-placement='sidebar'] {
+  position: static;
+  flex-shrink: 0;
+}
+.profile[data-placement='sidebar'] .panel {
+  top: auto;
+  bottom: calc(100% + 12px);
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-height: min(70dvh, 36rem);
+  z-index: 2;
+}
+
+.avatar {
+  transition:
+    background-color var(--motion-control),
+    border-color var(--motion-control);
+}
+.avatar[aria-expanded='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-control-pressed);
+}
+@media (hover: hover) {
+  .avatar:hover {
+    background: var(--color-control-hover);
+    border-color: var(--color-primary);
+  }
+}
+.avatar:active,
+.links a:active {
+  background: var(--color-control-pressed);
+}
+.profile :focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar {
+    transition: none;
+  }
+}

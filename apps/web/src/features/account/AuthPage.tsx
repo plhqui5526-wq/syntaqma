@@ -1,17 +1,26 @@
+import { Button } from '../../shared/components/Button';
+import { Input } from '../../shared/components/FormControls';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { AccountLayout } from './AccountLayout';
 import { useAccount } from './AccountContext';
 import { accountApi } from './api';
+import { signInDestination } from './sign-in-destination';
 import { ApiError } from '../../shared/api/request';
-import { hasSurveyResponses, responsesFromDraft } from '../onboarding/model/survey';
-import { clearOnboardingDraft, readOnboardingDraft } from '../onboarding/storage/onboardingDraftStore';
+import {
+  hasSurveyResponses,
+  responsesFromDraft,
+} from '../onboarding/model/survey';
+import {
+  clearOnboardingDraft,
+  readOnboardingDraft,
+} from '../onboarding/storage/onboardingDraftStore';
 import styles from './Account.module.css';
 
 export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   const registering = mode === 'register';
-  const navigate = useNavigate();
+  const { state } = useLocation();
   const { session, acceptSession } = useAccount();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -24,10 +33,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
   const [unverified, setUnverified] = useState(false);
   if (session.status === 'authenticated')
     return (
-      <Navigate
-        to="/account"
-        replace
-      />
+      <Navigate to={signInDestination(session.user, state?.returnTo)} replace />
     );
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -57,7 +63,6 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
       } else {
         acceptSession(await accountApi.login(email, password));
         setPassword('');
-        navigate('/account', { replace: true });
       }
     } catch (failure) {
       setError(
@@ -95,10 +100,7 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
 
   function field(name: string) {
     return fieldErrors[name] ? (
-      <span
-        className={styles.error}
-        role="alert"
-      >
+      <span className={styles.error} id={`auth-${name}-error`} role="alert">
         {fieldErrors[name]}
       </span>
     ) : null;
@@ -113,15 +115,16 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
           được gửi đến email của bạn.
         </p>
       )}
-      <form
-        className={styles.form}
-        onSubmit={submit}
-      >
+      <form className={styles.form} onSubmit={submit}>
         {registering && (
           <label className={styles.field}>
             Tên hiển thị
-            <input
+            <Input
               name="displayName"
+              aria-invalid={Boolean(fieldErrors.displayName) || undefined}
+              aria-describedby={
+                fieldErrors.displayName ? 'auth-displayName-error' : undefined
+              }
               autoComplete="nickname"
               required
               minLength={2}
@@ -135,8 +138,12 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
         )}
         <label className={styles.field}>
           Email
-          <input
+          <Input
             name="email"
+            aria-invalid={Boolean(fieldErrors.email) || undefined}
+            aria-describedby={
+              fieldErrors.email ? 'auth-email-error' : undefined
+            }
             type="email"
             autoComplete="email"
             required
@@ -149,8 +156,12 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
         </label>
         <label className={styles.field}>
           Mật khẩu
-          <input
+          <Input
             name="password"
+            aria-invalid={Boolean(fieldErrors.password) || undefined}
+            aria-describedby={
+              fieldErrors.password ? 'auth-password-error' : undefined
+            }
             type="password"
             autoComplete={registering ? 'new-password' : 'current-password'}
             required
@@ -165,8 +176,12 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
         {registering && (
           <label className={styles.field}>
             Nhập lại mật khẩu
-            <input
+            <Input
               name="confirmation"
+              aria-invalid={Boolean(fieldErrors.confirmation) || undefined}
+              aria-describedby={
+                fieldErrors.confirmation ? 'auth-confirmation-error' : undefined
+              }
               type="password"
               autoComplete="new-password"
               required
@@ -180,23 +195,16 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
           </label>
         )}
         {error && (
-          <p
-            className={styles.error}
-            role="alert"
-          >
+          <p className={styles.error} role="alert">
             {error}
           </p>
         )}
         {unverified && (
           <Link to="/resend-verification">Gửi lại thư xác minh email</Link>
         )}
-        <button
-          className={styles.button}
-          disabled={busy}
-          type="submit"
-        >
+        <Button loading={busy} variant="primary" disabled={busy} type="submit">
           {busy ? 'Đang xử lý…' : registering ? 'Tạo tài khoản' : 'Đăng nhập'}
-        </button>
+        </Button>
       </form>
       <p className={styles.hint}>
         {registering ? (

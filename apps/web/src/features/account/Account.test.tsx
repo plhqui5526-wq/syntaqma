@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../../App';
 import { accountApi, anonymousSession } from './api';
 import type { Session } from './api';
+import { learningApi } from '../learning/api';
 import { ApiError } from '../../shared/api/request';
 import { emptyOnboardingDraft } from '../onboarding/model/survey';
 import {
@@ -28,6 +29,7 @@ describe('account journey', () => {
     window.history.replaceState({}, '', '/login');
     sessionStorage.clear();
     vi.spyOn(accountApi, 'session').mockResolvedValue(anonymousSession);
+    vi.spyOn(learningApi, 'catalog').mockResolvedValue({ courses: [] });
   });
   afterEach(() => {
     vi.restoreAllMocks();
@@ -60,7 +62,13 @@ describe('account journey', () => {
     expect(screen.getByLabelText('Mật khẩu')).toHaveValue('a secure password');
     await user.click(screen.getByRole('button', { name: 'Đăng nhập' }));
     expect(
-      await screen.findByRole('heading', { name: 'Chào Người học' }),
+      await screen.findByRole('heading', { name: 'Khóa học của bạn' }),
+    ).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/learn');
+    await user.click(screen.getByRole('button', { name: 'Hồ sơ của bạn' }));
+    await user.click(screen.getByRole('link', { name: 'Đăng xuất' }));
+    expect(
+      await screen.findByRole('heading', { name: 'Đăng xuất khỏi Syntaqma?' }),
     ).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Đăng xuất' }));
     expect(await screen.findByRole('alert')).toHaveTextContent(
@@ -180,14 +188,27 @@ describe('account journey', () => {
     const user = await fillLogin();
     await user.click(screen.getByRole('button', { name: 'Đăng nhập' }));
     expect(
-      await screen.findByRole('heading', { name: 'Chào Người học' }),
+      await screen.findByRole('heading', { name: 'Khóa học của bạn' }),
     ).toBeInTheDocument();
     await act(async () => resolve(anonymousSession));
     await waitFor(() =>
       expect(
-        screen.getByRole('heading', { name: 'Chào Người học' }),
+        screen.getByRole('heading', { name: 'Khóa học của bạn' }),
       ).toBeInTheDocument(),
     );
+  });
+
+  it('returns to an allowed protected destination after sign-in', async () => {
+    window.history.replaceState({}, '', '/practice');
+    vi.spyOn(accountApi, 'login').mockResolvedValue(authenticated);
+    render(<App />);
+    await screen.findByRole('heading', { name: 'Chào mừng bạn trở lại' });
+    const user = await fillLogin();
+    await user.click(screen.getByRole('button', { name: 'Đăng nhập' }));
+    expect(
+      await screen.findByRole('heading', { name: 'Không gian Practice' }),
+    ).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/practice');
   });
 
   it('offers a session retry without redirecting the user on a network error', async () => {
