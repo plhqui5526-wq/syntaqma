@@ -38,3 +38,11 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 /apps/api/.claude/
 /apps/api/.windsurf/
 /apps/api/skills-lock.json
+
+# Local verification logs (no environment files)
+/artifacts/verification/
+/artifacts/ai-check/
+/artifacts/ai-evaluation/
+
+# Local API process logs
+/artifacts/api-local*.log
