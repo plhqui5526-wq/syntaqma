@@ -1,0 +1,53 @@
+/**
+ * Vòng orb trang trí; selector phần tử cha quyết định animation tương ứng.
+ */
+.rings {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  color: var(--orb-ink, #054fce);
+}
+
+.outer,
+.middle,
+.inner {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, currentColor 36%, transparent);
+  border-radius: 50%;
+  transition: transform 600ms ease;
+}
+
+.outer {
+  inset: -3%;
+  border-block-start-color: color-mix(in srgb, currentColor 90%, transparent);
+  border-inline-end-color: color-mix(in srgb, currentColor 15%, transparent);
+  transform: rotate(var(--orb-outer-turn, 0deg));
+}
+
+.inner {
+  inset: 2%;
+  border-block-end-color: color-mix(in srgb, currentColor 90%, transparent);
+  border-inline-start-color: color-mix(in srgb, currentColor 15%, transparent);
+  transform: rotate(var(--orb-inner-turn, 0deg));
+}
+
+.middle {
+  inset: 4%;
+  border-inline-start-color: color-mix(in srgb, currentColor 85%, transparent);
+  border-block-end-color: color-mix(in srgb, currentColor 12%, transparent);
+  transform: rotate(var(--orb-middle-turn, 0deg));
+}
+
+.rings[data-ring-count='3'] .inner {
+  inset: 11%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outer,
+  .middle,
+  .inner {
+    transition: none;
+    transform: none;
+  }
+}

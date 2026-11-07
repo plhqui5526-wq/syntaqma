@@ -1,17 +1,28 @@
 <!doctype html>
-<html lang="en">
+<!-- HTML đầu vào của Syntaqma; trình duyệt tải tệp này trước khi React chạy. -->
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Cho màn hình điện thoại dùng chiều rộng thiết bị để các bố cục responsive hoạt động đúng. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="referrer" content="no-referrer" />
-    <title>web</title>
+    <meta
+      name="description"
+      content="Syntaqma — học và luyện viết tiếng Anh từng bước."
+    />
+    <title>Syntaqma</title>
   </head>
   <body>
+    <!-- React gắn cây giao diện vào phần tử root; đây chưa phải HTML của một trang nghiệp vụ. -->
     <div id="root"></div>
+    <!-- type="module" cho phép dùng import/export. Vite chuyển TSX thành JavaScript để trình duyệt chạy; build sẽ đổi đường dẫn sang tệp đã đóng gói. -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
