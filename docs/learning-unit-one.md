@@ -44,6 +44,7 @@ Hai lệnh dev chạy ở hai cửa sổ riêng. Mở http://localhost:5173, đ�
 | --- | --- |
 | GET /api/learning/catalog | Danh sách khóa/Unit/bài, ngữ liệu, nhiệm vụ viết và trạng thái học của tài khoản hiện tại |
 | GET /api/learning/lessons/:id | Bài đã công bố và hoạt động công khai; không trả đáp án/chính sách chấm |
+| GET /api/learning/writing-tasks/:id | Trang đề viết tạm: mở sau khi hoàn thành các bài trong Unit; chỉ trả đề, yêu cầu và ngữ liệu |
 | POST /api/learning/lessons/:id/open | Tạo hoặc đọc lại tiến độ riêng của tài khoản trong phiên bản nội dung |
 | POST /api/learning/lessons/:id/progress | Lưu vị trí, xác nhận đọc hoặc gửi câu trả lời; kiểm tra revision và mã lần gửi |
 
@@ -63,6 +64,10 @@ Hoàn thành bài cần xác nhận đọc và trả lời đúng các câu luy�
 
 Từ 02/11/2026, màn học hiển thị một hoạt động, có hai chế độ Hoạt động/Ngữ liệu và chia lý thuyết thành đoạn ngắn. Luồng giao diện, hàng đợi câu sai và cách phục hồi tiến độ cũ được ghi trong `lesson-screen.md`.
 
+Danh mục `/learn` hiển thị các orb nhỏ trên lộ trình. Theo quyết định mới của chủ dự án ngày 02/11/2026, hoàn thành bài trước mới mở bài sau, xuyên qua các Unit trong cùng khóa; ba API đọc nội dung/mở/lưu đều kiểm tra quy tắc này. Bài đã hoàn thành vẫn xem lại được; tiến độ cũ được giữ. Chi tiết tại `lesson-trail.md`.
+
+Bổ sung cùng ngày: chọn Writing 1/2/3 trên hàng ngang, mở một lộ trình bên dưới. Nhiệm vụ viết thành stepping stone cuối Unit và dẫn đến `/learn/writing/:id`. Đây chỉ là trang đề, chưa có soạn/lưu/nộp. Writing 2/3 là Sắp ra mắt. Xem `course-selector-and-writing-brief.md`.
+
 ## Kiểm tra
 
 ```text
@@ -78,3 +83,5 @@ bun run test:learning:integration
 Các kiểm thử tích hợp MySQL dùng TEST_DATABASE_URL hoặc SHADOW_DATABASE_URL riêng, từ chối database có bảng và dọn đúng bảng đã tạo. Không chạy đồng thời các nhóm này vì dùng chung database thử và khóa bảo vệ.
 
 Kiểm thử học đi qua cả bảy bài và đủ năm dạng câu hỏi; kiểm tra gửi trùng, xung đột hai tab, tách tài khoản, thu hồi quyền và không lộ đáp án. Kiểm thử web kiểm tra giữ bản nháp, gửi lại sau lỗi mạng và tương tác sắp xếp bằng nút.
+
+Cập nhật Ưu tiên 2, 02/11/2026: nhiệm vụ viết đã có trình soạn/lưu/khôi phục/nộp/lịch sử; nhập nguyên bộ tiêu chí paragraph-writing-v1 từ mã cũ, giữ nguyên yêu cầu 5–6 câu của Word. Chi tiết và giới hạn tại writing-workspace.md.

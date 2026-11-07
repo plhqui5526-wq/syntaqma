@@ -58,3 +58,5 @@ Bắt đầu ở `AuthService.register()`: kiểm tra email → tìm vai trò ng
 Bước này sửa kiểm tra email nhưng giữ tài khoản ở trạng thái `ChoXacMinhEmail`. Chưa giả lập gửi email, chưa tự xác minh và chưa tạo session. Những điểm đó phải giải quyết khi nối API đăng ký/đăng nhập.
 
 Công cụ migration/kiểm tra nằm riêng trong database để luồng nghiệp vụ đăng ký không phải gánh thêm việc quản lý cấu trúc.
+
+Cập nhật 02/11/2026: migration 003_writing_workspace.sql bổ sung bản chụp đề, mã lưu, phiên bản khi nộp; cho phép bài nộp không có tiêu chí và mở rộng nội dung sang MEDIUMTEXT. Giữ 39 bảng ứng dụng. Chỉ áp dụng bằng db:migrate; không sửa migration đã áp dụng. Bộ tiêu chí cũ nhập riêng bằng content:rubric sau khi có Unit 1.

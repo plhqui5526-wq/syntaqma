@@ -85,3 +85,33 @@ Chi tiết: đọc `docs/sql-foundation.md` và `docs/feature-map.md` trong dự
 ## Học Writing 1 Unit 1
 
 Đã có luồng học với ngữ liệu chung, bảy bài và tiến độ riêng theo tài khoản. Xem [hướng dẫn học và nhập nội dung](docs/learning-unit-one.md).
+
+## Viết và nộp bài
+
+Sau khi hoàn thành các bài của Unit 1, chọn nhiệm vụ viết ở cuối lộ trình. Đã có dàn ý, trình soạn, tự lưu, mở lại, nộp bài chờ phản hồi và lịch sử. Bộ tiêu chí từ dự án cũ được nhập nguyên văn, yêu cầu Word vẫn là 5–6 câu. Đọc [hướng dẫn không gian viết](docs/writing-workspace.md). Khi cài dữ liệu mới: db:migrate → db:seed → content:import → content:rubric. Kiểm thử MySQL riêng bằng test:writing:integration.
+
+## Giáo viên phản hồi
+
+Đã có hàng đợi bài nộp, nhận xét theo đoạn và tiêu chí, lưu nháp, công bố yêu cầu sửa/hoàn thành; người học đọc phản hồi và nộp lại. Xem [hướng dẫn giáo viên](docs/teacher-feedback.md). Kiểm thử MySQL riêng: `bun run test:feedback:integration`.
+
+## Soạn, duyệt và xuất bản bài học
+
+Giáo viên tạo bài trong Unit hiện có, soạn sáu dạng hoạt động, xem trước và gửi duyệt. Biên tập viên ghi chú yêu cầu sửa/phê duyệt rồi xuất bản vào phiên bản khóa học mới. Tiến độ và nội dung của người đang học được giữ nguyên. Xem [hướng dẫn biên soạn](docs/lesson-authoring.md). Kiểm thử MySQL riêng: `bun run test:authoring:integration`.
+
+## Đề viết và bộ tiêu chí
+
+Giáo viên chọn Biên soạn đề viết để tạo nháp trống hoặc kế thừa đề/tiêu chí hiện tại. Biên tập viên chọn Duyệt đề viết, yêu cầu sửa/phê duyệt rồi xuất bản. Bản mới giữ nguyên đề/rubric và bài nộp của người đang học. Có thể để trống tiêu chí hoặc giới hạn câu/từ. Xem [hướng dẫn đề viết và tiêu chí](docs/writing-authoring.md). Kiểm thử MySQL: `bun run test:writing-authoring:integration`.
+
+Cập nhật Ưu tiên 6, 03/11/2026: đã rà soát chung kiểm duyệt/xuất bản bài học và đề viết; sửa tên bản nháp chưa gửi xuất hiện trong danh sách duyệt, nhãn bài học đã xuất bản, ngữ liệu của lần gửi và xác nhận Unit đích. Kiểm tra xuất bản bài học/đề viết đồng thời đạt. Xem [kiểm duyệt và xuất bản](docs/editorial-publication.md) và [lộ trình hiện tại](docs/roadmap.md).
+
+Cập nhật Ưu tiên 7, 03/11/2026: đã hoàn thiện bản đầu quản trị vai trò/quyền, thêm gán Quản trị viên/Người học, kết thúc phân công có lý do/xác nhận, lịch sử theo tài khoản và kiểm tra thu hồi chéo. Mô tả tối thiểu phía trên là mốc lịch sử. Xem [quản trị vai trò và quyền](docs/role-management.md).
+
+Cập nhật Ưu tiên 8, 03/11/2026: đã rà soát bảo vệ dữ liệu đang nhập, giữ nhận xét đoạn chưa thêm, bản khôi phục khác phiên bản, chặn Back/Forward khi học, tách lỗi dự phòng khỏi lưu máy chủ và giữ trình soạn khi kiểm tra phiên. Ghi chú duyệt gắn với lần gửi. Chi tiết tại [bảo vệ bản nháp](docs/draft-protection.md).
+
+Cập nhật Chặng D, 04/11/2026: bài nộp/nội dung gửi duyệt đi qua Quản trị viên để phân công trước khi Giáo viên/Biên tập viên xử lý. Không còn tự nhận việc từ hàng chờ chung. Có deadline, lịch sử và đổi người phụ trách. Xem [phân công công việc](docs/work-assignments.md).
+
+Cập nhật Chặng E, 04/11/2026: mở Tổng quan trong từng không gian nhân sự để xem số liệu tháng. Quản trị viên có báo cáo toàn đội ngũ, từng nhân sự và học viên không hoạt động. Xem [thống kê vận hành](docs/operations-reports.md). Kiểm thử MySQL riêng: `bun run test:reports:integration`.
+
+## Kiểm tra và trình bày cục bộ — Chặng F
+
+`bun run verify:demo` chạy bộ nghiệm thu, lưu kết quả vào `artifacts/verification/latest.json`. `bun run demo:local` tạo bản trình bày riêng ở `http://127.0.0.1:5190/login`, đăng nhập bình thường bằng tài khoản mẫu; tắt Ctrl+C để dọn database thử. Hai lệnh cần database thử riêng và trống, không chạy đồng thời. Xem [hướng dẫn trình bày](docs/demo-guide.md) và [phạm vi nghiệm thu](docs/release-readiness.md).
