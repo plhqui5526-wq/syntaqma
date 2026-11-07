@@ -1,0 +1,63 @@
+{
+  "source": "english-learning-website/apps/api/prisma/seed.ts:424-515",
+  "publicId": "paragraph-writing-v1",
+  "version": 1,
+  "title": "Đoạn văn tiếng Anh cơ bản",
+  "description": "Bốn tiêu chí dùng cho phản hồi có định hướng, phiên bản 1.",
+  "criteria": [
+    {
+      "code": "task-response",
+      "title": "Đáp ứng yêu cầu",
+      "description": "Bài viết trả lời đúng đề và cung cấp đủ thông tin cần thiết.",
+      "order": 1
+    },
+    {
+      "code": "organization",
+      "title": "Tổ chức ý",
+      "description": "Các ý được sắp xếp rõ ràng và nối với nhau hợp lý.",
+      "order": 2
+    },
+    {
+      "code": "language",
+      "title": "Ngôn ngữ",
+      "description": "Từ vựng và cấu trúc câu phù hợp với thông điệp.",
+      "order": 3
+    },
+    {
+      "code": "accuracy",
+      "title": "Độ chính xác",
+      "description": "Ngữ pháp, chính tả và dấu câu giúp người đọc hiểu dễ dàng.",
+      "order": 4
+    }
+  ],
+  "levels": [
+    {
+      "code": "beginning",
+      "label": "Đang hình thành",
+      "description": "Cần hướng dẫn rõ ràng ở tiêu chí này.",
+      "score": 1,
+      "order": 1
+    },
+    {
+      "code": "developing",
+      "label": "Đang phát triển",
+      "description": "Đã có nền tảng nhưng còn thiếu ổn định.",
+      "score": 2,
+      "order": 2
+    },
+    {
+      "code": "meeting",
+      "label": "Đạt yêu cầu",
+      "description": "Đáp ứng yêu cầu chính của tiêu chí.",
+      "score": 3,
+      "order": 3
+    },
+    {
+      "code": "strong",
+      "label": "Vững vàng",
+      "description": "Thể hiện tiêu chí rõ ràng và nhất quán.",
+      "score": 4,
+      "order": 4
+    }
+  ]
+}
