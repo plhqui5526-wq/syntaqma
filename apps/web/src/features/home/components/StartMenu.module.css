@@ -1,3 +1,6 @@
+/**
+ * Style menu bắt đầu theo data-state; khả năng tương tác còn do inert/aria-hidden trong TSX.
+ */
 .menu {
   opacity: 0;
   visibility: hidden;

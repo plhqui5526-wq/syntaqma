@@ -118,11 +118,7 @@ function parseSurvey(value: unknown): SurveyInput | undefined {
   return {
     purpose: nullableChoice(value.purpose, surveyPurposes, 'purpose'),
 
-    confidence: nullableChoice(
-      value.confidence,
-      surveyConfidences,
-      'confidence',
-    ),
+    confidence: nullableChoice( value.confidence, surveyConfidences, 'confidence',),
 
     studyTime: nullableChoice(value.studyTime, surveyStudyTimes, 'studyTime'),
 

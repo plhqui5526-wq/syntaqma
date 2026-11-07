@@ -1,3 +1,6 @@
+/**
+ * Dịch vụ phiên: token ngẫu nhiên ở cookie, chỉ lưu/so hash trong CSDL và nạp lại quyền.
+ */
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import type { ResultSetHeader, RowDataPacket } from 'mysql2/promise';
@@ -34,6 +37,9 @@ interface AccessRow extends RowDataPacket {
 interface SessionRow extends RowDataPacket {
   taiKhoanId: string;
 }
+/**
+ * Dùng SHA-256 để tra token phiên/IP đã băm; đây không phải thuật toán băm mật khẩu người dùng.
+ */
 const tokenHash = (token: string) =>
   createHash('sha256').update(token).digest('hex');
 
@@ -41,8 +47,14 @@ const tokenHash = (token: string) =>
 export class SessionService {
   constructor(private readonly database: DatabaseService) {}
 
+  /**
+   * Chỉ nạp tài khoản hoạt động và email đã xác minh; đọc hồ sơ, khảo sát và phân công còn hiệu lực.
+   * Lọc/khử trùng vai trò/quyền theo danh mục trước khi trả cho UI hoặc guard.
+   */
   async loadUser(accountId: string): Promise<AccountUserResponse | null> {
     const pool = this.database.getPool();
+    // execute trả [các dòng, mô tả cột]; destructuring chỉ lấy các dòng. <UserRow[]> mô tả kiểu, không tự kiểm tra dữ liệu SQL.
+    // Dấu ? trong SQL nhận giá trị từ mảng phía sau, tách dữ liệu ra khỏi câu lệnh thay vì nối chuỗi người dùng nhập.
     const [profiles] = await pool.execute<UserRow[]>(
       `SELECT t.maTaiKhoan AS id, t.email,
       h.maHoSoNguoiDung AS profileId, h.tenHienThi AS displayName, h.mucTieuHocTap AS purpose,
@@ -53,6 +65,7 @@ export class SessionService {
     );
     const profile = profiles[0];
     if (!profile) return null;
+    // JOIN ghép các bảng theo khóa liên quan; LEFT JOIN vẫn giữ vai trò ngay cả khi chưa tìm được quyền đi kèm.
     const [access] = await pool.execute<AccessRow[]>(
       `SELECT v.tenVaiTro AS role, q.tenQuyen AS permission
       FROM PhanCongVaiTro p JOIN VaiTro v ON v.maVaiTro = p.vaiTroId
@@ -96,6 +109,10 @@ export class SessionService {
     };
   }
 
+  /**
+   * Tạo token ngẫu nhiên và thời hạn sau khi loadUser xác nhận tài khoản hợp lệ.
+   * Ghi hash token/metadata vào phiên; token gốc chỉ trả cho controller để đặt cookie.
+   */
   async create(accountId: string, metadata: SessionMetadata) {
     const user = await this.loadUser(accountId);
     if (!user)
@@ -125,6 +142,10 @@ export class SessionService {
     };
   }
 
+  /**
+   * Thiếu/sai định dạng/hết hạn/thu hồi thì trả anonymous, không biến thành lỗi mạng.
+   * Phiên còn hợp lệ phải nạp lại tài khoản/quyền; có user mới cập nhật lanCuoiSuDung.
+   */
   async get(token?: string): Promise<SessionResponse> {
     if (!token || !/^[A-Za-z0-9_-]{43}$/.test(token))
       return anonymousSessionResponse;
@@ -143,9 +164,14 @@ export class SessionService {
           'UPDATE PhienDangNhap SET lanCuoiSuDung = NOW(3) WHERE giaTriBam = ?',
           [tokenHash(token)],
         );
+    // Phiên còn hạn vẫn phải có tài khoản hợp lệ; object này là dữ liệu được accountApi.session kiểm tra bằng Zod ở giao diện.
     return user ? { status: 'authenticated', user } : anonymousSessionResponse;
   }
 
+  /**
+   * Đánh dấu thu hồi phiên theo hash nếu token đúng định dạng.
+   * Giữ lịch sử phiên; không xóa tài khoản hoặc nội dung học.
+   */
   async revoke(token?: string): Promise<void> {
     if (!token || !/^[A-Za-z0-9_-]{43}$/.test(token)) return;
     await this.database.getPool().execute(

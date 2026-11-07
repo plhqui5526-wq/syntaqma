@@ -1,3 +1,6 @@
+/**
+ * Lớp bảo vệ endpoint bằng phiên và quyền; tách khỏi việc chỉ ẩn/hiện màn hình React.
+ */
 import {
   ForbiddenException,
   Injectable,
@@ -15,12 +18,20 @@ export interface AuthenticatedRequest extends Request {
   authenticatedUser: AccountUserResponse;
 }
 const permissionKey = 'syntaqma:permissions';
+/**
+ * Ghi metadata quyền lên controller/method; PermissionGuard sẽ đọc metadata khi có request.
+ * Khai báo này không tự cấp quyền cho tài khoản.
+ */
 export const RequirePermissions = (...permissions: PermissionName[]) =>
   SetMetadata(permissionKey, permissions);
 
 @Injectable()
 export class SessionAuthGuard implements CanActivate {
   constructor(private readonly sessions: SessionService) {}
+  /**
+   * Đọc cookie và nạp session; không authenticated thì trả lỗi 401.
+   * Đặt user đã xác thực lên request để controller và PermissionGuard dùng tiếp.
+   */
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
     const session = await this.sessions.get(
@@ -36,6 +47,10 @@ export class SessionAuthGuard implements CanActivate {
 @Injectable()
 export class PermissionGuard implements CanActivate {
   constructor(private readonly reflector: Reflector) {}
+  /**
+   * Lấy quyền ở method hoặc controller; yêu cầu mọi quyền đã khai báo đều có trong user.
+   * Thiếu phiên trả 401, thiếu quyền trả 403; sở hữu/phân công còn do service nghiệp vụ kiểm tra.
+   */
   canActivate(context: ExecutionContext): boolean {
     const permissions =
       this.reflector.getAllAndOverride<PermissionName[]>(permissionKey, [

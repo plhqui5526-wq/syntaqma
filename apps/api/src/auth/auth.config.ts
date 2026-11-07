@@ -1,3 +1,10 @@
+/**
+ * Các giá trị cấu hình xác thực có kiểm tra; không chứa khóa hay mật khẩu riêng.
+ */
+/**
+ * Chuẩn hóa WEB_ORIGIN và chỉ cho HTTP localhost trong phát triển, còn production cần HTTPS.
+ * Guard request ghi dùng origin này; hàm không tự cấu hình CORS trên app.
+ */
 export function webOrigin(): string {
   const url = new URL(process.env.WEB_ORIGIN ?? 'http://localhost:5173');
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
@@ -15,10 +22,17 @@ export function webOrigin(): string {
   return url.origin;
 }
 
+/**
+ * Chọn secure cho cookie theo giao thức origin đã qua kiểm tra.
+ */
 export function secureCookies(): boolean {
   return new URL(webOrigin()).protocol === 'https:';
 }
 
+/**
+ * Đọc số ngày sống phiên trong khoảng 1–90 và chuyển sang mili giây.
+ * Cấu hình sai ném lỗi thay vì tạo phiên với thời hạn không xác định.
+ */
 export function sessionTtlMs(): number {
   const days = Number(process.env.SESSION_TTL_DAYS || 7);
   if (!Number.isInteger(days) || days < 1 || days > 90)

@@ -1,3 +1,6 @@
+/**
+ * Nhận các request tài khoản; nhánh session cho giao diện biết phiên và quyền hiện hành khi mở website.
+ */
 import {
   Body,
   Controller,
@@ -64,6 +67,12 @@ export class AuthController {
     return result.response;
   }
 
+  /**
+   * @Get ghép với tiền tố @Controller thành GET /api/auth/session; @Req lấy request hiện tại.
+   * no-store yêu cầu không lưu phản hồi phiên vào bộ nhớ đệm; hàm trả Promise để Nest chờ kết quả rồi phản hồi JSON.
+   * Đọc cookie của request và nhờ SessionService xác định phiên/quyền hiện hành.
+   * GET này không tạo phiên mới nhưng session hợp lệ có cập nhật mốc sử dụng cuối.
+   */
   @Get('session')
   @Header('Cache-Control', 'no-store')
   session(@Req() request: Request) {
