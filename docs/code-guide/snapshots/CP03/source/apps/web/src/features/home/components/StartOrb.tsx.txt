@@ -1,0 +1,32 @@
+import styles from './StartOrb.module.css';
+import type { Ref } from 'react';
+import { OrbRings } from '../../../shared/components/OrbRings';
+
+interface StartOrbProps {
+  isOpen: boolean;
+  onToggle: () => void;
+  buttonRef: Ref<HTMLButtonElement>;
+}
+
+export function StartOrb({ isOpen, onToggle, buttonRef }: StartOrbProps) {
+  return (
+    <button
+      ref={buttonRef}
+      type="button"
+      className={styles.orb}
+      aria-label="Bắt đầu"
+      onClick={onToggle}
+      data-state={isOpen ? 'open' : 'closed'}
+      aria-expanded={isOpen}
+      aria-controls="start-options"
+    >
+      <OrbRings />
+      <span
+        className={styles.startPrompt}
+        aria-label="Bấm để bắt đầu"
+      >
+        Bắt đầu
+      </span>
+    </button>
+  );
+}

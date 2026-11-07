@@ -1,0 +1,27 @@
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 228 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                      1.39 kB │ gzip:   0.76 kB
+dist/assets/PublicationTarget-BhcUkJbm.css           2.46 kB │ gzip:   0.80 kB
+dist/assets/StaffWork-1JzP-C5E.css                   3.16 kB │ gzip:   0.84 kB
+dist/assets/TeacherArea-diiKjKXn.css                 3.23 kB │ gzip:   1.01 kB
+dist/assets/AdministrationHub-DuAzLnut.css           4.27 kB │ gzip:   1.13 kB
+dist/assets/ReportsWorkspace-DwNnlXNU.css            7.93 kB │ gzip:   1.87 kB
+dist/assets/index-D2dauq97.css                      52.15 kB │ gzip:  11.15 kB
+dist/assets/StaffWork.module-DHDzQUcY.js             0.13 kB │ gzip:   0.11 kB
+dist/assets/coerce-DJu6y8A-.js                       0.13 kB │ gzip:   0.12 kB
+dist/assets/draft-backup-BDq0Zk_V.js                 0.68 kB │ gzip:   0.36 kB
+dist/assets/PublicationTarget-D55zQvt_.js            0.69 kB │ gzip:   0.42 kB
+dist/assets/EditorArea-BXl6CW8a.js                   1.12 kB │ gzip:   0.59 kB
+dist/assets/WritingAuthoringWorkspace-Blscyj24.js   21.62 kB │ gzip:   6.22 kB
+dist/assets/AuthoringWorkspace-QVFA8-p1.js          22.76 kB │ gzip:   6.90 kB
+dist/assets/ReportsWorkspace-C8lLnIq3.js            24.16 kB │ gzip:   6.90 kB
+dist/assets/TeacherArea-BRX2UqL3.js                 24.68 kB │ gzip:   7.96 kB
+dist/assets/AdministrationHub-BFzDJfuU.js           30.24 kB │ gzip:   8.58 kB
+dist/assets/chunk-OB3PAWPO-I21sMksr.js             104.14 kB │ gzip:  34.54 kB
+dist/assets/index-BCyZCwN9.js                      392.47 kB │ gzip: 118.06 kB
+
+✓ built in 1.02s
+$ tsc -b && vite build

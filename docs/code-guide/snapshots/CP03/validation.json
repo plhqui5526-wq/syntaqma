@@ -1,0 +1,52 @@
+{
+  "checkpoint": "CP03",
+  "snapshotId": "CP03-S01",
+  "status": "passed",
+  "phase": "published",
+  "checkedAtUtc": "2026-11-06T11:47:17.020Z",
+  "preReportPublishedBeforeComments": true,
+  "publishedBeforeCommentsAtUtc": "2026-11-06T11:35:25.520Z",
+  "sourceAppliedAtUtc": "2026-11-06T11:37:22.682Z",
+  "sourceFilesVerified": 324,
+  "onlyPlannedSourceFilesChanged": 45,
+  "sourceFilesWithOnlyCommentInsertions": 45,
+  "newCommentBlocks": 143,
+  "newCommentLines": 483,
+  "typescriptFilesWithIdenticalEmittedJs": 36,
+  "fullSourceSnapshotsAndEmbeddedBlocks": 200,
+  "afterCommentSnapshots": 45,
+  "sourceParts": 21,
+  "symbolLocationsVerified": 2135,
+  "namedSymbols": 669,
+  "flowReferenceLocationsVerified": 587,
+  "webTests": 37,
+  "apiTests": 4,
+  "applicationCheckCommandsPassed": 6,
+  "webLintWarnings": 4,
+  "warningFileUnchanged": "apps/web/src/features/feedback/AiFeedbackPanel.tsx",
+  "localLinksVerified": 1061,
+  "localFragmentsVerified": 684,
+  "oldGuideFilesPreserved": 1061,
+  "oldGuideOnlyReadmeUpdated": true,
+  "cp00ToCp02Preserved": true,
+  "gitHeadAndIndexUnchanged": true,
+  "preexistingChangesPreserved": true,
+  "sourceFingerprintBefore": {
+    "value": "f5330ffdb914a4b35a5bfdee4d7dfa3ee325a9b61d30b9399ae70f2e2c2287df",
+    "files": 272
+  },
+  "sourceFingerprintAfter": {
+    "value": "07ea54cd088faba8fe7d67484ad4856a217dc23a82a79e3797bf58820f8861cc",
+    "files": 272
+  },
+  "browserChecksRun": false,
+  "realDatabaseAccessedByChecks": false,
+  "smtpOrGroqCalled": false,
+  "notes": [
+    "Source SHA/fingerprint changes are expected from comments; emitted JavaScript and insertion-only restoration prove preservation",
+    "41 selected tests use mocks/DOM emulation, not live browser/database acceptance",
+    "Four preexisting web lint warnings remain in unchanged AI file; API Vitest also prints a nonfatal config-plugin advisory",
+    "Builds regenerated ignored dist/cache outputs; no source refactor/API/schema/data changes",
+    "CP03 source parts retain the original bytes and are not overwritten with annotated source"
+  ]
+}

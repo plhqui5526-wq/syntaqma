@@ -1,0 +1,19 @@
+{
+  "checkpoint": "CP03",
+  "snapshotId": "CP03-S01",
+  "sourceFilesInScope": 324,
+  "fullSources": 200,
+  "sourceParts": 21,
+  "commentedFiles": 45,
+  "commentBlocks": 143,
+  "insertedLines": 483,
+  "scriptsWithIdenticalJs": 36,
+  "webTests": 37,
+  "apiTests": 4,
+  "checksPassed": 6,
+  "symbolLocationsVerified": 2135,
+  "namedSymbols": 669,
+  "sourceFilesChangedOnlyAsPlanned": true,
+  "publishedBeforeSourceComments": true,
+  "nextCheckpoint": "CP04"
+}

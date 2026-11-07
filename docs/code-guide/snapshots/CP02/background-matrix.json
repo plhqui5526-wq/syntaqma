@@ -1,0 +1,650 @@
+[
+  {
+    "file": "apps/api/database/ai-evaluate.mjs",
+    "line": 297,
+    "owner": "main.<callback @297>",
+    "name": "setTimeout",
+    "text": "setTimeout(resolve, 25000)",
+    "flows": [
+      "VH09"
+    ]
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 286,
+    "owner": "held.<callback @286>",
+    "name": "setTimeout",
+    "text": "setTimeout(r, 10)",
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 770,
+    "owner": "<callback @770>",
+    "name": "setTimeout",
+    "text": "setTimeout(resolve, wait)",
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "apps/api/database/demo.mjs",
+    "line": 24,
+    "owner": "<callback @23>.<callback @24>",
+    "name": "setTimeout",
+    "text": "setTimeout(resolve, 1800)",
+    "flows": [
+      "VH12"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/account/AccountProvider.tsx",
+    "line": 32,
+    "owner": "AccountProvider.<useEffect callback @32>",
+    "name": "useEffect",
+    "text": "useEffect(() => { let cancelled = false; const current = ++generation.current; accountApi .session() .then((next) => { if (!cancelled && current === generation.current) setSession(next); }) .catch(() => { if (!cancelled && current === generation.current) setError('Chưa kiểm tra được phiên đăng nhập. Hãy thử lại.'); }) .finally(() => { if (!cancelled && current === generation.current) setLoading(false); }); return () => { cancelled = true; }; }, [])",
+    "flows": [
+      "CH06",
+      "CH07"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/account/VerificationPage.tsx",
+    "line": 19,
+    "owner": "VerificationPage.<useEffect callback @19>",
+    "name": "useEffect",
+    "text": "useEffect(() => { window.history.replaceState( window.history.state, '', window.location.pathname + window.location.search, ); }, [])",
+    "flows": [
+      "TK06"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/account/WorkspaceHeader.tsx",
+    "line": 113,
+    "owner": "ProfileMenu.<useEffect callback @113>",
+    "name": "useEffect",
+    "text": "useEffect(() => { if (!profileOpen) return; function closeOutside(event: PointerEvent) { if ( event.target instanceof Node && !profile.current?.contains(event.target) && !insideDialog(event.target) ) { setProfileOpen(false); } } function closeWithEscape(event: KeyboardEvent) { if (event.key !== 'Escape' || event.defaultPrevented) return; if (profile.current?.contains(document.activeElement)) { profileButton.current?.focus(); } setProfileOpen(false); } document.addEventListener('pointerdown', closeOutside); document.addEventListener('keydown', closeWithEscape); return () => { document.removeEventListener('pointerdown', closeOutside); document.removeEventListener('keydown', closeWithEscape); }; }, [profileOpen])",
+    "flows": [
+      "CH10"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/account/WorkspaceHeader.tsx",
+    "line": 131,
+    "owner": "ProfileMenu.<useEffect callback @113>",
+    "name": "document.addEventListener",
+    "text": "document.addEventListener('pointerdown', closeOutside)",
+    "flows": [
+      "CH10"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/account/WorkspaceHeader.tsx",
+    "line": 132,
+    "owner": "ProfileMenu.<useEffect callback @113>",
+    "name": "document.addEventListener",
+    "text": "document.addEventListener('keydown', closeWithEscape)",
+    "flows": [
+      "CH10"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/administration/AccountAccess.tsx",
+    "line": 44,
+    "owner": "AccountAccess.<useEffect callback @44>",
+    "name": "useEffect",
+    "text": "useEffect(() => { let active = true; administrationApi .account(account.id) .then((next) => { if (active) setDetail(next); }) .catch((failure) => { if (active) setError( failure instanceof Error ? failure.message : 'Chưa tải được quyền tài khoản.', ); }) .finally(() => { if (active) setLoading(false); }); return () => { active = false; }; }, [account.id])",
+    "flows": [
+      "QT01",
+      "QT06"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/administration/AccountAccess.tsx",
+    "line": 66,
+    "owner": "AccountAccess.<useEffect callback @66>",
+    "name": "useEffect",
+    "text": "useEffect(() => { onBusy(loading || writing); }, [onBusy, loading, writing])",
+    "flows": [
+      "QT01",
+      "QT06"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/administration/AccountSearch.tsx",
+    "line": 28,
+    "owner": "AccountSearch.<useEffect callback @28>",
+    "name": "useEffect",
+    "text": "useEffect(() => { let cancelled = false; const current = ++generation.current; administrationApi .accounts(lastSearch.current) .then((next) => { if (!cancelled && current === generation.current) setAccounts(next); }) .catch((failure) => { if (!cancelled && current === generation.current) setError( failure instanceof ApiError ? failure.message : 'Chưa tải được tài khoản.', ); }) .finally(() => { if (!cancelled && current === generation.current) setLoading(false); }); return () => { cancelled = true; }; }, [refreshVersion])",
+    "flows": [
+      "QT01"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/administration/RoleCatalog.tsx",
+    "line": 14,
+    "owner": "RoleCatalog.<useEffect callback @14>",
+    "name": "useEffect",
+    "text": "useEffect(() => { let active = true; administrationApi .roles() .then((next) => { if (active) setRoles(next); }) .catch((failure) => { if (active) setError( failure instanceof Error ? failure.message : 'Chưa tải được quyền vai trò.', ); }); return () => { active = false; }; }, [attempt])",
+    "flows": [
+      "QT02"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/administration/RoleEvents.tsx",
+    "line": 16,
+    "owner": "RoleEvents.<useEffect callback @16>",
+    "name": "useEffect",
+    "text": "useEffect(() => { let cancelled = false; administrationApi .events(all ? undefined : accountId) .then((next) => { if (!cancelled) setEvents(next); }) .catch((failure) => { if (!cancelled) setError( failure instanceof ApiError ? failure.message : 'Chưa tải được nhật ký.', ); }); return () => { cancelled = true; }; }, [attempt, all, accountId])",
+    "flows": [
+      "QT05"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/assignments/AssignmentDetail.tsx",
+    "line": 32,
+    "owner": "AssignmentDetail.<useEffect callback @32>",
+    "name": "useEffect",
+    "text": "useEffect(() => { let active = true; assignmentApi .detail(id) .then((next) => { if (active) { setData(next); setError(''); } }) .catch((failure) => { if (active) { setError( failure instanceof Error ? failure.message : 'Chưa tải được công việc.', ); } }); return () => { active = false; }; }, [id, attempt])",
+    "flows": [
+      "PC03"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/assignments/AssignmentDetail.tsx",
+    "line": 110,
+    "owner": "AssignmentForm.<useEffect callback @110>",
+    "name": "useEffect",
+    "text": "useEffect(() => { let active = true; assignmentApi .candidates(job.id, search) .then((next) => { if (active) { setPeople(next.people); setFinishedSearch(search); } }) .catch((failure) => { if (active) { setFinishedSearch(search); setError( failure instanceof Error ? failure.message : 'Chưa tìm được nhân sự.', ); } }); return () => { active = false; }; }, [job.id, job.revision, search])",
+    "flows": [
+      "PC04"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/assignments/AssignmentDetail.tsx",
+    "line": 134,
+    "owner": "AssignmentForm.<useEffect callback @134>",
+    "name": "useEffect",
+    "text": "useEffect(() => { function warn(event: BeforeUnloadEvent) { if (dirty || inFlight.current) { event.preventDefault(); event.returnValue = ''; } } window.addEventListener('beforeunload', warn); return () => window.removeEventListener('beforeunload', warn); }, [dirty])",
+    "flows": [
+      "PC09"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/assignments/AssignmentDetail.tsx",
+    "line": 141,
+    "owner": "AssignmentForm.<useEffect callback @134>",
+    "name": "window.addEventListener",
+    "text": "window.addEventListener('beforeunload', warn)",
+    "flows": [
+      "PC09"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/assignments/AssignmentWorkspace.tsx",
+    "line": 44,
+    "owner": "AssignmentWorkspace.<useEffect callback @44>",
+    "name": "useEffect",
+    "text": "useEffect(() => { if (selected) return; let active = true; assignmentApi .list(query) .then((next) => { if (active) { setData(next); setError(''); } }) .catch((failure) => { if (active) setError( failure instanceof Error ? failure.message : 'Chưa tải được công việc.', ); }); return () => { active = false; }; }, [query, attempt, selected])",
+    "flows": [
+      "PC02"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/authoring/AuthoringWorkspace.tsx",
+    "line": 44,
+    "owner": "AuthoringWorkspace.<useEffect callback @44>",
+    "name": "useEffect",
+    "text": "useEffect(() => { let active = true; authoringApi .list(editor) .then((x) => { if (active) setList(x); }) .catch((e) => { if (active) setError(e.message); }); if (!editor) authoringApi .contexts() .then((x) => { if (active) setContexts(x); }) .catch((e) => { if (active) setError(e.message); }); return () => { active = false; }; }, [editor, attempt])",
+    "flows": [
+      "ND01",
+      "ND09"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/authoring/AuthoringWorkspace.tsx",
+    "line": 278,
+    "owner": "DraftEditor.<useEffect callback @278>",
+    "name": "useEffect",
+    "text": "useEffect(() => { const listener = (e: BeforeUnloadEvent) => { if (dirty || busy) { e.preventDefault(); e.returnValue = ''; } }; window.addEventListener('beforeunload', listener); return () => window.removeEventListener('beforeunload', listener); }, [dirty, busy])",
+    "flows": [
+      "ND13"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/authoring/AuthoringWorkspace.tsx",
+    "line": 285,
+    "owner": "DraftEditor.<useEffect callback @278>",
+    "name": "window.addEventListener",
+    "text": "window.addEventListener('beforeunload', listener)",
+    "flows": [
+      "ND13"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/feedback/AiFeedbackPanel.tsx",
+    "line": 88,
+    "owner": "AiFeedbackPanel.<useEffect callback @88>",
+    "name": "useEffect",
+    "text": "useEffect(() => { mounted.current = true; return () => { mounted.current = false; version.current++; }; }, [])",
+    "flows": [
+      "AI01",
+      "AI04"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/feedback/AiFeedbackPanel.tsx",
+    "line": 96,
+    "owner": "AiFeedbackPanel.<useEffect callback @96>",
+    "name": "useEffect",
+    "text": "useEffect(() => { const current = ++version.current; setLoading(true); aiFeedbackApi .list(submission.id) .then((result) => { if (!mounted.current || current !== version.current) return; setRuns(result.suggestions); setEnabled(result.enabled); setSelectedId((id) => result.suggestions.some((x) => x.id === id) ? id : (result.suggestions[0]?.id ?? ''), ); const previous = pendingRef.current; if ( previous && result.suggestions.some((x) => !previous.beforeIds.includes(x.id)) ) remember(null); setNeedsRecheck(false); setError(''); }) .catch((e) => { if (mounted.current && current === version.current) { setNeedsRecheck(true); setError(e instanceof Error ? e.message : 'Chưa tải được gợi ý AI.'); } }) .finally(() => { if (mounted.current && current === version.current) setLoading(false); }); return () => { version.current++; }; // A refresh only reads results. It must never generate another request. }, [submission.id, refresh])",
+    "flows": [
+      "AI01",
+      "AI04"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/feedback/AiFeedbackPanel.tsx",
+    "line": 134,
+    "owner": "AiFeedbackPanel.<useEffect callback @134>",
+    "name": "useEffect",
+    "text": "useEffect(() => { if (!processing || creating || loading || error) return; const timer = setTimeout(() => setRefresh((x) => x + 1), 4000); return () => clearTimeout(timer); }, [processing, creating, loading, error, refresh])",
+    "flows": [
+      "AI01",
+      "AI04"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/feedback/AiFeedbackPanel.tsx",
+    "line": 136,
+    "owner": "AiFeedbackPanel.<useEffect callback @134>.<setTimeout callback @136>",
+    "name": "setTimeout",
+    "text": "setTimeout(() => setRefresh((x) => x + 1), 4000)",
+    "flows": [
+      "AI01",
+      "AI04"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/feedback/AiFeedbackPanel.tsx",
+    "line": 140,
+    "owner": "AiFeedbackPanel.<useEffect callback @140>",
+    "name": "useEffect",
+    "text": "useEffect(() => { if (!retryUntil) return; const timer = setTimeout( () => setRetryUntil(0), Math.max(0, retryUntil - Date.now()), ); return () => clearTimeout(timer); }, [retryUntil])",
+    "flows": [
+      "AI01",
+      "AI04"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/feedback/AiFeedbackPanel.tsx",
+    "line": 142,
+    "owner": "AiFeedbackPanel.<useEffect callback @140>",
+    "name": "setTimeout",
+    "text": "setTimeout( () => setRetryUntil(0), Math.max(0, retryUntil - Date.now()), )",
+    "flows": [
+      "AI01",
+      "AI04"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/feedback/TeacherWorkspace.tsx",
+    "line": 33,
+    "owner": "TeacherWorkspace.<useEffect callback @33>",
+    "name": "useEffect",
+    "text": "useEffect(() => { let active = true; feedbackApi .list() .then((x) => { if (active) setQueue(x); }) .catch((e) => { if (active) setError(e.message); }); return () => { active = false; }; }, [reload])",
+    "flows": [
+      "PH01"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/feedback/TeacherWorkspace.tsx",
+    "line": 198,
+    "owner": "ReviewEditor.<useEffect callback @198>",
+    "name": "useEffect",
+    "text": "useEffect(() => { const unload = (e: BeforeUnloadEvent) => { if (dirty || busy) { e.preventDefault(); e.returnValue = ''; } }; window.addEventListener('beforeunload', unload); return () => window.removeEventListener('beforeunload', unload); }, [dirty, busy])",
+    "flows": [
+      "PH08"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/feedback/TeacherWorkspace.tsx",
+    "line": 205,
+    "owner": "ReviewEditor.<useEffect callback @198>",
+    "name": "window.addEventListener",
+    "text": "window.addEventListener('beforeunload', unload)",
+    "flows": [
+      "PH08"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/feedback/TeacherWorkspace.tsx",
+    "line": 360,
+    "owner": "ReviewEditor.applyAi.<setTimeout callback @360>",
+    "name": "setTimeout",
+    "text": "setTimeout(() => overallField.current?.focus(), 0)",
+    "flows": [
+      "AI05"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/home/components/HomeHero.tsx",
+    "line": 16,
+    "owner": "HomeHero.<useEffect callback @16>",
+    "name": "useEffect",
+    "text": "useEffect(() => { if (!isMenuOpen) { return; } function handleEventKeydown(event: KeyboardEvent) { if (event.key === 'Escape') { onToggleMenu(); orbRef.current?.focus(); } } document.addEventListener('keydown', handleEventKeydown); return () => { document.removeEventListener('keydown', handleEventKeydown); }; }, [isMenuOpen, onToggleMenu])",
+    "flows": [
+      "CH04"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/home/components/HomeHero.tsx",
+    "line": 28,
+    "owner": "HomeHero.<useEffect callback @16>",
+    "name": "document.addEventListener",
+    "text": "document.addEventListener('keydown', handleEventKeydown)",
+    "flows": [
+      "CH04"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/home/pages/HomePage.tsx",
+    "line": 12,
+    "owner": "HomePage.<useEffect callback @12>",
+    "name": "useEffect",
+    "text": "useEffect(() => { async function loadIntroduction() { const response = await fetch('/api/introduction'); if (!response.ok) { throw new Error(`HTTP ${response.ok}: ${response.status}`); } const data = await response.json(); console.log('Dữ liệu từ NestJS: ', data.message); } loadIntroduction().catch(console.error); }, [])",
+    "flows": [
+      "CH05"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/learning/CatalogPage.tsx",
+    "line": 24,
+    "owner": "CatalogContent.<useEffect callback @24>",
+    "name": "useEffect",
+    "text": "useEffect(() => { if (!session.user) return; try { if (selectedId) { sessionStorage.setItem(memoryKey, selectedId); } else { const previous = sessionStorage.getItem(memoryKey); if (previous) setParams({ course: previous }, { replace: true }); } } catch { // The URL keeps working when this tab cannot remember its last course. } }, [memoryKey, selectedId, session.user, setParams])",
+    "flows": [
+      "HC02"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/learning/CatalogPage.tsx",
+    "line": 40,
+    "owner": "CatalogContent.<useEffect callback @40>",
+    "name": "useEffect",
+    "text": "useEffect(() => { let cancelled = false; learningApi .catalog(space) .then((next) => { if (!cancelled) setData(next); }) .catch(() => { if (!cancelled) setError('Chưa tải được khóa học. Hãy thử lại.'); }); return () => { cancelled = true; }; }, [attempt, space])",
+    "flows": [
+      "HC01"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/learning/LessonPage.tsx",
+    "line": 66,
+    "owner": "LessonWorkspace.<useEffect callback @66>",
+    "name": "useEffect",
+    "text": "useEffect(() => { let cancelled = false; Promise.all([learningApi.lesson(id, space), learningApi.open(id, space)]) .then(([nextLesson, nextProgress]) => { if (cancelled) return; setLesson(nextLesson); setProgress(nextProgress); try { const stored: unknown = JSON.parse( sessionStorage.getItem(draftKey) ?? 'null', ); if ( stored && typeof stored === 'object' && 'version' in stored && stored.version === nextLesson.contentVersion && 'drafts' in stored && stored.drafts && typeof stored.drafts === 'object' ) { const valid: Drafts = {}; for (const [key, value] of Object.entries(stored.drafts)) { if ( !nextLesson.activities.some( (activity) => activity.id === key, ) || nextProgress.answers[key]?.correct ) continue; if ( typeof value === 'string' || (Array.isArray(value) && value.every((item) => typeof item === 'string')) ) valid[key] = value; } setDrafts(valid); } } catch { setStorageAvailable(false); } }) .catch((failure) => { if (!cancelled) setError( failure instanceof ApiError ? failure.message : 'Chưa tải được bài học.', ); }); return () => { cancelled = true; }; }, [id, draftKey, attempt, space])",
+    "flows": [
+      "HC06"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/learning/LessonPage.tsx",
+    "line": 121,
+    "owner": "LessonWorkspace.<useEffect callback @121>",
+    "name": "useEffect",
+    "text": "useEffect(() => { if (!Object.keys(drafts).length && !busy) return; function warn(event: BeforeUnloadEvent) { event.preventDefault(); event.returnValue = ''; } window.addEventListener('beforeunload', warn); return () => window.removeEventListener('beforeunload', warn); }, [drafts, busy])",
+    "flows": [
+      "HC13"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/learning/LessonPage.tsx",
+    "line": 127,
+    "owner": "LessonWorkspace.<useEffect callback @121>",
+    "name": "window.addEventListener",
+    "text": "window.addEventListener('beforeunload', warn)",
+    "flows": [
+      "HC13"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/learning/LessonTrail.tsx",
+    "line": 57,
+    "owner": "LessonTrail.<useEffect callback @57>",
+    "name": "useEffect",
+    "text": "useEffect(() => { if (!selectedId) return; function onKey(event: KeyboardEvent) { if (event.key === 'Escape') { setSelectedId(null); trigger.current?.focus({ preventScroll: true }); } } function onOutside(event: PointerEvent) { if (!trail.current?.contains(event.target as Node)) setSelectedId(null); } document.addEventListener('keydown', onKey); document.addEventListener('pointerdown', onOutside); return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onOutside); }; }, [selectedId])",
+    "flows": [
+      "HC04"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/learning/LessonTrail.tsx",
+    "line": 68,
+    "owner": "LessonTrail.<useEffect callback @57>",
+    "name": "document.addEventListener",
+    "text": "document.addEventListener('keydown', onKey)",
+    "flows": [
+      "HC04"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/learning/LessonTrail.tsx",
+    "line": 69,
+    "owner": "LessonTrail.<useEffect callback @57>",
+    "name": "document.addEventListener",
+    "text": "document.addEventListener('pointerdown', onOutside)",
+    "flows": [
+      "HC04"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/learning/WritingTaskPage.tsx",
+    "line": 37,
+    "owner": "WritingTaskContent.<useEffect callback @37>",
+    "name": "useEffect",
+    "text": "useEffect(() => { let active = true; writingApi .open(id, space) .then((next) => { if (active) setWorkspace(next); }) .catch((failure) => { if (active) setError( failure instanceof Error ? failure.message : 'Chưa mở được nhiệm vụ viết.', ); }); return () => { active = false; }; }, [id, attempt, space])",
+    "flows": [
+      "BV01"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/learning/useLessonTransition.ts",
+    "line": 7,
+    "owner": "useLessonTransition",
+    "name": "useEffect",
+    "text": "useEffect( () => () => { if (timer.current) clearTimeout(timer.current); }, [], )",
+    "flows": [
+      "HC11"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/learning/useLessonTransition.ts",
+    "line": 22,
+    "owner": "useLessonTransition.<useCallback callback @14>.<setTimeout callback @22>",
+    "name": "setTimeout",
+    "text": "setTimeout(() => { update(); setPhase('enter'); setFading(false); timer.current = null; }, 160)",
+    "flows": [
+      "HC11"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/onboarding/pages/SurveyPage.tsx",
+    "line": 45,
+    "owner": "SurveyPage.<useEffect callback @45>",
+    "name": "useEffect",
+    "text": "useEffect(() => { questionRef.current?.focus(); }, [currentStep])",
+    "flows": [
+      "TK01",
+      "TK02"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/reports/ReportsWorkspace.tsx",
+    "line": 71,
+    "owner": "ReportsWorkspace.<useEffect callback @71>",
+    "name": "useEffect",
+    "text": "useEffect(() => { let active = true; reportsApi .load(mode, query, person) .then((data) => { if (active) { setResult({ key, data }); setFailure(null); } }) .catch((error) => { if (active) setFailure({ key, message: error instanceof Error ? error.message : 'Chưa tải được báo cáo.', }); }); return () => { active = false; }; }, [mode, query, person, key])",
+    "flows": [
+      "BC01",
+      "BC02",
+      "BC03",
+      "BC04",
+      "BC05",
+      "BC06"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/staff/StaffLayout.tsx",
+    "line": 51,
+    "owner": "StaffLayout.<useEffect callback @51>",
+    "name": "useEffect",
+    "text": "useEffect(() => { const media = window.matchMedia?.(mobileQuery); if (!media) return; const change = () => { setMobile(media.matches); setOpenKey(null); }; media.addEventListener('change', change); return () => media.removeEventListener('change', change); }, [])",
+    "flows": [
+      "CH13"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/staff/StaffLayout.tsx",
+    "line": 58,
+    "owner": "StaffLayout.<useEffect callback @51>",
+    "name": "media.addEventListener",
+    "text": "media.addEventListener('change', change)",
+    "flows": [
+      "CH13"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/staff/StaffLayout.tsx",
+    "line": 62,
+    "owner": "StaffLayout.<useEffect callback @62>",
+    "name": "useEffect",
+    "text": "useEffect(() => { heading.current?.focus(); }, [pageIdentity])",
+    "flows": [
+      "CH12"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/staff/StaffLayout.tsx",
+    "line": 66,
+    "owner": "StaffLayout.<useEffect callback @66>",
+    "name": "useEffect",
+    "text": "useEffect(() => { if (!mobile || !open) return; const previousOverflow = document.body.style.overflow; const restoreFocus = menuButton.current; document.body.style.overflow = 'hidden'; closeButton.current?.focus(); function keyboard(event: KeyboardEvent) { if (event.defaultPrevented) return; const dialog = (event.target as HTMLElement)?.closest?.( '[role=\"dialog\"]', ); if (dialog && dialog !== panel.current) return; if (event.key === 'Escape') { // Let the profile popup handle its own Escape first. if ( panel.current?.querySelector( '[aria-label=\"Hồ sơ của bạn\"][aria-expanded=\"true\"]', ) ) return; event.preventDefault(); setOpenKey(null); } if (event.key !== 'Tab') return; const controls = [ ...(panel.current?.querySelectorAll<HTMLElement>( 'a[href],button:not(:disabled),select:not(:disabled),input:not(:disabled),[tabindex=\"0\"]', ) ?? []), ].filter((element) => !element.closest('[hidden]')); const first = controls[0], last = controls.at(-1); if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); } else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); } } document.addEventListener('keydown', keyboard); return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', keyboard); if (window.matchMedia?.(mobileQuery).matches) restoreFocus?.focus(); }; }, [mobile, open])",
+    "flows": [
+      "CH13"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/staff/StaffLayout.tsx",
+    "line": 105,
+    "owner": "StaffLayout.<useEffect callback @66>",
+    "name": "document.addEventListener",
+    "text": "document.addEventListener('keydown', keyboard)",
+    "flows": [
+      "CH13"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/writing-authoring/WritingAuthoringWorkspace.tsx",
+    "line": 49,
+    "owner": "WritingAuthoringWorkspace.<useEffect callback @49>",
+    "name": "useEffect",
+    "text": "useEffect(() => { let active = true; writingAuthoringApi .list(editor) .then((x) => { if (active) setList(x); }) .catch((e) => { if (active) setError(e.message); }); if (!editor) writingAuthoringApi .contexts() .then((x) => { if (active) setContexts(x); }) .catch((e) => { if (active) setError(e.message); }); return () => { active = false; }; }, [editor, attempt])",
+    "flows": [
+      "ND14",
+      "ND23"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/writing-authoring/WritingAuthoringWorkspace.tsx",
+    "line": 303,
+    "owner": "TaskEditor.<useEffect callback @303>",
+    "name": "useEffect",
+    "text": "useEffect(() => { const listener = (e: BeforeUnloadEvent) => { if (dirty || busy) { e.preventDefault(); e.returnValue = ''; } }; window.addEventListener('beforeunload', listener); return () => window.removeEventListener('beforeunload', listener); }, [dirty, busy])",
+    "flows": [
+      "ND21"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/writing-authoring/WritingAuthoringWorkspace.tsx",
+    "line": 310,
+    "owner": "TaskEditor.<useEffect callback @303>",
+    "name": "window.addEventListener",
+    "text": "window.addEventListener('beforeunload', listener)",
+    "flows": [
+      "ND21"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/writing/WritingDialog.tsx",
+    "line": 19,
+    "owner": "WritingDialog.<useEffect callback @19>",
+    "name": "useEffect",
+    "text": "useEffect(() => { const previous = document.activeElement as HTMLElement | null; const previousOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden'; panel.current?.querySelector<HTMLElement>(focusable)?.focus(); return () => { document.body.style.overflow = previousOverflow; previous?.focus(); }; }, [])",
+    "flows": [
+      "CH14"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/writing/WritingHub.tsx",
+    "line": 16,
+    "owner": "WritingHub.<useEffect callback @16>",
+    "name": "useEffect",
+    "text": "useEffect(() => { let active = true; writingApi .list() .then((next) => { if (active) setData(next); }) .catch((failure) => { if (active) setError( failure instanceof Error ? failure.message : 'Chưa tải được bài viết.', ); }); return () => { active = false; }; }, [attempt])",
+    "flows": [
+      "BV02"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/writing/useWritingDraft.ts",
+    "line": 120,
+    "owner": "useWritingDraft.<useEffect callback @120>",
+    "name": "useEffect",
+    "text": "useEffect(() => { if (!recovery.failed) persist(); }, [persist, recovery.failed])",
+    "flows": [
+      "BV04",
+      "BV05"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/writing/useWritingDraft.ts",
+    "line": 123,
+    "owner": "useWritingDraft.<useEffect callback @123>",
+    "name": "useEffect",
+    "text": "useEffect(() => { if (!editable || !dirty || busy || submitting || error || conflict) return; const timer = window.setTimeout(() => { void save(); }, 1500); return () => window.clearTimeout(timer); }, [text, dirty, editable, busy, submitting, error, conflict, save])",
+    "flows": [
+      "BV04"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/writing/useWritingDraft.ts",
+    "line": 125,
+    "owner": "useWritingDraft.<useEffect callback @123>.<window.setTimeout callback @125>",
+    "name": "window.setTimeout",
+    "text": "window.setTimeout(() => { void save(); }, 1500)",
+    "flows": [
+      "BV04"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/writing/useWritingDraft.ts",
+    "line": 130,
+    "owner": "useWritingDraft.<useEffect callback @130>",
+    "name": "useEffect",
+    "text": "useEffect(() => { const leave = (event: BeforeUnloadEvent) => { if (dirty || busy || submitting || resolving) { event.preventDefault(); event.returnValue = ''; } }; window.addEventListener('beforeunload', leave); return () => window.removeEventListener('beforeunload', leave); }, [dirty, busy, submitting, resolving])",
+    "flows": [
+      "BV11"
+    ]
+  },
+  {
+    "file": "apps/web/src/features/writing/useWritingDraft.ts",
+    "line": 137,
+    "owner": "useWritingDraft.<useEffect callback @130>",
+    "name": "window.addEventListener",
+    "text": "window.addEventListener('beforeunload', leave)",
+    "flows": [
+      "BV11"
+    ]
+  }
+]

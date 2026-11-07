@@ -1,0 +1,4563 @@
+[
+  {
+    "id": "ERR001",
+    "file": "apps/api/database/acceptance-context.mjs",
+    "line": 67,
+    "owner": "acceptanceContext",
+    "expression": "new Error( 'Database thử đang được dùng. Hãy đóng bản demo/kiểm thử trước.', )",
+    "conditions": [
+      "Number(acquired) !== 1"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR002",
+    "file": "apps/api/database/acceptance-context.mjs",
+    "line": 72,
+    "owner": "acceptanceContext",
+    "expression": "new Error('Database thử có dữ liệu: giữ nguyên và từ chối chạy.')",
+    "conditions": [
+      "(await databaseTables(c, database)).length"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR003",
+    "file": "apps/api/database/acceptance-context.mjs",
+    "line": 86,
+    "owner": "acceptanceContext.sendVerification",
+    "expression": "new Error( 'Bản trình bày dùng tài khoản có sẵn; không gửi email thật.', )",
+    "conditions": [],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR004",
+    "file": "apps/api/database/acceptance-context.mjs",
+    "line": 199,
+    "owner": "acceptanceContext.completeLesson",
+    "expression": "new Error('Lesson did not terminate')",
+    "conditions": [
+      "++turns > 200"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR005",
+    "file": "apps/api/database/acceptance-context.mjs",
+    "line": 254,
+    "owner": "acceptanceContext",
+    "expression": "error",
+    "conditions": [
+      "catch error"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR006",
+    "file": "apps/api/database/ai-check.mjs",
+    "line": 74,
+    "owner": "validateFeedback.fail",
+    "expression": "new Error('INVALID_FEEDBACK')",
+    "conditions": [],
+    "flows": [
+      "VH09"
+    ]
+  },
+  {
+    "id": "ERR007",
+    "file": "apps/api/database/ai-check.mjs",
+    "line": 126,
+    "owner": "buildRequest",
+    "expression": "new Error('UNKNOWN_PROMPT')",
+    "conditions": [
+      "!Object.hasOwn(prompts, promptVersion)"
+    ],
+    "flows": [
+      "VH09"
+    ]
+  },
+  {
+    "id": "ERR008",
+    "file": "apps/api/database/ai-check.mjs",
+    "line": 207,
+    "owner": "runCheck",
+    "expression": "new Error('UNKNOWN_CASE')",
+    "conditions": [
+      "!sample"
+    ],
+    "flows": [
+      "VH09"
+    ]
+  },
+  {
+    "id": "ERR009",
+    "file": "apps/api/database/ai-check.mjs",
+    "line": 311,
+    "owner": "main",
+    "expression": "new Error('Use ai:check [--live] [--case=correct|errors|no-rubric]')",
+    "conditions": [
+      "args.some((arg) => !allowed.includes(arg)) || args.filter((x) => x.startsWith('--case=')).length > 1"
+    ],
+    "flows": [
+      "VH09"
+    ]
+  },
+  {
+    "id": "ERR010",
+    "file": "apps/api/database/ai-evaluate.mjs",
+    "line": 47,
+    "owner": "assess.<(reference.issues ?? []).filter callback @45>",
+    "expression": "new Error('BAD_REFERENCE_SPAN')",
+    "conditions": [
+      "start < 0"
+    ],
+    "flows": [
+      "VH09"
+    ]
+  },
+  {
+    "id": "ERR011",
+    "file": "apps/api/database/ai-evaluate.mjs",
+    "line": 151,
+    "owner": "main",
+    "expression": "new Error('INVALID_ARGUMENTS')",
+    "conditions": [
+      "args.some((x) => !allowed.includes(x)) || args.filter((x) => x.startsWith('--phase=')).length > 1"
+    ],
+    "flows": [
+      "VH09"
+    ]
+  },
+  {
+    "id": "ERR012",
+    "file": "apps/api/database/ai-evaluate.mjs",
+    "line": 153,
+    "owner": "main",
+    "expression": "new Error('INVALID_ARGUMENTS')",
+    "conditions": [
+      "live && args.includes('--summary')"
+    ],
+    "flows": [
+      "VH09"
+    ]
+  },
+  {
+    "id": "ERR013",
+    "file": "apps/api/database/ai-evaluate.mjs",
+    "line": 172,
+    "owner": "main",
+    "expression": "new Error('UNEXPECTED_SUITE')",
+    "conditions": [
+      "suite.syntheticOnly !== true || suite.expertReviewed !== false || suite.cases.length !== 16"
+    ],
+    "flows": [
+      "VH09"
+    ]
+  },
+  {
+    "id": "ERR014",
+    "file": "apps/api/database/ai-evaluate.mjs",
+    "line": 214,
+    "owner": "main",
+    "expression": "new Error('STALE_RESULT')",
+    "conditions": [
+      "record.inputHash !== hash(job)"
+    ],
+    "flows": [
+      "VH09"
+    ]
+  },
+  {
+    "id": "ERR015",
+    "file": "apps/api/database/ai-evaluate.mjs",
+    "line": 217,
+    "owner": "main",
+    "expression": "error",
+    "conditions": [
+      "error.code !== 'ENOENT'",
+      "catch error"
+    ],
+    "flows": [
+      "VH09"
+    ]
+  },
+  {
+    "id": "ERR016",
+    "file": "apps/api/database/ai-evaluate.mjs",
+    "line": 260,
+    "owner": "main",
+    "expression": "new Error('LOCAL_BUDGET_REACHED')",
+    "conditions": [
+      "records.length >= 40 || spent + 4000 > 70000"
+    ],
+    "flows": [
+      "VH09"
+    ]
+  },
+  {
+    "id": "ERR017",
+    "file": "apps/api/database/ai-evaluate.mjs",
+    "line": 294,
+    "owner": "main",
+    "expression": "new Error('REQUEST_FAILED_STOPPED')",
+    "conditions": [
+      "report.status === 'blocked' || (report.error && report.error !== 'INVALID_FEEDBACK')"
+    ],
+    "flows": [
+      "VH09"
+    ]
+  },
+  {
+    "id": "ERR018",
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 212,
+    "owner": "<callback @206>",
+    "expression": "new Error('Live call budget exceeded')",
+    "conditions": [
+      "realCalls > realLimit",
+      "mode === 'live-once' || mode === 'live-acceptance'",
+      "url === 'https://api.groq.com/openai/v1/chat/completions'"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR019",
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 938,
+    "owner": "<module>",
+    "expression": "error",
+    "conditions": [
+      "catch error"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR020",
+    "file": "apps/api/database/assignments-migration.integration.mjs",
+    "line": 21,
+    "owner": "<module>",
+    "expression": "new Error('Test database is in use')",
+    "conditions": [
+      "Number(acquired) !== 1"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR021",
+    "file": "apps/api/database/assignments-migration.integration.mjs",
+    "line": 24,
+    "owner": "<module>",
+    "expression": "new Error('Refusing a nonempty test database')",
+    "conditions": [
+      "(await databaseTables(connection, database)).length"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR022",
+    "file": "apps/api/database/auth.integration.mjs",
+    "line": 49,
+    "owner": "mail.assertConfigured",
+    "expression": "new Error('test-config-missing')",
+    "conditions": [
+      "!this.configured"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR023",
+    "file": "apps/api/database/auth.integration.mjs",
+    "line": 52,
+    "owner": "mail.sendVerification",
+    "expression": "new Error('test-SMTP-failure')",
+    "conditions": [
+      "this.fail"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR024",
+    "file": "apps/api/database/authoring.integration.mjs",
+    "line": 41,
+    "owner": "<module>",
+    "expression": "new Error('Test database is in use')",
+    "conditions": [
+      "Number(acquired) !== 1"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR025",
+    "file": "apps/api/database/authoring.integration.mjs",
+    "line": 44,
+    "owner": "<module>",
+    "expression": "new Error('Refusing a nonempty test database')",
+    "conditions": [
+      "(await databaseTables(connection, database)).length"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR026",
+    "file": "apps/api/database/authoring.integration.mjs",
+    "line": 88,
+    "owner": "<module>",
+    "expression": "new Error('QA completion did not terminate')",
+    "conditions": [
+      "++turns > 100"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR027",
+    "file": "apps/api/database/bootstrap-admin.mjs",
+    "line": 16,
+    "owner": "bootstrapAdministrator",
+    "expression": "new Error('Cần email hợp lệ của tài khoản đã đăng ký.')",
+    "conditions": [
+      "!email || email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)"
+    ],
+    "flows": [
+      "VH07"
+    ]
+  },
+  {
+    "id": "ERR028",
+    "file": "apps/api/database/bootstrap-admin.mjs",
+    "line": 18,
+    "owner": "bootstrapAdministrator",
+    "expression": "new Error('Lý do khởi tạo phải có từ 10 đến 500 ký tự.')",
+    "conditions": [
+      "!reason || reason.length < 10 || reason.length > 500"
+    ],
+    "flows": [
+      "VH07"
+    ]
+  },
+  {
+    "id": "ERR029",
+    "file": "apps/api/database/bootstrap-admin.mjs",
+    "line": 25,
+    "owner": "bootstrapAdministrator",
+    "expression": "new Error('Chưa có vai trò Quản trị viên. Hãy chạy db:seed.')",
+    "conditions": [
+      "!role"
+    ],
+    "flows": [
+      "VH07"
+    ]
+  },
+  {
+    "id": "ERR030",
+    "file": "apps/api/database/bootstrap-admin.mjs",
+    "line": 33,
+    "owner": "bootstrapAdministrator",
+    "expression": "new Error('Không tìm thấy tài khoản đã đăng ký với email này.')",
+    "conditions": [
+      "!account"
+    ],
+    "flows": [
+      "VH07"
+    ]
+  },
+  {
+    "id": "ERR031",
+    "file": "apps/api/database/bootstrap-admin.mjs",
+    "line": 35,
+    "owner": "bootstrapAdministrator",
+    "expression": "new Error('Tài khoản phải đang hoạt động và đã xác minh email.')",
+    "conditions": [
+      "account.trangThai !== 'DangHoatDong' || !account.thoiDiemXacMinhEmail"
+    ],
+    "flows": [
+      "VH07"
+    ]
+  },
+  {
+    "id": "ERR032",
+    "file": "apps/api/database/bootstrap-admin.mjs",
+    "line": 56,
+    "owner": "bootstrapAdministrator",
+    "expression": "new Error( 'Hệ thống đã từng có Quản trị viên. Lệnh khởi tạo không cấp thêm quản trị hoặc phục hồi quyền.', )",
+    "conditions": [
+      "history.count > 0"
+    ],
+    "flows": [
+      "VH07"
+    ]
+  },
+  {
+    "id": "ERR033",
+    "file": "apps/api/database/bootstrap-admin.mjs",
+    "line": 87,
+    "owner": "bootstrapAdministrator",
+    "expression": "error",
+    "conditions": [
+      "catch error"
+    ],
+    "flows": [
+      "VH07"
+    ]
+  },
+  {
+    "id": "ERR034",
+    "file": "apps/api/database/bootstrap-admin.mjs",
+    "line": 99,
+    "owner": "main",
+    "expression": "new Error( 'Dùng admin:bootstrap email --reason \"Lý do\" [--apply]. Mặc định chỉ xem trước.', )",
+    "conditions": [
+      "args.indexOf('--reason') < 0"
+    ],
+    "flows": [
+      "VH07"
+    ]
+  },
+  {
+    "id": "ERR035",
+    "file": "apps/api/database/bootstrap-admin.mjs",
+    "line": 107,
+    "owner": "main",
+    "expression": "new Error('Tham số chưa hợp lệ.')",
+    "conditions": [
+      "args.some( (arg) => arg.startsWith('--') && !['--reason', '--apply'].includes(arg), )"
+    ],
+    "flows": [
+      "VH07"
+    ]
+  },
+  {
+    "id": "ERR036",
+    "file": "apps/api/database/bootstrap-admin.mjs",
+    "line": 111,
+    "owner": "main",
+    "expression": "new Error('Cần hoàn tất migration trước khi khởi tạo quản trị.')",
+    "conditions": [
+      "!status.managed || status.pending.length"
+    ],
+    "flows": [
+      "VH07"
+    ]
+  },
+  {
+    "id": "ERR037",
+    "file": "apps/api/database/cli.mjs",
+    "line": 9,
+    "owner": "<module>",
+    "expression": "new Error('Dùng status, migrate, baseline hoặc seed.')",
+    "conditions": [
+      "!['status', 'migrate', 'baseline', 'seed'].includes(command)"
+    ],
+    "flows": [
+      "VH02",
+      "VH03",
+      "VH04"
+    ]
+  },
+  {
+    "id": "ERR038",
+    "file": "apps/api/database/cli.mjs",
+    "line": 29,
+    "owner": "<module>",
+    "expression": "new Error('Cần db:migrate hoặc db:baseline trước db:seed.')",
+    "conditions": [
+      "!state.managed || state.pending.length",
+      "command === 'seed'",
+      "command === 'status'"
+    ],
+    "flows": [
+      "VH02",
+      "VH03",
+      "VH04"
+    ]
+  },
+  {
+    "id": "ERR039",
+    "file": "apps/api/database/connection.mjs",
+    "line": 11,
+    "owner": "databaseUrl",
+    "expression": "new Error('Thiếu DATABASE_URL trong apps/api/.env.')",
+    "conditions": [
+      "!process.env.DATABASE_URL"
+    ],
+    "flows": [
+      "VH01",
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR040",
+    "file": "apps/api/database/connection.mjs",
+    "line": 14,
+    "owner": "databaseUrl",
+    "expression": "new Error('DATABASE_URL phải là địa chỉ MySQL có tên cơ sở dữ liệu.')",
+    "conditions": [
+      "url.protocol !== 'mysql:' || !url.pathname.slice(1)"
+    ],
+    "flows": [
+      "VH01",
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR041",
+    "file": "apps/api/database/connection.mjs",
+    "line": 36,
+    "owner": "openTestDatabase",
+    "expression": "new Error( 'Thiếu TEST_DATABASE_URL: cần một database kiểm thử riêng và trống.', )",
+    "conditions": [
+      "!value"
+    ],
+    "flows": [
+      "VH01",
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR042",
+    "file": "apps/api/database/connection.mjs",
+    "line": 44,
+    "owner": "openTestDatabase",
+    "expression": "new Error('Database kiểm thử phải khác database ứng dụng.')",
+    "conditions": [
+      "decodeURIComponent(test.pathname) === decodeURIComponent(application.pathname)"
+    ],
+    "flows": [
+      "VH01",
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR043",
+    "file": "apps/api/database/feedback.integration.mjs",
+    "line": 44,
+    "owner": "<module>",
+    "expression": "new Error('Test database is in use')",
+    "conditions": [
+      "Number(acquired) !== 1"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR044",
+    "file": "apps/api/database/feedback.integration.mjs",
+    "line": 47,
+    "owner": "<module>",
+    "expression": "new Error('Refusing a nonempty test database')",
+    "conditions": [
+      "(await databaseTables(connection, database)).length"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR045",
+    "file": "apps/api/database/feedback.integration.mjs",
+    "line": 129,
+    "owner": "<module>",
+    "expression": "new Error('QA completion did not terminate')",
+    "conditions": [
+      "++turns > 100"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR046",
+    "file": "apps/api/database/import-unit.mjs",
+    "line": 26,
+    "owner": "readUnitPackage",
+    "expression": "new Error('Gói nội dung thiếu cấu trúc khóa học/Unit/bài học.')",
+    "conditions": [
+      "content.schemaVersion !== 1 || !content.course?.id || !content.version || !content.unit?.id || !content.lessons?.length"
+    ],
+    "flows": [
+      "VH05"
+    ]
+  },
+  {
+    "id": "ERR047",
+    "file": "apps/api/database/import-unit.mjs",
+    "line": 34,
+    "owner": "readUnitPackage",
+    "expression": "new Error('Số câu của ngữ liệu chưa hợp lệ.')",
+    "conditions": [
+      "!sentences?.length || sentences.some((s, i) => s.number !== i + 1 || !s.text)"
+    ],
+    "flows": [
+      "VH05"
+    ]
+  },
+  {
+    "id": "ERR048",
+    "file": "apps/api/database/import-unit.mjs",
+    "line": 37,
+    "owner": "readUnitPackage",
+    "expression": "new Error('Mã bài bị trùng hoặc thiếu hoạt động.')",
+    "conditions": [
+      "ids.has(lesson.id) || !lesson.activities?.length"
+    ],
+    "flows": [
+      "VH05"
+    ]
+  },
+  {
+    "id": "ERR049",
+    "file": "apps/api/database/import-unit.mjs",
+    "line": 42,
+    "owner": "readUnitPackage",
+    "expression": "new Error('Loại hoặc mã hoạt động không hợp lệ.')",
+    "conditions": [
+      "!kinds[activity.kind] || activityIds.has(activity.id)"
+    ],
+    "flows": [
+      "VH05"
+    ]
+  },
+  {
+    "id": "ERR050",
+    "file": "apps/api/database/import-unit.mjs",
+    "line": 45,
+    "owner": "readUnitPackage",
+    "expression": "new Error('Câu hỏi thiếu đáp án nguồn.')",
+    "conditions": [
+      "activity.kind !== 'reading' && !activity.answer?.accepted?.length"
+    ],
+    "flows": [
+      "VH05"
+    ]
+  },
+  {
+    "id": "ERR051",
+    "file": "apps/api/database/import-unit.mjs",
+    "line": 50,
+    "owner": "readUnitPackage",
+    "expression": "new Error('Đáp án không nằm trong lựa chọn.')",
+    "conditions": [
+      "activity.kind === 'choice' && !activity.options.some((o) => o.id === activity.answer.accepted[0])"
+    ],
+    "flows": [
+      "VH05"
+    ]
+  },
+  {
+    "id": "ERR052",
+    "file": "apps/api/database/import-unit.mjs",
+    "line": 56,
+    "owner": "readUnitPackage",
+    "expression": "new Error('Đáp án sắp xếp không khớp nhóm từ.')",
+    "conditions": [
+      "activity.kind === 'order' && JSON.stringify([...activity.answer.accepted].sort()) !== JSON.stringify(activity.groups.map((g) => g.id).sort())"
+    ],
+    "flows": [
+      "VH05"
+    ]
+  },
+  {
+    "id": "ERR053",
+    "file": "apps/api/database/import-unit.mjs",
+    "line": 62,
+    "owner": "readUnitPackage",
+    "expression": "new Error('Dẫn chiếu câu không tồn tại.')",
+    "conditions": [
+      "(activity.references ?? []).some( (n) => !sentences.some((s) => s.number === n), )"
+    ],
+    "flows": [
+      "VH05"
+    ]
+  },
+  {
+    "id": "ERR054",
+    "file": "apps/api/database/import-unit.mjs",
+    "line": 87,
+    "owner": "importUnit",
+    "expression": "new Error('Mã khóa học đang thuộc dữ liệu khác; không tự ghi đè.')",
+    "conditions": [
+      "course.maKhoaHoc !== courseId"
+    ],
+    "flows": [
+      "VH05"
+    ]
+  },
+  {
+    "id": "ERR055",
+    "file": "apps/api/database/import-unit.mjs",
+    "line": 98,
+    "owner": "importUnit",
+    "expression": "new Error( 'Nội dung đã nhập khác gói hiện tại. Hãy tạo phiên bản mới để giữ tiến độ.', )",
+    "conditions": [
+      "source.packageChecksum !== checksum",
+      "existing.length"
+    ],
+    "flows": [
+      "VH05"
+    ]
+  },
+  {
+    "id": "ERR056",
+    "file": "apps/api/database/import-unit.mjs",
+    "line": 195,
+    "owner": "importUnit",
+    "expression": "error",
+    "conditions": [
+      "catch error"
+    ],
+    "flows": [
+      "VH05"
+    ]
+  },
+  {
+    "id": "ERR057",
+    "file": "apps/api/database/import-unit.mjs",
+    "line": 219,
+    "owner": "<module>",
+    "expression": "new Error('Cần áp dụng các migration trước khi nhập nội dung.')",
+    "conditions": [
+      "!state.managed || state.pending.length",
+      "!process.argv.includes('--apply')",
+      "process.argv[1]?.replaceAll('\\\\', '/').endsWith('/import-unit.mjs')"
+    ],
+    "flows": [
+      "VH05"
+    ]
+  },
+  {
+    "id": "ERR058",
+    "file": "apps/api/database/import-writing-rubric.mjs",
+    "line": 35,
+    "owner": "importWritingRubric",
+    "expression": "new Error('Bộ tiêu chí đã khác nguồn. Cần một phiên bản mới.')",
+    "conditions": [
+      "existing[0].tieuDe !== source.title || existing[0].moTa !== source.description || existing[0].soPhienBan !== source.version || criteria.length !== source.criteria.length",
+      "id"
+    ],
+    "flows": [
+      "VH06"
+    ]
+  },
+  {
+    "id": "ERR059",
+    "file": "apps/api/database/import-writing-rubric.mjs",
+    "line": 44,
+    "owner": "importWritingRubric",
+    "expression": "new Error('Tiêu chí đã khác nguồn. Cần một phiên bản mới.')",
+    "conditions": [
+      "criterion.maCongKhai !== expected.code || criterion.tieuDe !== expected.title || criterion.moTa !== expected.description || criterion.thuTu !== expected.order",
+      "id"
+    ],
+    "flows": [
+      "VH06"
+    ]
+  },
+  {
+    "id": "ERR060",
+    "file": "apps/api/database/import-writing-rubric.mjs",
+    "line": 50,
+    "owner": "importWritingRubric",
+    "expression": "new Error('Mức đánh giá đã khác nguồn. Cần một phiên bản mới.')",
+    "conditions": [
+      "JSON.stringify(levels) !== JSON.stringify(source.levels)",
+      "id"
+    ],
+    "flows": [
+      "VH06"
+    ]
+  },
+  {
+    "id": "ERR061",
+    "file": "apps/api/database/import-writing-rubric.mjs",
+    "line": 91,
+    "owner": "importWritingRubric",
+    "expression": "new Error('Cần nhập Writing 1 Unit 1 trước.')",
+    "conditions": [
+      "!task"
+    ],
+    "flows": [
+      "VH06"
+    ]
+  },
+  {
+    "id": "ERR062",
+    "file": "apps/api/database/import-writing-rubric.mjs",
+    "line": 93,
+    "owner": "importWritingRubric",
+    "expression": "new Error('Đề đã dùng một bộ tiêu chí khác.')",
+    "conditions": [
+      "task.boTieuChiDanhGiaId && task.boTieuChiDanhGiaId !== id"
+    ],
+    "flows": [
+      "VH06"
+    ]
+  },
+  {
+    "id": "ERR063",
+    "file": "apps/api/database/import-writing-rubric.mjs",
+    "line": 100,
+    "owner": "importWritingRubric",
+    "expression": "new Error( 'Đã có người mở bài viết. Cần tạo phiên bản đề mới để gắn tiêu chí.', )",
+    "conditions": [
+      "count",
+      "!task.boTieuChiDanhGiaId"
+    ],
+    "flows": [
+      "VH06"
+    ]
+  },
+  {
+    "id": "ERR064",
+    "file": "apps/api/database/import-writing-rubric.mjs",
+    "line": 117,
+    "owner": "importWritingRubric",
+    "expression": "error",
+    "conditions": [
+      "catch error"
+    ],
+    "flows": [
+      "VH06"
+    ]
+  },
+  {
+    "id": "ERR065",
+    "file": "apps/api/database/import-writing-rubric.mjs",
+    "line": 129,
+    "owner": "<module>",
+    "expression": "new Error('Cần áp dụng migration trước.')",
+    "conditions": [
+      "!state.managed || state.pending.length",
+      "process.argv[1]?.replaceAll('\\\\', '/').endsWith('/import-writing-rubric.mjs')"
+    ],
+    "flows": [
+      "VH06"
+    ]
+  },
+  {
+    "id": "ERR066",
+    "file": "apps/api/database/integration.mjs",
+    "line": 32,
+    "owner": "<module>",
+    "expression": "new Error('Database kiểm thử đang được dùng.')",
+    "conditions": [
+      "Number(acquired) !== 1"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR067",
+    "file": "apps/api/database/integration.mjs",
+    "line": 35,
+    "owner": "<module>",
+    "expression": "new Error( 'Database kiểm thử có bảng: từ chối chạy để giữ nguyên dữ liệu.', )",
+    "conditions": [
+      "(await databaseTables(connection, name)).length"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR068",
+    "file": "apps/api/database/migrate.mjs",
+    "line": 16,
+    "owner": "validateHistory",
+    "expression": "new Error('Lịch sử migration khác các tệp SQL hiện tại.')",
+    "conditions": [
+      "!migration || applied.name !== migration.name"
+    ],
+    "flows": [
+      "VH02",
+      "VH03"
+    ]
+  },
+  {
+    "id": "ERR069",
+    "file": "apps/api/database/migrate.mjs",
+    "line": 18,
+    "owner": "validateHistory",
+    "expression": "new Error( `SQL đã áp dụng bị sửa: ${applied.name}. Hãy tạo migration mới.`, )",
+    "conditions": [
+      "applied.checksum !== migration.checksum"
+    ],
+    "flows": [
+      "VH02",
+      "VH03"
+    ]
+  },
+  {
+    "id": "ERR070",
+    "file": "apps/api/database/migrate.mjs",
+    "line": 22,
+    "owner": "validateHistory",
+    "expression": "new Error( `Migration bị gián đoạn: ${applied.name}. Kiểm tra cấu trúc trước khi sửa lịch sử.`, )",
+    "conditions": [
+      "!applied.appliedAt"
+    ],
+    "flows": [
+      "VH02",
+      "VH03"
+    ]
+  },
+  {
+    "id": "ERR071",
+    "file": "apps/api/database/migrate.mjs",
+    "line": 77,
+    "owner": "runMigrations",
+    "expression": "new Error( 'Một tiến trình khác đang quản lý cấu trúc dữ liệu. Hãy thử lại.', )",
+    "conditions": [
+      "Number(acquired) !== 1"
+    ],
+    "flows": [
+      "VH02",
+      "VH03"
+    ]
+  },
+  {
+    "id": "ERR072",
+    "file": "apps/api/database/migrate.mjs",
+    "line": 84,
+    "owner": "runMigrations",
+    "expression": "new Error('Đã có lịch sử SQL; không cần baseline lại.')",
+    "conditions": [
+      "state.history.length",
+      "baseline"
+    ],
+    "flows": [
+      "VH02",
+      "VH03"
+    ]
+  },
+  {
+    "id": "ERR073",
+    "file": "apps/api/database/migrate.mjs",
+    "line": 86,
+    "owner": "runMigrations",
+    "expression": "new Error('Database trống. Hãy dùng db:migrate.')",
+    "conditions": [
+      "!state.tables.length",
+      "baseline"
+    ],
+    "flows": [
+      "VH02",
+      "VH03"
+    ]
+  },
+  {
+    "id": "ERR074",
+    "file": "apps/api/database/migrate.mjs",
+    "line": 100,
+    "owner": "runMigrations",
+    "expression": "error",
+    "conditions": [
+      "catch error",
+      "baseline"
+    ],
+    "flows": [
+      "VH02",
+      "VH03"
+    ]
+  },
+  {
+    "id": "ERR075",
+    "file": "apps/api/database/migrate.mjs",
+    "line": 105,
+    "owner": "runMigrations",
+    "expression": "new Error( 'Database đã có bảng: db:migrate không tự sửa. Dùng db:baseline để đối chiếu toàn bộ cấu trúc trước.', )",
+    "conditions": [
+      "!state.history.length && state.tables.length"
+    ],
+    "flows": [
+      "VH02",
+      "VH03"
+    ]
+  },
+  {
+    "id": "ERR076",
+    "file": "apps/api/database/reports.integration.mjs",
+    "line": 30,
+    "owner": "<module>",
+    "expression": "new Error('Test database is in use')",
+    "conditions": [
+      "Number(acquired) !== 1"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR077",
+    "file": "apps/api/database/reports.integration.mjs",
+    "line": 33,
+    "owner": "<module>",
+    "expression": "new Error('Refusing a nonempty test database')",
+    "conditions": [
+      "(await databaseTables(c, database)).length"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR078",
+    "file": "apps/api/database/schema.mjs",
+    "line": 22,
+    "owner": "readMigrations",
+    "expression": "new Error('Không tìm thấy migration SQL.')",
+    "conditions": [
+      "!migrations.length"
+    ],
+    "flows": [
+      "VH02",
+      "VH03"
+    ]
+  },
+  {
+    "id": "ERR079",
+    "file": "apps/api/database/schema.mjs",
+    "line": 83,
+    "owner": "verifyExistingSchema",
+    "expression": "new Error( 'Mốc cấu trúc không khớp các tệp SQL. Cần tạo lại bằng database kiểm thử trống.', )",
+    "conditions": [
+      "JSON.stringify(reference.migrations) !== JSON.stringify(migrations.map(({ name, checksum }) => ({ name, checksum })))"
+    ],
+    "flows": [
+      "VH02",
+      "VH03"
+    ]
+  },
+  {
+    "id": "ERR080",
+    "file": "apps/api/database/schema.mjs",
+    "line": 89,
+    "owner": "verifyExistingSchema",
+    "expression": "new Error( 'Cấu trúc hiện có khác SQL: giữ nguyên dữ liệu, chưa ghi baseline. Cần đối chiếu cột/chỉ mục/khóa ngoại.', )",
+    "conditions": [
+      "schemaHash(actual) !== reference.schemaHash"
+    ],
+    "flows": [
+      "VH02",
+      "VH03"
+    ]
+  },
+  {
+    "id": "ERR081",
+    "file": "apps/api/database/seed.mjs",
+    "line": 58,
+    "owner": "seedAccess",
+    "expression": "error",
+    "conditions": [
+      "catch error"
+    ],
+    "flows": [
+      "VH02",
+      "VH03",
+      "VH04"
+    ]
+  },
+  {
+    "id": "ERR082",
+    "file": "apps/api/database/seed.mjs",
+    "line": 81,
+    "owner": "seedCourses",
+    "expression": "error",
+    "conditions": [
+      "catch error"
+    ],
+    "flows": [
+      "VH02",
+      "VH03",
+      "VH04"
+    ]
+  },
+  {
+    "id": "ERR083",
+    "file": "apps/api/database/writing-authoring.integration.mjs",
+    "line": 41,
+    "owner": "<module>",
+    "expression": "new Error('Test database is in use')",
+    "conditions": [
+      "Number(acquired) !== 1"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR084",
+    "file": "apps/api/database/writing-authoring.integration.mjs",
+    "line": 44,
+    "owner": "<module>",
+    "expression": "new Error('Refusing a nonempty test database')",
+    "conditions": [
+      "(await databaseTables(connection, database)).length"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR085",
+    "file": "apps/api/database/writing-authoring.integration.mjs",
+    "line": 138,
+    "owner": "<module>",
+    "expression": "new Error('QA completion did not terminate')",
+    "conditions": [
+      "++turns > 100"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR086",
+    "file": "apps/api/database/writing.integration.mjs",
+    "line": 42,
+    "owner": "<module>",
+    "expression": "new Error('Test database is in use')",
+    "conditions": [
+      "Number(acquired) !== 1"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR087",
+    "file": "apps/api/database/writing.integration.mjs",
+    "line": 45,
+    "owner": "<module>",
+    "expression": "new Error('Refusing a nonempty test database')",
+    "conditions": [
+      "(await databaseTables(connection, database)).length"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR088",
+    "file": "apps/api/database/writing.integration.mjs",
+    "line": 127,
+    "owner": "<module>",
+    "expression": "new Error('QA completion did not terminate')",
+    "conditions": [
+      "++turns > 100"
+    ],
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "id": "ERR089",
+    "file": "apps/api/src/administration/administration.controller.ts",
+    "line": 87,
+    "owner": "AdministrationController.assign",
+    "expression": "new BadRequestException('Mã tài khoản chưa hợp lệ.')",
+    "conditions": [
+      "!id || id.length > 191"
+    ],
+    "flows": [
+      "QT03"
+    ]
+  },
+  {
+    "id": "ERR090",
+    "file": "apps/api/src/administration/administration.service.ts",
+    "line": 108,
+    "owner": "AdministrationService.account",
+    "expression": "new NotFoundException('Không tìm thấy tài khoản cần quản lý.')",
+    "conditions": [
+      "!accounts[0]"
+    ],
+    "flows": [
+      "QT01",
+      "QT03",
+      "QT04",
+      "QT06"
+    ]
+  },
+  {
+    "id": "ERR091",
+    "file": "apps/api/src/administration/administration.service.ts",
+    "line": 157,
+    "owner": "AdministrationService.end.<this.database.transaction callback @149>",
+    "expression": "new NotFoundException( 'Không tìm thấy phân công của tài khoản này.', )",
+    "conditions": [
+      "!assignment"
+    ],
+    "flows": [
+      "QT04"
+    ]
+  },
+  {
+    "id": "ERR092",
+    "file": "apps/api/src/administration/administration.service.ts",
+    "line": 161,
+    "owner": "AdministrationService.end.<this.database.transaction callback @149>",
+    "expression": "new ConflictException( 'Phân công đã kết thúc. Hãy tải lại tài khoản để kiểm tra.', )",
+    "conditions": [
+      "assignment.trangThai !== 'DangHieuLuc'"
+    ],
+    "flows": [
+      "QT04"
+    ]
+  },
+  {
+    "id": "ERR093",
+    "file": "apps/api/src/administration/administration.service.ts",
+    "line": 166,
+    "owner": "AdministrationService.end.<this.database.transaction callback @149>",
+    "expression": "new ForbiddenException( 'Bạn không thể tự kết thúc vai trò Quản trị viên của mình.', )",
+    "conditions": [
+      "actorId === targetId",
+      "assignment.tenVaiTro === 'QuanTriVien'"
+    ],
+    "flows": [
+      "QT04"
+    ]
+  },
+  {
+    "id": "ERR094",
+    "file": "apps/api/src/administration/administration.service.ts",
+    "line": 178,
+    "owner": "AdministrationService.end.<this.database.transaction callback @149>",
+    "expression": "new ConflictException( 'Hệ thống phải còn ít nhất một Quản trị viên đang hoạt động và đã xác minh email.', )",
+    "conditions": [
+      "!remaining.length",
+      "assignment.tenVaiTro === 'QuanTriVien'"
+    ],
+    "flows": [
+      "QT04"
+    ]
+  },
+  {
+    "id": "ERR095",
+    "file": "apps/api/src/administration/administration.service.ts",
+    "line": 216,
+    "owner": "AdministrationService.requireOperator",
+    "expression": "new ConflictException('Vai trò Quản trị viên chưa được chuẩn bị.')",
+    "conditions": [
+      "!managementRole"
+    ],
+    "flows": [
+      "QT01",
+      "QT03",
+      "QT04",
+      "QT06"
+    ]
+  },
+  {
+    "id": "ERR096",
+    "file": "apps/api/src/administration/administration.service.ts",
+    "line": 226,
+    "owner": "AdministrationService.requireOperator",
+    "expression": "new ForbiddenException( 'Bạn không còn quyền quản trị. Hãy kiểm tra lại phiên đăng nhập.', )",
+    "conditions": [
+      "!actor"
+    ],
+    "flows": [
+      "QT01",
+      "QT03",
+      "QT04",
+      "QT06"
+    ]
+  },
+  {
+    "id": "ERR097",
+    "file": "apps/api/src/administration/administration.service.ts",
+    "line": 239,
+    "owner": "AdministrationService.assign.<this.database.transaction callback @232>",
+    "expression": "new NotFoundException('Không tìm thấy tài khoản cần quản lý.')",
+    "conditions": [
+      "!target"
+    ],
+    "flows": [
+      "QT03"
+    ]
+  },
+  {
+    "id": "ERR098",
+    "file": "apps/api/src/administration/administration.service.ts",
+    "line": 241,
+    "owner": "AdministrationService.assign.<this.database.transaction callback @232>",
+    "expression": "new ConflictException( 'Chỉ gán vai trò cho tài khoản đang hoạt động và đã xác minh email.', )",
+    "conditions": [
+      "target.trangThai !== 'DangHoatDong' || !target.thoiDiemXacMinhEmail"
+    ],
+    "flows": [
+      "QT03"
+    ]
+  },
+  {
+    "id": "ERR099",
+    "file": "apps/api/src/administration/administration.service.ts",
+    "line": 249,
+    "owner": "AdministrationService.assign.<this.database.transaction callback @232>",
+    "expression": "new NotFoundException( 'Vai trò chưa được chuẩn bị trong hệ thống.', )",
+    "conditions": [
+      "!role"
+    ],
+    "flows": [
+      "QT03"
+    ]
+  },
+  {
+    "id": "ERR100",
+    "file": "apps/api/src/administration/administration.service.ts",
+    "line": 258,
+    "owner": "AdministrationService.assign.<this.database.transaction callback @232>",
+    "expression": "new ConflictException( 'Tài khoản đã có phân công vai trò này. Hãy tải lại kết quả.', )",
+    "conditions": [
+      "existing"
+    ],
+    "flows": [
+      "QT03"
+    ]
+  },
+  {
+    "id": "ERR101",
+    "file": "apps/api/src/administration/administration.validation.ts",
+    "line": 17,
+    "owner": "parseAccountSearch",
+    "expression": "new BadRequestException( 'Từ khóa tìm kiếm phải là văn bản, tối đa 100 ký tự.', )",
+    "conditions": [
+      "typeof value !== 'string' || value.trim().length > 100"
+    ],
+    "flows": [
+      "QT01",
+      "QT03",
+      "QT04",
+      "QT06"
+    ]
+  },
+  {
+    "id": "ERR102",
+    "file": "apps/api/src/administration/administration.validation.ts",
+    "line": 25,
+    "owner": "parseAssignRole",
+    "expression": "new BadRequestException('Dữ liệu gán vai trò chưa hợp lệ.')",
+    "conditions": [
+      "!body || typeof body !== 'object' || Array.isArray(body)"
+    ],
+    "flows": [
+      "QT01",
+      "QT03",
+      "QT04",
+      "QT06"
+    ]
+  },
+  {
+    "id": "ERR103",
+    "file": "apps/api/src/administration/administration.validation.ts",
+    "line": 28,
+    "owner": "parseAssignRole",
+    "expression": "new BadRequestException( 'Chọn vai trò Người học, Giáo viên, Biên tập viên hoặc Quản trị viên.', )",
+    "conditions": [
+      "!assignableRoles.includes(input.roleName as AssignRoleInput['roleName'])"
+    ],
+    "flows": [
+      "QT01",
+      "QT03",
+      "QT04",
+      "QT06"
+    ]
+  },
+  {
+    "id": "ERR104",
+    "file": "apps/api/src/administration/administration.validation.ts",
+    "line": 39,
+    "owner": "parseRoleReason",
+    "expression": "new BadRequestException('Dữ liệu thay đổi vai trò chưa hợp lệ.')",
+    "conditions": [
+      "!body || typeof body !== 'object' || Array.isArray(body)"
+    ],
+    "flows": [
+      "QT01",
+      "QT03",
+      "QT04",
+      "QT06"
+    ]
+  },
+  {
+    "id": "ERR105",
+    "file": "apps/api/src/administration/administration.validation.ts",
+    "line": 46,
+    "owner": "parseRoleReason",
+    "expression": "new BadRequestException('Lý do phải có từ 10 đến 500 ký tự.')",
+    "conditions": [
+      "typeof reason !== 'string' || reason.trim().length < 10 || reason.trim().length > 500"
+    ],
+    "flows": [
+      "QT01",
+      "QT03",
+      "QT04",
+      "QT06"
+    ]
+  },
+  {
+    "id": "ERR106",
+    "file": "apps/api/src/administration/administration.validation.ts",
+    "line": 52,
+    "owner": "parseAdministrationId",
+    "expression": "new BadRequestException('Mã tài khoản hoặc phân công chưa hợp lệ.')",
+    "conditions": [
+      "typeof value !== 'string' || !value.trim() || value.length > 191"
+    ],
+    "flows": [
+      "QT01",
+      "QT03",
+      "QT04",
+      "QT06"
+    ]
+  },
+  {
+    "id": "ERR107",
+    "file": "apps/api/src/ai-feedback/ai-contract.ts",
+    "line": 43,
+    "owner": "parseAiRequest",
+    "expression": "new BadRequestException( 'Cần mã yêu cầu hợp lệ và xác nhận được phép gửi bài cho dịch vụ AI.', )",
+    "conditions": [
+      "!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).some( (key) => !['key', 'allowExternalProcessing', 'regenerate'].includes(key), ) || typeof body.key !== 'string' || !/^[a-zA-Z0-9-]{16,64}$/.test(body.key) || body.allowExternalProcessing !== true || (body.regenerate !== undefined && typeof body.regenerate !== 'boolean')"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR108",
+    "file": "apps/api/src/ai-feedback/ai-contract.ts",
+    "line": 55,
+    "owner": "makeAiRequest",
+    "expression": "new BadRequestException('Bài viết chưa có nội dung để tạo gợi ý AI.')",
+    "conditions": [
+      "typeof input.content !== 'string' || !input.content.trim()"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR109",
+    "file": "apps/api/src/ai-feedback/ai-contract.ts",
+    "line": 65,
+    "owner": "makeAiRequest",
+    "expression": "new BadRequestException( 'Bản chụp đề bài chưa phù hợp để tạo gợi ý AI.', )",
+    "conditions": [
+      "!task || typeof task.title !== 'string' || typeof task.prompt !== 'string' || !Array.isArray(task.requirements) || !task.requirements.every((x) => typeof x === 'string') || (task.rubric !== null && !Array.isArray(task.rubric?.criteria))"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR110",
+    "file": "apps/api/src/ai-feedback/ai-contract.ts",
+    "line": 89,
+    "owner": "makeAiRequest",
+    "expression": "new BadRequestException('Bộ tiêu chí chưa phù hợp để tạo gợi ý AI.')",
+    "conditions": [
+      "criteria.length > 30 || criteria.some( (c) => !c || typeof c.id !== 'string' || typeof c.title !== 'string' || typeof c.description !== 'string' || !Array.isArray(c.levels) || !c.levels.length || c.levels.length > 10 || c.levels.some( (l) => !l || !Number.isFinite(l.score) || typeof l.label !== 'string' || typeof l.description !== 'string', ), )"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR111",
+    "file": "apps/api/src/ai-feedback/ai-contract.ts",
+    "line": 159,
+    "owner": "makeAiRequest",
+    "expression": "new BadRequestException( 'Bài hoặc bộ tiêu chí quá dài cho lượt AI miễn phí. Nội dung vẫn được giữ để Giáo viên chấm thủ công.', )",
+    "conditions": [
+      "Buffer.byteLength(JSON.stringify(request), 'utf8') > 12000"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR112",
+    "file": "apps/api/src/ai-feedback/ai-contract.ts",
+    "line": 173,
+    "owner": "parseAiFeedback.fail",
+    "expression": "new Error('INVALID_AI_FEEDBACK')",
+    "conditions": [],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR113",
+    "file": "apps/api/src/ai-feedback/ai-feedback.service.ts",
+    "line": 128,
+    "owner": "AiFeedbackService.get.<this.database.transaction callback @116>",
+    "expression": "new NotFoundException('Không tìm thấy gợi ý AI của bạn.')",
+    "conditions": [
+      "!run"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR114",
+    "file": "apps/api/src/ai-feedback/ai-feedback.service.ts",
+    "line": 150,
+    "owner": "AiFeedbackService.create.<this.database.transaction callback @133>",
+    "expression": "new ConflictException( 'Mã yêu cầu AI đã dùng cho thao tác khác.', )",
+    "conditions": [
+      "duplicate.baiNopId !== submission || Boolean(duplicate.taoLai) !== request.regenerate",
+      "duplicate"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR115",
+    "file": "apps/api/src/ai-feedback/ai-feedback.service.ts",
+    "line": 156,
+    "owner": "AiFeedbackService.create.<this.database.transaction callback @133>",
+    "expression": "new ConflictException( 'Phản hồi đã công bố; không tạo gợi ý mới trên lần nộp này.', )",
+    "conditions": [
+      "row.trangThai === 'DaDanhGia'"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR116",
+    "file": "apps/api/src/ai-feedback/ai-feedback.service.ts",
+    "line": 168,
+    "owner": "AiFeedbackService.create.<this.database.transaction callback @133>",
+    "expression": "new ConflictException( 'Một gợi ý đang được tạo. Không tạo lại hoặc gửi lại tự động.', )",
+    "conditions": [
+      "cached?.trangThai === 'processing'"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR117",
+    "file": "apps/api/src/ai-feedback/ai-feedback.service.ts",
+    "line": 183,
+    "owner": "AiFeedbackService.create.<this.database.transaction callback @133>",
+    "expression": "new HttpException( 'Mỗi Giáo viên được tạo tối đa hai gợi ý cho một lần nộp. Bạn vẫn có thể chấm thủ công.', 429, )",
+    "conditions": [
+      "Number(counts!.submissionRuns) >= 2"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR118",
+    "file": "apps/api/src/ai-feedback/ai-feedback.service.ts",
+    "line": 192,
+    "owner": "AiFeedbackService.create.<this.database.transaction callback @133>",
+    "expression": "new HttpException( 'Đã đạt giới hạn AI trong ngày. Bạn vẫn có thể chấm thủ công.', 429, )",
+    "conditions": [
+      "daily >= 20 || reservedTokens + 8000 > 160000 || Number(counts!.todayRuns) >= 10"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR119",
+    "file": "apps/api/src/ai-feedback/ai-feedback.service.ts",
+    "line": 209,
+    "owner": "AiFeedbackService.create.<this.database.transaction callback @133>",
+    "expression": "new HttpException( { message: 'AI đang bận hoặc cần chờ quota. Không gửi lại tự động.', retryAfterSeconds, }, 429, )",
+    "conditions": [
+      "quota.lanDangXuLy || (quota.choPhepSau && (quota.choPhepSau as Date) > now)"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR120",
+    "file": "apps/api/src/ai-feedback/ai-feedback.service.ts",
+    "line": 286,
+    "owner": "AiFeedbackService.create.<this.database.transaction callback @262>",
+    "expression": "error",
+    "conditions": [
+      "error instanceof HttpException && [403, 404].includes(error.getStatus())",
+      "catch error"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR121",
+    "file": "apps/api/src/ai-feedback/groq-feedback.provider.ts",
+    "line": 30,
+    "owner": "GroqFeedbackProvider.assertConfigured",
+    "expression": "new ServiceUnavailableException( 'Gợi ý AI chưa được bật hoặc cấu hình đầy đủ. Bạn vẫn có thể chấm thủ công.', )",
+    "conditions": [
+      "!this.isEnabled()"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR122",
+    "file": "apps/api/src/ai-feedback/groq-feedback.provider.ts",
+    "line": 56,
+    "owner": "GroqFeedbackProvider.generate",
+    "expression": "new AiProviderError( response.status === 429 ? 'RATE_LIMITED' : [401, 403].includes(response.status) ? 'AUTH_FAILED' : 'PROVIDER_UNAVAILABLE', Math.ceil(retry), )",
+    "conditions": [
+      "!response.ok"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR123",
+    "file": "apps/api/src/ai-feedback/groq-feedback.provider.ts",
+    "line": 66,
+    "owner": "GroqFeedbackProvider.generate",
+    "expression": "new AiProviderError('INVALID_RESPONSE')",
+    "conditions": [
+      "raw.length > 100000"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR124",
+    "file": "apps/api/src/ai-feedback/groq-feedback.provider.ts",
+    "line": 77,
+    "owner": "GroqFeedbackProvider.generate",
+    "expression": "new AiProviderError('INVALID_RESPONSE')",
+    "conditions": [
+      "!body || typeof body !== 'object' || Array.isArray(body)"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR125",
+    "file": "apps/api/src/ai-feedback/groq-feedback.provider.ts",
+    "line": 84,
+    "owner": "GroqFeedbackProvider.generate",
+    "expression": "new AiProviderError('INVALID_RESPONSE')",
+    "conditions": [
+      "body.model !== aiModel || choice?.finish_reason !== 'stop' || typeof choice.message?.content !== 'string'"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR126",
+    "file": "apps/api/src/ai-feedback/groq-feedback.provider.ts",
+    "line": 102,
+    "owner": "GroqFeedbackProvider.generate",
+    "expression": "error",
+    "conditions": [
+      "error instanceof AiProviderError",
+      "catch error"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR127",
+    "file": "apps/api/src/ai-feedback/groq-feedback.provider.ts",
+    "line": 107,
+    "owner": "GroqFeedbackProvider.generate",
+    "expression": "new AiProviderError('TIMEOUT')",
+    "conditions": [
+      "error instanceof Error && ['AbortError', 'TimeoutError'].includes(error.name)",
+      "catch error"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR128",
+    "file": "apps/api/src/ai-feedback/groq-feedback.provider.ts",
+    "line": 108,
+    "owner": "GroqFeedbackProvider.generate",
+    "expression": "new AiProviderError( error instanceof SyntaxError || (error instanceof Error && error.message === 'INVALID_AI_FEEDBACK') ? 'INVALID_RESPONSE' : 'PROVIDER_UNAVAILABLE', )",
+    "conditions": [
+      "catch error"
+    ],
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR129",
+    "file": "apps/api/src/assignments/assignment.service.ts",
+    "line": 41,
+    "owner": "AssignmentService.list",
+    "expression": "new BadRequestException('Trang danh sách chưa hợp lệ.')",
+    "conditions": [
+      "!Number.isSafeInteger(page) || page < 1 || page > 100000"
+    ],
+    "flows": [
+      "PC02"
+    ]
+  },
+  {
+    "id": "ERR130",
+    "file": "apps/api/src/assignments/assignment.service.ts",
+    "line": 67,
+    "owner": "AssignmentService.list",
+    "expression": "new BadRequestException('Bộ lọc công việc chưa hợp lệ.')",
+    "conditions": [
+      "typeof value !== 'string' || !(allowed as readonly string[]).includes(value)"
+    ],
+    "flows": [
+      "PC02"
+    ]
+  },
+  {
+    "id": "ERR131",
+    "file": "apps/api/src/assignments/assignment.service.ts",
+    "line": 87,
+    "owner": "AssignmentService.list",
+    "expression": "new BadRequestException('Người phụ trách chưa hợp lệ.')",
+    "conditions": [
+      "typeof query.ownerId !== 'string' || query.ownerId.length > 191",
+      "query.ownerId"
+    ],
+    "flows": [
+      "PC02"
+    ]
+  },
+  {
+    "id": "ERR132",
+    "file": "apps/api/src/assignments/assignment.service.ts",
+    "line": 93,
+    "owner": "AssignmentService.list",
+    "expression": "new BadRequestException('Nội dung tìm kiếm quá dài.')",
+    "conditions": [
+      "typeof query.q !== 'string' || query.q.length > 100",
+      "query.q"
+    ],
+    "flows": [
+      "PC02"
+    ]
+  },
+  {
+    "id": "ERR133",
+    "file": "apps/api/src/assignments/assignment.service.ts",
+    "line": 122,
+    "owner": "AssignmentService.detail",
+    "expression": "new NotFoundException('Không tìm thấy công việc.')",
+    "conditions": [
+      "!rows[0]"
+    ],
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ]
+  },
+  {
+    "id": "ERR134",
+    "file": "apps/api/src/assignments/assignment.service.ts",
+    "line": 143,
+    "owner": "AssignmentService.candidates",
+    "expression": "new BadRequestException( 'Tìm nhân sự bằng tên hoặc email, tối đa 100 ký tự.', )",
+    "conditions": [
+      "typeof query !== 'string' || query.length > 100"
+    ],
+    "flows": [
+      "PC04"
+    ]
+  },
+  {
+    "id": "ERR135",
+    "file": "apps/api/src/assignments/assignment.service.ts",
+    "line": 173,
+    "owner": "AssignmentService.change.<this.db.transaction callback @167>",
+    "expression": "new NotFoundException('Không tìm thấy công việc.')",
+    "conditions": [
+      "!row"
+    ],
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ]
+  },
+  {
+    "id": "ERR136",
+    "file": "apps/api/src/assignments/assignment.service.ts",
+    "line": 184,
+    "owner": "AssignmentService.change.<this.db.transaction callback @167>",
+    "expression": "new ConflictException( 'Mã yêu cầu đã được dùng cho thao tác khác.', )",
+    "conditions": [
+      "retry"
+    ],
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ]
+  },
+  {
+    "id": "ERR137",
+    "file": "apps/api/src/assignments/assignment.service.ts",
+    "line": 195,
+    "owner": "AssignmentService.change.<this.db.transaction callback @167>",
+    "expression": "new ConflictException( 'Công việc vừa thay đổi. Hãy tải lại trước khi phân công.', )",
+    "conditions": [
+      "row.phienBan !== input.revision"
+    ],
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ]
+  },
+  {
+    "id": "ERR138",
+    "file": "apps/api/src/assignments/assignment.service.ts",
+    "line": 199,
+    "owner": "AssignmentService.change.<this.db.transaction callback @167>",
+    "expression": "new ConflictException('Công việc đã hoàn tất.')",
+    "conditions": [
+      "row.trangThai === 'completed'"
+    ],
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ]
+  },
+  {
+    "id": "ERR139",
+    "file": "apps/api/src/assignments/assignment.service.ts",
+    "line": 201,
+    "owner": "AssignmentService.change.<this.db.transaction callback @167>",
+    "expression": "new ForbiddenException( 'Người gửi không thể tự chấm hoặc duyệt công việc của mình.', )",
+    "conditions": [
+      "input.action === 'assign' && input.assigneeId === row.nguoiGuiId"
+    ],
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ]
+  },
+  {
+    "id": "ERR140",
+    "file": "apps/api/src/assignments/assignment.service.ts",
+    "line": 205,
+    "owner": "AssignmentService.change.<this.db.transaction callback @167>",
+    "expression": "new ConflictException('Công việc chưa có người phụ trách.')",
+    "conditions": [
+      "input.action !== 'assign' && !row.nguoiPhuTrachId"
+    ],
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ]
+  },
+  {
+    "id": "ERR141",
+    "file": "apps/api/src/assignments/assignment.service.ts",
+    "line": 207,
+    "owner": "AssignmentService.change.<this.db.transaction callback @167>",
+    "expression": "new ConflictException( 'Lượt duyệt đã kết thúc; hạn duyệt được giữ trong lịch sử.', )",
+    "conditions": [
+      "input.action === 'extend' && row.trangThai === 'reviewed'"
+    ],
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ]
+  },
+  {
+    "id": "ERR142",
+    "file": "apps/api/src/assignments/assignment.service.ts",
+    "line": 215,
+    "owner": "AssignmentService.change.<this.db.transaction callback @167>",
+    "expression": "new BadRequestException('Chọn hạn xử lý khi giao việc.')",
+    "conditions": [
+      "row.trangThai !== 'reviewed' && input.action !== 'unassign' && !input.dueAt"
+    ],
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ]
+  },
+  {
+    "id": "ERR143",
+    "file": "apps/api/src/assignments/assignment.service.ts",
+    "line": 226,
+    "owner": "AssignmentService.change.<this.db.transaction callback @167>",
+    "expression": "new BadRequestException( 'Hạn xử lý khi giao lần đầu cần ở tương lai.', )",
+    "conditions": [
+      "input.action !== 'unassign' && row.trangThai !== 'reviewed' && !row.thoiDiemGiao && dueAt.getTime() <= Date.now()"
+    ],
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ]
+  },
+  {
+    "id": "ERR144",
+    "file": "apps/api/src/assignments/assignment.service.ts",
+    "line": 234,
+    "owner": "AssignmentService.change.<this.db.transaction callback @167>",
+    "expression": "new BadRequestException('Hạn gia hạn cần sau hạn hiện tại.')",
+    "conditions": [
+      "input.action === 'extend' && row.hanXuLy && dueAt.getTime() <= new Date(row.hanXuLy).getTime()"
+    ],
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ]
+  },
+  {
+    "id": "ERR145",
+    "file": "apps/api/src/assignments/assignment.service.ts",
+    "line": 242,
+    "owner": "AssignmentService.change.<this.db.transaction callback @167>",
+    "expression": "new BadRequestException( 'Người này đang phụ trách. Dùng Gia hạn khi cần đổi hạn.', )",
+    "conditions": [
+      "input.action === 'assign' && ownerId === row.nguoiPhuTrachId"
+    ],
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ]
+  },
+  {
+    "id": "ERR146",
+    "file": "apps/api/src/assignments/assignment.validation.ts",
+    "line": 25,
+    "owner": "assignmentInput",
+    "expression": "new BadRequestException( 'Hãy kiểm tra thao tác, phiên bản và lý do phân công.', )",
+    "conditions": [
+      "!b || !['assign', 'unassign', 'extend'].includes(b.action ?? '') || !Number.isSafeInteger(b.revision) || b.revision! < 0 || typeof b.key !== 'string' || !/^[-a-zA-Z0-9]{16,64}$/.test(b.key) || typeof b.reason !== 'string' || b.reason.trim().length < 3 || b.reason.length > 2000"
+    ],
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ]
+  },
+  {
+    "id": "ERR147",
+    "file": "apps/api/src/assignments/assignment.validation.ts",
+    "line": 34,
+    "owner": "assignmentInput",
+    "expression": "new BadRequestException('Chọn người phụ trách.')",
+    "conditions": [
+      "b.action === 'assign' && (typeof b.assigneeId !== 'string' || !b.assigneeId || b.assigneeId.length > 191)"
+    ],
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ]
+  },
+  {
+    "id": "ERR148",
+    "file": "apps/api/src/assignments/assignment.validation.ts",
+    "line": 43,
+    "owner": "assignmentInput",
+    "expression": "new BadRequestException('Hạn xử lý cần ngày giờ hợp lệ.')",
+    "conditions": [
+      "(b.action === 'extend' || b.dueAt != null) && b.action !== 'unassign' && (typeof b.dueAt !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{3})?Z$/.test(b.dueAt) || !Number.isFinite(Date.parse(b.dueAt)) || new Date(b.dueAt).toISOString().slice(0, 19) !== b.dueAt.slice(0, 19))"
+    ],
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ]
+  },
+  {
+    "id": "ERR149",
+    "file": "apps/api/src/assignments/job-flow.ts",
+    "line": 29,
+    "owner": "requireWorkPermission",
+    "expression": "new ForbiddenException( 'Tài khoản chưa có quyền xử lý công việc này.', )",
+    "conditions": [
+      "!rows.length"
+    ],
+    "flows": [
+      "PC01",
+      "PC10",
+      "CH08"
+    ]
+  },
+  {
+    "id": "ERR150",
+    "file": "apps/api/src/assignments/job-flow.ts",
+    "line": 51,
+    "owner": "requireAssigned",
+    "expression": "new ForbiddenException( 'Công việc cần được quản trị viên phân công cho bạn.', )",
+    "conditions": [
+      "!job || job.nguoiPhuTrachId !== actor"
+    ],
+    "flows": [
+      "PC01",
+      "PC10",
+      "CH08"
+    ]
+  },
+  {
+    "id": "ERR151",
+    "file": "apps/api/src/auth/access.guard.ts",
+    "line": 30,
+    "owner": "SessionAuthGuard.canActivate",
+    "expression": "new UnauthorizedException('Bạn cần đăng nhập để tiếp tục.')",
+    "conditions": [
+      "session.status !== 'authenticated'"
+    ],
+    "flows": [
+      "CH08"
+    ]
+  },
+  {
+    "id": "ERR152",
+    "file": "apps/api/src/auth/access.guard.ts",
+    "line": 49,
+    "owner": "PermissionGuard.canActivate",
+    "expression": "new UnauthorizedException('Bạn cần đăng nhập để tiếp tục.')",
+    "conditions": [
+      "!user"
+    ],
+    "flows": [
+      "CH08"
+    ]
+  },
+  {
+    "id": "ERR153",
+    "file": "apps/api/src/auth/access.guard.ts",
+    "line": 53,
+    "owner": "PermissionGuard.canActivate",
+    "expression": "new ForbiddenException( 'Tài khoản của bạn chưa có quyền thực hiện thao tác này.', )",
+    "conditions": [
+      "!permissions.every((permission) => user.permissions.includes(permission))"
+    ],
+    "flows": [
+      "CH08"
+    ]
+  },
+  {
+    "id": "ERR154",
+    "file": "apps/api/src/auth/auth.config.ts",
+    "line": 11,
+    "owner": "webOrigin",
+    "expression": "new Error( 'WEB_ORIGIN cần HTTPS, hoặc HTTP localhost khi phát triển.', )",
+    "conditions": [
+      "url.username || url.password || !['https:', 'http:'].includes(url.protocol) || (url.protocol === 'http:' && (!local || process.env.NODE_ENV === 'production'))"
+    ],
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ]
+  },
+  {
+    "id": "ERR155",
+    "file": "apps/api/src/auth/auth.config.ts",
+    "line": 25,
+    "owner": "sessionTtlMs",
+    "expression": "new Error('SESSION_TTL_DAYS cần là số nguyên từ 1 đến 90.')",
+    "conditions": [
+      "!Number.isInteger(days) || days < 1 || days > 90"
+    ],
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ]
+  },
+  {
+    "id": "ERR156",
+    "file": "apps/api/src/auth/auth.service.ts",
+    "line": 49,
+    "owner": "AuthService.register.<this.database.transaction callback @43>",
+    "expression": "new InternalServerErrorException( 'Dữ liệu vai trò nền chưa được chuẩn bị.', )",
+    "conditions": [
+      "!roles[0]"
+    ],
+    "flows": [
+      "TK04"
+    ]
+  },
+  {
+    "id": "ERR157",
+    "file": "apps/api/src/auth/auth.service.ts",
+    "line": 65,
+    "owner": "AuthService.register.<this.database.transaction callback @43>",
+    "expression": "new ConflictException( 'Email này đã được sử dụng. Nếu chưa xác minh, hãy yêu cầu gửi lại thư.', )",
+    "conditions": [
+      "error instanceof Error && 'code' in error && error.code === 'ER_DUP_ENTRY'",
+      "catch error"
+    ],
+    "flows": [
+      "TK04"
+    ]
+  },
+  {
+    "id": "ERR158",
+    "file": "apps/api/src/auth/auth.service.ts",
+    "line": 69,
+    "owner": "AuthService.register.<this.database.transaction callback @43>",
+    "expression": "error",
+    "conditions": [
+      "catch error"
+    ],
+    "flows": [
+      "TK04"
+    ]
+  },
+  {
+    "id": "ERR159",
+    "file": "apps/api/src/auth/auth.service.ts",
+    "line": 122,
+    "owner": "AuthService.login",
+    "expression": "new UnauthorizedException('Email hoặc mật khẩu chưa đúng.')",
+    "conditions": [
+      "!account || !valid"
+    ],
+    "flows": [
+      "TK08"
+    ]
+  },
+  {
+    "id": "ERR160",
+    "file": "apps/api/src/auth/auth.service.ts",
+    "line": 124,
+    "owner": "AuthService.login",
+    "expression": "new ForbiddenException({ message: 'Bạn cần xác minh email trước khi đăng nhập.', code: 'EMAIL_UNVERIFIED', })",
+    "conditions": [
+      "account.trangThai === 'ChoXacMinhEmail'"
+    ],
+    "flows": [
+      "TK08"
+    ]
+  },
+  {
+    "id": "ERR161",
+    "file": "apps/api/src/auth/auth.service.ts",
+    "line": 129,
+    "owner": "AuthService.login",
+    "expression": "new ForbiddenException('Tài khoản hiện chưa thể đăng nhập.')",
+    "conditions": [
+      "account.trangThai !== 'DangHoatDong' || !account.thoiDiemXacMinhEmail"
+    ],
+    "flows": [
+      "TK08"
+    ]
+  },
+  {
+    "id": "ERR162",
+    "file": "apps/api/src/auth/auth.validation.ts",
+    "line": 39,
+    "owner": "requiredString",
+    "expression": "validationError('Thông tin gửi lên chưa hợp lệ', { [field]: `Hãy nhập ${label}`, })",
+    "conditions": [
+      "typeof value !== 'string'"
+    ],
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ]
+  },
+  {
+    "id": "ERR163",
+    "file": "apps/api/src/auth/auth.validation.ts",
+    "line": 47,
+    "owner": "requiredString",
+    "expression": "validationError('Thông tin gửi lên chưa hợp lệ', { [field]: `${label} cần phải có từ ${minimum} đến ${maximum} ký tự.`, })",
+    "conditions": [
+      "normalized.length < minimum || normalized.length > maximum"
+    ],
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ]
+  },
+  {
+    "id": "ERR164",
+    "file": "apps/api/src/auth/auth.validation.ts",
+    "line": 82,
+    "owner": "nullableChoice",
+    "expression": "validationError('Câu trả lời khảo sát chưa hợp lệ.', { [field]: 'Hãy chọn một giá trị hợp lệ.', })",
+    "conditions": [
+      "!isAllowedChoice(value, choices)"
+    ],
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ]
+  },
+  {
+    "id": "ERR165",
+    "file": "apps/api/src/auth/auth.validation.ts",
+    "line": 96,
+    "owner": "parseSurvey",
+    "expression": "validationError('Câu trả lời khảo sát chưa hợp lệ.', { survey: 'Dữ liệu khảo sát phải là một object.', })",
+    "conditions": [
+      "!isRecord(value)"
+    ],
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ]
+  },
+  {
+    "id": "ERR166",
+    "file": "apps/api/src/auth/auth.validation.ts",
+    "line": 102,
+    "owner": "parseSurvey",
+    "expression": "validationError('Câu trả lời khảo sát chưa hợp lệ.', { topics: 'Hãy chọn tối đa 3 chủ đề.', })",
+    "conditions": [
+      "!Array.isArray(value.topics) || value.topics.length > 3"
+    ],
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ]
+  },
+  {
+    "id": "ERR167",
+    "file": "apps/api/src/auth/auth.validation.ts",
+    "line": 111,
+    "owner": "parseSurvey",
+    "expression": "validationError('Câu trả lời khảo sát chưa hợp lệ.', { topics: 'Danh sách chủ đề chứa giá trị không hợp lệ hoặc bị trùng.', })",
+    "conditions": [
+      "!isAllowedChoice(topic, surveyTopics) || topics.includes(topic)"
+    ],
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ]
+  },
+  {
+    "id": "ERR168",
+    "file": "apps/api/src/auth/auth.validation.ts",
+    "line": 133,
+    "owner": "parseEmail",
+    "expression": "validationError('Thông tin gửi lên chưa hợp lệ.', { email: 'Email chưa đúng định dạng', })",
+    "conditions": [
+      "!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)"
+    ],
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ]
+  },
+  {
+    "id": "ERR169",
+    "file": "apps/api/src/auth/auth.validation.ts",
+    "line": 143,
+    "owner": "parseEmailInput",
+    "expression": "new BadRequestException('Thông tin gửi lên chưa hợp lệ.')",
+    "conditions": [
+      "!isRecord(body)"
+    ],
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ]
+  },
+  {
+    "id": "ERR170",
+    "file": "apps/api/src/auth/auth.validation.ts",
+    "line": 156,
+    "owner": "parseVerificationInput",
+    "expression": "new BadRequestException('Liên kết xác minh không hợp lệ.')",
+    "conditions": [
+      "!isRecord(body) || typeof body.id !== 'string' || typeof body.token !== 'string'"
+    ],
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ]
+  },
+  {
+    "id": "ERR171",
+    "file": "apps/api/src/auth/auth.validation.ts",
+    "line": 169,
+    "owner": "parsePassword",
+    "expression": "validationError('Thông tin gửi lên chưa hợp lệ.', { password: 'Mật khẩu cần có từ 8 đến 128 ký tự.', })",
+    "conditions": [
+      "typeof password !== 'string' || password.length < 8 || password.length > 128"
+    ],
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ]
+  },
+  {
+    "id": "ERR172",
+    "file": "apps/api/src/auth/auth.validation.ts",
+    "line": 179,
+    "owner": "parseRegisterInput",
+    "expression": "validationError('Thông tin đăng ký chưa hợp lệ.', { body: 'Request body phải là một object.', })",
+    "conditions": [
+      "!isRecord(body)"
+    ],
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ]
+  },
+  {
+    "id": "ERR173",
+    "file": "apps/api/src/auth/auth.validation.ts",
+    "line": 194,
+    "owner": "parseLoginInput",
+    "expression": "validationError('Thông tin đăng nhập chưa hợp lệ.', { body: 'Request body phải là một object.', })",
+    "conditions": [
+      "!isRecord(body)"
+    ],
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ]
+  },
+  {
+    "id": "ERR174",
+    "file": "apps/api/src/auth/email-verification.service.ts",
+    "line": 97,
+    "owner": "EmailVerificationService.confirm",
+    "expression": "new BadRequestException( 'Liên kết xác minh không hợp lệ hoặc đã hết hạn.', )",
+    "conditions": [
+      "!/^[a-f0-9-]{36}$/i.test(id) || !/^[A-Za-z0-9_-]{43}$/.test(token)"
+    ],
+    "flows": [
+      "TK06"
+    ]
+  },
+  {
+    "id": "ERR175",
+    "file": "apps/api/src/auth/email-verification.service.ts",
+    "line": 128,
+    "owner": "EmailVerificationService.confirm.<this.database.transaction callback @100>",
+    "expression": "new BadRequestException( 'Liên kết xác minh không hợp lệ, đã dùng hoặc đã hết hạn.', )",
+    "conditions": [
+      "!accounts[0] || !row || !matches || row.thoiDiemSuDung || row.thoiDiemHetHan.getTime() <= Date.now() || row.trangThai !== 'ChoXacMinhEmail'"
+    ],
+    "flows": [
+      "TK06"
+    ]
+  },
+  {
+    "id": "ERR176",
+    "file": "apps/api/src/auth/mail.service.ts",
+    "line": 18,
+    "owner": "MailService.settings",
+    "expression": "new ServiceUnavailableException( 'Dịch vụ gửi email chưa được cấu hình. Vui lòng thử lại sau.', )",
+    "conditions": [
+      "!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !MAIL_FROM || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(MAIL_FROM) || ![465, 587, 2525].includes(port)"
+    ],
+    "flows": [
+      "TK05",
+      "TK07"
+    ]
+  },
+  {
+    "id": "ERR177",
+    "file": "apps/api/src/auth/mail.service.ts",
+    "line": 54,
+    "owner": "MailService.sendVerification",
+    "expression": "new Error('Recipient not accepted')",
+    "conditions": [
+      "!result.accepted.length"
+    ],
+    "flows": [
+      "TK05",
+      "TK07"
+    ]
+  },
+  {
+    "id": "ERR178",
+    "file": "apps/api/src/auth/mail.service.ts",
+    "line": 56,
+    "owner": "MailService.sendVerification",
+    "expression": "new ServiceUnavailableException( 'Chưa gửi được email xác minh. Vui lòng thử gửi lại sau.', )",
+    "conditions": [
+      "catch "
+    ],
+    "flows": [
+      "TK05",
+      "TK07"
+    ]
+  },
+  {
+    "id": "ERR179",
+    "file": "apps/api/src/auth/request.guard.ts",
+    "line": 17,
+    "owner": "AuthRequestGuard.canActivate",
+    "expression": "new ForbiddenException( 'Yêu cầu không đến từ giao diện được cho phép.', )",
+    "conditions": [
+      "request.get('x-syntaqma-request') !== '1' || (request.get('origin') && request.get('origin') !== webOrigin())"
+    ],
+    "flows": [
+      "CH15"
+    ]
+  },
+  {
+    "id": "ERR180",
+    "file": "apps/api/src/auth/request.guard.ts",
+    "line": 25,
+    "owner": "AuthRequestGuard.canActivate",
+    "expression": "new HttpException('Hệ thống đang bận. Hãy thử lại sau.', 429)",
+    "conditions": [
+      "this.attempts.size >= 10000"
+    ],
+    "flows": [
+      "CH15"
+    ]
+  },
+  {
+    "id": "ERR181",
+    "file": "apps/api/src/auth/request.guard.ts",
+    "line": 38,
+    "owner": "AuthRequestGuard.canActivate",
+    "expression": "new HttpException( 'Bạn đã thử quá nhiều lần. Vui lòng chờ một phút.', 429, )",
+    "conditions": [
+      "++entry.count > limit"
+    ],
+    "flows": [
+      "CH15"
+    ]
+  },
+  {
+    "id": "ERR182",
+    "file": "apps/api/src/auth/session.service.ts",
+    "line": 102,
+    "owner": "SessionService.create",
+    "expression": "new UnauthorizedException('Tài khoản hiện chưa thể đăng nhập.')",
+    "conditions": [
+      "!user"
+    ],
+    "flows": [
+      "CH06",
+      "TK08",
+      "TK10"
+    ]
+  },
+  {
+    "id": "ERR183",
+    "file": "apps/api/src/auth/session.service.ts",
+    "line": 120,
+    "owner": "SessionService.create",
+    "expression": "new UnauthorizedException('Tài khoản hiện chưa thể đăng nhập.')",
+    "conditions": [
+      "result.affectedRows !== 1"
+    ],
+    "flows": [
+      "CH06",
+      "TK08",
+      "TK10"
+    ]
+  },
+  {
+    "id": "ERR184",
+    "file": "apps/api/src/authoring/authoring.controller.ts",
+    "line": 40,
+    "owner": "AuthoringController.create",
+    "expression": "new BadRequestException('Chọn Unit.')",
+    "conditions": [
+      "!b || typeof b.unitId !== 'string'"
+    ],
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND06",
+      "ND07",
+      "ND09"
+    ]
+  },
+  {
+    "id": "ERR185",
+    "file": "apps/api/src/authoring/authoring.controller.ts",
+    "line": 108,
+    "owner": "EditorialController.decide",
+    "expression": "new BadRequestException( 'Chọn quyết định và nhập ghi chú (tối đa 10.000 ký tự).', )",
+    "conditions": [
+      "!['approve', 'revise'].includes(b.decision) || typeof b.note !== 'string' || !b.note.trim() || b.note.length > 10000"
+    ],
+    "flows": [
+      "ND10",
+      "ND11"
+    ]
+  },
+  {
+    "id": "ERR186",
+    "file": "apps/api/src/authoring/authoring.service.ts",
+    "line": 58,
+    "owner": "AuthoringService.create",
+    "expression": "new BadRequestException('Mã tạo bản nháp chưa hợp lệ.')",
+    "conditions": [
+      "typeof key !== 'string' || !/^[-a-zA-Z0-9]{16,64}$/.test(key)"
+    ],
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND06",
+      "ND07",
+      "ND09"
+    ]
+  },
+  {
+    "id": "ERR187",
+    "file": "apps/api/src/authoring/authoring.service.ts",
+    "line": 60,
+    "owner": "AuthoringService.create",
+    "expression": "new BadRequestException('Chọn Unit trong phiên bản hiện hành.')",
+    "conditions": [
+      "!(await this.contexts()).units.some((x) => x.id === unitId)"
+    ],
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND06",
+      "ND07",
+      "ND09"
+    ]
+  },
+  {
+    "id": "ERR188",
+    "file": "apps/api/src/authoring/authoring.service.ts",
+    "line": 73,
+    "owner": "AuthoringService.create.<this.db.transaction callback @62>",
+    "expression": "new ConflictException('Mã tạo đã được dùng.')",
+    "conditions": [
+      "rows[0].nguoiSoanId !== actor || rows[0].hocPhanDichId !== unitId",
+      "rows[0]"
+    ],
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND06",
+      "ND07",
+      "ND09"
+    ]
+  },
+  {
+    "id": "ERR189",
+    "file": "apps/api/src/authoring/authoring.service.ts",
+    "line": 101,
+    "owner": "AuthoringService.row",
+    "expression": "new NotFoundException('Không tìm thấy bản nháp.')",
+    "conditions": [
+      "!rows[0]"
+    ],
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND06",
+      "ND07",
+      "ND09"
+    ]
+  },
+  {
+    "id": "ERR190",
+    "file": "apps/api/src/authoring/authoring.service.ts",
+    "line": 107,
+    "owner": "AuthoringService.row",
+    "expression": "new NotFoundException('Nội dung chưa được gửi duyệt.')",
+    "conditions": [
+      "!latest",
+      "editor"
+    ],
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND06",
+      "ND07",
+      "ND09"
+    ]
+  },
+  {
+    "id": "ERR191",
+    "file": "apps/api/src/authoring/authoring.service.ts",
+    "line": 118,
+    "owner": "AuthoringService.view",
+    "expression": "new NotFoundException('Bài chưa được gửi duyệt.')",
+    "conditions": [
+      "editor && !history.length"
+    ],
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND06",
+      "ND07",
+      "ND09"
+    ]
+  },
+  {
+    "id": "ERR192",
+    "file": "apps/api/src/authoring/authoring.service.ts",
+    "line": 146,
+    "owner": "AuthoringService.view",
+    "expression": "new ConflictException( 'Bản nháp cũ cần chuyển đổi trước khi biên soạn.', )",
+    "conditions": [
+      "!data"
+    ],
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND06",
+      "ND07",
+      "ND09"
+    ]
+  },
+  {
+    "id": "ERR193",
+    "file": "apps/api/src/authoring/authoring.service.ts",
+    "line": 194,
+    "owner": "AuthoringService.save.<this.db.transaction callback @189>",
+    "expression": "new BadRequestException( 'Ngữ liệu đã được cố định cho Unit này.', )",
+    "conditions": [
+      "!current.canSetCentralText",
+      "input.data.centralText"
+    ],
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND06",
+      "ND07",
+      "ND09"
+    ]
+  },
+  {
+    "id": "ERR194",
+    "file": "apps/api/src/authoring/authoring.service.ts",
+    "line": 204,
+    "owner": "AuthoringService.save.<this.db.transaction callback @189>",
+    "expression": "new ConflictException('Mã lưu đã được dùng cho nội dung khác.')",
+    "conditions": [
+      "row.khoaLanLuu === input.key"
+    ],
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND06",
+      "ND07",
+      "ND09"
+    ]
+  },
+  {
+    "id": "ERR195",
+    "file": "apps/api/src/authoring/authoring.service.ts",
+    "line": 210,
+    "owner": "AuthoringService.save.<this.db.transaction callback @189>",
+    "expression": "new ConflictException( 'Bản nháp đã đổi hoặc đang khóa. Nội dung bạn nhập vẫn được giữ.', )",
+    "conditions": [
+      "!['BanNhap', 'CanChinhSua'].includes(row.trangThai) || row.phienBanChinhSua !== input.revision"
+    ],
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND06",
+      "ND07",
+      "ND09"
+    ]
+  },
+  {
+    "id": "ERR196",
+    "file": "apps/api/src/authoring/authoring.service.ts",
+    "line": 238,
+    "owner": "AuthoringService.submit.<this.db.transaction callback @229>",
+    "expression": "new ConflictException('Bản nháp đã đổi hoặc đã gửi duyệt.')",
+    "conditions": [
+      "!['BanNhap', 'CanChinhSua'].includes(row.trangThai) || row.phienBanChinhSua !== revision"
+    ],
+    "flows": [
+      "ND08"
+    ]
+  },
+  {
+    "id": "ERR197",
+    "file": "apps/api/src/authoring/authoring.service.ts",
+    "line": 239,
+    "owner": "AuthoringService.submit.<this.db.transaction callback @229>",
+    "expression": "new BadRequestException(state.issues)",
+    "conditions": [
+      "state.issues.length"
+    ],
+    "flows": [
+      "ND08"
+    ]
+  },
+  {
+    "id": "ERR198",
+    "file": "apps/api/src/authoring/authoring.service.ts",
+    "line": 244,
+    "owner": "AuthoringService.submit.<this.db.transaction callback @229>",
+    "expression": "new BadRequestException( 'Cần nhập ngữ liệu trung tâm cho Unit Practice.', )",
+    "conditions": [
+      "state.target?.space === 'practice' && !state.centralText.sentences.length"
+    ],
+    "flows": [
+      "ND08"
+    ]
+  },
+  {
+    "id": "ERR199",
+    "file": "apps/api/src/authoring/authoring.service.ts",
+    "line": 278,
+    "owner": "AuthoringService.decide.<this.db.transaction callback @275>",
+    "expression": "new ForbiddenException('Không thể tự duyệt bài của mình.')",
+    "conditions": [
+      "row.nguoiSoanId === actor"
+    ],
+    "flows": [
+      "ND10",
+      "ND11"
+    ]
+  },
+  {
+    "id": "ERR200",
+    "file": "apps/api/src/authoring/authoring.service.ts",
+    "line": 289,
+    "owner": "AuthoringService.decide.<this.db.transaction callback @275>",
+    "expression": "new ConflictException('Lần gửi này đã được quyết định.')",
+    "conditions": [
+      "last.decision"
+    ],
+    "flows": [
+      "ND10",
+      "ND11"
+    ]
+  },
+  {
+    "id": "ERR201",
+    "file": "apps/api/src/authoring/authoring.service.ts",
+    "line": 292,
+    "owner": "AuthoringService.decide.<this.db.transaction callback @275>",
+    "expression": "new ConflictException('Trạng thái hoặc phiên bản đã đổi.')",
+    "conditions": [
+      "row.trangThai !== 'ChoDuyet' || row.phienBanChinhSua !== revision"
+    ],
+    "flows": [
+      "ND10",
+      "ND11"
+    ]
+  },
+  {
+    "id": "ERR202",
+    "file": "apps/api/src/authoring/authoring.service.ts",
+    "line": 315,
+    "owner": "AuthoringService.publish.<this.db.transaction callback @312>",
+    "expression": "new ForbiddenException('Không thể tự xuất bản bài của mình.')",
+    "conditions": [
+      "row.nguoiSoanId === actor"
+    ],
+    "flows": [
+      "ND12"
+    ]
+  },
+  {
+    "id": "ERR203",
+    "file": "apps/api/src/authoring/authoring.service.ts",
+    "line": 324,
+    "owner": "AuthoringService.publish.<this.db.transaction callback @312>",
+    "expression": "new ConflictException( 'Cần duyệt đúng phiên bản trước khi xuất bản.', )",
+    "conditions": [
+      "row.trangThai !== 'DaPheDuyet' || row.phienBanChinhSua !== revision || last.decision !== 'PheDuyet'"
+    ],
+    "flows": [
+      "ND12"
+    ]
+  },
+  {
+    "id": "ERR204",
+    "file": "apps/api/src/authoring/authoring.validation.ts",
+    "line": 44,
+    "owner": "revisionInput",
+    "expression": "new BadRequestException('Phiên bản hoặc mã yêu cầu chưa hợp lệ.')",
+    "conditions": [
+      "!b || !Number.isSafeInteger(b.revision) || b.revision < 1 || typeof b.key !== 'string' || !/^[-a-zA-Z0-9]{16,64}$/.test(b.key)"
+    ],
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND06",
+      "ND07",
+      "ND09"
+    ]
+  },
+  {
+    "id": "ERR205",
+    "file": "apps/api/src/authoring/authoring.validation.ts",
+    "line": 53,
+    "owner": "parseLesson.fail",
+    "expression": "new BadRequestException('Nội dung chưa hợp lệ hoặc vượt giới hạn.')",
+    "conditions": [],
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND06",
+      "ND07",
+      "ND09"
+    ]
+  },
+  {
+    "id": "ERR206",
+    "file": "apps/api/src/authoring/publication.ts",
+    "line": 35,
+    "owner": "cloneCourse",
+    "expression": "new ConflictException('Unit đích không còn tồn tại.')",
+    "conditions": [
+      "!targets[0]"
+    ],
+    "flows": [
+      "ND12"
+    ]
+  },
+  {
+    "id": "ERR207",
+    "file": "apps/api/src/authoring/publication.ts",
+    "line": 47,
+    "owner": "cloneCourse",
+    "expression": "new ConflictException('Khóa học chưa có phiên bản xuất bản.')",
+    "conditions": [
+      "!source"
+    ],
+    "flows": [
+      "ND12"
+    ]
+  },
+  {
+    "id": "ERR208",
+    "file": "apps/api/src/authoring/publication.ts",
+    "line": 144,
+    "owner": "cloneCourse",
+    "expression": "new ConflictException( 'Unit đích không có trong phiên bản khóa học mới nhất.', )",
+    "conditions": [
+      "!newTarget"
+    ],
+    "flows": [
+      "ND12"
+    ]
+  },
+  {
+    "id": "ERR209",
+    "file": "apps/api/src/authoring/publication.ts",
+    "line": 172,
+    "owner": "publishLesson",
+    "expression": "new ConflictException('Unit chưa có cấu trúc ngữ liệu.')",
+    "conditions": [
+      "!current",
+      "data.centralText"
+    ],
+    "flows": [
+      "ND12"
+    ]
+  },
+  {
+    "id": "ERR210",
+    "file": "apps/api/src/authoring/publication.ts",
+    "line": 182,
+    "owner": "publishLesson",
+    "expression": "new ConflictException( 'Ngữ liệu Unit đã được công bố khác bản đang duyệt. Hãy tạo bản nháp từ Unit hiện hành.', )",
+    "conditions": [
+      "previous.sentences.length && !isDeepStrictEqual(previous, data.centralText)",
+      "data.centralText"
+    ],
+    "flows": [
+      "ND12"
+    ]
+  },
+  {
+    "id": "ERR211",
+    "file": "apps/api/src/database/database.service.ts",
+    "line": 35,
+    "owner": "DatabaseService.transaction",
+    "expression": "error",
+    "conditions": [
+      "catch error"
+    ],
+    "flows": [
+      "VH13"
+    ]
+  },
+  {
+    "id": "ERR212",
+    "file": "apps/api/src/database/database.service.ts",
+    "line": 45,
+    "owner": "DatabaseService.constructor",
+    "expression": "new Error('Không thể tìm DATABASE_URL')",
+    "conditions": [
+      "!databaseUrl"
+    ],
+    "flows": [
+      "VH13"
+    ]
+  },
+  {
+    "id": "ERR213",
+    "file": "apps/api/src/feedback/feedback.controller.ts",
+    "line": 59,
+    "owner": "FeedbackController.publish",
+    "expression": "new BadRequestException('Kết luận chưa hợp lệ.')",
+    "conditions": [
+      "!body || !Number.isSafeInteger(body.revision) || body.revision < 1 || !['revise', 'complete'].includes(body.conclusion)"
+    ],
+    "flows": [
+      "PH07"
+    ]
+  },
+  {
+    "id": "ERR214",
+    "file": "apps/api/src/feedback/feedback.service.ts",
+    "line": 42,
+    "owner": "FeedbackService.load",
+    "expression": "new NotFoundException('Không tìm thấy bài nộp.')",
+    "conditions": [
+      "!row"
+    ],
+    "flows": [
+      "PH01",
+      "PH03",
+      "PH04"
+    ]
+  },
+  {
+    "id": "ERR215",
+    "file": "apps/api/src/feedback/feedback.service.ts",
+    "line": 44,
+    "owner": "FeedbackService.load",
+    "expression": "new ForbiddenException('Không thể đánh giá bài của chính mình.')",
+    "conditions": [
+      "row.nguoiHocId === teacher"
+    ],
+    "flows": [
+      "PH01",
+      "PH03",
+      "PH04"
+    ]
+  },
+  {
+    "id": "ERR216",
+    "file": "apps/api/src/feedback/feedback.service.ts",
+    "line": 52,
+    "owner": "FeedbackService.load",
+    "expression": "new ForbiddenException( 'Một giáo viên khác đang phụ trách bài này.', )",
+    "conditions": [
+      "review && review.nguoiDanhGiaId !== teacher"
+    ],
+    "flows": [
+      "PH01",
+      "PH03",
+      "PH04"
+    ]
+  },
+  {
+    "id": "ERR217",
+    "file": "apps/api/src/feedback/feedback.service.ts",
+    "line": 105,
+    "owner": "FeedbackService.save.<this.database.transaction callback @91>",
+    "expression": "new ConflictException('Mã lưu đã được dùng cho nội dung khác.')",
+    "conditions": [
+      "review?.khoaLanLuu === input.key"
+    ],
+    "flows": [
+      "PH05",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR218",
+    "file": "apps/api/src/feedback/feedback.service.ts",
+    "line": 108,
+    "owner": "FeedbackService.save.<this.database.transaction callback @91>",
+    "expression": "new ConflictException('Phản hồi đã công bố, không thể sửa.')",
+    "conditions": [
+      "row.trangThai === 'DaDanhGia'"
+    ],
+    "flows": [
+      "PH05",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR219",
+    "file": "apps/api/src/feedback/feedback.service.ts",
+    "line": 110,
+    "owner": "FeedbackService.save.<this.database.transaction callback @91>",
+    "expression": "new ConflictException( 'Phản hồi đã thay đổi ở tab khác. Nội dung đang nhập vẫn được giữ.', )",
+    "conditions": [
+      "(review?.phienBanChinhSua ?? 0) !== input.revision"
+    ],
+    "flows": [
+      "PH05",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR220",
+    "file": "apps/api/src/feedback/feedback.service.ts",
+    "line": 129,
+    "owner": "FeedbackService.save.<this.database.transaction callback @91>",
+    "expression": "new BadRequestException( 'Gợi ý AI không thuộc bài nộp, phân công hoặc phiên bản hiện tại của bạn.', )",
+    "conditions": [
+      "!source || source.phienBanPhanCong !== assignment.phienBan || source.dauVaoHash !== aiInputHash({ content: row.content, task: jsonValue<AiTask>(row.anhChupDeBai), })",
+      "input.aiRunId"
+    ],
+    "flows": [
+      "PH05",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR221",
+    "file": "apps/api/src/feedback/feedback.service.ts",
+    "line": 147,
+    "owner": "FeedbackService.save.<this.database.transaction callback @91>",
+    "expression": "new BadRequestException( 'Mức đánh giá không thuộc bộ tiêu chí của bài nộp.', )",
+    "conditions": [
+      "ids.has(item.criterionId) || !criterion?.levels.some((x) => x.score === item.score)"
+    ],
+    "flows": [
+      "PH05",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR222",
+    "file": "apps/api/src/feedback/feedback.service.ts",
+    "line": 157,
+    "owner": "FeedbackService.save.<this.database.transaction callback @91>",
+    "expression": "new BadRequestException('Đoạn nhận xét không khớp bài đã nộp.')",
+    "conditions": [
+      "row.content.slice(item.start, item.end) !== item.quote || item.end > row.content.length"
+    ],
+    "flows": [
+      "PH05",
+      "AI06"
+    ]
+  },
+  {
+    "id": "ERR223",
+    "file": "apps/api/src/feedback/feedback.service.ts",
+    "line": 185,
+    "owner": "FeedbackService.publish.<this.database.transaction callback @182>",
+    "expression": "new BadRequestException('Lưu nháp phản hồi trước khi công bố.')",
+    "conditions": [
+      "!review"
+    ],
+    "flows": [
+      "PH07"
+    ]
+  },
+  {
+    "id": "ERR224",
+    "file": "apps/api/src/feedback/feedback.service.ts",
+    "line": 192,
+    "owner": "FeedbackService.publish.<this.database.transaction callback @182>",
+    "expression": "new ConflictException('Phản hồi đã công bố.')",
+    "conditions": [
+      "review.trangThai === 'DaCongBo'"
+    ],
+    "flows": [
+      "PH07"
+    ]
+  },
+  {
+    "id": "ERR225",
+    "file": "apps/api/src/feedback/feedback.service.ts",
+    "line": 195,
+    "owner": "FeedbackService.publish.<this.database.transaction callback @182>",
+    "expression": "new ConflictException('Phản hồi đã thay đổi, hãy mở lại.')",
+    "conditions": [
+      "review.phienBanChinhSua !== revision"
+    ],
+    "flows": [
+      "PH07"
+    ]
+  },
+  {
+    "id": "ERR226",
+    "file": "apps/api/src/feedback/feedback.service.ts",
+    "line": 204,
+    "owner": "FeedbackService.publish.<this.database.transaction callback @182>",
+    "expression": "new BadRequestException( 'Cần nhận xét tổng quan; yêu cầu sửa cần nêu ưu tiên chỉnh sửa.', )",
+    "conditions": [
+      "!feedback.overall.trim() || (conclusion === 'revise' && !feedback.priorities.trim())"
+    ],
+    "flows": [
+      "PH07"
+    ]
+  },
+  {
+    "id": "ERR227",
+    "file": "apps/api/src/feedback/feedback.service.ts",
+    "line": 212,
+    "owner": "FeedbackService.publish.<this.database.transaction callback @182>",
+    "expression": "new BadRequestException( 'Hãy đánh giá đủ các tiêu chí trước khi công bố.', )",
+    "conditions": [
+      "task.rubric?.criteria.some( (x) => !feedback.criteria.some((y) => y.criterionId === x.id), )"
+    ],
+    "flows": [
+      "PH07"
+    ]
+  },
+  {
+    "id": "ERR228",
+    "file": "apps/api/src/feedback/feedback.validation.ts",
+    "line": 18,
+    "owner": "parseFeedback.fail",
+    "expression": "new BadRequestException( 'Phản hồi chưa hợp lệ hoặc vượt giới hạn độ dài.', )",
+    "conditions": [],
+    "flows": [
+      "PH01",
+      "PH03",
+      "PH04"
+    ]
+  },
+  {
+    "id": "ERR229",
+    "file": "apps/api/src/learning/catalog.service.ts",
+    "line": 187,
+    "owner": "CatalogService.writingTask",
+    "expression": "new ForbiddenException( 'Hoàn thành các bài học trong Unit để mở nhiệm vụ viết.', )",
+    "conditions": [
+      "unit.writingTask.access === 'locked'"
+    ],
+    "flows": [
+      "HC05",
+      "HC06",
+      "BV01",
+      "HC16"
+    ]
+  },
+  {
+    "id": "ERR230",
+    "file": "apps/api/src/learning/catalog.service.ts",
+    "line": 201,
+    "owner": "CatalogService.writingTask",
+    "expression": "new NotFoundException('Không tìm thấy nhiệm vụ viết.')",
+    "conditions": [],
+    "flows": [
+      "HC05",
+      "HC06",
+      "BV01",
+      "HC16"
+    ]
+  },
+  {
+    "id": "ERR231",
+    "file": "apps/api/src/learning/catalog.service.ts",
+    "line": 215,
+    "owner": "CatalogService.accessibleLesson",
+    "expression": "new NotFoundException( 'Không tìm thấy bài học trong khóa học hiện tại.', )",
+    "conditions": [
+      "!item"
+    ],
+    "flows": [
+      "HC05",
+      "HC06",
+      "BV01",
+      "HC16"
+    ]
+  },
+  {
+    "id": "ERR232",
+    "file": "apps/api/src/learning/catalog.service.ts",
+    "line": 219,
+    "owner": "CatalogService.accessibleLesson",
+    "expression": "new ForbiddenException({ code: 'LESSON_LOCKED', message: 'Bài học chưa được mở. Hãy hoàn thành các bài trước trên lộ trình.', })",
+    "conditions": [
+      "item.access === 'locked'"
+    ],
+    "flows": [
+      "HC05",
+      "HC06",
+      "BV01",
+      "HC16"
+    ]
+  },
+  {
+    "id": "ERR233",
+    "file": "apps/api/src/learning/catalog.service.ts",
+    "line": 240,
+    "owner": "CatalogService.lesson",
+    "expression": "new NotFoundException( 'Bài học chưa được công bố hoặc không còn khả dụng.', )",
+    "conditions": [
+      "!row"
+    ],
+    "flows": [
+      "HC05",
+      "HC06",
+      "BV01",
+      "HC16"
+    ]
+  },
+  {
+    "id": "ERR234",
+    "file": "apps/api/src/learning/grading.ts",
+    "line": 25,
+    "owner": "gradeAnswer",
+    "expression": "new BadRequestException('Hãy dùng mỗi nhóm đúng một lần.')",
+    "conditions": [
+      "!Array.isArray(value) || value.length !== activity.groups?.length || new Set(value).size !== value.length || value.some((id) => !activity.groups?.some((group) => group.id === id))",
+      "activity.kind === 'order'"
+    ],
+    "flows": [
+      "HC08",
+      "HC15"
+    ]
+  },
+  {
+    "id": "ERR235",
+    "file": "apps/api/src/learning/grading.ts",
+    "line": 30,
+    "owner": "gradeAnswer",
+    "expression": "new BadRequestException('Hãy nhập câu trả lời hợp lệ.')",
+    "conditions": [
+      "typeof value !== 'string' || !value.trim() || value.length > 2000"
+    ],
+    "flows": [
+      "HC08",
+      "HC15"
+    ]
+  },
+  {
+    "id": "ERR236",
+    "file": "apps/api/src/learning/grading.ts",
+    "line": 35,
+    "owner": "gradeAnswer",
+    "expression": "new BadRequestException('Lựa chọn không thuộc câu hỏi này.')",
+    "conditions": [
+      "activity.kind === 'choice' && !activity.options?.some((option) => option.id === value)"
+    ],
+    "flows": [
+      "HC08",
+      "HC15"
+    ]
+  },
+  {
+    "id": "ERR237",
+    "file": "apps/api/src/learning/grading.ts",
+    "line": 43,
+    "owner": "parseProgressInput",
+    "expression": "new BadRequestException('Yêu cầu lưu chưa hợp lệ.')",
+    "conditions": [
+      "!body || typeof body !== 'object'"
+    ],
+    "flows": [
+      "HC08",
+      "HC15"
+    ]
+  },
+  {
+    "id": "ERR238",
+    "file": "apps/api/src/learning/grading.ts",
+    "line": 58,
+    "owner": "parseProgressInput",
+    "expression": "new BadRequestException('Yêu cầu lưu chưa hợp lệ.')",
+    "conditions": [
+      "!Number.isSafeInteger(input.revision) || input.revision < 0 || typeof input.requestId !== 'string' || !/^[a-f0-9-]{36}$/i.test(input.requestId) || !['visit', 'read', 'answer', 'continue', 'reading-part', 'back'].includes( input.action, ) || (input.readingPart !== undefined && (!Number.isSafeInteger(input.readingPart) || input.readingPart < 0)) || typeof input.activityId !== 'string' || input.activityId.length > 100"
+    ],
+    "flows": [
+      "HC08",
+      "HC15"
+    ]
+  },
+  {
+    "id": "ERR239",
+    "file": "apps/api/src/learning/learning-space.ts",
+    "line": 8,
+    "owner": "parseSpace",
+    "expression": "new BadRequestException('Không gian học tập chưa hợp lệ.')",
+    "conditions": [],
+    "flows": [
+      "HC06",
+      "HC07",
+      "HC13",
+      "HC14"
+    ]
+  },
+  {
+    "id": "ERR240",
+    "file": "apps/api/src/learning/lesson-flow.ts",
+    "line": 86,
+    "owner": "requireCurrentTurn",
+    "expression": "new BadRequestException('Hoạt động chưa đến lượt thực hiện.')",
+    "conditions": [
+      "state.currentActivityId !== activity.id || firstPending(state) !== activity.id || state.awaitingContinue"
+    ],
+    "flows": [
+      "HC09",
+      "HC10",
+      "HC15"
+    ]
+  },
+  {
+    "id": "ERR241",
+    "file": "apps/api/src/learning/lesson-flow.ts",
+    "line": 92,
+    "owner": "markRead",
+    "expression": "new BadRequestException('Câu hỏi cần được trả lời.')",
+    "conditions": [
+      "activity.kind !== 'reading'"
+    ],
+    "flows": [
+      "HC09",
+      "HC10",
+      "HC15"
+    ]
+  },
+  {
+    "id": "ERR242",
+    "file": "apps/api/src/learning/lesson-flow.ts",
+    "line": 97,
+    "owner": "markRead",
+    "expression": "new BadRequestException('Chưa tới phần cuối của hoạt động đọc.')",
+    "conditions": [
+      "(state.readingPositions[activity.id] ?? 0) !== (activity.pages?.length ?? 1) - 1"
+    ],
+    "flows": [
+      "HC09",
+      "HC10",
+      "HC15"
+    ]
+  },
+  {
+    "id": "ERR243",
+    "file": "apps/api/src/learning/lesson-flow.ts",
+    "line": 108,
+    "owner": "continueFlow",
+    "expression": "new BadRequestException('Vị trí hoạt động đã thay đổi.')",
+    "conditions": [
+      "state.currentActivityId !== activity.id"
+    ],
+    "flows": [
+      "HC09",
+      "HC10",
+      "HC15"
+    ]
+  },
+  {
+    "id": "ERR244",
+    "file": "apps/api/src/learning/progress.service.ts",
+    "line": 50,
+    "owner": "ProgressService.lockProgress",
+    "expression": "new NotFoundException('Không tìm thấy bài học.')",
+    "conditions": [
+      "!record"
+    ],
+    "flows": [
+      "HC08",
+      "HC09",
+      "HC10",
+      "HC12",
+      "HC15",
+      "HC16"
+    ]
+  },
+  {
+    "id": "ERR245",
+    "file": "apps/api/src/learning/progress.service.ts",
+    "line": 76,
+    "owner": "ProgressService.lockProgress",
+    "expression": "new ConflictException( 'Phiên bản nội dung đã khác tiến độ đang lưu.', )",
+    "conditions": [
+      "progress.phienBanNoiDung !== lesson.contentVersion"
+    ],
+    "flows": [
+      "HC08",
+      "HC09",
+      "HC10",
+      "HC12",
+      "HC15",
+      "HC16"
+    ]
+  },
+  {
+    "id": "ERR246",
+    "file": "apps/api/src/learning/progress.service.ts",
+    "line": 121,
+    "owner": "ProgressService.save",
+    "expression": "new BadRequestException('Hoạt động không thuộc bài học.')",
+    "conditions": [
+      "!activity"
+    ],
+    "flows": [
+      "HC08",
+      "HC09",
+      "HC10",
+      "HC12",
+      "HC15",
+      "HC16"
+    ]
+  },
+  {
+    "id": "ERR247",
+    "file": "apps/api/src/learning/progress.service.ts",
+    "line": 151,
+    "owner": "ProgressService.save.<this.database.transaction callback @122>",
+    "expression": "new ConflictException( 'Mã lần gửi đã được dùng với nội dung khác.', )",
+    "conditions": [
+      "saved.action !== submitted.action || saved.revision !== submitted.revision || (saved.readingPart ?? null) !== submitted.readingPart || JSON.stringify(saved.value) !== JSON.stringify(submitted.value)",
+      "previous[0]"
+    ],
+    "flows": [
+      "HC08",
+      "HC09",
+      "HC10",
+      "HC12",
+      "HC15",
+      "HC16"
+    ]
+  },
+  {
+    "id": "ERR248",
+    "file": "apps/api/src/learning/progress.service.ts",
+    "line": 157,
+    "owner": "ProgressService.save.<this.database.transaction callback @122>",
+    "expression": "new ConflictException({ message: 'Tiến độ đã thay đổi ở tab khác. Hãy tải lại tiến độ trước khi lưu; câu trả lời đang nhập vẫn được giữ.', code: 'STALE_PROGRESS', })",
+    "conditions": [
+      "input.revision !== state.revision"
+    ],
+    "flows": [
+      "HC08",
+      "HC09",
+      "HC10",
+      "HC12",
+      "HC15",
+      "HC16"
+    ]
+  },
+  {
+    "id": "ERR249",
+    "file": "apps/api/src/learning/progress.service.ts",
+    "line": 170,
+    "owner": "ProgressService.save.<this.database.transaction callback @122>",
+    "expression": "new BadRequestException('Hoạt động đọc không có đáp án chấm.')",
+    "conditions": [
+      "activity.kind === 'reading'",
+      "input.action === 'answer'",
+      "input.action === 'read'"
+    ],
+    "flows": [
+      "HC08",
+      "HC09",
+      "HC10",
+      "HC12",
+      "HC15",
+      "HC16"
+    ]
+  },
+  {
+    "id": "ERR250",
+    "file": "apps/api/src/learning/progress.service.ts",
+    "line": 172,
+    "owner": "ProgressService.save.<this.database.transaction callback @122>",
+    "expression": "new ConflictException('Câu hỏi này đã được trả lời đúng.')",
+    "conditions": [
+      "state.answers[activity.id]?.correct",
+      "input.action === 'answer'",
+      "input.action === 'read'"
+    ],
+    "flows": [
+      "HC08",
+      "HC09",
+      "HC10",
+      "HC12",
+      "HC15",
+      "HC16"
+    ]
+  },
+  {
+    "id": "ERR251",
+    "file": "apps/api/src/learning/progress.service.ts",
+    "line": 178,
+    "owner": "ProgressService.save.<this.database.transaction callback @122>",
+    "expression": "new BadRequestException('Câu hỏi chưa được chuẩn bị đáp án.')",
+    "conditions": [
+      "!policy",
+      "input.action === 'answer'",
+      "input.action === 'read'"
+    ],
+    "flows": [
+      "HC08",
+      "HC09",
+      "HC10",
+      "HC12",
+      "HC15",
+      "HC16"
+    ]
+  },
+  {
+    "id": "ERR252",
+    "file": "apps/api/src/learning/progress.service.ts",
+    "line": 198,
+    "owner": "ProgressService.save.<this.database.transaction callback @122>",
+    "expression": "new BadRequestException('Không thể đổi phần đọc ở vị trí này.')",
+    "conditions": [
+      "state.currentActivityId !== activity.id || activity.kind !== 'reading' || state.awaitingContinue",
+      "input.action === 'reading-part'",
+      "input.action === 'continue'",
+      "input.action === 'answer'",
+      "input.action === 'read'"
+    ],
+    "flows": [
+      "HC08",
+      "HC09",
+      "HC10",
+      "HC12",
+      "HC15",
+      "HC16"
+    ]
+  },
+  {
+    "id": "ERR253",
+    "file": "apps/api/src/learning/progress.service.ts",
+    "line": 206,
+    "owner": "ProgressService.save.<this.database.transaction callback @122>",
+    "expression": "new BadRequestException('Vị trí phần đọc chưa hợp lệ.')",
+    "conditions": [
+      "input.readingPart === undefined || Math.abs(input.readingPart - position) !== 1 || input.readingPart < 0 || input.readingPart >= (activity.pages?.length ?? 1)",
+      "input.action === 'reading-part'",
+      "input.action === 'continue'",
+      "input.action === 'answer'",
+      "input.action === 'read'"
+    ],
+    "flows": [
+      "HC08",
+      "HC09",
+      "HC10",
+      "HC12",
+      "HC15",
+      "HC16"
+    ]
+  },
+  {
+    "id": "ERR254",
+    "file": "apps/api/src/learning/progress.service.ts",
+    "line": 210,
+    "owner": "ProgressService.save.<this.database.transaction callback @122>",
+    "expression": "new BadRequestException( 'Hãy hoàn tất lượt hiện tại trước khi quay lại.', )",
+    "conditions": [
+      "state.currentActivityId !== activity.id || state.awaitingContinue",
+      "input.action === 'back'",
+      "input.action === 'reading-part'",
+      "input.action === 'continue'",
+      "input.action === 'answer'",
+      "input.action === 'read'"
+    ],
+    "flows": [
+      "HC08",
+      "HC09",
+      "HC10",
+      "HC12",
+      "HC15",
+      "HC16"
+    ]
+  },
+  {
+    "id": "ERR255",
+    "file": "apps/api/src/learning/progress.service.ts",
+    "line": 220,
+    "owner": "ProgressService.save.<this.database.transaction callback @122>",
+    "expression": "new BadRequestException('Hoạt động chưa đến lượt thực hiện.')",
+    "conditions": [
+      "!state.completedActivityIds.includes(activity.id) && firstPending(state) !== activity.id",
+      "input.action === 'visit'",
+      "input.action === 'back'",
+      "input.action === 'reading-part'",
+      "input.action === 'continue'",
+      "input.action === 'answer'",
+      "input.action === 'read'"
+    ],
+    "flows": [
+      "HC08",
+      "HC09",
+      "HC10",
+      "HC12",
+      "HC15",
+      "HC16"
+    ]
+  },
+  {
+    "id": "ERR256",
+    "file": "apps/api/src/learning/progress.service.ts",
+    "line": 222,
+    "owner": "ProgressService.save.<this.database.transaction callback @122>",
+    "expression": "new BadRequestException( 'Hãy hoàn tất lượt hiện tại trước khi chuyển hoạt động.', )",
+    "conditions": [
+      "state.awaitingContinue",
+      "input.action === 'visit'",
+      "input.action === 'back'",
+      "input.action === 'reading-part'",
+      "input.action === 'continue'",
+      "input.action === 'answer'",
+      "input.action === 'read'"
+    ],
+    "flows": [
+      "HC08",
+      "HC09",
+      "HC10",
+      "HC12",
+      "HC15",
+      "HC16"
+    ]
+  },
+  {
+    "id": "ERR257",
+    "file": "apps/api/src/reports/reports.controller.ts",
+    "line": 40,
+    "owner": "ReportsController.mine",
+    "expression": "new ForbiddenException( 'Bạn chưa có quyền xem báo cáo của vai trò này.', )",
+    "conditions": [
+      "!rolePermissions[q.role].some((p) => req.authenticatedUser.permissions.includes(p), )"
+    ],
+    "flows": [
+      "BC01",
+      "BC02",
+      "BC03",
+      "BC04",
+      "BC05",
+      "BC06"
+    ]
+  },
+  {
+    "id": "ERR258",
+    "file": "apps/api/src/reports/reports.service.ts",
+    "line": 84,
+    "owner": "ReportsService.person.<this.db.transaction callback @78>",
+    "expression": "new NotFoundException('Không tìm thấy nhân sự.')",
+    "conditions": [
+      "!person"
+    ],
+    "flows": [
+      "BC01",
+      "BC02",
+      "BC03",
+      "BC04",
+      "BC05",
+      "BC06"
+    ]
+  },
+  {
+    "id": "ERR259",
+    "file": "apps/api/src/reports/reports.validation.ts",
+    "line": 33,
+    "owner": "reportQuery",
+    "expression": "new BadRequestException('Loại hoạt động chưa hợp lệ.')",
+    "conditions": [
+      "typeof action !== 'string' || ![ '', 'graded', 'submitted', 'approved', 'revision', 'published', 'assign', 'reassign', 'unassign', 'extend', 'grant', 'end', ].includes(action)"
+    ],
+    "flows": [
+      "BC01",
+      "BC02",
+      "BC03",
+      "BC04",
+      "BC05",
+      "BC06"
+    ]
+  },
+  {
+    "id": "ERR260",
+    "file": "apps/api/src/reports/reports.validation.ts",
+    "line": 47,
+    "owner": "reportQuery",
+    "expression": "new BadRequestException( 'Kiểm tra tháng, vai trò, không gian hoặc bộ lọc báo cáo.', )",
+    "conditions": [
+      "typeof role !== 'string' || !['teacher', 'editor', 'admin'].includes(role) || typeof month !== 'string' || !/^(20\\d{2}|2100)-(0[1-9]|1[0-2])$/.test(month) || typeof space !== 'string' || !['', 'study', 'practice'].includes(space) || !Number.isSafeInteger(page) || page < 1 || page > 100000 || typeof q !== 'string' || q.length > 100"
+    ],
+    "flows": [
+      "BC01",
+      "BC02",
+      "BC03",
+      "BC04",
+      "BC05",
+      "BC06"
+    ]
+  },
+  {
+    "id": "ERR261",
+    "file": "apps/api/src/reports/reports.validation.ts",
+    "line": 69,
+    "owner": "inactivityDays",
+    "expression": "new BadRequestException('Chọn mốc không hoạt động trong danh sách.')",
+    "conditions": [
+      "typeof value !== 'string' || !['0', '7', '14', '30', '60', '90'].includes(value)"
+    ],
+    "flows": [
+      "BC01",
+      "BC02",
+      "BC03",
+      "BC04",
+      "BC05",
+      "BC06"
+    ]
+  },
+  {
+    "id": "ERR262",
+    "file": "apps/api/src/writing-authoring/contracts.ts",
+    "line": 30,
+    "owner": "parseTask.fail",
+    "expression": "new BadRequestException( 'Đề hoặc bộ tiêu chí chưa đúng cấu trúc, hoặc vượt giới hạn.', )",
+    "conditions": [],
+    "flows": [
+      "ND14",
+      "ND15",
+      "ND16",
+      "ND17",
+      "ND19",
+      "ND20",
+      "ND23"
+    ]
+  },
+  {
+    "id": "ERR263",
+    "file": "apps/api/src/writing-authoring/task-publication.ts",
+    "line": 18,
+    "owner": "publishTask",
+    "expression": "new ConflictException( 'Đề hiện hành đã thay đổi sau khi tạo bản nháp. Hãy tạo bản kế thừa mới để đối chiếu.', )",
+    "conditions": [
+      "!isDeepStrictEqual(comparableTask(current), comparableTask(source))"
+    ],
+    "flows": [
+      "ND25"
+    ]
+  },
+  {
+    "id": "ERR264",
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts",
+    "line": 41,
+    "owner": "WritingAuthoringController.create",
+    "expression": "new BadRequestException('Chọn Unit và cách tạo bản nháp.')",
+    "conditions": [
+      "!b || typeof b.unitId !== 'string' || typeof b.inherit !== 'boolean'"
+    ],
+    "flows": [
+      "ND14",
+      "ND15",
+      "ND16",
+      "ND17",
+      "ND19",
+      "ND20",
+      "ND23"
+    ]
+  },
+  {
+    "id": "ERR265",
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts",
+    "line": 128,
+    "owner": "WritingEditorialController.decide",
+    "expression": "new BadRequestException('Cần quyết định và ghi chú hợp lệ.')",
+    "conditions": [
+      "!['approve', 'revise'].includes(b.decision) || typeof b.note !== 'string' || !b.note.trim() || b.note.length > 10000"
+    ],
+    "flows": [
+      "ND24"
+    ]
+  },
+  {
+    "id": "ERR266",
+    "file": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "line": 58,
+    "owner": "WritingAuthoringService.create",
+    "expression": "new BadRequestException('Mã tạo chưa hợp lệ.')",
+    "conditions": [
+      "typeof key !== 'string' || !/^[-a-zA-Z0-9]{16,64}$/.test(key)"
+    ],
+    "flows": [
+      "ND14",
+      "ND15",
+      "ND16",
+      "ND17",
+      "ND19",
+      "ND20",
+      "ND23"
+    ]
+  },
+  {
+    "id": "ERR267",
+    "file": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "line": 60,
+    "owner": "WritingAuthoringService.create",
+    "expression": "new BadRequestException('Chọn Unit hiện hành.')",
+    "conditions": [
+      "!(await this.contexts()).units.some((x) => x.id === unitId)"
+    ],
+    "flows": [
+      "ND14",
+      "ND15",
+      "ND16",
+      "ND17",
+      "ND19",
+      "ND20",
+      "ND23"
+    ]
+  },
+  {
+    "id": "ERR268",
+    "file": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "line": 77,
+    "owner": "WritingAuthoringService.create.<this.db.transaction callback @62>",
+    "expression": "new ConflictException('Mã tạo đã dùng.')",
+    "conditions": [
+      "existing[0].nguoiTaoId !== actor || existing[0].hocPhanDuKienId !== unitId || Boolean(existing[0].keThuaNguon) !== inherit",
+      "existing[0]"
+    ],
+    "flows": [
+      "ND14",
+      "ND15",
+      "ND16",
+      "ND17",
+      "ND19",
+      "ND20",
+      "ND23"
+    ]
+  },
+  {
+    "id": "ERR269",
+    "file": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "line": 135,
+    "owner": "WritingAuthoringService.row",
+    "expression": "new NotFoundException('Không tìm thấy bản nháp đề viết.')",
+    "conditions": [
+      "!rows[0]"
+    ],
+    "flows": [
+      "ND14",
+      "ND15",
+      "ND16",
+      "ND17",
+      "ND19",
+      "ND20",
+      "ND23"
+    ]
+  },
+  {
+    "id": "ERR270",
+    "file": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "line": 141,
+    "owner": "WritingAuthoringService.row",
+    "expression": "new NotFoundException('Nội dung chưa được gửi duyệt.')",
+    "conditions": [
+      "!latest",
+      "editor"
+    ],
+    "flows": [
+      "ND14",
+      "ND15",
+      "ND16",
+      "ND17",
+      "ND19",
+      "ND20",
+      "ND23"
+    ]
+  },
+  {
+    "id": "ERR271",
+    "file": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "line": 152,
+    "owner": "WritingAuthoringService.view",
+    "expression": "new NotFoundException('Đề chưa gửi duyệt.')",
+    "conditions": [
+      "editor && !history.length"
+    ],
+    "flows": [
+      "ND14",
+      "ND15",
+      "ND16",
+      "ND17",
+      "ND19",
+      "ND20",
+      "ND23"
+    ]
+  },
+  {
+    "id": "ERR272",
+    "file": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "line": 156,
+    "owner": "WritingAuthoringService.view",
+    "expression": "new ConflictException('Bản nháp cũ cần chuyển đổi.')",
+    "conditions": [
+      "!data"
+    ],
+    "flows": [
+      "ND14",
+      "ND15",
+      "ND16",
+      "ND17",
+      "ND19",
+      "ND20",
+      "ND23"
+    ]
+  },
+  {
+    "id": "ERR273",
+    "file": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "line": 222,
+    "owner": "WritingAuthoringService.save.<this.db.transaction callback @214>",
+    "expression": "new ConflictException('Mã lưu đã dùng cho nội dung khác.')",
+    "conditions": [
+      "row.khoaLanLuu === input.key"
+    ],
+    "flows": [
+      "ND14",
+      "ND15",
+      "ND16",
+      "ND17",
+      "ND19",
+      "ND20",
+      "ND23"
+    ]
+  },
+  {
+    "id": "ERR274",
+    "file": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "line": 228,
+    "owner": "WritingAuthoringService.save.<this.db.transaction callback @214>",
+    "expression": "new ConflictException( 'Bản nháp đã đổi hoặc đang khóa. Nội dung bạn nhập vẫn được giữ.', )",
+    "conditions": [
+      "!['BanNhap', 'CanChinhSua'].includes(row.trangThai) || row.phienBanChinhSua !== input.revision"
+    ],
+    "flows": [
+      "ND14",
+      "ND15",
+      "ND16",
+      "ND17",
+      "ND19",
+      "ND20",
+      "ND23"
+    ]
+  },
+  {
+    "id": "ERR275",
+    "file": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "line": 264,
+    "owner": "WritingAuthoringService.submit.<this.db.transaction callback @255>",
+    "expression": "new ConflictException('Bản nháp đã đổi hoặc đã gửi duyệt.')",
+    "conditions": [
+      "!['BanNhap', 'CanChinhSua'].includes(row.trangThai) || row.phienBanChinhSua !== revision"
+    ],
+    "flows": [
+      "ND22"
+    ]
+  },
+  {
+    "id": "ERR276",
+    "file": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "line": 265,
+    "owner": "WritingAuthoringService.submit.<this.db.transaction callback @255>",
+    "expression": "new BadRequestException(state.issues)",
+    "conditions": [
+      "state.issues.length"
+    ],
+    "flows": [
+      "ND22"
+    ]
+  },
+  {
+    "id": "ERR277",
+    "file": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "line": 296,
+    "owner": "WritingAuthoringService.decide.<this.db.transaction callback @293>",
+    "expression": "new ForbiddenException('Không thể tự duyệt đề của mình.')",
+    "conditions": [
+      "row.nguoiTaoId === actor"
+    ],
+    "flows": [
+      "ND24"
+    ]
+  },
+  {
+    "id": "ERR278",
+    "file": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "line": 307,
+    "owner": "WritingAuthoringService.decide.<this.db.transaction callback @293>",
+    "expression": "new ConflictException('Lần gửi đã có quyết định.')",
+    "conditions": [
+      "last.decision"
+    ],
+    "flows": [
+      "ND24"
+    ]
+  },
+  {
+    "id": "ERR279",
+    "file": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "line": 310,
+    "owner": "WritingAuthoringService.decide.<this.db.transaction callback @293>",
+    "expression": "new ConflictException('Trạng thái hoặc phiên bản đã đổi.')",
+    "conditions": [
+      "row.trangThai !== 'ChoDuyet' || state.revision !== revision"
+    ],
+    "flows": [
+      "ND24"
+    ]
+  },
+  {
+    "id": "ERR280",
+    "file": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "line": 333,
+    "owner": "WritingAuthoringService.publish.<this.db.transaction callback @330>",
+    "expression": "new ForbiddenException('Không thể tự xuất bản đề của mình.')",
+    "conditions": [
+      "row.nguoiTaoId === actor"
+    ],
+    "flows": [
+      "ND25"
+    ]
+  },
+  {
+    "id": "ERR281",
+    "file": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "line": 341,
+    "owner": "WritingAuthoringService.publish.<this.db.transaction callback @330>",
+    "expression": "new ConflictException('Cần phê duyệt đúng phiên bản.')",
+    "conditions": [
+      "row.trangThai !== 'DaPheDuyet' || state.revision !== revision || state.history[0].decision !== 'PheDuyet'"
+    ],
+    "flows": [
+      "ND25"
+    ]
+  },
+  {
+    "id": "ERR282",
+    "file": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "line": 359,
+    "owner": "WritingAuthoringService.successor",
+    "expression": "new ConflictException('Chỉ tạo kế thừa từ bản đã công bố.')",
+    "conditions": [
+      "state.status !== 'DaCongBo'"
+    ],
+    "flows": [
+      "ND26"
+    ]
+  },
+  {
+    "id": "ERR283",
+    "file": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "line": 366,
+    "owner": "WritingAuthoringService.successor",
+    "expression": "new ConflictException('Unit không còn hiện hành.')",
+    "conditions": [
+      "!units[0]"
+    ],
+    "flows": [
+      "ND26"
+    ]
+  },
+  {
+    "id": "ERR284",
+    "file": "apps/api/src/writing/writing.service.ts",
+    "line": 67,
+    "owner": "WritingService.open.<this.database.transaction callback @61>",
+    "expression": "new NotFoundException('Không tìm thấy nhiệm vụ viết.')",
+    "conditions": [
+      "!row"
+    ],
+    "flows": [
+      "BV04",
+      "BV05",
+      "BV06",
+      "BV11"
+    ]
+  },
+  {
+    "id": "ERR285",
+    "file": "apps/api/src/writing/writing.service.ts",
+    "line": 116,
+    "owner": "WritingService.rubric",
+    "expression": "new ConflictException('Bộ tiêu chí không còn khả dụng.')",
+    "conditions": [
+      "!rubrics[0]"
+    ],
+    "flows": [
+      "BV04",
+      "BV05",
+      "BV06",
+      "BV11"
+    ]
+  },
+  {
+    "id": "ERR286",
+    "file": "apps/api/src/writing/writing.service.ts",
+    "line": 143,
+    "owner": "WritingService.owned",
+    "expression": "new NotFoundException('Không tìm thấy bài viết của bạn.')",
+    "conditions": [
+      "!rows[0]"
+    ],
+    "flows": [
+      "BV04",
+      "BV05",
+      "BV06",
+      "BV11"
+    ]
+  },
+  {
+    "id": "ERR287",
+    "file": "apps/api/src/writing/writing.service.ts",
+    "line": 157,
+    "owner": "WritingService.present",
+    "expression": "new ConflictException( 'Bản nháp cũ chưa có bản chụp đề. Cần chuyển đổi dữ liệu trước khi sửa.', )",
+    "conditions": [
+      "!row.anhChupDeBai"
+    ],
+    "flows": [
+      "BV04",
+      "BV05",
+      "BV06",
+      "BV11"
+    ]
+  },
+  {
+    "id": "ERR288",
+    "file": "apps/api/src/writing/writing.service.ts",
+    "line": 197,
+    "owner": "WritingService.save.<this.database.transaction callback @188>",
+    "expression": "new ConflictException('Mã lưu đã được dùng cho nội dung khác.')",
+    "conditions": [
+      "row.khoaLanLuu === input.key"
+    ],
+    "flows": [
+      "BV04",
+      "BV05",
+      "BV06",
+      "BV11"
+    ]
+  },
+  {
+    "id": "ERR289",
+    "file": "apps/api/src/writing/writing.service.ts",
+    "line": 215,
+    "owner": "WritingService.editable",
+    "expression": "new ConflictException( 'Bài đã nộp đang chờ phản hồi, hiện không thể sửa.', )",
+    "conditions": [
+      "!['BanNhap', 'CanChinhSua'].includes(row.trangThai)"
+    ],
+    "flows": [
+      "BV04",
+      "BV05",
+      "BV06",
+      "BV11"
+    ]
+  },
+  {
+    "id": "ERR290",
+    "file": "apps/api/src/writing/writing.service.ts",
+    "line": 219,
+    "owner": "WritingService.editable",
+    "expression": "new ConflictException( 'Bài viết đã thay đổi ở cửa sổ khác. Bản bạn đang nhập vẫn được giữ để đối chiếu.', )",
+    "conditions": [
+      "row.phienBanChinhSua !== revision"
+    ],
+    "flows": [
+      "BV04",
+      "BV05",
+      "BV06",
+      "BV11"
+    ]
+  },
+  {
+    "id": "ERR291",
+    "file": "apps/api/src/writing/writing.service.ts",
+    "line": 237,
+    "owner": "WritingService.submit.<this.database.transaction callback @225>",
+    "expression": "new ConflictException('Mã nộp bài đã được dùng.')",
+    "conditions": [
+      "previous[0]"
+    ],
+    "flows": [
+      "BV07",
+      "BV08"
+    ]
+  },
+  {
+    "id": "ERR292",
+    "file": "apps/api/src/writing/writing.service.ts",
+    "line": 242,
+    "owner": "WritingService.submit.<this.database.transaction callback @225>",
+    "expression": "new BadRequestException('Hãy viết nội dung trước khi nộp.')",
+    "conditions": [
+      "!content.trim()"
+    ],
+    "flows": [
+      "BV07",
+      "BV08"
+    ]
+  },
+  {
+    "id": "ERR293",
+    "file": "apps/api/src/writing/writing.service.ts",
+    "line": 253,
+    "owner": "WritingService.submit.<this.database.transaction callback @225>",
+    "expression": "new BadRequestException('Số từ chưa đáp ứng yêu cầu trong đề.')",
+    "conditions": [
+      "(task.minWords != null && words < task.minWords) || (task.maxWords != null && words > task.maxWords)"
+    ],
+    "flows": [
+      "BV07",
+      "BV08"
+    ]
+  },
+  {
+    "id": "ERR294",
+    "file": "apps/api/src/writing/writing.validation.ts",
+    "line": 5,
+    "owner": "writingInput",
+    "expression": "new BadRequestException('Dữ liệu chưa hợp lệ.')",
+    "conditions": [
+      "!value || typeof value !== 'object'"
+    ],
+    "flows": [
+      "BV04",
+      "BV05",
+      "BV06",
+      "BV11"
+    ]
+  },
+  {
+    "id": "ERR295",
+    "file": "apps/api/src/writing/writing.validation.ts",
+    "line": 13,
+    "owner": "writingInput",
+    "expression": "new BadRequestException('Phiên bản hoặc mã yêu cầu chưa hợp lệ.')",
+    "conditions": [
+      "!Number.isSafeInteger(input.revision) || Number(input.revision) < 1 || typeof input.key !== 'string' || !/^[a-zA-Z0-9-]{16,64}$/.test(input.key)"
+    ],
+    "flows": [
+      "BV04",
+      "BV05",
+      "BV06",
+      "BV11"
+    ]
+  },
+  {
+    "id": "ERR296",
+    "file": "apps/api/src/writing/writing.validation.ts",
+    "line": 26,
+    "owner": "draftInput",
+    "expression": "new BadRequestException( 'Nội dung tối đa 60.000 ký tự; dàn ý tối đa 10.000 ký tự.', )",
+    "conditions": [
+      "typeof input.content !== 'string' || input.content.length > 60000 || typeof input.outline !== 'string' || input.outline.length > 10000"
+    ],
+    "flows": [
+      "BV04",
+      "BV05",
+      "BV06",
+      "BV11"
+    ]
+  },
+  {
+    "id": "ERR297",
+    "file": "apps/web/src/features/account/AccountContext.ts",
+    "line": 15,
+    "owner": "useAccount",
+    "expression": "new Error('Thiếu AccountProvider.')",
+    "conditions": [
+      "!account"
+    ],
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08",
+      "TK09",
+      "TK10"
+    ]
+  },
+  {
+    "id": "ERR298",
+    "file": "apps/web/src/features/feedback/TeacherWorkspace.tsx",
+    "line": 247,
+    "owner": "ReviewEditor.save",
+    "expression": "new Error( 'Bản dự phòng khác phiên bản máy chủ. Hãy đối chiếu và chọn bản muốn giữ.', )",
+    "conditions": [
+      "baseRevision.current !== (server.review?.revision ?? 0)"
+    ],
+    "flows": [
+      "PH01",
+      "PH05",
+      "PH06",
+      "PH07",
+      "PH08"
+    ]
+  },
+  {
+    "id": "ERR299",
+    "file": "apps/web/src/features/feedback/TeacherWorkspace.tsx",
+    "line": 351,
+    "owner": "ReviewEditor.applyAi",
+    "expression": "new Error( 'Gợi ý này không còn phù hợp để áp dụng. Hãy tải lại gợi ý và kiểm tra phân công hoặc phản hồi đã công bố.', )",
+    "conditions": [
+      "latest.submissionId !== initial.id || !latest.canApply || !latest.feedback || latest.feedback.inline.some( (item) => initial.content.slice(item.start, item.end) !== item.quote, )"
+    ],
+    "flows": [
+      "AI05"
+    ]
+  },
+  {
+    "id": "ERR300",
+    "file": "apps/web/src/features/home/pages/HomePage.tsx",
+    "line": 17,
+    "owner": "HomePage.<useEffect callback @12>.loadIntroduction",
+    "expression": "new Error(`HTTP ${response.ok}: ${response.status}`)",
+    "conditions": [
+      "!response.ok"
+    ],
+    "flows": [
+      "CH04",
+      "CH05"
+    ]
+  },
+  {
+    "id": "ERR301",
+    "file": "apps/web/src/shared/api/request.ts",
+    "line": 39,
+    "owner": "request",
+    "expression": "new ApiError( 'Không kết nối được với máy chủ. Nội dung bạn nhập vẫn được giữ.', 0, )",
+    "conditions": [
+      "catch "
+    ],
+    "flows": [
+      "CH15"
+    ]
+  },
+  {
+    "id": "ERR302",
+    "file": "apps/web/src/shared/api/request.ts",
+    "line": 56,
+    "owner": "request",
+    "expression": "new ApiError( Array.isArray(error.message) ? error.message[0] : (error.message ?? 'Máy chủ chưa xử lý được yêu cầu.'), response.status, error.fieldErrors, error.code, typeof error.retryAfterSeconds === 'number' && Number.isFinite(error.retryAfterSeconds) ? Math.min(3600, Math.max(0, error.retryAfterSeconds)) : undefined, )",
+    "conditions": [
+      "!response.ok"
+    ],
+    "flows": [
+      "CH15"
+    ]
+  },
+  {
+    "id": "ERR303",
+    "file": "tools/verify-demo.mjs",
+    "line": 64,
+    "owner": "emptyTestDatabase",
+    "expression": "new Error( 'Database thử đang được dùng; đóng bản demo/kiểm thử khác trước.', )",
+    "conditions": [
+      "Number(acquired) !== 1"
+    ],
+    "flows": [
+      "VH12"
+    ]
+  },
+  {
+    "id": "ERR304",
+    "file": "tools/verify-demo.mjs",
+    "line": 70,
+    "owner": "emptyTestDatabase",
+    "expression": "new Error( 'Database thử có dữ liệu: giữ nguyên, không chạy kiểm tra.', )",
+    "conditions": [
+      "tables.length"
+    ],
+    "flows": [
+      "VH12"
+    ]
+  },
+  {
+    "id": "ERR305",
+    "file": "tools/verify-demo.mjs",
+    "line": 180,
+    "owner": "run",
+    "expression": "new Error( label + ' chưa đạt; xem artifacts/verification/' + id + '.log', )",
+    "conditions": [
+      "exitCode !== 0"
+    ],
+    "flows": [
+      "VH12"
+    ]
+  },
+  {
+    "id": "ERR306",
+    "file": "tools/verify-demo.mjs",
+    "line": 193,
+    "owner": "<module>",
+    "expression": "new Error( 'Mã thay đổi trong lúc kiểm tra; chạy lại trước khi chốt kết quả.', )",
+    "conditions": [
+      "(await fingerprint()) !== report.sourceFingerprint"
+    ],
+    "flows": [
+      "VH12"
+    ]
+  }
+]

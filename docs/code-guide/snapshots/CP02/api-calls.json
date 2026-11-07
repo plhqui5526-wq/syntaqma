@@ -1,0 +1,660 @@
+[
+  {
+    "file": "apps/api/database/acceptance-context.mjs",
+    "line": 138,
+    "owner": "acceptanceContext.call",
+    "name": "fetch",
+    "text": "fetch(apiOrigin + path, { method: body === undefined ? 'GET' : 'POST', headers: { ...(user ? { Cookie: typeof user === 'string' ? user : user.cookie } : {}), ...(body === undefined ? {} : { 'Content-Type': 'application/json', 'X-Syntaqma-Request': '1', Origin: webOrigin, }), }, body: body === undefined ? undefined : JSON.stringify(body), })"
+  },
+  {
+    "file": "apps/api/database/administration.integration.mjs",
+    "line": 148,
+    "owner": "call",
+    "name": "fetch",
+    "text": "fetch(origin + '/api/administration' + path, { method: body === undefined ? 'GET' : 'POST', headers: { ...(token ? { Cookie: token } : {}), ...(body === undefined ? {} : { 'Content-Type': 'application/json', Origin: validOrigin ? process.env.WEB_ORIGIN : 'https://foreign.example', ...(validOrigin ? { 'X-Syntaqma-Request': '1' } : {}), }), }, body: body === undefined ? undefined : JSON.stringify(body), })"
+  },
+  {
+    "file": "apps/api/database/administration.integration.mjs",
+    "line": 364,
+    "owner": "feature",
+    "name": "fetch",
+    "text": "fetch(origin + path, { headers: { Cookie: token } })"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 294,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(restricted, consent(), null)"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 296,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(restricted, consent(), actor)"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 298,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(self)"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 300,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(restricted, { key: key(), allowExternalProcessing: false })"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 305,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(restricted, { ...consent(), content: 'client replacement' })"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 334,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(restricted)"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 338,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(empty)"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 340,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(long)"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 406,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(await source(), firstInput)"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 426,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(concurrent, active.input)"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 429,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(concurrent, { ...consent(), regenerate: true })"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 443,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(item, { ...consent(), regenerate: true })"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 448,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(item, { ...consent(), regenerate: true })"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 459,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(failed)"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 462,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(failed)"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 477,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(await source())"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 559,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(noRubric)"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 569,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(quotaSource)"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 574,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(quotaSource)"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 591,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(quotaSource)"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 629,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(published)"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 788,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(liveSource, input)"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 822,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(liveSource, input)"
+  },
+  {
+    "file": "apps/api/database/ai-feedback.integration.mjs",
+    "line": 913,
+    "owner": "<module>",
+    "name": "request",
+    "text": "request(await source())"
+  },
+  {
+    "file": "apps/api/database/auth.integration.mjs",
+    "line": 100,
+    "owner": "call",
+    "name": "fetch",
+    "text": "fetch(origin + path, { method: body === undefined ? 'GET' : 'POST', headers: { ...(body === undefined ? {} : { 'Content-Type': 'application/json', 'X-Syntaqma-Request': '1', Origin: process.env.WEB_ORIGIN, }), ...(cookie ? { Cookie: cookie } : {}), ...extra, }, body: body === undefined ? undefined : JSON.stringify(body), })"
+  },
+  {
+    "file": "apps/api/database/authoring.integration.mjs",
+    "line": 189,
+    "owner": "call",
+    "name": "fetch",
+    "text": "fetch(origin + path, { method: body === undefined ? 'GET' : 'POST', headers: { ...(auth ? { Cookie: auth } : {}), ...(body === undefined ? {} : { 'Content-Type': 'application/json', Origin: process.env.WEB_ORIGIN, ...(header ? { 'X-Syntaqma-Request': '1' } : {}), }), }, body: body === undefined ? undefined : JSON.stringify(body), })"
+  },
+  {
+    "file": "apps/api/database/demo.mjs",
+    "line": 73,
+    "owner": "<callback @60>.<createServer callback @61>",
+    "name": "request",
+    "text": "request( new URL(req.url, context.apiOrigin), { method: req.method, headers: { ...req.headers, host: new URL(context.apiOrigin).host, }, }, (response) => { res.writeHead(response.statusCode ?? 502, response.headers); response.pipe(res); }, )"
+  },
+  {
+    "file": "apps/api/database/feedback.integration.mjs",
+    "line": 97,
+    "owner": "call",
+    "name": "fetch",
+    "text": "fetch(origin + '/api/writing' + path, { method: body === undefined ? 'GET' : 'POST', headers: { ...(auth ? { Cookie: auth } : {}), ...(body === undefined ? {} : { 'Content-Type': 'application/json', Origin: process.env.WEB_ORIGIN, ...(header ? { 'X-Syntaqma-Request': '1' } : {}), }), }, body: body === undefined ? undefined : JSON.stringify(body), })"
+  },
+  {
+    "file": "apps/api/database/feedback.integration.mjs",
+    "line": 409,
+    "owner": "feedback",
+    "name": "fetch",
+    "text": "fetch(origin + '/api/feedback/submissions' + path, { method: body === undefined ? 'GET' : 'POST', headers: { ...(cookie ? { Cookie: cookie } : {}), ...(body === undefined ? {} : { 'Content-Type': 'application/json', 'X-Syntaqma-Request': '1', Origin: process.env.WEB_ORIGIN, }), }, body: body === undefined ? undefined : JSON.stringify(body), })"
+  },
+  {
+    "file": "apps/api/database/feedback.integration.mjs",
+    "line": 449,
+    "owner": "assignment",
+    "name": "fetch",
+    "text": "fetch(origin + '/api/assignments' + path, { method: body === undefined ? 'GET' : 'POST', headers: { Cookie: auth, ...(body === undefined ? {} : { 'Content-Type': 'application/json', 'X-Syntaqma-Request': '1', Origin: process.env.WEB_ORIGIN, }), }, body: body === undefined ? undefined : JSON.stringify(body), })"
+  },
+  {
+    "file": "apps/api/database/learning.integration.mjs",
+    "line": 116,
+    "owner": "call",
+    "name": "fetch",
+    "text": "fetch(origin + endpoint, { method: body === undefined ? 'GET' : 'POST', headers: { ...(cookie ? { Cookie: cookie } : {}), ...(body === undefined ? {} : { 'Content-Type': 'application/json', Origin: process.env.WEB_ORIGIN, ...(customHeader ? { 'X-Syntaqma-Request': '1' } : {}), }), }, body: body === undefined ? undefined : JSON.stringify(body), })"
+  },
+  {
+    "file": "apps/api/database/reports.integration.mjs",
+    "line": 82,
+    "owner": "call",
+    "name": "fetch",
+    "text": "fetch(origin + '/api/reports/' + path, { headers: cookie ? { Cookie: cookie } : {}, })"
+  },
+  {
+    "file": "apps/api/database/reports.integration.mjs",
+    "line": 561,
+    "owner": "<callback @542>.<createServer callback @543>",
+    "name": "fetch",
+    "text": "fetch(origin + req.url, { method: req.method, headers, ...(body.length ? { body } : {}), })"
+  },
+  {
+    "file": "apps/api/database/writing-authoring.integration.mjs",
+    "line": 257,
+    "owner": "call",
+    "name": "fetch",
+    "text": "fetch(origin + path, { method: body === undefined ? 'GET' : 'POST', headers: { ...(auth ? { Cookie: auth } : {}), ...(body === undefined ? {} : { 'Content-Type': 'application/json', Origin: process.env.WEB_ORIGIN, ...(header ? { 'X-Syntaqma-Request': '1' } : {}), }), }, body: body === undefined ? undefined : JSON.stringify(body), })"
+  },
+  {
+    "file": "apps/api/database/writing.integration.mjs",
+    "line": 95,
+    "owner": "call",
+    "name": "fetch",
+    "text": "fetch(origin + '/api/writing' + path, { method: body === undefined ? 'GET' : 'POST', headers: { ...(auth ? { Cookie: auth } : {}), ...(body === undefined ? {} : { 'Content-Type': 'application/json', Origin: process.env.WEB_ORIGIN, ...(header ? { 'X-Syntaqma-Request': '1' } : {}), }), }, body: body === undefined ? undefined : JSON.stringify(body), })"
+  },
+  {
+    "file": "apps/api/src/ai-feedback/groq-feedback.provider.ts",
+    "line": 38,
+    "owner": "GroqFeedbackProvider.generate",
+    "name": "fetch",
+    "text": "fetch( 'https://api.groq.com/openai/v1/chat/completions', { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(45000), headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', }, body: JSON.stringify(makeAiRequest(input)), }, )"
+  },
+  {
+    "file": "apps/web/src/features/account/api.ts",
+    "line": 23,
+    "owner": "accountApi.session",
+    "name": "request",
+    "text": "request('/api/auth/session')"
+  },
+  {
+    "file": "apps/web/src/features/account/api.ts",
+    "line": 27,
+    "owner": "accountApi.login",
+    "name": "request",
+    "text": "request('/api/auth/login', { email, password })"
+  },
+  {
+    "file": "apps/web/src/features/account/api.ts",
+    "line": 41,
+    "owner": "accountApi.register",
+    "name": "request",
+    "text": "request('/api/auth/register', input)"
+  },
+  {
+    "file": "apps/web/src/features/account/api.ts",
+    "line": 44,
+    "owner": "accountApi.verify",
+    "name": "request",
+    "text": "request('/api/auth/verify-email', { id, token })"
+  },
+  {
+    "file": "apps/web/src/features/account/api.ts",
+    "line": 47,
+    "owner": "accountApi.resend",
+    "name": "request",
+    "text": "request('/api/auth/resend-verification', { email })"
+  },
+  {
+    "file": "apps/web/src/features/account/api.ts",
+    "line": 50,
+    "owner": "accountApi.logout",
+    "name": "request",
+    "text": "request('/api/auth/logout', {})"
+  },
+  {
+    "file": "apps/web/src/features/administration/api.ts",
+    "line": 55,
+    "owner": "administrationApi.accounts",
+    "name": "request",
+    "text": "request( `/api/administration/accounts?q=${encodeURIComponent(query)}`, )"
+  },
+  {
+    "file": "apps/web/src/features/administration/api.ts",
+    "line": 62,
+    "owner": "administrationApi.account",
+    "name": "request",
+    "text": "request(`/api/administration/accounts/${encodeURIComponent(id)}`)"
+  },
+  {
+    "file": "apps/web/src/features/administration/api.ts",
+    "line": 77,
+    "owner": "administrationApi.roles",
+    "name": "request",
+    "text": "request('/api/administration/roles')"
+  },
+  {
+    "file": "apps/web/src/features/administration/api.ts",
+    "line": 83,
+    "owner": "administrationApi.end",
+    "name": "request",
+    "text": "request( `/api/administration/accounts/${encodeURIComponent(id)}/role-assignments/${encodeURIComponent(assignmentId)}/end`, { reason }, )"
+  },
+  {
+    "file": "apps/web/src/features/administration/api.ts",
+    "line": 93,
+    "owner": "administrationApi.events",
+    "name": "request",
+    "text": "request( '/api/administration/role-events' + (accountId ? `?accountId=${encodeURIComponent(accountId)}` : ''), )"
+  },
+  {
+    "file": "apps/web/src/features/administration/api.ts",
+    "line": 105,
+    "owner": "administrationApi.assign",
+    "name": "request",
+    "text": "request( `/api/administration/accounts/${encodeURIComponent(id)}/role-assignments`, { roleName, reason }, )"
+  },
+  {
+    "file": "apps/web/src/features/assignments/api.ts",
+    "line": 61,
+    "owner": "assignmentApi.list",
+    "name": "request",
+    "text": "request('/api/assignments?' + query)"
+  },
+  {
+    "file": "apps/web/src/features/assignments/api.ts",
+    "line": 65,
+    "owner": "assignmentApi.detail",
+    "name": "request",
+    "text": "request('/api/assignments/' + encodeURIComponent(id))"
+  },
+  {
+    "file": "apps/web/src/features/assignments/api.ts",
+    "line": 82,
+    "owner": "assignmentApi.candidates",
+    "name": "request",
+    "text": "request( '/api/assignments/' + encodeURIComponent(id) + '/candidates?q=' + encodeURIComponent(query), )"
+  },
+  {
+    "file": "apps/web/src/features/assignments/api.ts",
+    "line": 92,
+    "owner": "assignmentApi.change",
+    "name": "request",
+    "text": "request( '/api/assignments/' + encodeURIComponent(id) + '/change', input, )"
+  },
+  {
+    "file": "apps/web/src/features/authoring/api.ts",
+    "line": 79,
+    "owner": "authoringApi.contexts",
+    "name": "request",
+    "text": "request('/api/authoring/lessons/contexts')"
+  },
+  {
+    "file": "apps/web/src/features/authoring/api.ts",
+    "line": 101,
+    "owner": "authoringApi.list",
+    "name": "request",
+    "text": "request( editor ? '/api/editorial/lessons' : '/api/authoring/lessons', )"
+  },
+  {
+    "file": "apps/web/src/features/authoring/api.ts",
+    "line": 108,
+    "owner": "authoringApi.create",
+    "name": "request",
+    "text": "request('/api/authoring/lessons', { unitId, key })"
+  },
+  {
+    "file": "apps/web/src/features/authoring/api.ts",
+    "line": 113,
+    "owner": "authoringApi.get",
+    "name": "request",
+    "text": "request( `${editor ? '/api/editorial/lessons' : '/api/authoring/lessons'}/${encodeURIComponent(id)}`, )"
+  },
+  {
+    "file": "apps/web/src/features/authoring/api.ts",
+    "line": 120,
+    "owner": "authoringApi.save",
+    "name": "request",
+    "text": "request(`/api/authoring/lessons/${encodeURIComponent(id)}/save`, { revision, data, key, })"
+  },
+  {
+    "file": "apps/web/src/features/authoring/api.ts",
+    "line": 129,
+    "owner": "authoringApi.submit",
+    "name": "request",
+    "text": "request(`/api/authoring/lessons/${encodeURIComponent(id)}/submit`, { revision, key: crypto.randomUUID(), })"
+  },
+  {
+    "file": "apps/web/src/features/authoring/api.ts",
+    "line": 142,
+    "owner": "authoringApi.decide",
+    "name": "request",
+    "text": "request( `/api/editorial/lessons/${encodeURIComponent(id)}/decision`, { revision, key: crypto.randomUUID(), decision, note }, )"
+  },
+  {
+    "file": "apps/web/src/features/authoring/api.ts",
+    "line": 150,
+    "owner": "authoringApi.publish",
+    "name": "request",
+    "text": "request( `/api/editorial/lessons/${encodeURIComponent(id)}/publish`, { revision, key: crypto.randomUUID() }, )"
+  },
+  {
+    "file": "apps/web/src/features/feedback/api.ts",
+    "line": 89,
+    "owner": "feedbackApi.list",
+    "name": "request",
+    "text": "request('/api/feedback/submissions')"
+  },
+  {
+    "file": "apps/web/src/features/feedback/api.ts",
+    "line": 93,
+    "owner": "feedbackApi.get",
+    "name": "request",
+    "text": "request(`/api/feedback/submissions/${encodeURIComponent(id)}`)"
+  },
+  {
+    "file": "apps/web/src/features/feedback/api.ts",
+    "line": 106,
+    "owner": "feedbackApi.save",
+    "name": "request",
+    "text": "request( `/api/feedback/submissions/${encodeURIComponent(id)}/draft`, input, )"
+  },
+  {
+    "file": "apps/web/src/features/feedback/api.ts",
+    "line": 118,
+    "owner": "feedbackApi.publish",
+    "name": "request",
+    "text": "request( `/api/feedback/submissions/${encodeURIComponent(id)}/publish`, { revision, conclusion }, )"
+  },
+  {
+    "file": "apps/web/src/features/feedback/api.ts",
+    "line": 154,
+    "owner": "aiFeedbackApi.list",
+    "name": "request",
+    "text": "request( `/api/feedback/submissions/${encodeURIComponent(submission)}/ai-suggestions`, undefined, AbortSignal.timeout(15000), )"
+  },
+  {
+    "file": "apps/web/src/features/feedback/api.ts",
+    "line": 163,
+    "owner": "aiFeedbackApi.get",
+    "name": "request",
+    "text": "request( `/api/feedback/submissions/${encodeURIComponent(submission)}/ai-suggestions/${encodeURIComponent(run)}`, undefined, AbortSignal.timeout(15000), )"
+  },
+  {
+    "file": "apps/web/src/features/feedback/api.ts",
+    "line": 175,
+    "owner": "aiFeedbackApi.create",
+    "name": "request",
+    "text": "request( `/api/feedback/submissions/${encodeURIComponent(submission)}/ai-suggestion`, input, AbortSignal.timeout(65000), )"
+  },
+  {
+    "file": "apps/web/src/features/home/pages/HomePage.tsx",
+    "line": 14,
+    "owner": "HomePage.<useEffect callback @12>.loadIntroduction",
+    "name": "fetch",
+    "text": "fetch('/api/introduction')"
+  },
+  {
+    "file": "apps/web/src/features/learning/api.ts",
+    "line": 136,
+    "owner": "learningApi.writingTask",
+    "name": "request",
+    "text": "request( `/api/learning/writing-tasks/${encodeURIComponent(id)}${spaceQuery(space)}`, )"
+  },
+  {
+    "file": "apps/web/src/features/learning/api.ts",
+    "line": 143,
+    "owner": "learningApi.catalog",
+    "name": "request",
+    "text": "request('/api/learning/catalog' + spaceQuery(space))"
+  },
+  {
+    "file": "apps/web/src/features/learning/api.ts",
+    "line": 148,
+    "owner": "learningApi.lesson",
+    "name": "request",
+    "text": "request( `/api/learning/lessons/${encodeURIComponent(id)}${spaceQuery(space)}`, )"
+  },
+  {
+    "file": "apps/web/src/features/learning/api.ts",
+    "line": 155,
+    "owner": "learningApi.open",
+    "name": "request",
+    "text": "request( `/api/learning/lessons/${encodeURIComponent(id)}/open${spaceQuery(space)}`, {}, )"
+  },
+  {
+    "file": "apps/web/src/features/learning/api.ts",
+    "line": 163,
+    "owner": "learningApi.save",
+    "name": "request",
+    "text": "request( `/api/learning/lessons/${encodeURIComponent(id)}/progress${spaceQuery(space)}`, input, )"
+  },
+  {
+    "file": "apps/web/src/features/reports/api.ts",
+    "line": 116,
+    "owner": "reportsApi.load",
+    "name": "request",
+    "text": "request('/api/reports/learners?' + query)"
+  },
+  {
+    "file": "apps/web/src/features/reports/api.ts",
+    "line": 121,
+    "owner": "reportsApi.load",
+    "name": "request",
+    "text": "request('/api/reports/team?' + query)"
+  },
+  {
+    "file": "apps/web/src/features/reports/api.ts",
+    "line": 129,
+    "owner": "reportsApi.load",
+    "name": "request",
+    "text": "request(path + '?' + query)"
+  },
+  {
+    "file": "apps/web/src/features/writing-authoring/api.ts",
+    "line": 86,
+    "owner": "writingAuthoringApi.contexts",
+    "name": "request",
+    "text": "request(base() + '/contexts')"
+  },
+  {
+    "file": "apps/web/src/features/writing-authoring/api.ts",
+    "line": 107,
+    "owner": "writingAuthoringApi.list",
+    "name": "request",
+    "text": "request(base(editor))"
+  },
+  {
+    "file": "apps/web/src/features/writing-authoring/api.ts",
+    "line": 110,
+    "owner": "writingAuthoringApi.create",
+    "name": "request",
+    "text": "request(base(), { unitId, key, inherit })"
+  },
+  {
+    "file": "apps/web/src/features/writing-authoring/api.ts",
+    "line": 114,
+    "owner": "writingAuthoringApi.get",
+    "name": "request",
+    "text": "request(base(editor) + '/' + encodeURIComponent(id))"
+  },
+  {
+    "file": "apps/web/src/features/writing-authoring/api.ts",
+    "line": 119,
+    "owner": "writingAuthoringApi.save",
+    "name": "request",
+    "text": "request(base() + '/' + encodeURIComponent(id) + '/save', { revision, data, key, })"
+  },
+  {
+    "file": "apps/web/src/features/writing-authoring/api.ts",
+    "line": 128,
+    "owner": "writingAuthoringApi.submit",
+    "name": "request",
+    "text": "request(base() + '/' + encodeURIComponent(id) + '/submit', { revision, key: crypto.randomUUID(), })"
+  },
+  {
+    "file": "apps/web/src/features/writing-authoring/api.ts",
+    "line": 136,
+    "owner": "writingAuthoringApi.successor",
+    "name": "request",
+    "text": "request(base() + '/' + encodeURIComponent(id) + '/successor', { revision, key, })"
+  },
+  {
+    "file": "apps/web/src/features/writing-authoring/api.ts",
+    "line": 149,
+    "owner": "writingAuthoringApi.decide",
+    "name": "request",
+    "text": "request(base(true) + '/' + encodeURIComponent(id) + '/decision', { revision, key: crypto.randomUUID(), decision, note, })"
+  },
+  {
+    "file": "apps/web/src/features/writing-authoring/api.ts",
+    "line": 159,
+    "owner": "writingAuthoringApi.publish",
+    "name": "request",
+    "text": "request(base(true) + '/' + encodeURIComponent(id) + '/publish', { revision, key: crypto.randomUUID(), })"
+  },
+  {
+    "file": "apps/web/src/features/writing/api.ts",
+    "line": 99,
+    "owner": "writingApi.list",
+    "name": "request",
+    "text": "request('/api/writing/workspaces')"
+  },
+  {
+    "file": "apps/web/src/features/writing/api.ts",
+    "line": 103,
+    "owner": "writingApi.open",
+    "name": "request",
+    "text": "request( `/api/writing/tasks/${encodeURIComponent(task)}/open${spaceQuery(space)}`, {}, )"
+  },
+  {
+    "file": "apps/web/src/features/writing/api.ts",
+    "line": 111,
+    "owner": "writingApi.get",
+    "name": "request",
+    "text": "request(`/api/writing/workspaces/${encodeURIComponent(id)}`)"
+  },
+  {
+    "file": "apps/web/src/features/writing/api.ts",
+    "line": 116,
+    "owner": "writingApi.save",
+    "name": "request",
+    "text": "request( `/api/writing/workspaces/${encodeURIComponent(id)}/draft`, input, )"
+  },
+  {
+    "file": "apps/web/src/features/writing/api.ts",
+    "line": 124,
+    "owner": "writingApi.submit",
+    "name": "request",
+    "text": "request( `/api/writing/workspaces/${encodeURIComponent(id)}/submissions`, input, )"
+  },
+  {
+    "file": "apps/web/src/shared/api/request.ts",
+    "line": 28,
+    "owner": "request",
+    "name": "fetch",
+    "text": "fetch(path, { method: body === undefined ? 'GET' : 'POST', credentials: 'include', ...(signal ? { signal } : {}), headers: body === undefined ? {} : { 'Content-Type': 'application/json', 'X-Syntaqma-Request': '1' }, body: body === undefined ? undefined : JSON.stringify(body), })"
+  }
+]

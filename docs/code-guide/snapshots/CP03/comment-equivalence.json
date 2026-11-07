@@ -1,0 +1,3330 @@
+{
+  "checkpoint": "CP03",
+  "snapshotId": "CP03-S01",
+  "preparedAfterPublicationAtUtc": "2026-11-06T11:36:53.557Z",
+  "publicationAtUtc": "2026-11-06T11:35:25.520Z",
+  "sourceApplied": false,
+  "files": [
+    {
+      "file": "apps/web/index.html",
+      "id": "CP03-F147",
+      "beforeSha256": "43f7daa3aef0b2365be62aead64b56296655e3b0a4827555efe8a0aaf5feffbc",
+      "afterSha256": "23229cac9fa014b287f70fcb5e35197e73af1baad4f5369568dae40f32f4b1e2",
+      "beforeLines": 24,
+      "afterLines": 27,
+      "insertedLines": 3,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 16,
+          "beforeLine": 2,
+          "text": "<!-- HTML đầu vào của Syntaqma; trình duyệt tải tệp này trước khi React chạy. -->\n",
+          "explanation": [
+            "HTML đầu vào của Syntaqma; trình duyệt tải tệp này trước khi React chạy."
+          ],
+          "addedLines": 1,
+          "afterOffset": 16,
+          "commentLineAfter": 2,
+          "codeLineAfter": 3
+        },
+        {
+          "key": "<div id=\"root\"></div>",
+          "offset": 779,
+          "beforeLine": 21,
+          "text": "    <!-- React gắn cây giao diện vào phần tử root; đây chưa phải HTML của một trang nghiệp vụ. -->\n",
+          "explanation": [
+            "React gắn cây giao diện vào phần tử root; đây chưa phải HTML của một trang nghiệp vụ."
+          ],
+          "addedLines": 1,
+          "afterOffset": 861,
+          "commentLineAfter": 22,
+          "codeLineAfter": 23
+        },
+        {
+          "key": "<script type=\"module\" src=\"/src/main.tsx\"></script>",
+          "offset": 805,
+          "beforeLine": 22,
+          "text": "    <!-- Vite phục vụ module main.tsx; module đó khởi động React và router. -->\n",
+          "explanation": [
+            "Vite phục vụ module main.tsx; module đó khởi động React và router."
+          ],
+          "addedLines": 1,
+          "afterOffset": 986,
+          "commentLineAfter": 24,
+          "codeLineAfter": 25
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": null,
+      "functions": []
+    },
+    {
+      "file": "apps/web/vite.config.ts",
+      "id": "CP03-F287",
+      "beforeSha256": "645cda944299c49b969e505ef81b76ad111252c1b0b497e36d308f8d913936c6",
+      "afterSha256": "64c58974307f181dd7908356b1e3672fe100676af3a2808f44e90871b240f0be",
+      "beforeLines": 19,
+      "afterLines": 33,
+      "insertedLines": 14,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Cấu hình máy chủ phát triển, plugin React và môi trường kiểm thử giao diện.\n */\n",
+          "explanation": [
+            "Cấu hình máy chủ phát triển, plugin React và môi trường kiểm thử giao diện."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export default defineConfig({",
+          "offset": 89,
+          "beforeLine": 4,
+          "text": "/**\n * Vite đọc đối tượng cấu hình này khi chạy dev/build; phần test được Vitest sử dụng.\n * Đây không phải cấu hình reverse proxy/hosting cho mọi môi trường triển khai.\n */\n",
+          "explanation": [
+            "Vite đọc đối tượng cấu hình này khi chạy dev/build; phần test được Vitest sử dụng.",
+            "Đây không phải cấu hình reverse proxy/hosting cho mọi môi trường triển khai."
+          ],
+          "addedLines": 4,
+          "afterOffset": 176,
+          "commentLineAfter": 7,
+          "codeLineAfter": 11
+        },
+        {
+          "key": "test: {",
+          "offset": 141,
+          "beforeLine": 6,
+          "text": "  /**\n   * Kiểm thử component trong DOM giả lập; setup dùng chung và giới hạn hai worker.\n   */\n",
+          "explanation": [
+            "Kiểm thử component trong DOM giả lập; setup dùng chung và giới hạn hai worker."
+          ],
+          "addedLines": 3,
+          "afterOffset": 402,
+          "commentLineAfter": 13,
+          "codeLineAfter": 16
+        },
+        {
+          "key": "server: {",
+          "offset": 314,
+          "beforeLine": 12,
+          "text": "  /**\n   * Web phát triển dùng cổng 5173 cố định; /api được chuyển tới API_PROXY_TARGET.\n   * Proxy giúp UI gọi đường dẫn cùng origin; nó không bật CORS trên NestJS.\n   */\n",
+          "explanation": [
+            "Web phát triển dùng cổng 5173 cố định; /api được chuyển tới API_PROXY_TARGET.",
+            "Proxy giúp UI gọi đường dẫn cùng origin; nó không bật CORS trên NestJS."
+          ],
+          "addedLines": 4,
+          "afterOffset": 671,
+          "commentLineAfter": 22,
+          "codeLineAfter": 26
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "836b8f2f0be657c4f983bb4578a3f03a53e8c3800cfbde2a7a24dccdf034dca1",
+        "after": "836b8f2f0be657c4f983bb4578a3f03a53e8c3800cfbde2a7a24dccdf034dca1",
+        "identical": true
+      },
+      "functions": []
+    },
+    {
+      "file": "apps/web/src/main.tsx",
+      "id": "CP03-F267",
+      "beforeSha256": "5687bf5be452cc9e1ddd6f19664accf8a2d727dbc841dc75cf555e9a9f7a8041",
+      "afterSha256": "f89d88425c5491c3e3012c9840ed77fd0c20f8a37f7843391832753be315ffcf",
+      "beforeLines": 10,
+      "afterLines": 17,
+      "insertedLines": 7,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Điểm vào giao diện: nạp CSS chung rồi gắn App vào HTML đã tải.\n */\n",
+          "explanation": [
+            "Điểm vào giao diện: nạp CSS chung rồi gắn App vào HTML đã tải."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "createRoot(document.getElementById('root')!).render(",
+          "offset": 143,
+          "beforeLine": 6,
+          "text": "/**\n * createRoot nhận phần tử root của index.html và dựng cây React.\n * StrictMode hỗ trợ kiểm tra trong môi trường phát triển; effect có thể được setup/cleanup lại.\n */\n",
+          "explanation": [
+            "createRoot nhận phần tử root của index.html và dựng cây React.",
+            "StrictMode hỗ trợ kiểm tra trong môi trường phát triển; effect có thể được setup/cleanup lại."
+          ],
+          "addedLines": 4,
+          "afterOffset": 217,
+          "commentLineAfter": 9,
+          "codeLineAfter": 13
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "b98276f4009e76158c87bfd1380af06aeb6dad644ed571dc5652af38c6bd677d",
+        "after": "b98276f4009e76158c87bfd1380af06aeb6dad644ed571dc5652af38c6bd677d",
+        "identical": true
+      },
+      "functions": []
+    },
+    {
+      "file": "apps/web/src/App.tsx",
+      "id": "CP03-F153",
+      "beforeSha256": "949ae4f85b699f4a67996e5cfaf8be5262549e5ce15eb2de0c8d2ba717725881",
+      "afterSha256": "dc0bf9496753e0482ca1c26e22b2e55dbb48a3a28f89afcd7cb864c963a018f5",
+      "beforeLines": 134,
+      "afterLines": 145,
+      "insertedLines": 11,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Bản đồ URL của giao diện và các layout dùng chung; nghiệp vụ nằm ở các trang con.\n */\n",
+          "explanation": [
+            "Bản đồ URL của giao diện và các layout dùng chung; nghiệp vụ nằm ở các trang con."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "const createAppRouter = () =>",
+          "offset": 1208,
+          "beforeLine": 29,
+          "text": "/**\n * Tạo router theo pathname; hai Route không path chỉ bọc layout/AccountProvider.\n * staffAreas sinh ba vùng vai trò, còn Route * chỉ xử lý URL khi React đã tải thành công.\n */\n",
+          "explanation": [
+            "Tạo router theo pathname; hai Route không path chỉ bọc layout/AccountProvider.",
+            "staffAreas sinh ba vùng vai trò, còn Route * chỉ xử lý URL khi React đã tải thành công."
+          ],
+          "addedLines": 4,
+          "afterOffset": 1301,
+          "commentLineAfter": 32,
+          "codeLineAfter": 36
+        },
+        {
+          "key": "export default function App() {",
+          "offset": 3953,
+          "beforeLine": 131,
+          "text": "/**\n * Giữ một router cho vòng đời App bằng lazy initializer của useState.\n * Render lại vì state/context thay đổi không tạo lại toàn bộ lịch sử điều hướng.\n */\n",
+          "explanation": [
+            "Giữ một router cho vòng đời App bằng lazy initializer của useState.",
+            "Render lại vì state/context thay đổi không tạo lại toàn bộ lịch sử điều hướng."
+          ],
+          "addedLines": 4,
+          "afterOffset": 4227,
+          "commentLineAfter": 138,
+          "codeLineAfter": 142
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "ba011daf5eae3fefa8c248c90cca0f885c960dadc4490010d10242310c2041c0",
+        "after": "ba011daf5eae3fefa8c248c90cca0f885c960dadc4490010d10242310c2041c0",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "createAppRouter",
+          "lineBefore": 29,
+          "endLineBefore": 130,
+          "lineAfter": 36,
+          "endLineAfter": 137
+        },
+        {
+          "name": "App",
+          "lineBefore": 131,
+          "endLineBefore": 134,
+          "lineAfter": 142,
+          "endLineAfter": 145
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/account/AccountContext.ts",
+      "id": "CP03-F156",
+      "beforeSha256": "ca44653b8daff8ccd6299c07d1ce89b9c4492cc267d2ceb138e01b61e8c6b392",
+      "afterSha256": "a1064d49eaa705ddcac66b9319388625c44ebe9c9483551dadafb0de7f953018",
+      "beforeLines": 17,
+      "afterLines": 24,
+      "insertedLines": 7,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Hợp đồng trạng thái tài khoản dùng chung; Provider cung cấp dữ liệu, hook lấy dữ liệu.\n */\n",
+          "explanation": [
+            "Hợp đồng trạng thái tài khoản dùng chung; Provider cung cấp dữ liệu, hook lấy dữ liệu."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function useAccount() {",
+          "offset": 331,
+          "beforeLine": 13,
+          "text": "/**\n * Lấy session/loading/error và các hàm cập nhật từ AccountProvider gần nhất.\n * Báo lỗi nếu component được ghép ngoài Provider để không dùng nhầm một phiên mặc định.\n */\n",
+          "explanation": [
+            "Lấy session/loading/error và các hàm cập nhật từ AccountProvider gần nhất.",
+            "Báo lỗi nếu component được ghép ngoài Provider để không dùng nhầm một phiên mặc định."
+          ],
+          "addedLines": 4,
+          "afterOffset": 429,
+          "commentLineAfter": 16,
+          "codeLineAfter": 20
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "f3efa203827770790a857b23398c20aa70c838abfef57a444605c2a06b6d4998",
+        "after": "f3efa203827770790a857b23398c20aa70c838abfef57a444605c2a06b6d4998",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "useAccount",
+          "lineBefore": 13,
+          "endLineBefore": 17,
+          "lineAfter": 20,
+          "endLineAfter": 24
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/account/AccountProvider.tsx",
+      "id": "CP03-F159",
+      "beforeSha256": "c8f6bb2ce38c44c7e558ef3498a4c6f33a7772f6aa986d0a548ee594a2305672",
+      "afterSha256": "fadeed907fea4a13d6739fbf1116c6af20326880e944346c9cef424d96a13434",
+      "beforeLines": 58,
+      "afterLines": 77,
+      "insertedLines": 19,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Quản lý phiên đăng nhập phía React và ngăn phản hồi cũ ghi đè trạng thái mới.\n */\n",
+          "explanation": [
+            "Quản lý phiên đăng nhập phía React và ngăn phản hồi cũ ghi đè trạng thái mới."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function AccountProvider({ children }: { children: ReactNode }) {",
+          "offset": 250,
+          "beforeLine": 7,
+          "text": "/**\n * Đặt session/loading/error vào context để router và các trang dùng cùng trạng thái.\n * Mỗi lần kiểm tra/nhận phiên mới tăng generation; response chỉ được nhận nếu còn đúng thế hệ.\n */\n",
+          "explanation": [
+            "Đặt session/loading/error vào context để router và các trang dùng cùng trạng thái.",
+            "Mỗi lần kiểm tra/nhận phiên mới tăng generation; response chỉ được nhận nếu còn đúng thế hệ."
+          ],
+          "addedLines": 4,
+          "afterOffset": 339,
+          "commentLineAfter": 10,
+          "codeLineAfter": 14
+        },
+        {
+          "key": "const acceptSession = useCallback((next: Session) => {",
+          "offset": 514,
+          "beforeLine": 12,
+          "text": "  /**\n   * Nhận ngay kết quả đăng nhập/đăng xuất đã xác nhận và vô hiệu response đang chờ cũ.\n   * Hàm này cập nhật UI, không tự tạo hoặc thu hồi cookie phía máy chủ.\n   */\n",
+          "explanation": [
+            "Nhận ngay kết quả đăng nhập/đăng xuất đã xác nhận và vô hiệu response đang chờ cũ.",
+            "Hàm này cập nhật UI, không tự tạo hoặc thu hồi cookie phía máy chủ."
+          ],
+          "addedLines": 4,
+          "afterOffset": 793,
+          "commentLineAfter": 19,
+          "codeLineAfter": 23
+        },
+        {
+          "key": "const refresh = useCallback(async () => {",
+          "offset": 670,
+          "beforeLine": 18,
+          "text": "  /**\n   * Kiểm tra lại session/quyền theo yêu cầu người dùng, giữ session cũ nếu lỗi mạng.\n   * Mỗi nhánh chỉ đổi state nếu generation chưa bị một hành động mới thay thế.\n   */\n",
+          "explanation": [
+            "Kiểm tra lại session/quyền theo yêu cầu người dùng, giữ session cũ nếu lỗi mạng.",
+            "Mỗi nhánh chỉ đổi state nếu generation chưa bị một hành động mới thay thế."
+          ],
+          "addedLines": 4,
+          "afterOffset": 1122,
+          "commentLineAfter": 29,
+          "codeLineAfter": 33
+        },
+        {
+          "key": "useEffect(() => {",
+          "offset": 1132,
+          "beforeLine": 32,
+          "text": "  /**\n   * Nạp phiên khi Provider mount; cờ cancelled chặn setState sau cleanup.\n   * Cleanup không hủy request HTTP, chỉ bỏ kết quả không còn phù hợp.\n   */\n",
+          "explanation": [
+            "Nạp phiên khi Provider mount; cờ cancelled chặn setState sau cleanup.",
+            "Cleanup không hủy request HTTP, chỉ bỏ kết quả không còn phù hợp."
+          ],
+          "addedLines": 4,
+          "afterOffset": 1762,
+          "commentLineAfter": 47,
+          "codeLineAfter": 51
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "30a31c467bba92820f336869782768fdf101ce6260b312d4eb3902d95db4bc8b",
+        "after": "30a31c467bba92820f336869782768fdf101ce6260b312d4eb3902d95db4bc8b",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "AccountProvider",
+          "lineBefore": 7,
+          "endLineBefore": 58,
+          "lineAfter": 14,
+          "endLineAfter": 77
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/account/api.ts",
+      "id": "CP03-F165",
+      "beforeSha256": "9be3bfecdb9b8fd1d8d11836a3d5fcc232a1f3bb558318d1b15a424f19c6ccb6",
+      "afterSha256": "f8e701a4d1c72aaa39d16e113b6fd4d8f5ab0d6008eed02832d4366ba7477f68",
+      "beforeLines": 52,
+      "afterLines": 62,
+      "insertedLines": 10,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Client tài khoản: kiểm tra cấu trúc dữ liệu API trước khi đưa vào state React.\n */\n",
+          "explanation": [
+            "Client tài khoản: kiểm tra cấu trúc dữ liệu API trước khi đưa vào state React."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "const sessionSchema = z.discriminatedUnion",
+          "offset": 423,
+          "beforeLine": 14,
+          "text": "/**\n * Phân biệt rõ anonymous và authenticated; user chỉ được dùng khi thuộc nhánh hợp lệ.\n */\n",
+          "explanation": [
+            "Phân biệt rõ anonymous và authenticated; user chỉ được dùng khi thuộc nhánh hợp lệ."
+          ],
+          "addedLines": 3,
+          "afterOffset": 513,
+          "commentLineAfter": 17,
+          "codeLineAfter": 20
+        },
+        {
+          "key": "async session() {",
+          "offset": 776,
+          "beforeLine": 22,
+          "text": "  /**\n   * GET session kèm cookie qua request dùng chung, rồi Zod kiểm tra hình dạng phản hồi.\n   * Lỗi mạng hoặc dữ liệu sai cấu trúc được Provider xử lý, không tự coi là anonymous.\n   */\n",
+          "explanation": [
+            "GET session kèm cookie qua request dùng chung, rồi Zod kiểm tra hình dạng phản hồi.",
+            "Lỗi mạng hoặc dữ liệu sai cấu trúc được Provider xử lý, không tự coi là anonymous."
+          ],
+          "addedLines": 4,
+          "afterOffset": 961,
+          "commentLineAfter": 28,
+          "codeLineAfter": 32
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "3827e1761936a686a9392cac0f8f2ee5e7488e0526f45de083405349d60c16f4",
+        "after": "3827e1761936a686a9392cac0f8f2ee5e7488e0526f45de083405349d60c16f4",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "accountApi.session",
+          "lineBefore": 22,
+          "endLineBefore": 24,
+          "lineAfter": 32,
+          "endLineAfter": 34
+        },
+        {
+          "name": "accountApi.login",
+          "lineBefore": 25,
+          "endLineBefore": 29,
+          "lineAfter": 35,
+          "endLineAfter": 39
+        },
+        {
+          "name": "accountApi.register",
+          "lineBefore": 30,
+          "endLineBefore": 42,
+          "lineAfter": 40,
+          "endLineAfter": 52
+        },
+        {
+          "name": "accountApi.verify",
+          "lineBefore": 43,
+          "endLineBefore": 45,
+          "lineAfter": 53,
+          "endLineAfter": 55
+        },
+        {
+          "name": "accountApi.resend",
+          "lineBefore": 46,
+          "endLineBefore": 48,
+          "lineAfter": 56,
+          "endLineAfter": 58
+        },
+        {
+          "name": "accountApi.logout",
+          "lineBefore": 49,
+          "endLineBefore": 51,
+          "lineAfter": 59,
+          "endLineAfter": 61
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/shared/api/request.ts",
+      "id": "CP03-F268",
+      "beforeSha256": "e8248b5fb7c827b9eeb669c0fec0c7ca18c2c579b2740140e727d5a1a475a598",
+      "afterSha256": "bee7b0a40c80ef1709d29b3ecc41046f4c7dcb5408c2f3e9704cda37ae039267",
+      "beforeLines": 70,
+      "afterLines": 84,
+      "insertedLines": 14,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Đường gửi HTTP dùng chung của UI; chuẩn hóa lỗi để form giữ và hiển thị dữ liệu đang nhập.\n */\n",
+          "explanation": [
+            "Đường gửi HTTP dùng chung của UI; chuẩn hóa lỗi để form giữ và hiển thị dữ liệu đang nhập."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 8
+        },
+        {
+          "key": "export class ApiError extends Error {",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Mang HTTP status, lỗi từng trường, code nghiệp vụ và thời gian chờ về màn hình gọi.\n * Lớp chỉ đóng gói thông tin; không tự retry hoặc đổi trạng thái đăng nhập.\n */\n",
+          "explanation": [
+            "Mang HTTP status, lỗi từng trường, code nghiệp vụ và thời gian chờ về màn hình gọi.",
+            "Lớp chỉ đóng gói thông tin; không tự retry hoặc đổi trạng thái đăng nhập."
+          ],
+          "addedLines": 4,
+          "afterOffset": 102,
+          "commentLineAfter": 4,
+          "codeLineAfter": 8
+        },
+        {
+          "key": "constructor(",
+          "offset": 142,
+          "beforeLine": 6,
+          "text": "  /**\n   * Lưu thông tin lỗi đã đọc từ response hoặc lỗi kết nối để caller quyết định cách phục hồi.\n   */\n",
+          "explanation": [
+            "Lưu thông tin lỗi đã đọc từ response hoặc lỗi kết nối để caller quyết định cách phục hồi."
+          ],
+          "addedLines": 3,
+          "afterOffset": 416,
+          "commentLineAfter": 13,
+          "codeLineAfter": 16
+        },
+        {
+          "key": "export async function request(",
+          "offset": 460,
+          "beforeLine": 21,
+          "text": "/**\n * Không có body thì GET, có body thì POST; luôn gửi cookie của origin được phép.\n * POST có JSON và header nhận diện; 204 trả null, lỗi được đổi thành ApiError để caller xử lý.\n */\n",
+          "explanation": [
+            "Không có body thì GET, có body thì POST; luôn gửi cookie của origin được phép.",
+            "POST có JSON và header nhận diện; 204 trả null, lỗi được đổi thành ApiError để caller xử lý."
+          ],
+          "addedLines": 4,
+          "afterOffset": 841,
+          "commentLineAfter": 31,
+          "codeLineAfter": 35
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "6e497c2cac71e4b39de85bd2e44804ea13cc65178209ce77c07586d454888f0c",
+        "after": "6e497c2cac71e4b39de85bd2e44804ea13cc65178209ce77c07586d454888f0c",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "ApiError.constructor",
+          "lineBefore": 6,
+          "endLineBefore": 18,
+          "lineAfter": 16,
+          "endLineAfter": 28
+        },
+        {
+          "name": "request",
+          "lineBefore": 21,
+          "endLineBefore": 70,
+          "lineAfter": 35,
+          "endLineAfter": 84
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/account/WorkspaceHeader.tsx",
+      "id": "CP03-F164",
+      "beforeSha256": "8c18c31526dbd098ad51588c644d213604b20a97514340d468ef203e4a9611ca",
+      "afterSha256": "c6e2f8aa4346a7a913f9a548b7d0c53960a7e6e198da9f93167828cd4c1eb7da",
+      "beforeLines": 205,
+      "afterLines": 235,
+      "insertedLines": 30,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Khung học, pill Study/Practice và popup hồ sơ tái sử dụng ở header/sidebar.\n */\n",
+          "explanation": [
+            "Khung học, pill Study/Practice và popup hồ sơ tái sử dụng ở header/sidebar."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "function insideDialog(target: EventTarget | null) {",
+          "offset": 385,
+          "beforeLine": 9,
+          "text": "/**\n * Nhận diện phần tử thuộc dialog để tương tác trong hộp thoại không bị coi là rời popup.\n * Đây là kiểm tra DOM, không phải kiểm tra quyền.\n */\n",
+          "explanation": [
+            "Nhận diện phần tử thuộc dialog để tương tác trong hộp thoại không bị coi là rời popup.",
+            "Đây là kiểm tra DOM, không phải kiểm tra quyền."
+          ],
+          "addedLines": 4,
+          "afterOffset": 472,
+          "commentLineAfter": 12,
+          "codeLineAfter": 16
+        },
+        {
+          "key": "export function WorkspaceLayout() {",
+          "offset": 532,
+          "beforeLine": 15,
+          "text": "/**\n * Bọc các trang học/tài khoản bằng header và vùng Outlet của router.\n * Đổi trang con giữ cấu trúc khung; từng trang tự quản lý dữ liệu nghiệp vụ.\n */\n",
+          "explanation": [
+            "Bọc các trang học/tài khoản bằng header và vùng Outlet của router.",
+            "Đổi trang con giữ cấu trúc khung; từng trang tự quản lý dữ liệu nghiệp vụ."
+          ],
+          "addedLines": 4,
+          "afterOffset": 768,
+          "commentLineAfter": 22,
+          "codeLineAfter": 26
+        },
+        {
+          "key": "function WorkspaceHeader() {",
+          "offset": 743,
+          "beforeLine": 26,
+          "text": "/**\n * Lấy quyền học từ session và chọn tab theo pathname, giữ thứ tự Study rồi Practice.\n * data-active-index đưa vị trí tab cho CSS trượt nền; click tab đúng trang danh mục không đẩy lịch sử lặp.\n */\n",
+          "explanation": [
+            "Lấy quyền học từ session và chọn tab theo pathname, giữ thứ tự Study rồi Practice.",
+            "data-active-index đưa vị trí tab cho CSS trượt nền; click tab đúng trang danh mục không đẩy lịch sử lặp."
+          ],
+          "addedLines": 4,
+          "afterOffset": 1135,
+          "commentLineAfter": 37,
+          "codeLineAfter": 41
+        },
+        {
+          "key": "export function ProfileMenu({",
+          "offset": 2761,
+          "beforeLine": 96,
+          "text": "/**\n * Mở thông tin đã có trong session và các liên kết phù hợp với quyền/vị trí đặt avatar.\n * Component cha dùng location.key để tạo popup đóng khi điều hướng; đây không phải form sửa hồ sơ.\n */\n",
+          "explanation": [
+            "Mở thông tin đã có trong session và các liên kết phù hợp với quyền/vị trí đặt avatar.",
+            "Component cha dùng location.key để tạo popup đóng khi điều hướng; đây không phải form sửa hồ sơ."
+          ],
+          "addedLines": 4,
+          "afterOffset": 3355,
+          "commentLineAfter": 111,
+          "codeLineAfter": 115
+        },
+        {
+          "key": "useEffect(() => {",
+          "offset": 3205,
+          "beforeLine": 113,
+          "text": "  /**\n   * Chỉ đăng ký listener khi popup mở và gỡ đúng listener trong cleanup.\n   * Bên trong dialog có cơ chế đóng/focus riêng nên popup tránh can thiệp vào dialog đó.\n   */\n",
+          "explanation": [
+            "Chỉ đăng ký listener khi popup mở và gỡ đúng listener trong cleanup.",
+            "Bên trong dialog có cơ chế đóng/focus riêng nên popup tránh can thiệp vào dialog đó."
+          ],
+          "addedLines": 4,
+          "afterOffset": 3996,
+          "commentLineAfter": 132,
+          "codeLineAfter": 136
+        },
+        {
+          "key": "function closeOutside(event: PointerEvent) {",
+          "offset": 3255,
+          "beforeLine": 115,
+          "text": "    /**\n     * Click/chạm ngoài popup đóng menu, trừ khi đích tương tác thuộc một dialog.\n     */\n",
+          "explanation": [
+            "Click/chạm ngoài popup đóng menu, trừ khi đích tương tác thuộc một dialog."
+          ],
+          "addedLines": 3,
+          "afterOffset": 4222,
+          "commentLineAfter": 138,
+          "codeLineAfter": 141
+        },
+        {
+          "key": "function closeWithEscape(event: KeyboardEvent) {",
+          "offset": 3498,
+          "beforeLine": 124,
+          "text": "    /**\n     * Escape chưa bị xử lý sẽ đóng popup; nếu focus đang ở popup thì trả về nút avatar.\n     * Không giành Escape đã được dialog hoặc thành phần con xử lý.\n     */\n",
+          "explanation": [
+            "Escape chưa bị xử lý sẽ đóng popup; nếu focus đang ở popup thì trả về nút avatar.",
+            "Không giành Escape đã được dialog hoặc thành phần con xử lý."
+          ],
+          "addedLines": 4,
+          "afterOffset": 4563,
+          "commentLineAfter": 150,
+          "codeLineAfter": 154
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "a1f43e824c329c12b5d3e2784f83efa5449ef246aaa5c33aef9be647a2882ad0",
+        "after": "a1f43e824c329c12b5d3e2784f83efa5449ef246aaa5c33aef9be647a2882ad0",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "insideDialog",
+          "lineBefore": 9,
+          "endLineBefore": 13,
+          "lineAfter": 16,
+          "endLineAfter": 20
+        },
+        {
+          "name": "WorkspaceLayout",
+          "lineBefore": 15,
+          "endLineBefore": 24,
+          "lineAfter": 26,
+          "endLineAfter": 35
+        },
+        {
+          "name": "WorkspaceHeader",
+          "lineBefore": 26,
+          "endLineBefore": 94,
+          "lineAfter": 41,
+          "endLineAfter": 109
+        },
+        {
+          "name": "ProfileMenu",
+          "lineBefore": 96,
+          "endLineBefore": 205,
+          "lineAfter": 115,
+          "endLineAfter": 235
+        },
+        {
+          "name": "ProfileMenu.<useEffect callback @113>.closeOutside",
+          "lineBefore": 115,
+          "endLineBefore": 123,
+          "lineAfter": 141,
+          "endLineAfter": 149
+        },
+        {
+          "name": "ProfileMenu.<useEffect callback @113>.closeWithEscape",
+          "lineBefore": 124,
+          "endLineBefore": 130,
+          "lineAfter": 154,
+          "endLineAfter": 160
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/staff/areas.ts",
+      "id": "CP03-F248",
+      "beforeSha256": "82a151051399e7e0aa4251ba4f7eed5a9fe32b023a7c7ae68cd0d9320a51f970",
+      "afterSha256": "d4f987f5e2011f1f18a90d19fb6f914ad862f58db40ca8763adb316fda84e550",
+      "beforeLines": 44,
+      "afterLines": 55,
+      "insertedLines": 11,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Danh mục vùng làm việc; quyền cụ thể quyết định vùng hiển thị, không chỉ tên vai trò.\n */\n",
+          "explanation": [
+            "Danh mục vùng làm việc; quyền cụ thể quyết định vùng hiển thị, không chỉ tên vai trò."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function canOpenArea(user: StaffUser, area: StaffArea) {",
+          "offset": 783,
+          "beforeLine": 36,
+          "text": "/**\n * Một quyền thuộc danh sách của vùng là đủ để mở vùng đó.\n * Ví dụ giáo viên có quyền soạn hoặc chấm; từng trang con/API vẫn kiểm tra quyền thao tác riêng.\n */\n",
+          "explanation": [
+            "Một quyền thuộc danh sách của vùng là đủ để mở vùng đó.",
+            "Ví dụ giáo viên có quyền soạn hoặc chấm; từng trang con/API vẫn kiểm tra quyền thao tác riêng."
+          ],
+          "addedLines": 4,
+          "afterOffset": 880,
+          "commentLineAfter": 39,
+          "codeLineAfter": 43
+        },
+        {
+          "key": "export function accessibleStaffAreas(user: StaffUser) {",
+          "offset": 945,
+          "beforeLine": 42,
+          "text": "/**\n * Lọc danh mục vùng theo quyền phiên hiện tại để dựng lựa chọn và liên kết.\n * Hàm không thay đổi phân công vai trò hoặc giao việc trong CSDL.\n */\n",
+          "explanation": [
+            "Lọc danh mục vùng theo quyền phiên hiện tại để dựng lựa chọn và liên kết.",
+            "Hàm không thay đổi phân công vai trò hoặc giao việc trong CSDL."
+          ],
+          "addedLines": 4,
+          "afterOffset": 1207,
+          "commentLineAfter": 49,
+          "codeLineAfter": 53
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "96465645214cf1bbc0c52c6b2ef703c829dd6b4f417a097a8b9b905650c6307c",
+        "after": "96465645214cf1bbc0c52c6b2ef703c829dd6b4f417a097a8b9b905650c6307c",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "canOpenArea",
+          "lineBefore": 36,
+          "endLineBefore": 40,
+          "lineAfter": 43,
+          "endLineAfter": 47
+        },
+        {
+          "name": "accessibleStaffAreas",
+          "lineBefore": 42,
+          "endLineBefore": 44,
+          "lineAfter": 53,
+          "endLineAfter": 55
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/staff/navigation.ts",
+      "id": "CP03-F250",
+      "beforeSha256": "038d5e10fa6d2fbf19c84aa0c7de004dfb6d6f70758e76092d781d785c27098d",
+      "afterSha256": "8aa720a52c6c74d8ffd069c44c72c70a41ed5f757bdb562a5da659496d431199",
+      "beforeLines": 127,
+      "afterLines": 145,
+      "insertedLines": 18,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Tạo mục sidebar, nhận diện mục hiện tại và dựng URL với bộ lọc phù hợp.\n */\n",
+          "explanation": [
+            "Tạo mục sidebar, nhận diện mục hiện tại và dựng URL với bộ lọc phù hợp."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function staffNavigation(area: StaffArea, user: StaffUser) {",
+          "offset": 133,
+          "beforeLine": 5,
+          "text": "/**\n * Sinh danh sách mục công việc/báo cáo theo vùng và quyền.\n * Query là đích điều hướng trong cùng Route; không tạo một endpoint mới cho mỗi mục.\n */\n",
+          "explanation": [
+            "Sinh danh sách mục công việc/báo cáo theo vùng và quyền.",
+            "Query là đích điều hướng trong cùng Route; không tạo một endpoint mới cho mỗi mục."
+          ],
+          "addedLines": 4,
+          "afterOffset": 216,
+          "commentLineAfter": 8,
+          "codeLineAfter": 12
+        },
+        {
+          "key": "const add = (id: string, label: string, group: string, query: string) =>",
+          "offset": 234,
+          "beforeLine": 7,
+          "text": "  /**\n   * Gom một mục có id ổn định, nhãn, nhóm và query vào danh sách điều hướng.\n   */\n",
+          "explanation": [
+            "Gom một mục có id ổn định, nhãn, nhóm và query vào danh sách điều hướng."
+          ],
+          "addedLines": 3,
+          "afterOffset": 471,
+          "commentLineAfter": 14,
+          "codeLineAfter": 17
+        },
+        {
+          "key": "export function currentStaffPage(",
+          "offset": 2078,
+          "beforeLine": 71,
+          "text": "/**\n * Đọc query và quyền để chọn đúng mục đang mở, gồm các URL mặc định cũ.\n * Nếu query không khớp mục được phép, trả mục đầu của danh sách vùng.\n */\n",
+          "explanation": [
+            "Đọc query và quyền để chọn đúng mục đang mở, gồm các URL mặc định cũ.",
+            "Nếu query không khớp mục được phép, trả mục đầu của danh sách vùng."
+          ],
+          "addedLines": 4,
+          "afterOffset": 2405,
+          "commentLineAfter": 81,
+          "codeLineAfter": 85
+        },
+        {
+          "key": "export function staffDestination(",
+          "offset": 3301,
+          "beforeLine": 111,
+          "text": "/**\n * Dựng URL mới từ mục được chọn; chỉ mang theo các bộ lọc dùng chung giữa hai ngữ cảnh.\n * Không giữ page/person/job đã chọn khi đổi sang bảng hoặc hàng chờ khác.\n */\n",
+          "explanation": [
+            "Dựng URL mới từ mục được chọn; chỉ mang theo các bộ lọc dùng chung giữa hai ngữ cảnh.",
+            "Không giữ page/person/job đã chọn khi đổi sang bảng hoặc hàng chờ khác."
+          ],
+          "addedLines": 4,
+          "afterOffset": 3780,
+          "commentLineAfter": 125,
+          "codeLineAfter": 129
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "eaf1a162ac984d63e16df6b65a8889a4c72e7e31939d4ad300359f7d48a6e164",
+        "after": "eaf1a162ac984d63e16df6b65a8889a4c72e7e31939d4ad300359f7d48a6e164",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "staffNavigation",
+          "lineBefore": 5,
+          "endLineBefore": 69,
+          "lineAfter": 12,
+          "endLineAfter": 79
+        },
+        {
+          "name": "staffNavigation.add",
+          "lineBefore": 7,
+          "endLineBefore": 8,
+          "lineAfter": 17,
+          "endLineAfter": 18
+        },
+        {
+          "name": "currentStaffPage",
+          "lineBefore": 71,
+          "endLineBefore": 109,
+          "lineAfter": 85,
+          "endLineAfter": 123
+        },
+        {
+          "name": "staffDestination",
+          "lineBefore": 111,
+          "endLineBefore": 127,
+          "lineAfter": 129,
+          "endLineAfter": 145
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/staff/StaffPage.tsx",
+      "id": "CP03-F245",
+      "beforeSha256": "e1f77cd578236c5bc6a13f4d57e37bc7047c9ef7708eafe334d6c8dc3c98fe59",
+      "afterSha256": "287f4f10c72f41760aa2ea2647d40c2d5ca76f85946032a6fa46462f4ed5e1f8",
+      "beforeLines": 122,
+      "afterLines": 139,
+      "insertedLines": 17,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Cửa vào vùng nhân sự: kiểm tra phiên/quyền trước khi dựng layout và tải module công việc.\n */\n",
+          "explanation": [
+            "Cửa vào vùng nhân sự: kiểm tra phiên/quyền trước khi dựng layout và tải module công việc."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "const AdministrationWorkspace = lazy(() =>",
+          "offset": 521,
+          "beforeLine": 11,
+          "text": "/**\n * Lazy import trì hoãn tải mã quản trị tới lúc vùng đó thực sự được render.\n */\n",
+          "explanation": [
+            "Lazy import trì hoãn tải mã quản trị tới lúc vùng đó thực sự được render."
+          ],
+          "addedLines": 3,
+          "afterOffset": 622,
+          "commentLineAfter": 14,
+          "codeLineAfter": 17
+        },
+        {
+          "key": "function StaffGate({",
+          "offset": 1047,
+          "beforeLine": 29,
+          "text": "/**\n * Chờ kiểm tra phiên; lỗi mạng có nút thử lại, thiếu phiên mang returnTo sang /login.\n * Đã đăng nhập còn cần quyền mở vùng; đây là lớp giao diện, API vẫn bảo vệ thao tác.\n */\n",
+          "explanation": [
+            "Chờ kiểm tra phiên; lỗi mạng có nút thử lại, thiếu phiên mang returnTo sang /login.",
+            "Đã đăng nhập còn cần quyền mở vùng; đây là lớp giao diện, API vẫn bảo vệ thao tác."
+          ],
+          "addedLines": 4,
+          "afterOffset": 1233,
+          "commentLineAfter": 35,
+          "codeLineAfter": 39
+        },
+        {
+          "key": "export function StaffPage({ area }: { area?: StaffArea }) {",
+          "offset": 2330,
+          "beforeLine": 75,
+          "text": "/**\n * Bọc nội dung trong gate chung để vùng công việc không dựng trước khi được cho phép.\n */\n",
+          "explanation": [
+            "Bọc nội dung trong gate chung để vùng công việc không dựng trước khi được cho phép."
+          ],
+          "addedLines": 3,
+          "afterOffset": 2697,
+          "commentLineAfter": 85,
+          "codeLineAfter": 88
+        },
+        {
+          "key": "function StaffContent({ area }: { area?: StaffArea }) {",
+          "offset": 2489,
+          "beforeLine": 83,
+          "text": "/**\n * Chọn báo cáo hoặc module công việc theo area/query và đặt trong StaffLayout.\n * Suspense chỉ là trạng thái tải mã; không tự cấp quyền hoặc phân công một bài cụ thể.\n */\n",
+          "explanation": [
+            "Chọn báo cáo hoặc module công việc theo area/query và đặt trong StaffLayout.",
+            "Suspense chỉ là trạng thái tải mã; không tự cấp quyền hoặc phân công một bài cụ thể."
+          ],
+          "addedLines": 4,
+          "afterOffset": 2951,
+          "commentLineAfter": 96,
+          "codeLineAfter": 100
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "16e21c3491eb28ecbb0491b50b6714bde28b559377e3cd209b31fe17d3b9d71c",
+        "after": "16e21c3491eb28ecbb0491b50b6714bde28b559377e3cd209b31fe17d3b9d71c",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "StaffGate",
+          "lineBefore": 29,
+          "endLineBefore": 73,
+          "lineAfter": 39,
+          "endLineAfter": 83
+        },
+        {
+          "name": "StaffPage",
+          "lineBefore": 75,
+          "endLineBefore": 81,
+          "lineAfter": 88,
+          "endLineAfter": 94
+        },
+        {
+          "name": "StaffContent",
+          "lineBefore": 83,
+          "endLineBefore": 122,
+          "lineAfter": 100,
+          "endLineAfter": 139
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/staff/StaffLayout.tsx",
+      "id": "CP03-F244",
+      "beforeSha256": "2898b78a12b06035bf4763f0488d690091c240ddfc4241142d20cdfa7c4a38a3",
+      "afterSha256": "548e0b1940997f27b7141ad26102b36e985eb2ab625cc5e47358d342f2269167",
+      "beforeLines": 260,
+      "afterLines": 283,
+      "insertedLines": 23,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Sidebar nhân sự và menu điện thoại: điều hướng, focus, cuộn nền và kiểm tra lại phiên.\n */\n",
+          "explanation": [
+            "Sidebar nhân sự và menu điện thoại: điều hướng, focus, cuộn nền và kiểm tra lại phiên."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function StaffLayout({",
+          "offset": 693,
+          "beforeLine": 24,
+          "text": "/**\n * Ghép lựa chọn vùng, nhóm sidebar, hồ sơ và nội dung công việc.\n * Menu mở gắn với location.key; URL thay đổi khiến menu cũ không còn ở trạng thái mở.\n */\n",
+          "explanation": [
+            "Ghép lựa chọn vùng, nhóm sidebar, hồ sơ và nội dung công việc.",
+            "Menu mở gắn với location.key; URL thay đổi khiến menu cũ không còn ở trạng thái mở."
+          ],
+          "addedLines": 4,
+          "afterOffset": 791,
+          "commentLineAfter": 27,
+          "codeLineAfter": 31
+        },
+        {
+          "key": "useEffect(() => {",
+          "offset": 1686,
+          "beforeLine": 51,
+          "text": "  /**\n   * Theo dõi breakpoint cùng ngưỡng với CSS; đổi kích thước sẽ đóng drawer.\n   * Listener được gỡ khi unmount, không giữ handler từ layout cũ.\n   */\n",
+          "explanation": [
+            "Theo dõi breakpoint cùng ngưỡng với CSS; đổi kích thước sẽ đóng drawer.",
+            "Listener được gỡ khi unmount, không giữ handler từ layout cũ."
+          ],
+          "addedLines": 4,
+          "afterOffset": 1945,
+          "commentLineAfter": 58,
+          "codeLineAfter": 62
+        },
+        {
+          "key": "useEffect(() => {",
+          "offset": 1991,
+          "beforeLine": 62,
+          "text": "  /**\n   * Đưa focus tới tiêu đề khi đổi mục công việc/vùng để người dùng bàn phím nhận biết trang mới.\n   * Thay bộ lọc trong cùng mục không đổi pageIdentity.\n   */\n",
+          "explanation": [
+            "Đưa focus tới tiêu đề khi đổi mục công việc/vùng để người dùng bàn phím nhận biết trang mới.",
+            "Thay bộ lọc trong cùng mục không đổi pageIdentity."
+          ],
+          "addedLines": 4,
+          "afterOffset": 2406,
+          "commentLineAfter": 73,
+          "codeLineAfter": 77
+        },
+        {
+          "key": "useEffect(() => {",
+          "offset": 2064,
+          "beforeLine": 66,
+          "text": "  /**\n   * Drawer mở trên màn hình nhỏ sẽ khóa cuộn nền và focus nút đóng.\n   * Cleanup khôi phục overflow, gỡ listener và trả focus nếu vẫn ở breakpoint điện thoại.\n   */\n",
+          "explanation": [
+            "Drawer mở trên màn hình nhỏ sẽ khóa cuộn nền và focus nút đóng.",
+            "Cleanup khôi phục overflow, gỡ listener và trả focus nếu vẫn ở breakpoint điện thoại."
+          ],
+          "addedLines": 4,
+          "afterOffset": 2645,
+          "commentLineAfter": 81,
+          "codeLineAfter": 85
+        },
+        {
+          "key": "function keyboard(event: KeyboardEvent) {",
+          "offset": 2301,
+          "beforeLine": 72,
+          "text": "    /**\n     * Escape đóng drawer và Tab giữ focus bên trong; dialog con được ưu tiên xử lý riêng.\n     * Nếu popup hồ sơ đang mở thì để popup nhận Escape trước thay vì đóng cả hai lớp.\n     */\n",
+          "explanation": [
+            "Escape đóng drawer và Tab giữ focus bên trong; dialog con được ưu tiên xử lý riêng.",
+            "Nếu popup hồ sơ đang mở thì để popup nhận Escape trước thay vì đóng cả hai lớp."
+          ],
+          "addedLines": 4,
+          "afterOffset": 3054,
+          "commentLineAfter": 91,
+          "codeLineAfter": 95
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "9af611f1235dc24217ef8f5f58b4e8c4b46d5639caaa920335c393ab4ec4ad95",
+        "after": "9af611f1235dc24217ef8f5f58b4e8c4b46d5639caaa920335c393ab4ec4ad95",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "StaffLayout",
+          "lineBefore": 24,
+          "endLineBefore": 260,
+          "lineAfter": 31,
+          "endLineAfter": 283
+        },
+        {
+          "name": "StaffLayout.<useEffect callback @51>.change",
+          "lineBefore": 54,
+          "endLineBefore": 57,
+          "lineAfter": 65,
+          "endLineAfter": 68
+        },
+        {
+          "name": "StaffLayout.<useEffect callback @66>.keyboard",
+          "lineBefore": 72,
+          "endLineBefore": 104,
+          "lineAfter": 95,
+          "endLineAfter": 127
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/learning/LearningLayout.tsx",
+      "id": "CP03-F217",
+      "beforeSha256": "2f3da4d66a457424dadec66a7410b4314e767f877b61d1b4aada04ba497cf1c3",
+      "afterSha256": "0b4f59de8de16766ef1d9680746a4c906ff08308f4f4213bed3a842a13c2c65e",
+      "beforeLines": 109,
+      "afterLines": 116,
+      "insertedLines": 7,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Gate truy cập vùng học và các thành phần trình bày chung; CP03 chú thích riêng LearningGate.\n */\n",
+          "explanation": [
+            "Gate truy cập vùng học và các thành phần trình bày chung; CP03 chú thích riêng LearningGate."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function LearningGate({ children }: { children: ReactNode }) {",
+          "offset": 311,
+          "beforeLine": 8,
+          "text": "/**\n * Chờ phiên và quyền HOC_KHOA_HOC trước khi render trang học; thiếu phiên chuyển login với returnTo.\n * Lỗi kiểm tra lại phiên không tự xóa phiên đã xác thực hoặc nội dung đang nhập; API vẫn kiểm tra quyền.\n */\n",
+          "explanation": [
+            "Chờ phiên và quyền HOC_KHOA_HOC trước khi render trang học; thiếu phiên chuyển login với returnTo.",
+            "Lỗi kiểm tra lại phiên không tự xóa phiên đã xác thực hoặc nội dung đang nhập; API vẫn kiểm tra quyền."
+          ],
+          "addedLines": 4,
+          "afterOffset": 415,
+          "commentLineAfter": 11,
+          "codeLineAfter": 15
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "202bff47b3c632fe88691cec78e7b84ad2b88523971ff97bd4601e97c1420151",
+        "after": "202bff47b3c632fe88691cec78e7b84ad2b88523971ff97bd4601e97c1420151",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "LearningGate",
+          "lineBefore": 8,
+          "endLineBefore": 52,
+          "lineAfter": 15,
+          "endLineAfter": 59
+        },
+        {
+          "name": "LearningLayout",
+          "lineBefore": 54,
+          "endLineBefore": 66,
+          "lineAfter": 61,
+          "endLineAfter": 73
+        },
+        {
+          "name": "CentralText",
+          "lineBefore": 68,
+          "endLineBefore": 109,
+          "lineAfter": 75,
+          "endLineAfter": 116
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/account/sign-in-destination.ts",
+      "id": "CP03-F166",
+      "beforeSha256": "3810f602e72c263d7eeb7f971a2679fc805d1d8a87460dd1887050146d549f0f",
+      "afterSha256": "2b92e426c010e338511d35ae77082e16f836e9e215de2f1c2082b08bc93c901d",
+      "beforeLines": 31,
+      "afterLines": 38,
+      "insertedLines": 7,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Chọn đích sau đăng nhập theo đường quay lại được phép và quyền hiện hành.\n */\n",
+          "explanation": [
+            "Chọn đích sau đăng nhập theo đường quay lại được phép và quyền hiện hành."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function signInDestination(user: StaffUser, returnTo: unknown) {",
+          "offset": 151,
+          "beforeLine": 5,
+          "text": "/**\n * Chỉ dùng returnTo nếu pathname thuộc các tuyến học/vùng nhân sự người này được phép vào.\n * Nếu không, ưu tiên /learn khi có quyền học, rồi một vùng nhân sự, /studio hoặc /account.\n */\n",
+          "explanation": [
+            "Chỉ dùng returnTo nếu pathname thuộc các tuyến học/vùng nhân sự người này được phép vào.",
+            "Nếu không, ưu tiên /learn khi có quyền học, rồi một vùng nhân sự, /studio hoặc /account."
+          ],
+          "addedLines": 4,
+          "afterOffset": 236,
+          "commentLineAfter": 8,
+          "codeLineAfter": 12
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "9054535d29fbbcdea534cdd69f45e07b9e2eaabe1feadfda4b069a057f31ba29",
+        "after": "9054535d29fbbcdea534cdd69f45e07b9e2eaabe1feadfda4b069a057f31ba29",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "signInDestination",
+          "lineBefore": 5,
+          "endLineBefore": 31,
+          "lineAfter": 12,
+          "endLineAfter": 38
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/home/pages/HomePage.tsx",
+      "id": "CP03-F210",
+      "beforeSha256": "977c9880821e290cac2a6f7217c17e8bbb626a28f39309baf20da0b6d5734975",
+      "afterSha256": "a2e81da584b70a21bed406ab89cbbb8b996f71194268d9d760a09ad584f5f4ae",
+      "beforeLines": 37,
+      "afterLines": 50,
+      "insertedLines": 13,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Trang chủ ghép phần mở đầu/khám phá và điều khiển trạng thái menu bắt đầu.\n */\n",
+          "explanation": [
+            "Trang chủ ghép phần mở đầu/khám phá và điều khiển trạng thái menu bắt đầu."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function HomePage() {",
+          "offset": 162,
+          "beforeLine": 5,
+          "text": "/**\n * Giữ state menu tại trang chủ rồi truyền xuống HomeHero; nội dung giới thiệu tĩnh vẫn được render độc lập.\n */\n",
+          "explanation": [
+            "Giữ state menu tại trang chủ rồi truyền xuống HomeHero; nội dung giới thiệu tĩnh vẫn được render độc lập."
+          ],
+          "addedLines": 3,
+          "afterOffset": 248,
+          "commentLineAfter": 8,
+          "codeLineAfter": 11
+        },
+        {
+          "key": "function handleToggleMenu() {",
+          "offset": 247,
+          "beforeLine": 8,
+          "text": "  /**\n   * Đảo trạng thái mở/đóng menu bằng functional update để luôn dùng state mới nhất.\n   */\n",
+          "explanation": [
+            "Đảo trạng thái mở/đóng menu bằng functional update để luôn dùng state mới nhất."
+          ],
+          "addedLines": 3,
+          "afterOffset": 450,
+          "commentLineAfter": 14,
+          "codeLineAfter": 17
+        },
+        {
+          "key": "async function loadIntroduction() {",
+          "offset": 358,
+          "beforeLine": 13,
+          "text": "    /**\n     * Gọi API giới thiệu khi trang mount; kết quả hiện chỉ ghi console, chưa thay văn bản trên màn hình.\n     * Lỗi được catch bên ngoài và log; không có retry giao diện riêng cho request này.\n     */\n",
+          "explanation": [
+            "Gọi API giới thiệu khi trang mount; kết quả hiện chỉ ghi console, chưa thay văn bản trên màn hình.",
+            "Lỗi được catch bên ngoài và log; không có retry giao diện riêng cho request này."
+          ],
+          "addedLines": 4,
+          "afterOffset": 658,
+          "commentLineAfter": 22,
+          "codeLineAfter": 26
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "25ee83a51752492db7bfd7d73db2090ef51e892e9b2a3c69c1ba99793005dec2",
+        "after": "25ee83a51752492db7bfd7d73db2090ef51e892e9b2a3c69c1ba99793005dec2",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "HomePage",
+          "lineBefore": 5,
+          "endLineBefore": 37,
+          "lineAfter": 11,
+          "endLineAfter": 50
+        },
+        {
+          "name": "HomePage.handleToggleMenu",
+          "lineBefore": 8,
+          "endLineBefore": 10,
+          "lineAfter": 17,
+          "endLineAfter": 19
+        },
+        {
+          "name": "HomePage.<useEffect callback @12>.loadIntroduction",
+          "lineBefore": 13,
+          "endLineBefore": 23,
+          "lineAfter": 26,
+          "endLineAfter": 36
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/home/components/HomeHero.tsx",
+      "id": "CP03-F205",
+      "beforeSha256": "8705062caf9af4808a8fdf42625b9bace87ac6fcb0ad68cc8dfb432d5bffad48",
+      "afterSha256": "ea5a46e2aa20082aefe6b60abf840fca521c373a433ba2178b2adf42832cc8f4",
+      "beforeLines": 48,
+      "afterLines": 60,
+      "insertedLines": 12,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Phần mở đầu trang chủ: ghép orb/menu và xử lý Escape khi menu mở.\n */\n",
+          "explanation": [
+            "Phần mở đầu trang chủ: ghép orb/menu và xử lý Escape khi menu mở."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function HomeHero({ isMenuOpen, onToggleMenu }: HomeHeroProps) {",
+          "offset": 338,
+          "beforeLine": 13,
+          "text": "/**\n * Nhận trạng thái menu từ HomePage và giữ ref tới nút orb để có thể trả focus.\n */\n",
+          "explanation": [
+            "Nhận trạng thái menu từ HomePage và giữ ref tới nút orb để có thể trả focus."
+          ],
+          "addedLines": 3,
+          "afterOffset": 415,
+          "commentLineAfter": 16,
+          "codeLineAfter": 19
+        },
+        {
+          "key": "useEffect(() => {",
+          "offset": 461,
+          "beforeLine": 16,
+          "text": "  /**\n   * Chỉ nghe bàn phím lúc menu mở; dọn listener khi đóng hoặc props thay đổi.\n   */\n",
+          "explanation": [
+            "Chỉ nghe bàn phím lúc menu mở; dọn listener khi đóng hoặc props thay đổi."
+          ],
+          "addedLines": 3,
+          "afterOffset": 626,
+          "commentLineAfter": 22,
+          "codeLineAfter": 25
+        },
+        {
+          "key": "function handleEventKeydown(event: KeyboardEvent) {",
+          "offset": 525,
+          "beforeLine": 21,
+          "text": "    /**\n     * Escape gọi callback đóng menu rồi đưa focus về nút Bắt đầu.\n     */\n",
+          "explanation": [
+            "Escape gọi callback đóng menu rồi đưa focus về nút Bắt đầu."
+          ],
+          "addedLines": 3,
+          "afterOffset": 781,
+          "commentLineAfter": 30,
+          "codeLineAfter": 33
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "96742f2adcb16c3e0a830378aa3ee06e0c4ff58c2307684fd2e7d8a836a2c7ef",
+        "after": "96742f2adcb16c3e0a830378aa3ee06e0c4ff58c2307684fd2e7d8a836a2c7ef",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "HomeHero",
+          "lineBefore": 13,
+          "endLineBefore": 48,
+          "lineAfter": 19,
+          "endLineAfter": 60
+        },
+        {
+          "name": "HomeHero.<useEffect callback @16>.handleEventKeydown",
+          "lineBefore": 21,
+          "endLineBefore": 26,
+          "lineAfter": 33,
+          "endLineAfter": 38
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/home/components/StartOrb.tsx",
+      "id": "CP03-F209",
+      "beforeSha256": "efbd57bcfebbfb92e8d6e5aed7748376858e3ef9c3695c4ee7ed324fa499d3dd",
+      "afterSha256": "3392ad404d0926ccd65da4a4d71dd684ef05316e00063dfa56ea7a847dc83d4d",
+      "beforeLines": 32,
+      "afterLines": 39,
+      "insertedLines": 7,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Nút Bắt đầu ở trang chủ; vòng trang trí và chuyển động do OrbRings/CSS đảm nhiệm.\n */\n",
+          "explanation": [
+            "Nút Bắt đầu ở trang chủ; vòng trang trí và chuyển động do OrbRings/CSS đảm nhiệm."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function StartOrb({ isOpen, onToggle, buttonRef }: StartOrbProps) {",
+          "offset": 252,
+          "beforeLine": 11,
+          "text": "/**\n * Chuyển click và ref về trang cha; data-state/aria-expanded phản ánh trạng thái menu.\n * Component không tự điều hướng hoặc gọi API khi bấm orb.\n */\n",
+          "explanation": [
+            "Chuyển click và ref về trang cha; data-state/aria-expanded phản ánh trạng thái menu.",
+            "Component không tự điều hướng hoặc gọi API khi bấm orb."
+          ],
+          "addedLines": 4,
+          "afterOffset": 345,
+          "commentLineAfter": 14,
+          "codeLineAfter": 18
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "de682109a0ccf9fd7684b31f72fe629b83e1dfda9c3e7f44d07e9670270ccac9",
+        "after": "de682109a0ccf9fd7684b31f72fe629b83e1dfda9c3e7f44d07e9670270ccac9",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "StartOrb",
+          "lineBefore": 11,
+          "endLineBefore": 32,
+          "lineAfter": 18,
+          "endLineAfter": 39
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/home/components/StartMenu.tsx",
+      "id": "CP03-F207",
+      "beforeSha256": "c6a38c95391c67278c6b97f072bf0fa5ed1b8a2c19f4ae956fd0cf1eff4248dc",
+      "afterSha256": "ce4fbb9a2e6f4458a9481a7094327170c28947764c524ef1d9433a63e3d3e409",
+      "beforeLines": 45,
+      "afterLines": 52,
+      "insertedLines": 7,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Các lối đi từ orb trang chủ, hiển thị khác nhau theo phiên đăng nhập.\n */\n",
+          "explanation": [
+            "Các lối đi từ orb trang chủ, hiển thị khác nhau theo phiên đăng nhập."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function StartMenu({ isOpen }: StartMenuProps) {",
+          "offset": 195,
+          "beforeLine": 9,
+          "text": "/**\n * Menu đóng dùng inert/aria-hidden để các link không còn nhận tương tác.\n * Khách đi khảo sát/đăng nhập; người đã đăng nhập hiện có link tới /account.\n */\n",
+          "explanation": [
+            "Menu đóng dùng inert/aria-hidden để các link không còn nhận tương tác.",
+            "Khách đi khảo sát/đăng nhập; người đã đăng nhập hiện có link tới /account."
+          ],
+          "addedLines": 4,
+          "afterOffset": 276,
+          "commentLineAfter": 12,
+          "codeLineAfter": 16
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "0e6769d19ab9fbbdadde7e712b61984b027fc79eac2f7b253f92163bc5a0eafd",
+        "after": "0e6769d19ab9fbbdadde7e712b61984b027fc79eac2f7b253f92163bc5a0eafd",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "StartMenu",
+          "lineBefore": 9,
+          "endLineBefore": 45,
+          "lineAfter": 16,
+          "endLineAfter": 52
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/home/components/ExplorePrompt.tsx",
+      "id": "CP03-F199",
+      "beforeSha256": "86be07397f8ef4834ceff93eded611061221ba8156821895c8405088fc84f26d",
+      "afterSha256": "1578c48f0b94e95e8b70263d1cb358fd7aa00d29890ee0637c7a9635921b97f0",
+      "beforeLines": 23,
+      "afterLines": 29,
+      "insertedLines": 6,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Liên kết fragment để cuộn từ phần mở đầu tới vùng khám phá cùng trang.\n */\n",
+          "explanation": [
+            "Liên kết fragment để cuộn từ phần mở đầu tới vùng khám phá cùng trang."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function ExplorePrompt({ targetId }: ExplorePromptProps) {",
+          "offset": 104,
+          "beforeLine": 7,
+          "text": "/**\n * Dựng anchor #targetId; trình duyệt xử lý cuộn, không gửi request API hoặc đổi Route.\n */\n",
+          "explanation": [
+            "Dựng anchor #targetId; trình duyệt xử lý cuộn, không gửi request API hoặc đổi Route."
+          ],
+          "addedLines": 3,
+          "afterOffset": 186,
+          "commentLineAfter": 10,
+          "codeLineAfter": 13
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "ba9ec4edb57b2529509b511e5f02dcdb75491ba2e80b2ba2b9dd2652db31358a",
+        "after": "ba9ec4edb57b2529509b511e5f02dcdb75491ba2e80b2ba2b9dd2652db31358a",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "ExplorePrompt",
+          "lineBefore": 7,
+          "endLineBefore": 23,
+          "lineAfter": 13,
+          "endLineAfter": 29
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/home/components/BrandMark.tsx",
+      "id": "CP03-F197",
+      "beforeSha256": "7c4c9ff985e6fe06806633b03702e6f48716ada341788fc86681d7616e3f78c4",
+      "afterSha256": "79c8e8433ad67defc5e36b285cd1b15ee71c80196c9006f2e3f5c7436dfb53ec",
+      "beforeLines": 13,
+      "afterLines": 19,
+      "insertedLines": 6,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Biểu trưng dạng Link dùng chung ở trang chủ và các trang bắt đầu.\n */\n",
+          "explanation": [
+            "Biểu trưng dạng Link dùng chung ở trang chủ và các trang bắt đầu."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function BrandMark() {",
+          "offset": 87,
+          "beforeLine": 4,
+          "text": "/**\n * Đưa người dùng về / qua router; không cần tải lại toàn bộ HTML như nhập URL mới.\n */\n",
+          "explanation": [
+            "Đưa người dùng về / qua router; không cần tải lại toàn bộ HTML như nhập URL mới."
+          ],
+          "addedLines": 3,
+          "afterOffset": 164,
+          "commentLineAfter": 7,
+          "codeLineAfter": 10
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "a16a86f3d143c5264b58ada80080cb25f92ff74615ded978d4e7611e29cbe3f6",
+        "after": "a16a86f3d143c5264b58ada80080cb25f92ff74615ded978d4e7611e29cbe3f6",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "BrandMark",
+          "lineBefore": 4,
+          "endLineBefore": 13,
+          "lineAfter": 10,
+          "endLineAfter": 19
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/shared/pages/NoticePage.tsx",
+      "id": "CP03-F281",
+      "beforeSha256": "0da4e6272057c1f26c80f5908b22977c4d9e8dad971d53e0c63fdb3ac6376950",
+      "afterSha256": "cf98ba116555160c65478f27293a45441c7d4e829c710f10327cbf7de8fbb589",
+      "beforeLines": 29,
+      "afterLines": 36,
+      "insertedLines": 7,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Trang thông báo dùng chung, bao gồm fallback URL không tồn tại sau khi React đã tải.\n */\n",
+          "explanation": [
+            "Trang thông báo dùng chung, bao gồm fallback URL không tồn tại sau khi React đã tải."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function NoticePage({",
+          "offset": 160,
+          "beforeLine": 10,
+          "text": "/**\n * Hiển thị thông điệp do router/trang cha cung cấp và liên kết về trang chủ.\n * Không xử lý lỗi kết nối host/cổng xảy ra trước khi ứng dụng được tải.\n */\n",
+          "explanation": [
+            "Hiển thị thông điệp do router/trang cha cung cấp và liên kết về trang chủ.",
+            "Không xử lý lỗi kết nối host/cổng xảy ra trước khi ứng dụng được tải."
+          ],
+          "addedLines": 4,
+          "afterOffset": 256,
+          "commentLineAfter": 13,
+          "codeLineAfter": 17
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "cfcc09eca4434c59f944a1b60b93f6975f8a5b83a00ad9d7fb251ef051a9b58b",
+        "after": "cfcc09eca4434c59f944a1b60b93f6975f8a5b83a00ad9d7fb251ef051a9b58b",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "NoticePage",
+          "lineBefore": 10,
+          "endLineBefore": 29,
+          "lineAfter": 17,
+          "endLineAfter": 36
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/shared/components/Button.tsx",
+      "id": "CP03-F270",
+      "beforeSha256": "4c70f66968e56869194386be5f5ca6f7f62beb2bb9d24994cc13583e5acfafc1",
+      "afterSha256": "ead78995dca41d9b84e182540ee337e6a1be13ce9ce2e7c04d7a4393469d8514",
+      "beforeLines": 31,
+      "afterLines": 38,
+      "insertedLines": 7,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Nút giao diện chung giữ hành vi native và bổ sung biến thể/trạng thái chờ.\n */\n",
+          "explanation": [
+            "Nút giao diện chung giữ hành vi native và bổ sung biến thể/trạng thái chờ."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function Button({",
+          "offset": 219,
+          "beforeLine": 9,
+          "text": "/**\n * Mặc định type=button để không vô tình submit form; caller muốn nộp phải chỉ định submit.\n * loading giữ nhãn nhưng vô hiệu click cùng disabled, không tự chạy hay retry một thao tác.\n */\n",
+          "explanation": [
+            "Mặc định type=button để không vô tình submit form; caller muốn nộp phải chỉ định submit.",
+            "loading giữ nhãn nhưng vô hiệu click cùng disabled, không tự chạy hay retry một thao tác."
+          ],
+          "addedLines": 4,
+          "afterOffset": 305,
+          "commentLineAfter": 12,
+          "codeLineAfter": 16
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "a15c73e554f4d418733e60fe285b02c62bc8ff25f03b0a3caa1cade1e681e419",
+        "after": "a15c73e554f4d418733e60fe285b02c62bc8ff25f03b0a3caa1cade1e681e419",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "Button",
+          "lineBefore": 9,
+          "endLineBefore": 31,
+          "lineAfter": 16,
+          "endLineAfter": 38
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/shared/components/FormControls.tsx",
+      "id": "CP03-F272",
+      "beforeSha256": "33362512593a0b09540467cd3a8a372d01b7b0605b0c7b74c755869d966ab099",
+      "afterSha256": "51e72427dd2f3dee72c0ec1a9cd6d9b4ce2d6f4543c89ece37d7e365c917c3ce",
+      "beforeLines": 22,
+      "afterLines": 35,
+      "insertedLines": 13,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Input/Select/Textarea dùng chung chỉ ghép class, vẫn chuyển các props native về DOM.\n */\n",
+          "explanation": [
+            "Input/Select/Textarea dùng chung chỉ ghép class, vẫn chuyển các props native về DOM."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function Input({ className = '', ...props }: ComponentProps<'input'>) {",
+          "offset": 94,
+          "beforeLine": 4,
+          "text": "/**\n * Giữ type/value/onChange/name/disabled theo caller và thêm lớp style; state ở trang sử dụng.\n */\n",
+          "explanation": [
+            "Giữ type/value/onChange/name/disabled theo caller và thêm lớp style; state ở trang sử dụng."
+          ],
+          "addedLines": 3,
+          "afterOffset": 190,
+          "commentLineAfter": 7,
+          "codeLineAfter": 10
+        },
+        {
+          "key": "export function Select({ className = '', ...props }: ComponentProps<'select'>) {",
+          "offset": 252,
+          "beforeLine": 8,
+          "text": "/**\n * Giữ hành vi chọn mục native và dữ liệu options từ children; không tự gọi API khi đổi giá trị.\n */\n",
+          "explanation": [
+            "Giữ hành vi chọn mục native và dữ liệu options từ children; không tự gọi API khi đổi giá trị."
+          ],
+          "addedLines": 3,
+          "afterOffset": 451,
+          "commentLineAfter": 14,
+          "codeLineAfter": 17
+        },
+        {
+          "key": "export function Textarea({",
+          "offset": 413,
+          "beforeLine": 12,
+          "text": "/**\n * Thêm lớp vùng nhập nhiều dòng và giữ props native.\n * Enter trong textarea nhập dòng mới; gửi bài vẫn do form/nút của màn hình quyết định.\n */\n",
+          "explanation": [
+            "Thêm lớp vùng nhập nhiều dòng và giữ props native.",
+            "Enter trong textarea nhập dòng mới; gửi bài vẫn do form/nút của màn hình quyết định."
+          ],
+          "addedLines": 4,
+          "afterOffset": 717,
+          "commentLineAfter": 21,
+          "codeLineAfter": 25
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "6640a60c4238bd25eb5296fc3e0ca5572fe93f5b0a728244cd5ee22b84da7b49",
+        "after": "6640a60c4238bd25eb5296fc3e0ca5572fe93f5b0a728244cd5ee22b84da7b49",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "Input",
+          "lineBefore": 4,
+          "endLineBefore": 6,
+          "lineAfter": 10,
+          "endLineAfter": 12
+        },
+        {
+          "name": "Select",
+          "lineBefore": 8,
+          "endLineBefore": 10,
+          "lineAfter": 17,
+          "endLineAfter": 19
+        },
+        {
+          "name": "Textarea",
+          "lineBefore": 12,
+          "endLineBefore": 22,
+          "lineAfter": 25,
+          "endLineAfter": 35
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/shared/components/OrbRings.tsx",
+      "id": "CP03-F276",
+      "beforeSha256": "b9a4abf889904714bfc1f0d3b154f137dc4691d8675a9f6d6376c2ce6111dc13",
+      "afterSha256": "7a4ecb783739f70372fa1a12652ea334d3ebac127e84db84aa5bd2eb934a7383",
+      "beforeLines": 15,
+      "afterLines": 22,
+      "insertedLines": 7,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Các vòng trang trí tái sử dụng của orb, không phải các điều khiển riêng.\n */\n",
+          "explanation": [
+            "Các vòng trang trí tái sử dụng của orb, không phải các điều khiển riêng."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function OrbRings({ count = 2 }: { count?: 2 | 3 }) {",
+          "offset": 45,
+          "beforeLine": 3,
+          "text": "/**\n * Sinh hai hoặc ba vòng theo count; aria-hidden bỏ phần trang trí khỏi nội dung đọc.\n * CSS của vòng/phần tử cha quyết định xoay hay đứng yên, không có timer JavaScript ở đây.\n */\n",
+          "explanation": [
+            "Sinh hai hoặc ba vòng theo count; aria-hidden bỏ phần trang trí khỏi nội dung đọc.",
+            "CSS của vòng/phần tử cha quyết định xoay hay đứng yên, không có timer JavaScript ở đây."
+          ],
+          "addedLines": 4,
+          "afterOffset": 129,
+          "commentLineAfter": 6,
+          "codeLineAfter": 10
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "7a6a33a2c3650a4a580f70f83c5c08731779a7fe25fcdf942267da722a64721e",
+        "after": "7a6a33a2c3650a4a580f70f83c5c08731779a7fe25fcdf942267da722a64721e",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "OrbRings",
+          "lineBefore": 3,
+          "endLineBefore": 15,
+          "lineAfter": 10,
+          "endLineAfter": 22
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/writing/WritingDialog.tsx",
+      "id": "CP03-F259",
+      "beforeSha256": "c89af8c6ac1fb60564155dde62d97271b68a67d4c7505339ec9d7f77264c3ed3",
+      "afterSha256": "801fdd2c5d34f02a06d9a8282d52a14550fac2901598a684447f37ddd72d2b17",
+      "beforeLines": 61,
+      "afterLines": 71,
+      "insertedLines": 10,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Khung dialog tái sử dụng; việc hủy/xác nhận nghiệp vụ do màn hình cha cung cấp.\n */\n",
+          "explanation": [
+            "Khung dialog tái sử dụng; việc hủy/xác nhận nghiệp vụ do màn hình cha cung cấp."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function WritingDialog({",
+          "offset": 127,
+          "beforeLine": 5,
+          "text": "/**\n * Khi mount, khóa cuộn và chuyển focus vào điều khiển đầu; cleanup trả focus/overflow cũ.\n * onKeyDown giữ Tab trong dialog và giao Escape cho onClose của caller, không tự gửi form.\n */\n",
+          "explanation": [
+            "Khi mount, khóa cuộn và chuyển focus vào điều khiển đầu; cleanup trả focus/overflow cũ.",
+            "onKeyDown giữ Tab trong dialog và giao Escape cho onClose của caller, không tự gửi form."
+          ],
+          "addedLines": 4,
+          "afterOffset": 218,
+          "commentLineAfter": 8,
+          "codeLineAfter": 12
+        },
+        {
+          "key": "useEffect(() => {",
+          "offset": 507,
+          "beforeLine": 19,
+          "text": "  /**\n   * Lưu phần tử focus và overflow trước khi mở để đóng dialog không làm mất vị trí tương tác.\n   */\n",
+          "explanation": [
+            "Lưu phần tử focus và overflow trước khi mở để đóng dialog không làm mất vị trí tương tác."
+          ],
+          "addedLines": 3,
+          "afterOffset": 789,
+          "commentLineAfter": 26,
+          "codeLineAfter": 29
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "4928049162b6b2073930cc6819dbc222e7b1767514f1d3e55b083aedcafa5093",
+        "after": "4928049162b6b2073930cc6819dbc222e7b1767514f1d3e55b083aedcafa5093",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "WritingDialog",
+          "lineBefore": 5,
+          "endLineBefore": 61,
+          "lineAfter": 12,
+          "endLineAfter": 71
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/main.ts",
+      "id": "CP03-F121",
+      "beforeSha256": "fcfbcf2a4f895a45ec5d2024968edda99209993dfc751c6e9203b2c2e3b7da0e",
+      "afterSha256": "99630fdb3411840066e63f11f72e4e1ee84ed30c98bd80a10aef7a5234cc0522",
+      "beforeLines": 11,
+      "afterLines": 18,
+      "insertedLines": 7,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Điểm vào API NestJS; các guard và dịch vụ được ghép qua AppModule.\n */\n",
+          "explanation": [
+            "Điểm vào API NestJS; các guard và dịch vụ được ghép qua AppModule."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "async function bootstrap() {",
+          "offset": 162,
+          "beforeLine": 5,
+          "text": "/**\n * Tạo app, giới hạn JSON 512kb, bật shutdown hooks và lắng nghe PORT (mặc định 3000).\n * Không bật CORS tại đây; UI phát triển gọi /api qua proxy, origin của request ghi được guard kiểm tra.\n */\n",
+          "explanation": [
+            "Tạo app, giới hạn JSON 512kb, bật shutdown hooks và lắng nghe PORT (mặc định 3000).",
+            "Không bật CORS tại đây; UI phát triển gọi /api qua proxy, origin của request ghi được guard kiểm tra."
+          ],
+          "addedLines": 4,
+          "afterOffset": 240,
+          "commentLineAfter": 8,
+          "codeLineAfter": 12
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "057e444e7718414e170aff1f8912a23a52b4feb0e2af5ff5a47d2e2f46c9bf93",
+        "after": "057e444e7718414e170aff1f8912a23a52b4feb0e2af5ff5a47d2e2f46c9bf93",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "bootstrap",
+          "lineBefore": 5,
+          "endLineBefore": 10,
+          "lineAfter": 12,
+          "endLineAfter": 17
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/app.module.ts",
+      "id": "CP03-F071",
+      "beforeSha256": "d6d7d79fe1f21dc4ae38949ebd1bf6f777f00c31e51796b13ed01deb1a565d35",
+      "afterSha256": "71ffeece03ad977ae836d452700e5dac7a92eae17353ad71117f0b092c609055",
+      "beforeLines": 33,
+      "afterLines": 40,
+      "insertedLines": 7,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Module gốc NestJS: ghép các module nghiệp vụ, controller và provider giới thiệu.\n */\n",
+          "explanation": [
+            "Module gốc NestJS: ghép các module nghiệp vụ, controller và provider giới thiệu."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "@Module({",
+          "offset": 890,
+          "beforeLine": 16,
+          "text": "/**\n * Nest dùng metadata này để dựng dependency injection và đăng ký các endpoint.\n * Import module làm chức năng có thể được định tuyến; không tự thực hiện phân công/công bố nghiệp vụ.\n */\n",
+          "explanation": [
+            "Nest dùng metadata này để dựng dependency injection và đăng ký các endpoint.",
+            "Import module làm chức năng có thể được định tuyến; không tự thực hiện phân công/công bố nghiệp vụ."
+          ],
+          "addedLines": 4,
+          "afterOffset": 982,
+          "commentLineAfter": 19,
+          "codeLineAfter": 23
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "5f6c7d0e97d9e900df71a95838406e47f3831368e5c7bcea4e9ae2832339b18f",
+        "after": "5f6c7d0e97d9e900df71a95838406e47f3831368e5c7bcea4e9ae2832339b18f",
+        "identical": true
+      },
+      "functions": []
+    },
+    {
+      "file": "apps/api/src/app.controller.ts",
+      "id": "CP03-F070",
+      "beforeSha256": "89e7ae1e3f9e3d47f90b7cb37f03575f895c955cb878298d76aa6d892ff20fcd",
+      "afterSha256": "ce40ec152c677a546ad1c8011c4a15c1e32ea90080cb29c378ee12268c96439c",
+      "beforeLines": 19,
+      "afterLines": 29,
+      "insertedLines": 10,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Các endpoint giới thiệu: GET / trên API khác trang chủ HTML do Vite phục vụ.\n */\n",
+          "explanation": [
+            "Các endpoint giới thiệu: GET / trên API khác trang chủ HTML do Vite phục vụ."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "@Get()",
+          "offset": 200,
+          "beforeLine": 8,
+          "text": "  /**\n   * Trả lời giới thiệu dạng chuỗi cho endpoint gốc API; kiểm thử HTTP có thể gọi tuyến này.\n   */\n",
+          "explanation": [
+            "Trả lời giới thiệu dạng chuỗi cho endpoint gốc API; kiểm thử HTTP có thể gọi tuyến này."
+          ],
+          "addedLines": 3,
+          "afterOffset": 288,
+          "commentLineAfter": 11,
+          "codeLineAfter": 14
+        },
+        {
+          "key": "@Get('api/introduction')",
+          "offset": 290,
+          "beforeLine": 13,
+          "text": "  /**\n   * Bọc lời giới thiệu trong { message } cho request nền từ HomePage.\n   * Trang chủ hiện chỉ log message, không dùng nó thay nội dung giới thiệu đang render.\n   */\n",
+          "explanation": [
+            "Bọc lời giới thiệu trong { message } cho request nền từ HomePage.",
+            "Trang chủ hiện chỉ log message, không dùng nó thay nội dung giới thiệu đang render."
+          ],
+          "addedLines": 4,
+          "afterOffset": 483,
+          "commentLineAfter": 19,
+          "codeLineAfter": 23
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "03de5df3c7619dc43e30b67bd0612410ad4800be9028c9f393c45e9e7ee39771",
+        "after": "03de5df3c7619dc43e30b67bd0612410ad4800be9028c9f393c45e9e7ee39771",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "AppController.constructor",
+          "lineBefore": 6,
+          "endLineBefore": 6,
+          "lineAfter": 9,
+          "endLineAfter": 9
+        },
+        {
+          "name": "AppController.getIntroduction",
+          "lineBefore": 8,
+          "endLineBefore": 11,
+          "lineAfter": 14,
+          "endLineAfter": 17
+        },
+        {
+          "name": "AppController.getIntroductionApi",
+          "lineBefore": 13,
+          "endLineBefore": 18,
+          "lineAfter": 23,
+          "endLineAfter": 28
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/app.service.ts",
+      "id": "CP03-F072",
+      "beforeSha256": "af3eb849b831044b589aad96432f0a5fb0f709dd54940efc0239528c6730dc52",
+      "afterSha256": "a3f64a07fbec26279caa79b9ff0eab6c6a3bbe54f947c957954ab40dd753513b",
+      "beforeLines": 8,
+      "afterLines": 14,
+      "insertedLines": 6,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Nguồn lời giới thiệu tĩnh cho các endpoint AppController.\n */\n",
+          "explanation": [
+            "Nguồn lời giới thiệu tĩnh cho các endpoint AppController."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "getIntroduction(): string {",
+          "offset": 86,
+          "beforeLine": 5,
+          "text": "  /**\n   * Trả chuỗi giới thiệu hiện có trong source; không đọc SQL hoặc dịch vụ bên ngoài.\n   */\n",
+          "explanation": [
+            "Trả chuỗi giới thiệu hiện có trong source; không đọc SQL hoặc dịch vụ bên ngoài."
+          ],
+          "addedLines": 3,
+          "afterOffset": 155,
+          "commentLineAfter": 8,
+          "codeLineAfter": 11
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "26902126a063d9a9e35708072ec1de5b49d62765426890d50422e6706d0205a1",
+        "after": "26902126a063d9a9e35708072ec1de5b49d62765426890d50422e6706d0205a1",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "AppService.getIntroduction",
+          "lineBefore": 5,
+          "endLineBefore": 7,
+          "lineAfter": 11,
+          "endLineAfter": 13
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/auth/auth.controller.ts",
+      "id": "CP03-F082",
+      "beforeSha256": "c8c82c40cd1f429ef2bf850ae160bb518a358a54bd747cf2f3c95e75106fe6b8",
+      "afterSha256": "95d4c2d37c5ff02b4d0ece527ea6bf9dae17710d5a659208fe93b50fcea0ef04",
+      "beforeLines": 110,
+      "afterLines": 117,
+      "insertedLines": 7,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Controller tài khoản; CP03 chú thích nhánh đọc session, các thao tác tài khoản đọc sâu ở CP04.\n */\n",
+          "explanation": [
+            "Controller tài khoản; CP03 chú thích nhánh đọc session, các thao tác tài khoản đọc sâu ở CP04."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "@Get('session')",
+          "offset": 1723,
+          "beforeLine": 67,
+          "text": "  /**\n   * Đọc cookie của request và nhờ SessionService xác định phiên/quyền hiện hành.\n   * GET này không tạo phiên mới nhưng session hợp lệ có cập nhật mốc sử dụng cuối.\n   */\n",
+          "explanation": [
+            "Đọc cookie của request và nhờ SessionService xác định phiên/quyền hiện hành.",
+            "GET này không tạo phiên mới nhưng session hợp lệ có cập nhật mốc sử dụng cuối."
+          ],
+          "addedLines": 4,
+          "afterOffset": 1829,
+          "commentLineAfter": 70,
+          "codeLineAfter": 74
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "72987bef8dde85cf1b221f03263a86355167cac46fd4d4ccaf2858a8f8f919b3",
+        "after": "72987bef8dde85cf1b221f03263a86355167cac46fd4d4ccaf2858a8f8f919b3",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "AuthController.constructor",
+          "lineBefore": 34,
+          "endLineBefore": 38,
+          "lineAfter": 37,
+          "endLineAfter": 41
+        },
+        {
+          "name": "AuthController.register",
+          "lineBefore": 40,
+          "endLineBefore": 44,
+          "lineAfter": 43,
+          "endLineAfter": 47
+        },
+        {
+          "name": "AuthController.login",
+          "lineBefore": 46,
+          "endLineBefore": 65,
+          "lineAfter": 49,
+          "endLineAfter": 68
+        },
+        {
+          "name": "AuthController.session",
+          "lineBefore": 67,
+          "endLineBefore": 71,
+          "lineAfter": 74,
+          "endLineAfter": 78
+        },
+        {
+          "name": "AuthController.me",
+          "lineBefore": 73,
+          "endLineBefore": 78,
+          "lineAfter": 80,
+          "endLineAfter": 85
+        },
+        {
+          "name": "AuthController.logout",
+          "lineBefore": 80,
+          "endLineBefore": 89,
+          "lineAfter": 87,
+          "endLineAfter": 96
+        },
+        {
+          "name": "AuthController.verify",
+          "lineBefore": 91,
+          "endLineBefore": 98,
+          "lineAfter": 98,
+          "endLineAfter": 105
+        },
+        {
+          "name": "AuthController.resend",
+          "lineBefore": 100,
+          "endLineBefore": 109,
+          "lineAfter": 107,
+          "endLineAfter": 116
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/auth/session.service.ts",
+      "id": "CP03-F096",
+      "beforeSha256": "d59203a941f9a0f7853998aab23864bb2b8015f12ee86b58455ae61356c9bb5b",
+      "afterSha256": "6c20ca51135a6f67f6e7e7a1ccebe75ee4a98efd0fb60f4ea0800efed047447a",
+      "beforeLines": 157,
+      "afterLines": 179,
+      "insertedLines": 22,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Dịch vụ phiên: token ngẫu nhiên ở cookie, chỉ lưu/so hash trong CSDL và nạp lại quyền.\n */\n",
+          "explanation": [
+            "Dịch vụ phiên: token ngẫu nhiên ở cookie, chỉ lưu/so hash trong CSDL và nạp lại quyền."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "const tokenHash = (token: string) =>",
+          "offset": 980,
+          "beforeLine": 37,
+          "text": "/**\n * Dùng SHA-256 để tra token phiên/IP đã băm; đây không phải thuật toán băm mật khẩu người dùng.\n */\n",
+          "explanation": [
+            "Dùng SHA-256 để tra token phiên/IP đã băm; đây không phải thuật toán băm mật khẩu người dùng."
+          ],
+          "addedLines": 3,
+          "afterOffset": 1078,
+          "commentLineAfter": 40,
+          "codeLineAfter": 43
+        },
+        {
+          "key": "async loadUser(accountId: string): Promise<AccountUserResponse | null> {",
+          "offset": 1176,
+          "beforeLine": 44,
+          "text": "  /**\n   * Chỉ nạp tài khoản hoạt động và email đã xác minh; đọc hồ sơ, khảo sát và phân công còn hiệu lực.\n   * Lọc/khử trùng vai trò/quyền theo danh mục trước khi trả cho UI hoặc guard.\n   */\n",
+          "explanation": [
+            "Chỉ nạp tài khoản hoạt động và email đã xác minh; đọc hồ sơ, khảo sát và phân công còn hiệu lực.",
+            "Lọc/khử trùng vai trò/quyền theo danh mục trước khi trả cho UI hoặc guard."
+          ],
+          "addedLines": 4,
+          "afterOffset": 1379,
+          "commentLineAfter": 50,
+          "codeLineAfter": 54
+        },
+        {
+          "key": "async create(accountId: string, metadata: SessionMetadata) {",
+          "offset": 3262,
+          "beforeLine": 99,
+          "text": "  /**\n   * Tạo token ngẫu nhiên và thời hạn sau khi loadUser xác nhận tài khoản hợp lệ.\n   * Ghi hash token/metadata vào phiên; token gốc chỉ trả cho controller để đặt cookie.\n   */\n",
+          "explanation": [
+            "Tạo token ngẫu nhiên và thời hạn sau khi loadUser xác nhận tài khoản hợp lệ.",
+            "Ghi hash token/metadata vào phiên; token gốc chỉ trả cho controller để đặt cookie."
+          ],
+          "addedLines": 4,
+          "afterOffset": 3659,
+          "commentLineAfter": 109,
+          "codeLineAfter": 113
+        },
+        {
+          "key": "async get(token?: string): Promise<SessionResponse> {",
+          "offset": 4388,
+          "beforeLine": 128,
+          "text": "  /**\n   * Thiếu/sai định dạng/hết hạn/thu hồi thì trả anonymous, không biến thành lỗi mạng.\n   * Phiên còn hợp lệ phải nạp lại tài khoản/quyền; có user mới cập nhật lanCuoiSuDung.\n   */\n",
+          "explanation": [
+            "Thiếu/sai định dạng/hết hạn/thu hồi thì trả anonymous, không biến thành lỗi mạng.",
+            "Phiên còn hợp lệ phải nạp lại tài khoản/quyền; có user mới cập nhật lanCuoiSuDung."
+          ],
+          "addedLines": 4,
+          "afterOffset": 4967,
+          "commentLineAfter": 142,
+          "codeLineAfter": 146
+        },
+        {
+          "key": "async revoke(token?: string): Promise<void> {",
+          "offset": 5245,
+          "beforeLine": 149,
+          "text": "  /**\n   * Đánh dấu thu hồi phiên theo hash nếu token đúng định dạng.\n   * Giữ lịch sử phiên; không xóa tài khoản hoặc nội dung học.\n   */\n",
+          "explanation": [
+            "Đánh dấu thu hồi phiên theo hash nếu token đúng định dạng.",
+            "Giữ lịch sử phiên; không xóa tài khoản hoặc nội dung học."
+          ],
+          "addedLines": 4,
+          "afterOffset": 6011,
+          "commentLineAfter": 167,
+          "codeLineAfter": 171
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "8526ff54e53ec2d27533c18d090399b855e92984a71257a9d1fc9ef8267f4205",
+        "after": "8526ff54e53ec2d27533c18d090399b855e92984a71257a9d1fc9ef8267f4205",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "tokenHash",
+          "lineBefore": 37,
+          "endLineBefore": 38,
+          "lineAfter": 43,
+          "endLineAfter": 44
+        },
+        {
+          "name": "SessionService.constructor",
+          "lineBefore": 42,
+          "endLineBefore": 42,
+          "lineAfter": 48,
+          "endLineAfter": 48
+        },
+        {
+          "name": "SessionService.loadUser",
+          "lineBefore": 44,
+          "endLineBefore": 97,
+          "lineAfter": 54,
+          "endLineAfter": 107
+        },
+        {
+          "name": "SessionService.create",
+          "lineBefore": 99,
+          "endLineBefore": 126,
+          "lineAfter": 113,
+          "endLineAfter": 140
+        },
+        {
+          "name": "SessionService.get",
+          "lineBefore": 128,
+          "endLineBefore": 147,
+          "lineAfter": 146,
+          "endLineAfter": 165
+        },
+        {
+          "name": "SessionService.revoke",
+          "lineBefore": 149,
+          "endLineBefore": 156,
+          "lineAfter": 171,
+          "endLineAfter": 178
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/auth/session-cookie.ts",
+      "id": "CP03-F095",
+      "beforeSha256": "8fca3f687e54b516482a2e25f67768a20135174370e6f895a64972ad916bb9f3",
+      "afterSha256": "b7e7aa536c32c389f08d5ec5b6d255004796331abbe64f5015368b0028c86e31",
+      "beforeLines": 27,
+      "afterLines": 38,
+      "insertedLines": 11,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Đọc cookie phiên và thống nhất tùy chọn cookie khi đăng nhập/đăng xuất.\n */\n",
+          "explanation": [
+            "Đọc cookie phiên và thống nhất tùy chọn cookie khi đăng nhập/đăng xuất."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export function readSessionCookie(header?: string): string | undefined {",
+          "offset": 148,
+          "beforeLine": 6,
+          "text": "/**\n * Tách Cookie header và chỉ lấy cookie có đúng tên; decode lỗi trả undefined.\n * Giá trị vẫn cần SessionService kiểm tra định dạng, hash, hạn và trạng thái.\n */\n",
+          "explanation": [
+            "Tách Cookie header và chỉ lấy cookie có đúng tên; decode lỗi trả undefined.",
+            "Giá trị vẫn cần SessionService kiểm tra định dạng, hash, hạn và trạng thái."
+          ],
+          "addedLines": 4,
+          "afterOffset": 231,
+          "commentLineAfter": 9,
+          "codeLineAfter": 13
+        },
+        {
+          "key": "export function cookieOptions(expires: Date): CookieOptions {",
+          "offset": 529,
+          "beforeLine": 19,
+          "text": "/**\n * Cookie HttpOnly/SameSite=Lax/path=/; secure phụ thuộc origin HTTPS được cấu hình.\n * expires được caller dùng cho cả đặt phiên mới lẫn làm hết hạn khi đăng xuất.\n */\n",
+          "explanation": [
+            "Cookie HttpOnly/SameSite=Lax/path=/; secure phụ thuộc origin HTTPS được cấu hình.",
+            "expires được caller dùng cho cả đặt phiên mới lẫn làm hết hạn khi đăng xuất."
+          ],
+          "addedLines": 4,
+          "afterOffset": 778,
+          "commentLineAfter": 26,
+          "codeLineAfter": 30
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "428f1c13e7b32868d2f1ea58fd3b1045390aeb730742291e22eb469d30966c4f",
+        "after": "428f1c13e7b32868d2f1ea58fd3b1045390aeb730742291e22eb469d30966c4f",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "readSessionCookie",
+          "lineBefore": 6,
+          "endLineBefore": 17,
+          "lineAfter": 13,
+          "endLineAfter": 24
+        },
+        {
+          "name": "cookieOptions",
+          "lineBefore": 19,
+          "endLineBefore": 27,
+          "lineAfter": 30,
+          "endLineAfter": 38
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/auth/auth.config.ts",
+      "id": "CP03-F080",
+      "beforeSha256": "6df853eb207b71cc7752111fe0c3e3f5a5a91037ccb474e91cee6597a4dfcd4c",
+      "afterSha256": "fab6b27951b26ad93781d302ff58874481dfe77be411c0f26f3d53a4d25f97d3",
+      "beforeLines": 28,
+      "afterLines": 42,
+      "insertedLines": 14,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Các giá trị cấu hình xác thực có kiểm tra; không chứa khóa hay mật khẩu riêng.\n */\n",
+          "explanation": [
+            "Các giá trị cấu hình xác thực có kiểm tra; không chứa khóa hay mật khẩu riêng."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 8
+        },
+        {
+          "key": "export function webOrigin(): string {",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Chuẩn hóa WEB_ORIGIN và chỉ cho HTTP localhost trong phát triển, còn production cần HTTPS.\n * Guard request ghi dùng origin này; hàm không tự cấu hình CORS trên app.\n */\n",
+          "explanation": [
+            "Chuẩn hóa WEB_ORIGIN và chỉ cho HTTP localhost trong phát triển, còn production cần HTTPS.",
+            "Guard request ghi dùng origin này; hàm không tự cấu hình CORS trên app."
+          ],
+          "addedLines": 4,
+          "afterOffset": 90,
+          "commentLineAfter": 4,
+          "codeLineAfter": 8
+        },
+        {
+          "key": "export function secureCookies(): boolean {",
+          "offset": 505,
+          "beforeLine": 18,
+          "text": "/**\n * Chọn secure cho cookie theo giao thức origin đã qua kiểm tra.\n */\n",
+          "explanation": [
+            "Chọn secure cho cookie theo giao thức origin đã qua kiểm tra."
+          ],
+          "addedLines": 3,
+          "afterOffset": 772,
+          "commentLineAfter": 25,
+          "codeLineAfter": 28
+        },
+        {
+          "key": "export function sessionTtlMs(): number {",
+          "offset": 604,
+          "beforeLine": 22,
+          "text": "/**\n * Đọc số ngày sống phiên trong khoảng 1–90 và chuyển sang mili giây.\n * Cấu hình sai ném lỗi thay vì tạo phiên với thời hạn không xác định.\n */\n",
+          "explanation": [
+            "Đọc số ngày sống phiên trong khoảng 1–90 và chuyển sang mili giây.",
+            "Cấu hình sai ném lỗi thay vì tạo phiên với thời hạn không xác định."
+          ],
+          "addedLines": 4,
+          "afterOffset": 944,
+          "commentLineAfter": 32,
+          "codeLineAfter": 36
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "68b128ca0608854b506c6e8f2f294c969ebf9359ed13ddbb1931d3a7316fa6e4",
+        "after": "68b128ca0608854b506c6e8f2f294c969ebf9359ed13ddbb1931d3a7316fa6e4",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "webOrigin",
+          "lineBefore": 1,
+          "endLineBefore": 16,
+          "lineAfter": 8,
+          "endLineAfter": 23
+        },
+        {
+          "name": "secureCookies",
+          "lineBefore": 18,
+          "endLineBefore": 20,
+          "lineAfter": 28,
+          "endLineAfter": 30
+        },
+        {
+          "name": "sessionTtlMs",
+          "lineBefore": 22,
+          "endLineBefore": 27,
+          "lineAfter": 36,
+          "endLineAfter": 41
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/auth/access.guard.ts",
+      "id": "CP03-F079",
+      "beforeSha256": "d89c9ff88818335573a42954ef6bed02a40b435ff8317d4f0b1996c7d9e5669b",
+      "afterSha256": "d5c819ee69fac7c19a8c284e9f85f1b91aedf1db162a280d1a162f569b1a1d04",
+      "beforeLines": 58,
+      "afterLines": 73,
+      "insertedLines": 15,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Lớp bảo vệ endpoint bằng phiên và quyền; tách khỏi việc chỉ ẩn/hiện màn hình React.\n */\n",
+          "explanation": [
+            "Lớp bảo vệ endpoint bằng phiên và quyền; tách khỏi việc chỉ ẩn/hiện màn hình React."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "export const RequirePermissions = (...permissions: PermissionName[]) =>",
+          "offset": 600,
+          "beforeLine": 18,
+          "text": "/**\n * Ghi metadata quyền lên controller/method; PermissionGuard sẽ đọc metadata khi có request.\n * Khai báo này không tự cấp quyền cho tài khoản.\n */\n",
+          "explanation": [
+            "Ghi metadata quyền lên controller/method; PermissionGuard sẽ đọc metadata khi có request.",
+            "Khai báo này không tự cấp quyền cho tài khoản."
+          ],
+          "addedLines": 4,
+          "afterOffset": 695,
+          "commentLineAfter": 21,
+          "codeLineAfter": 25
+        },
+        {
+          "key": "async canActivate(context: ExecutionContext): Promise<boolean> {",
+          "offset": 845,
+          "beforeLine": 24,
+          "text": "  /**\n   * Đọc cookie và nạp session; không authenticated thì trả lỗi 401.\n   * Đặt user đã xác thực lên request để controller và PermissionGuard dùng tiếp.\n   */\n",
+          "explanation": [
+            "Đọc cookie và nạp session; không authenticated thì trả lỗi 401.",
+            "Đặt user đã xác thực lên request để controller và PermissionGuard dùng tiếp."
+          ],
+          "addedLines": 4,
+          "afterOffset": 1091,
+          "commentLineAfter": 31,
+          "codeLineAfter": 35
+        },
+        {
+          "key": "canActivate(context: ExecutionContext): boolean {",
+          "offset": 1403,
+          "beforeLine": 39,
+          "text": "  /**\n   * Lấy quyền ở method hoặc controller; yêu cầu mọi quyền đã khai báo đều có trong user.\n   * Thiếu phiên trả 401, thiếu quyền trả 403; sở hữu/phân công còn do service nghiệp vụ kiểm tra.\n   */\n",
+          "explanation": [
+            "Lấy quyền ở method hoặc controller; yêu cầu mọi quyền đã khai báo đều có trong user.",
+            "Thiếu phiên trả 401, thiếu quyền trả 403; sở hữu/phân công còn do service nghiệp vụ kiểm tra."
+          ],
+          "addedLines": 4,
+          "afterOffset": 1812,
+          "commentLineAfter": 50,
+          "codeLineAfter": 54
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "b7151ba6d57fe08413b7a62698ab710c54d559f9411e9fa169c4d8f8cbdf1261",
+        "after": "b7151ba6d57fe08413b7a62698ab710c54d559f9411e9fa169c4d8f8cbdf1261",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "RequirePermissions",
+          "lineBefore": 18,
+          "endLineBefore": 19,
+          "lineAfter": 25,
+          "endLineAfter": 26
+        },
+        {
+          "name": "SessionAuthGuard.constructor",
+          "lineBefore": 23,
+          "endLineBefore": 23,
+          "lineAfter": 30,
+          "endLineAfter": 30
+        },
+        {
+          "name": "SessionAuthGuard.canActivate",
+          "lineBefore": 24,
+          "endLineBefore": 33,
+          "lineAfter": 35,
+          "endLineAfter": 44
+        },
+        {
+          "name": "PermissionGuard.constructor",
+          "lineBefore": 38,
+          "endLineBefore": 38,
+          "lineAfter": 49,
+          "endLineAfter": 49
+        },
+        {
+          "name": "PermissionGuard.canActivate",
+          "lineBefore": 39,
+          "endLineBefore": 57,
+          "lineAfter": 54,
+          "endLineAfter": 72
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/auth/request.guard.ts",
+      "id": "CP03-F093",
+      "beforeSha256": "51301d961c12a1099bf4bff2a6846d2630fffece10411e600525c1c90e4f0f18",
+      "afterSha256": "9ede6f1f424742524b9a29b343e46db60993bb08a335309c3ae3ae5b03b397eb",
+      "beforeLines": 45,
+      "afterLines": 52,
+      "insertedLines": 7,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Kiểm tra origin/header và giới hạn request ghi trong bộ nhớ tiến trình API.\n */\n",
+          "explanation": [
+            "Kiểm tra origin/header và giới hạn request ghi trong bộ nhớ tiến trình API."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "canActivate(context: ExecutionContext): boolean {",
+          "offset": 380,
+          "beforeLine": 10,
+          "text": "  /**\n   * GET/HEAD/OPTIONS đi qua; request ghi phải có header nhận diện và origin được phép nếu có Origin.\n   * Dọn cửa sổ hết hạn khi xử lý request, rồi giới hạn theo IP/path; không có cron hay retry tự động.\n   */\n",
+          "explanation": [
+            "GET/HEAD/OPTIONS đi qua; request ghi phải có header nhận diện và origin được phép nếu có Origin.",
+            "Dọn cửa sổ hết hạn khi xử lý request, rồi giới hạn theo IP/path; không có cron hay retry tự động."
+          ],
+          "addedLines": 4,
+          "afterOffset": 467,
+          "commentLineAfter": 13,
+          "codeLineAfter": 17
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "5be43a13c0517280c51ec26e08e7b723d9176ae682d4b0ef427dbb44a8a227be",
+        "after": "5be43a13c0517280c51ec26e08e7b723d9176ae682d4b0ef427dbb44a8a227be",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "AuthRequestGuard.canActivate",
+          "lineBefore": 10,
+          "endLineBefore": 44,
+          "lineAfter": 17,
+          "endLineAfter": 51
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/database/database.service.ts",
+      "id": "CP03-F104",
+      "beforeSha256": "37e9182934b83075c7410655934c43173ce6aa9733993848c1f3b8cf4c56273e",
+      "afterSha256": "cdf62495c00ffe02b9cb783fca43e3aa6ef61d3efbf81e0183bd09fafdce4491",
+      "beforeLines": 63,
+      "afterLines": 84,
+      "insertedLines": 21,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Pool MySQL và transaction dùng chung của API; CP03 đọc cả vòng đời để truy vết khởi động/phiên.\n */\n",
+          "explanation": [
+            "Pool MySQL và transaction dùng chung của API; CP03 đọc cả vòng đời để truy vết khởi động/phiên."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": "getPool(): Pool {",
+          "offset": 313,
+          "beforeLine": 13,
+          "text": "  /**\n   * Trả pool đã tạo để service mượn kết nối/truy vấn; không tạo pool mới mỗi lần gọi.\n   */\n",
+          "explanation": [
+            "Trả pool đã tạo để service mượn kết nối/truy vấn; không tạo pool mới mỗi lần gọi."
+          ],
+          "addedLines": 3,
+          "afterOffset": 420,
+          "commentLineAfter": 16,
+          "codeLineAfter": 19
+        },
+        {
+          "key": "async transaction<T>(",
+          "offset": 439,
+          "beforeLine": 18,
+          "text": "  /**\n   * Giữ mọi bước trong callback trên cùng connection, commit khi callback hoàn tất.\n   * Lỗi sẽ rollback; rollback lỗi thì hủy connection, còn bình thường finally trả connection về pool.\n   */\n",
+          "explanation": [
+            "Giữ mọi bước trong callback trên cùng connection, commit khi callback hoàn tất.",
+            "Lỗi sẽ rollback; rollback lỗi thì hủy connection, còn bình thường finally trả connection về pool."
+          ],
+          "addedLines": 4,
+          "afterOffset": 645,
+          "commentLineAfter": 24,
+          "codeLineAfter": 28
+        },
+        {
+          "key": "constructor() {",
+          "offset": 1008,
+          "beforeLine": 41,
+          "text": "  /**\n   * Đọc DATABASE_URL để tạo pool; mỗi connection mới đặt múi giờ UTC cho truy vấn.\n   * Chỉ đọc biến môi trường tại runtime; không nhúng giá trị kết nối vào source/tài liệu.\n   */\n",
+          "explanation": [
+            "Đọc DATABASE_URL để tạo pool; mỗi connection mới đặt múi giờ UTC cho truy vấn.",
+            "Chỉ đọc biến môi trường tại runtime; không nhúng giá trị kết nối vào source/tài liệu."
+          ],
+          "addedLines": 4,
+          "afterOffset": 1414,
+          "commentLineAfter": 51,
+          "codeLineAfter": 55
+        },
+        {
+          "key": "async onModuleInit(): Promise<void> {",
+          "offset": 1408,
+          "beforeLine": 56,
+          "text": "  /**\n   * Nest gọi lúc khởi tạo module để thử SELECT 1.\n   * Đây chỉ là kiểm tra kết nối; không kiểm tra hoặc áp dụng migration/schema.\n   */\n",
+          "explanation": [
+            "Nest gọi lúc khởi tạo module để thử SELECT 1.",
+            "Đây chỉ là kiểm tra kết nối; không kiểm tra hoặc áp dụng migration/schema."
+          ],
+          "addedLines": 4,
+          "afterOffset": 2001,
+          "commentLineAfter": 70,
+          "codeLineAfter": 74
+        },
+        {
+          "key": "async onModuleDestroy(): Promise<void> {",
+          "offset": 1492,
+          "beforeLine": 60,
+          "text": "  /**\n   * Khi Nest shutdown có hook, đóng pool để giải phóng các kết nối.\n   */\n",
+          "explanation": [
+            "Khi Nest shutdown có hook, đóng pool để giải phóng các kết nối."
+          ],
+          "addedLines": 3,
+          "afterOffset": 2228,
+          "commentLineAfter": 78,
+          "codeLineAfter": 81
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": {
+        "before": "c77f0dcb8e1ac085708e65a76f6907f9736e15864ef5a927823ee92e556ebe05",
+        "after": "c77f0dcb8e1ac085708e65a76f6907f9736e15864ef5a927823ee92e556ebe05",
+        "identical": true
+      },
+      "functions": [
+        {
+          "name": "DatabaseService.getPool",
+          "lineBefore": 13,
+          "endLineBefore": 15,
+          "lineAfter": 19,
+          "endLineAfter": 21
+        },
+        {
+          "name": "DatabaseService.transaction",
+          "lineBefore": 18,
+          "endLineBefore": 39,
+          "lineAfter": 28,
+          "endLineAfter": 49
+        },
+        {
+          "name": "DatabaseService.constructor",
+          "lineBefore": 41,
+          "endLineBefore": 54,
+          "lineAfter": 55,
+          "endLineAfter": 68
+        },
+        {
+          "name": "DatabaseService.onModuleInit",
+          "lineBefore": 56,
+          "endLineBefore": 58,
+          "lineAfter": 74,
+          "endLineAfter": 76
+        },
+        {
+          "name": "DatabaseService.onModuleDestroy",
+          "lineBefore": 60,
+          "endLineBefore": 62,
+          "lineAfter": 81,
+          "endLineAfter": 83
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/staff/StaffLayout.module.css",
+      "id": "CP03-F242",
+      "beforeSha256": "a6b77b815e27ed668b077dbe1d9dff08d921f4ad82c1c320347a4f8a1199f0f9",
+      "afterSha256": "c3a81a7fdff60b0e7fd793a98df680fe4fce4ce207ee40900d071be221c9992f",
+      "beforeLines": 259,
+      "afterLines": 280,
+      "insertedLines": 21,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Bố trí sidebar/khung nhân sự, trạng thái điều hướng và breakpoint khớp StaffLayout.tsx.\n */\n",
+          "explanation": [
+            "Bố trí sidebar/khung nhân sự, trạng thái điều hướng và breakpoint khớp StaffLayout.tsx."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 7
+        },
+        {
+          "key": ".layout {",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Màu nhận diện vùng lấy từ data-tone, còn màu primary dùng chung cho điều hướng hiện tại.\n */\n",
+          "explanation": [
+            "Màu nhận diện vùng lấy từ data-tone, còn màu primary dùng chung cho điều hướng hiện tại."
+          ],
+          "addedLines": 3,
+          "afterOffset": 99,
+          "commentLineAfter": 4,
+          "codeLineAfter": 7
+        },
+        {
+          "key": ".sidebar {",
+          "offset": 292,
+          "beforeLine": 16,
+          "text": "/**\n * Desktop giữ sidebar rộng 256px cố định; phần main chừa đúng chiều rộng này.\n */\n",
+          "explanation": [
+            "Desktop giữ sidebar rộng 256px cố định; phần main chừa đúng chiều rộng này."
+          ],
+          "addedLines": 3,
+          "afterOffset": 491,
+          "commentLineAfter": 22,
+          "codeLineAfter": 25
+        },
+        {
+          "key": ".group a[aria-current='page'] {",
+          "offset": 1960,
+          "beforeLine": 99,
+          "text": "/**\n * aria-current từ navigation.ts đánh dấu đúng liên kết đang mở; CSS chỉ biểu diễn trạng thái.\n */\n",
+          "explanation": [
+            "aria-current từ navigation.ts đánh dấu đúng liên kết đang mở; CSS chỉ biểu diễn trạng thái."
+          ],
+          "addedLines": 3,
+          "afterOffset": 2246,
+          "commentLineAfter": 108,
+          "codeLineAfter": 111
+        },
+        {
+          "key": ".skip {",
+          "offset": 4123,
+          "beforeLine": 207,
+          "text": "/**\n * Liên kết bỏ qua ẩn khỏi tầm nhìn cho đến khi nhận focus bàn phím, rồi dẫn tới nội dung.\n */\n",
+          "explanation": [
+            "Liên kết bỏ qua ẩn khỏi tầm nhìn cho đến khi nhận focus bàn phím, rồi dẫn tới nội dung."
+          ],
+          "addedLines": 3,
+          "afterOffset": 4512,
+          "commentLineAfter": 219,
+          "codeLineAfter": 222
+        },
+        {
+          "key": "@media (max-width: 1023px) {",
+          "offset": 4360,
+          "beforeLine": 221,
+          "text": "/**\n * Ngưỡng phải khớp mobileQuery trong TSX; drawer trên nền và main không còn chừa sidebar.\n */\n",
+          "explanation": [
+            "Ngưỡng phải khớp mobileQuery trong TSX; drawer trên nền và main không còn chừa sidebar."
+          ],
+          "addedLines": 3,
+          "afterOffset": 4848,
+          "commentLineAfter": 236,
+          "codeLineAfter": 239
+        },
+        {
+          "key": "@media (prefers-reduced-motion: reduce) {",
+          "offset": 5080,
+          "beforeLine": 255,
+          "text": "/**\n * Tắt transition theo lựa chọn giảm chuyển động; không đổi đích điều hướng.\n */\n",
+          "explanation": [
+            "Tắt transition theo lựa chọn giảm chuyển động; không đổi đích điều hướng."
+          ],
+          "addedLines": 3,
+          "afterOffset": 5667,
+          "commentLineAfter": 273,
+          "codeLineAfter": 276
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": null,
+      "functions": []
+    },
+    {
+      "file": "apps/web/src/features/account/WorkspaceHeader.module.css",
+      "id": "CP03-F163",
+      "beforeSha256": "41b0c68d7f9739a4218f9c56d3f7cccdeb26dd13f007228fc6ee8edd4def97d2",
+      "afterSha256": "32696685e495f8bb28f35e4fa78a11398bb09c9fea10db9bed9fa02c9c070eea",
+      "beforeLines": 267,
+      "afterLines": 291,
+      "insertedLines": 24,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Style pill/avatar dùng chung; data/aria từ component quyết định trạng thái.\n */\n",
+          "explanation": [
+            "Style pill/avatar dùng chung; data/aria từ component quyết định trạng thái."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        },
+        {
+          "key": ".header {",
+          "offset": 200,
+          "beforeLine": 17,
+          "text": "/**\n * Ba cột đặt thương hiệu, pill ở giữa và avatar; giữ vùng chạm tối thiểu cho điều khiển.\n */\n",
+          "explanation": [
+            "Ba cột đặt thương hiệu, pill ở giữa và avatar; giữ vùng chạm tối thiểu cho điều khiển."
+          ],
+          "addedLines": 3,
+          "afterOffset": 287,
+          "commentLineAfter": 20,
+          "codeLineAfter": 23
+        },
+        {
+          "key": ".pill {",
+          "offset": 942,
+          "beforeLine": 54,
+          "text": "/**\n * Hai tab giữ vị trí cố định; nền cursor nằm dưới và trượt thay vì hoán đổi thứ tự link.\n */\n",
+          "explanation": [
+            "Hai tab giữ vị trí cố định; nền cursor nằm dưới và trượt thay vì hoán đổi thứ tự link."
+          ],
+          "addedLines": 3,
+          "afterOffset": 1127,
+          "commentLineAfter": 60,
+          "codeLineAfter": 63
+        },
+        {
+          "key": ".cursor {",
+          "offset": 1200,
+          "beforeLine": 70,
+          "text": "/**\n * Nền chỉ phản ánh data-active-index, không nhận pointer và không điều hướng riêng.\n */\n",
+          "explanation": [
+            "Nền chỉ phản ánh data-active-index, không nhận pointer và không điều hướng riêng."
+          ],
+          "addedLines": 3,
+          "afterOffset": 1483,
+          "commentLineAfter": 79,
+          "codeLineAfter": 82
+        },
+        {
+          "key": ".profile {",
+          "offset": 2204,
+          "beforeLine": 126,
+          "text": "/**\n * Popup hồ sơ được component đóng/mở; CSS bố trí panel cạnh avatar.\n */\n",
+          "explanation": [
+            "Popup hồ sơ được component đóng/mở; CSS bố trí panel cạnh avatar."
+          ],
+          "addedLines": 3,
+          "afterOffset": 2580,
+          "commentLineAfter": 138,
+          "codeLineAfter": 141
+        },
+        {
+          "key": "@media (max-width: 600px) {",
+          "offset": 3381,
+          "beforeLine": 205,
+          "text": "/**\n * Thu chiều rộng tab và dùng monogram để header vừa màn hình nhỏ, không ẩn tab còn lại.\n */\n",
+          "explanation": [
+            "Thu chiều rộng tab và dùng monogram để header vừa màn hình nhỏ, không ẩn tab còn lại."
+          ],
+          "addedLines": 3,
+          "afterOffset": 3834,
+          "commentLineAfter": 220,
+          "codeLineAfter": 223
+        },
+        {
+          "key": "@media (prefers-reduced-motion: reduce) {",
+          "offset": 3529,
+          "beforeLine": 219,
+          "text": "/**\n * Giảm chuyển động bằng CSS, giữ nguyên trạng thái tab và hành vi bàn phím.\n */\n",
+          "explanation": [
+            "Giảm chuyển động bằng CSS, giữ nguyên trạng thái tab và hành vi bàn phím."
+          ],
+          "addedLines": 3,
+          "afterOffset": 4079,
+          "commentLineAfter": 237,
+          "codeLineAfter": 240
+        },
+        {
+          "key": ".profile[data-placement='sidebar'] {",
+          "offset": 3620,
+          "beforeLine": 226,
+          "text": "/**\n * Cùng ProfileMenu đặt ở sidebar mở panel lên phía trên thay vì dùng vị trí của header.\n */\n",
+          "explanation": [
+            "Cùng ProfileMenu đặt ở sidebar mở panel lên phía trên thay vì dùng vị trí của header."
+          ],
+          "addedLines": 3,
+          "afterOffset": 4255,
+          "commentLineAfter": 247,
+          "codeLineAfter": 250
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": null,
+      "functions": []
+    },
+    {
+      "file": "apps/web/src/shared/components/Button.module.css",
+      "id": "CP03-F269",
+      "beforeSha256": "0373c501d6f729db1ec334a9d8765840c8c00a818153a4dee9f3a9c3d5c56e2a",
+      "afterSha256": "83d36e1ecbb27ababee5e5e4240f65589f54d9d7944f2e8e2fb6eb344c241a79",
+      "beforeLines": 111,
+      "afterLines": 114,
+      "insertedLines": 3,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Style các biến thể nút và trạng thái native do Button.tsx chuyển xuống DOM.\n */\n",
+          "explanation": [
+            "Style các biến thể nút và trạng thái native do Button.tsx chuyển xuống DOM."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": null,
+      "functions": []
+    },
+    {
+      "file": "apps/web/src/shared/components/FormControls.module.css",
+      "id": "CP03-F271",
+      "beforeSha256": "196bb04fa46fa503f34a1bb56b961c752e17d6addc7dee0d5a5be7df53dd9272",
+      "afterSha256": "0e12ae049d92dbf86a4374f6b61984047c8307554225f51e3617ea8a39245c11",
+      "beforeLines": 58,
+      "afterLines": 61,
+      "insertedLines": 3,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Style điều khiển nhập/chọn dùng chung; trạng thái giá trị và validation ở trang sử dụng.\n */\n",
+          "explanation": [
+            "Style điều khiển nhập/chọn dùng chung; trạng thái giá trị và validation ở trang sử dụng."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": null,
+      "functions": []
+    },
+    {
+      "file": "apps/web/src/shared/components/OrbRings.module.css",
+      "id": "CP03-F275",
+      "beforeSha256": "507d76b7380a672f9ab2968d6793903c797cfc9c2eb338cd6489fa4d9f573d07",
+      "afterSha256": "0cfbf0ba7f220535a67e1453c74dfbb9e73a7488f469ebdab3b6e02eecc580be",
+      "beforeLines": 50,
+      "afterLines": 53,
+      "insertedLines": 3,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Vòng orb trang trí; selector phần tử cha quyết định animation tương ứng.\n */\n",
+          "explanation": [
+            "Vòng orb trang trí; selector phần tử cha quyết định animation tương ứng."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": null,
+      "functions": []
+    },
+    {
+      "file": "apps/web/src/features/home/components/HomeHero.module.css",
+      "id": "CP03-F204",
+      "beforeSha256": "3f4bd0a063eb72aa4ed203c67375a043ed1e2bea35fde2cedf25bc3b58bf4828",
+      "afterSha256": "a21bad561e313d0cad19bcb3db97b760095c2acbb4650e987d570685318675f1",
+      "beforeLines": 21,
+      "afterLines": 24,
+      "insertedLines": 3,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Bố trí hero trang chủ; vị trí menu/orb do layout và state TSX phối hợp.\n */\n",
+          "explanation": [
+            "Bố trí hero trang chủ; vị trí menu/orb do layout và state TSX phối hợp."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": null,
+      "functions": []
+    },
+    {
+      "file": "apps/web/src/features/home/components/StartOrb.module.css",
+      "id": "CP03-F208",
+      "beforeSha256": "d59f12fb74892c74b2eabd3cb44684dc64e632a9d970d5b3ce8582238cbaccd4",
+      "afterSha256": "7e2fdf6798ef8e5604f410643118e14c8a664f41649852dc49fd4a133e72ba72",
+      "beforeLines": 72,
+      "afterLines": 75,
+      "insertedLines": 3,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Style orb trang chủ, trạng thái mở/hover/focus và chuyển động trang trí.\n */\n",
+          "explanation": [
+            "Style orb trang chủ, trạng thái mở/hover/focus và chuyển động trang trí."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": null,
+      "functions": []
+    },
+    {
+      "file": "apps/web/src/features/home/components/StartMenu.module.css",
+      "id": "CP03-F206",
+      "beforeSha256": "0e2156cf90807a4e4a6546874897922903fd81494b05cfa9f9b988e4de5cd5d9",
+      "afterSha256": "b35e900b922f2e1aed028ce5e68127427b467a954bd7efd392131804b5440646",
+      "beforeLines": 78,
+      "afterLines": 81,
+      "insertedLines": 3,
+      "comments": [
+        {
+          "key": "Tổng quan tệp",
+          "offset": 0,
+          "beforeLine": 1,
+          "text": "/**\n * Style menu bắt đầu theo data-state; khả năng tương tác còn do inert/aria-hidden trong TSX.\n */\n",
+          "explanation": [
+            "Style menu bắt đầu theo data-state; khả năng tương tác còn do inert/aria-hidden trong TSX."
+          ],
+          "addedLines": 3,
+          "afterOffset": 0,
+          "commentLineAfter": 1,
+          "codeLineAfter": 4
+        }
+      ],
+      "onlyCommentInsertions": true,
+      "emittedJs": null,
+      "functions": []
+    }
+  ]
+}

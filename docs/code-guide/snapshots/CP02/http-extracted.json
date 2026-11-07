@@ -1,0 +1,429 @@
+[
+  {
+    "method": "GET",
+    "path": "accounts",
+    "handler": "accounts",
+    "line": 35,
+    "file": "apps/api/src/administration/administration.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "role-events",
+    "handler": "events",
+    "line": 41,
+    "file": "apps/api/src/administration/administration.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "roles",
+    "handler": "roles",
+    "line": 49,
+    "file": "apps/api/src/administration/administration.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "accounts/:id",
+    "handler": "account",
+    "line": 55,
+    "file": "apps/api/src/administration/administration.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": "accounts/:id/role-assignments/:assignmentId/end",
+    "handler": "end",
+    "line": 61,
+    "file": "apps/api/src/administration/administration.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": "accounts/:id/role-assignments",
+    "handler": "assign",
+    "line": 78,
+    "file": "apps/api/src/administration/administration.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": ":id/ai-suggestion",
+    "handler": "create",
+    "line": 27,
+    "file": "apps/api/src/ai-feedback/ai-feedback.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": ":id/ai-suggestions",
+    "handler": "list",
+    "line": 37,
+    "file": "apps/api/src/ai-feedback/ai-feedback.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": ":id/ai-suggestions/:runId",
+    "handler": "get",
+    "line": 42,
+    "file": "apps/api/src/ai-feedback/ai-feedback.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "",
+    "handler": "getIntroduction",
+    "line": 8,
+    "file": "apps/api/src/app.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "api/introduction",
+    "handler": "getIntroductionApi",
+    "line": 13,
+    "file": "apps/api/src/app.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "",
+    "handler": "list",
+    "line": 30,
+    "file": "apps/api/src/assignments/assignment.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": ":id",
+    "handler": "detail",
+    "line": 36,
+    "file": "apps/api/src/assignments/assignment.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": ":id/candidates",
+    "handler": "candidates",
+    "line": 42,
+    "file": "apps/api/src/assignments/assignment.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": ":id/change",
+    "handler": "change",
+    "line": 48,
+    "file": "apps/api/src/assignments/assignment.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": "register",
+    "handler": "register",
+    "line": 40,
+    "file": "apps/api/src/auth/auth.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": "login",
+    "handler": "login",
+    "line": 46,
+    "file": "apps/api/src/auth/auth.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "session",
+    "handler": "session",
+    "line": 67,
+    "file": "apps/api/src/auth/auth.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "me",
+    "handler": "me",
+    "line": 73,
+    "file": "apps/api/src/auth/auth.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": "logout",
+    "handler": "logout",
+    "line": 80,
+    "file": "apps/api/src/auth/auth.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": "verify-email",
+    "handler": "verify",
+    "line": 91,
+    "file": "apps/api/src/auth/auth.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": "resend-verification",
+    "handler": "resend",
+    "line": 100,
+    "file": "apps/api/src/auth/auth.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "contexts",
+    "handler": "contexts",
+    "line": 27,
+    "file": "apps/api/src/authoring/authoring.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "",
+    "handler": "list",
+    "line": 30,
+    "file": "apps/api/src/authoring/authoring.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": "",
+    "handler": "create",
+    "line": 35,
+    "file": "apps/api/src/authoring/authoring.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": ":id",
+    "handler": "get",
+    "line": 43,
+    "file": "apps/api/src/authoring/authoring.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": ":id/save",
+    "handler": "save",
+    "line": 49,
+    "file": "apps/api/src/authoring/authoring.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": ":id/submit",
+    "handler": "submit",
+    "line": 56,
+    "file": "apps/api/src/authoring/authoring.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "",
+    "handler": "list",
+    "line": 76,
+    "file": "apps/api/src/authoring/authoring.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": ":id",
+    "handler": "get",
+    "line": 81,
+    "file": "apps/api/src/authoring/authoring.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": ":id/decision",
+    "handler": "decide",
+    "line": 87,
+    "file": "apps/api/src/authoring/authoring.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": ":id/publish",
+    "handler": "publish",
+    "line": 119,
+    "file": "apps/api/src/authoring/authoring.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "",
+    "handler": "list",
+    "line": 27,
+    "file": "apps/api/src/feedback/feedback.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": ":id",
+    "handler": "get",
+    "line": 32,
+    "file": "apps/api/src/feedback/feedback.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": ":id/draft",
+    "handler": "save",
+    "line": 38,
+    "file": "apps/api/src/feedback/feedback.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": ":id/publish",
+    "handler": "publish",
+    "line": 45,
+    "file": "apps/api/src/feedback/feedback.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "catalog",
+    "handler": "catalogPage",
+    "line": 34,
+    "file": "apps/api/src/learning/learning.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "lessons/:id",
+    "handler": "lesson",
+    "line": 46,
+    "file": "apps/api/src/learning/learning.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "writing-tasks/:id",
+    "handler": "writingTask",
+    "line": 60,
+    "file": "apps/api/src/learning/learning.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": "lessons/:id/open",
+    "handler": "open",
+    "line": 74,
+    "file": "apps/api/src/learning/learning.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": "lessons/:id/progress",
+    "handler": "save",
+    "line": 89,
+    "file": "apps/api/src/learning/learning.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "mine",
+    "handler": "mine",
+    "line": 28,
+    "file": "apps/api/src/reports/reports.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "team",
+    "handler": "team",
+    "line": 45,
+    "file": "apps/api/src/reports/reports.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "team/:id",
+    "handler": "person",
+    "line": 51,
+    "file": "apps/api/src/reports/reports.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "learners",
+    "handler": "learners",
+    "line": 57,
+    "file": "apps/api/src/reports/reports.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "contexts",
+    "handler": "contexts",
+    "line": 28,
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "",
+    "handler": "list",
+    "line": 31,
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": "",
+    "handler": "create",
+    "line": 36,
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": ":id",
+    "handler": "get",
+    "line": 49,
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": ":id/save",
+    "handler": "save",
+    "line": 55,
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": ":id/submit",
+    "handler": "submit",
+    "line": 62,
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": ":id/successor",
+    "handler": "successor",
+    "line": 76,
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "",
+    "handler": "list",
+    "line": 96,
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": ":id",
+    "handler": "get",
+    "line": 101,
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": ":id/decision",
+    "handler": "decide",
+    "line": 107,
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": ":id/publish",
+    "handler": "publish",
+    "line": 137,
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "workspaces",
+    "handler": "list",
+    "line": 29,
+    "file": "apps/api/src/writing/writing.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": "tasks/:id/open",
+    "handler": "open",
+    "line": 34,
+    "file": "apps/api/src/writing/writing.controller.ts"
+  },
+  {
+    "method": "GET",
+    "path": "workspaces/:id",
+    "handler": "get",
+    "line": 48,
+    "file": "apps/api/src/writing/writing.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": "workspaces/:id/draft",
+    "handler": "save",
+    "line": 53,
+    "file": "apps/api/src/writing/writing.controller.ts"
+  },
+  {
+    "method": "POST",
+    "path": "workspaces/:id/submissions",
+    "handler": "submit",
+    "line": 67,
+    "file": "apps/api/src/writing/writing.controller.ts"
+  }
+]

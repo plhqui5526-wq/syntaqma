@@ -1,0 +1,52 @@
+.prompt {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+
+  min-inline-size: 7rem;
+  padding: 0.65rem 1rem 0.35rem;
+
+  color: var(--color-primary-soft);
+  text-decoration: none;
+
+  position: absolute;
+  bottom: 2vw;
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.arrows {
+  position: relative;
+
+  display: block;
+
+  inline-size: 1.5rem;
+  block-size: 1.6rem;
+}
+
+.arrow {
+  position: absolute;
+  inset-inline-start: 50%;
+
+  inline-size: 0.55rem;
+  aspect-ratio: 1;
+
+  border-inline-end: 1px solid currentColor;
+  border-block-end: 1px solid currentColor;
+
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.arrow:first-child {
+  inset-block-start: 0.05rem;
+}
+
+.arrow:last-child {
+  inset-block-start: 0.55rem;
+}

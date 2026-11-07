@@ -1,0 +1,168 @@
+.workspace {
+  width: 100%;
+  min-width: 0;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+.workspace h2 {
+  font-size: 1.25rem;
+  line-height: 1.45;
+  margin: 0 0 var(--space-4);
+}
+.workspace h3 {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin: var(--space-6) 0 var(--space-3);
+}
+.workspace p {
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+.workspace label {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.workspace label:has(input:is([type='checkbox'], [type='radio'])) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: var(--space-3);
+}
+.workspace :is(input, select, textarea) {
+  max-width: 100%;
+}
+.workspace fieldset {
+  min-width: 0;
+  margin: var(--space-4) 0;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+.workspace fieldset fieldset {
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-soft);
+}
+.workspace legend {
+  max-width: 100%;
+  padding: 0 var(--space-2);
+  font-weight: 800;
+  line-height: 1.5;
+}
+.workspace button {
+  margin: var(--space-1) var(--space-2) var(--space-1) 0;
+}
+.workspace summary {
+  min-height: 44px;
+  padding: 12px 0;
+  cursor: pointer;
+  color: var(--color-primary);
+  font-weight: 700;
+  line-height: 1.6;
+}
+.workspace details {
+  margin-block: var(--space-3);
+}
+.workspace [role='alert'] {
+  color: var(--color-danger);
+  background: var(--color-danger-soft);
+  border: 1px solid var(--color-danger-border);
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+}
+.workspace [role='status'] {
+  color: var(--color-ink);
+  background: var(--color-surface-soft);
+  padding: var(--space-4);
+  border-radius: var(--radius-control);
+}
+.workspace :is(a, summary, [tabindex='0']):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+.workspace a {
+  color: var(--color-primary);
+  text-underline-offset: 3px;
+}
+.panel {
+  min-width: 0;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+.panel > fieldset {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+.panel > fieldset > legend {
+  padding: 0;
+  font-size: 1.05rem;
+}
+.actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  align-items: center;
+  margin-block: var(--space-4);
+}
+.actions > button {
+  margin: 0;
+}
+.dialog {
+  width: min(100%, 40rem);
+  color: var(--color-ink);
+  border: 1px solid var(--color-border);
+}
+.dialog h2 {
+  margin-top: 0;
+  font-size: 1.25rem;
+}
+.dialog label {
+  display: grid;
+  min-width: 0;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+  font-weight: 650;
+}
+.dialog button {
+  margin: var(--space-1) var(--space-2) var(--space-1) 0;
+}
+.dialog [role='alert'] {
+  color: var(--color-danger);
+}
+@media (hover: hover) {
+  .workspace a:hover,
+  .workspace summary:hover {
+    color: var(--color-primary-hover);
+  }
+}
+@media (max-width: 600px) {
+  .panel {
+    padding: var(--space-4);
+  }
+  .workspace fieldset {
+    padding: var(--space-4);
+  }
+  .workspace fieldset fieldset {
+    padding: var(--space-3);
+  }
+  .workspace fieldset fieldset fieldset {
+    border-inline: 0;
+    border-radius: 0;
+    padding-inline: 0;
+  }
+  .panel > fieldset {
+    padding: 0;
+  }
+  .actions > button {
+    flex: 1 1 12rem;
+  }
+}

@@ -1,0 +1,30 @@
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-4);
+}
+.choice {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  text-decoration: none;
+  transition: background-color var(--motion-control);
+}
+.choice span {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+@media (hover: hover) {
+  .choice:hover {
+    background: var(--color-control-hover);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .choice {
+    transition: none;
+  }
+}

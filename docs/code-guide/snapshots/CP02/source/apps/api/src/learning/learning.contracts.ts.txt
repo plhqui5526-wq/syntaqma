@@ -1,0 +1,68 @@
+export interface Option {
+  id: string;
+  text: string;
+}
+
+export interface Activity {
+  id: string;
+  kind: 'reading' | 'choice' | 'identify' | 'fill' | 'correct' | 'order';
+  title: string;
+  prompt?: string;
+  paragraphs?: string[];
+  pages?: string[];
+  references?: number[];
+  options?: Option[];
+  groups?: Option[];
+}
+
+export interface Lesson {
+  space?: 'study' | 'practice';
+  id: string;
+  unitId: string;
+  courseId: string;
+  courseTitle: string;
+  unitTitle: string;
+  unitNumber: number;
+  number: string;
+  title: string;
+  contentVersion: string;
+  notes: string;
+  activities: Activity[];
+  centralText: {
+    title: string;
+    sentences: { number: number; text: string }[];
+    notes: string[];
+  };
+}
+
+export interface AnswerState {
+  value: string | string[];
+  correct: boolean;
+  attempts: number;
+}
+
+export interface LessonProgress {
+  revision: number;
+  contentVersion: string;
+  currentActivityId: string;
+  completedActivityIds: string[];
+  answers: Record<string, AnswerState>;
+  completed: boolean;
+  queueOrder: string[];
+  readingPositions: Record<string, number>;
+  navigationHistory: string[];
+  awaitingContinue: boolean;
+}
+
+export interface ProgressInput {
+  revision: number;
+  requestId: string;
+  action: 'visit' | 'read' | 'answer' | 'continue' | 'reading-part' | 'back';
+  activityId: string;
+  value?: string | string[];
+  readingPart?: number;
+}
+
+export function jsonValue<T>(value: unknown): T {
+  return (typeof value === 'string' ? JSON.parse(value) : value) as T;
+}

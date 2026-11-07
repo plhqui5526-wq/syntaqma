@@ -1,0 +1,32 @@
+{
+  "checkpoint": "CP02",
+  "flows": 133,
+  "groups": {
+    "CH": 17,
+    "TK": 10,
+    "HC": 16,
+    "BV": 11,
+    "QT": 6,
+    "PC": 10,
+    "PH": 8,
+    "AI": 6,
+    "ND": 26,
+    "BC": 9,
+    "VH": 14
+  },
+  "routes": 19,
+  "ui": 384,
+  "endpoints": 61,
+  "background": 63,
+  "storage": 16,
+  "errorSites": 306,
+  "packageScripts": 77,
+  "apiCallExpressions": 94,
+  "files": 324,
+  "wholeSourceFiles": 286,
+  "sourceParts": 92,
+  "embeddedOccurrences": 769,
+  "uniqueEmbeddedFiles": 286,
+  "sourceChanged": false,
+  "productionCommentsAdded": 0
+}

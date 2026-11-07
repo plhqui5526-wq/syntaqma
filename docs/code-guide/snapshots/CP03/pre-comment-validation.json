@@ -1,0 +1,14 @@
+{
+  "checkpoint": "CP03",
+  "snapshotId": "CP03-S01",
+  "phase": "before-source-comments",
+  "status": "passed",
+  "checkedAtUtc": "2026-11-06T11:35:07.908Z",
+  "sourceHashesVerified": 324,
+  "snapshotsAndFullEmbeddedFiles": 200,
+  "plannedCommentFiles": 45,
+  "localLinksVerified": 753,
+  "oldGuidePreserved": true,
+  "gitAndSourceUnchanged": true,
+  "sourceCommentsApplied": false
+}

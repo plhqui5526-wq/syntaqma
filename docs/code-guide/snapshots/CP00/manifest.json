@@ -1,0 +1,4341 @@
+{
+  "checkpoint": "CP00",
+  "baselineId": "CP00-B01",
+  "capturedAtUtc": "2026-11-05T14:55:14.339Z",
+  "capturedAtVietnam": "21:55:14 5/11/26",
+  "repositoryRoot": "C:/Users/lenovo/syntaqma",
+  "scope": "Tracked and non-ignored untracked regular project files, except private/generated/output paths; hashes only for most files. This is not a complete repository backup.",
+  "git": {
+    "head": "49e89c48adbecf224eeb4f5173f9673aa704cb8a",
+    "branch": "main",
+    "indexSha256": "8dc87122ddc101b69fcc9fa9ca7fa9835a804f6378c64f89926503278abda803",
+    "changedTracked": 45,
+    "staged": 0,
+    "untracked": 194,
+    "statusEntries": [
+      {
+        "code": " M",
+        "path": ".gitignore"
+      },
+      {
+        "code": " M",
+        "path": "README.md"
+      },
+      {
+        "code": " M",
+        "path": "apps/api/.env.example"
+      },
+      {
+        "code": " M",
+        "path": "apps/api/database/cli.mjs"
+      },
+      {
+        "code": " M",
+        "path": "apps/api/database/integration.mjs"
+      },
+      {
+        "code": " M",
+        "path": "apps/api/database/learning.integration.mjs"
+      },
+      {
+        "code": " M",
+        "path": "apps/api/database/schema-baseline.json"
+      },
+      {
+        "code": " M",
+        "path": "apps/api/database/seed.mjs"
+      },
+      {
+        "code": " M",
+        "path": "apps/api/package.json"
+      },
+      {
+        "code": " M",
+        "path": "apps/api/src/app.module.ts"
+      },
+      {
+        "code": " M",
+        "path": "apps/api/src/auth/auth.validation.ts"
+      },
+      {
+        "code": " M",
+        "path": "apps/api/src/auth/request.guard.ts"
+      },
+      {
+        "code": " M",
+        "path": "apps/api/src/learning/catalog.service.ts"
+      },
+      {
+        "code": " M",
+        "path": "apps/api/src/learning/learning.contracts.ts"
+      },
+      {
+        "code": " M",
+        "path": "apps/api/src/learning/learning.controller.ts"
+      },
+      {
+        "code": " M",
+        "path": "apps/api/src/learning/learning.module.ts"
+      },
+      {
+        "code": " M",
+        "path": "apps/api/src/learning/progress.service.ts"
+      },
+      {
+        "code": " M",
+        "path": "apps/api/src/main.ts"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/index.html"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/App.tsx"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/features/account/Account.module.css"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/features/account/Account.test.tsx"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/features/account/AccountLayout.tsx"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/features/account/AccountPage.tsx"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/features/account/AuthPage.tsx"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/features/account/VerificationPage.tsx"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/features/home/components/StartOrb.module.css"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/features/home/components/StartOrb.tsx"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/features/learning/CatalogPage.tsx"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/features/learning/Learning.module.css"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/features/learning/Learning.test.tsx"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/features/learning/LearningLayout.tsx"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/features/learning/Lesson.module.css"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/features/learning/LessonPage.tsx"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/features/learning/api.ts"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/features/onboarding/pages/SurveyPage.module.css"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/features/onboarding/pages/SurveyPage.tsx"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/shared/api/request.ts"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/shared/pages/NoticePage.module.css"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/src/styles/global.css"
+      },
+      {
+        "code": " M",
+        "path": "apps/web/vite.config.ts"
+      },
+      {
+        "code": " M",
+        "path": "docs/feature-map.md"
+      },
+      {
+        "code": " M",
+        "path": "docs/learning-unit-one.md"
+      },
+      {
+        "code": " M",
+        "path": "docs/sql-foundation.md"
+      },
+      {
+        "code": " M",
+        "path": "package.json"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/acceptance-context.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/acceptance-scenario.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/acceptance.integration.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/administration.integration.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/ai-check.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/ai-check.test.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/ai-evaluate.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/ai-evaluate.test.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/ai-feedback.integration.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/assignment-fixture.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/assignments-migration.integration.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/authoring.integration.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/bootstrap-admin.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/content/ai-writing-evaluation-v1.json"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/content/paragraph-writing-v1.json"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/demo.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/feedback.integration.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/import-writing-rubric.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/migrations/003_writing_workspace.sql"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/migrations/004_teacher_feedback.sql"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/migrations/005_lesson_authoring.sql"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/migrations/006_writing_authoring.sql"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/migrations/007_practice_space.sql"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/migrations/008_work_assignments.sql"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/migrations/009_learning_activity.sql"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/migrations/010_staff_learning_access.sql"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/migrations/011_ai_feedback.sql"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/reports.integration.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/writing-authoring.integration.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/database/writing.integration.mjs"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/administration/administration.controller.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/administration/administration.module.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/administration/administration.service.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/administration/administration.validation.spec.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/administration/administration.validation.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/ai-feedback/ai-contract.spec.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/ai-feedback/ai-contract.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/ai-feedback/ai-feedback.controller.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/ai-feedback/ai-feedback.module.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/ai-feedback/ai-feedback.service.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/ai-feedback/ai-prompt.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/ai-feedback/groq-feedback.provider.spec.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/ai-feedback/groq-feedback.provider.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/assignments/assignment.controller.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/assignments/assignment.module.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/assignments/assignment.service.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/assignments/assignment.validation.spec.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/assignments/assignment.validation.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/assignments/job-flow.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/authoring/authoring.controller.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/authoring/authoring.module.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/authoring/authoring.service.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/authoring/authoring.validation.spec.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/authoring/authoring.validation.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/authoring/publication.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/feedback/feedback.controller.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/feedback/feedback.module.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/feedback/feedback.service.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/feedback/feedback.validation.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/learning/catalog.service.spec.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/learning/learning-activity.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/learning/learning-space.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/reports/reports.controller.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/reports/reports.module.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/reports/reports.queries.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/reports/reports.service.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/reports/reports.validation.spec.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/reports/reports.validation.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/writing-authoring/contracts.spec.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/writing-authoring/contracts.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/writing-authoring/task-content.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/writing-authoring/task-publication.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/writing-authoring/writing-authoring.controller.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/writing-authoring/writing-authoring.module.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/writing-authoring/writing-authoring.service.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/writing/writing.controller.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/writing/writing.module.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/writing/writing.service.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/api/src/writing/writing.validation.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/account/SurveyDetails.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/account/WorkspaceHeader.module.css"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/account/WorkspaceHeader.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/account/sign-in-destination.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/administration/AccountAccess.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/administration/AccountSearch.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/administration/Administration.module.css"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/administration/Administration.test.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/administration/AdministrationWorkspace.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/administration/RoleAssignmentForm.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/administration/RoleCatalog.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/administration/RoleEndForm.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/administration/RoleEvents.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/administration/api.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/administration/labels.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/assignments/AdministrationHub.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/assignments/Assignment.test.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/assignments/AssignmentDetail.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/assignments/AssignmentWorkspace.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/assignments/api.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/authoring/ActivityEditor.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/authoring/Authoring.module.css"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/authoring/Authoring.test.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/authoring/AuthoringWorkspace.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/authoring/api.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/feedback/AiFeedback.test.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/feedback/AiFeedbackPanel.module.css"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/feedback/AiFeedbackPanel.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/feedback/Feedback.test.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/feedback/PublishedFeedback.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/feedback/Teacher.module.css"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/feedback/TeacherWorkspace.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/feedback/api.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/learning/CourseCatalog.module.css"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/learning/CourseCatalog.test.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/learning/LessonTrail.module.css"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/learning/LessonTrail.test.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/learning/LessonTrail.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/learning/PracticeEntryPage.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/learning/WritingTaskPage.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/learning/learning-space.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/onboarding/model/survey-options.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/reports/ReportSummary.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/reports/ReportTables.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/reports/Reports.module.css"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/reports/Reports.test.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/reports/ReportsWorkspace.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/reports/api.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/staff/EditorArea.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/staff/Staff.module.css"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/staff/Staff.test.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/staff/StaffLayout.module.css"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/staff/StaffLayout.test.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/staff/StaffLayout.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/staff/StaffPage.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/staff/StaffWork.module.css"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/staff/TeacherArea.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/staff/areas.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/staff/navigation.test.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/staff/navigation.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/writing-authoring/TaskForm.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/writing-authoring/WritingAuthoring.test.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/writing-authoring/WritingAuthoringWorkspace.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/writing-authoring/api.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/writing/Writing.module.css"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/writing/Writing.test.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/writing/WritingBrief.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/writing/WritingDialog.test.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/writing/WritingDialog.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/writing/WritingHub.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/writing/WritingWorkspace.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/writing/api.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/writing/draft-storage.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/writing/useWritingDraft.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/features/writing/writing-status.ts"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/shared/components/Button.module.css"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/shared/components/Button.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/shared/components/FormControls.module.css"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/shared/components/FormControls.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/shared/components/MetricCard.module.css"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/shared/components/MetricCard.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/shared/components/OrbRings.module.css"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/shared/components/OrbRings.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/shared/components/PublicationTarget.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/shared/components/UiFoundation.test.tsx"
+      },
+      {
+        "code": "??",
+        "path": "apps/web/src/shared/draft-backup.ts"
+      },
+      {
+        "code": "??",
+        "path": "artifacts/api-local.err.log"
+      },
+      {
+        "code": "??",
+        "path": "artifacts/api-local.log"
+      },
+      {
+        "code": "??",
+        "path": "docs/ai-stage-a.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/ai-stage-b.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/ai-stage-c.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/ai-stage-d.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/ai-stage-e.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/course-selector-and-writing-brief.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/demo-guide.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/draft-protection.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/editorial-publication.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/lesson-authoring.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/lesson-trail.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/operations-reports.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/release-readiness.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/reports-ui.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/roadmap.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/role-administration.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/role-management.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/staff-draft-review.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/staff-sidebar.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/staff-work-ui.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/teacher-feedback.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/ui-acceptance.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/ui-foundation.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/work-assignments.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/writing-authoring.md"
+      },
+      {
+        "code": "??",
+        "path": "docs/writing-workspace.md"
+      },
+      {
+        "code": "??",
+        "path": "tools/verify-demo.mjs"
+      }
+    ]
+  },
+  "manifestFingerprint": "f67980d58b66f8ce3d798e600cb3c0700ed47889ba5afa211f5e48497f7ff3b2",
+  "codeFingerprint": {
+    "value": "f5330ffdb914a4b35a5bfdee4d7dfa3ee325a9b61d30b9399ae70f2e2c2287df",
+    "fileCount": 272,
+    "scheme": "tools/verify-demo.mjs fingerprint: sorted absolute paths; relative path + raw file bytes"
+  },
+  "previousVerification": {
+    "status": "passed",
+    "finishedAtUtc": "2026-11-05T13:03:56.095Z",
+    "sourceFingerprint": "f5330ffdb914a4b35a5bfdee4d7dfa3ee325a9b61d30b9399ae70f2e2c2287df",
+    "checkCount": 22,
+    "matchesCurrentRuntimeFingerprint": true,
+    "rerunInCP00": false
+  },
+  "embeddedSources": [
+    {
+      "id": "CP00-F01",
+      "path": "package.json",
+      "language": "json",
+      "archive": "snapshots/CP00/source/package.json.txt",
+      "bytes": 2440,
+      "lines": 47,
+      "sha256": "b616e85efffe9654fcc470a1ac040901914daf7640f1b4039516ac5cf7475f34",
+      "gitStatus": " M",
+      "fence": "````"
+    },
+    {
+      "id": "CP00-F02",
+      "path": "apps/web/package.json",
+      "language": "json",
+      "archive": "snapshots/CP00/source/apps/web/package.json.txt",
+      "bytes": 783,
+      "lines": 33,
+      "sha256": "b7a33a0350bc83eef61d71b730010a98856ca4ad178748ae23aa7ffcf3ac9b03",
+      "gitStatus": "  ",
+      "fence": "````"
+    },
+    {
+      "id": "CP00-F03",
+      "path": "apps/api/package.json",
+      "language": "json",
+      "archive": "snapshots/CP00/source/apps/api/package.json.txt",
+      "bytes": 3233,
+      "lines": 77,
+      "sha256": "341873defc0bfefb481bba875d5401c090be839223980e725bf926f952169d4d",
+      "gitStatus": " M",
+      "fence": "````"
+    },
+    {
+      "id": "CP00-F04",
+      "path": "apps/web/vite.config.ts",
+      "language": "ts",
+      "archive": "snapshots/CP00/source/apps/web/vite.config.ts.txt",
+      "bytes": 464,
+      "lines": 19,
+      "sha256": "645cda944299c49b969e505ef81b76ad111252c1b0b497e36d308f8d913936c6",
+      "gitStatus": " M",
+      "fence": "````"
+    },
+    {
+      "id": "CP00-F05",
+      "path": "apps/web/index.html",
+      "language": "html",
+      "archive": "snapshots/CP00/source/apps/web/index.html.txt",
+      "bytes": 895,
+      "lines": 24,
+      "sha256": "43f7daa3aef0b2365be62aead64b56296655e3b0a4827555efe8a0aaf5feffbc",
+      "gitStatus": " M",
+      "fence": "````"
+    },
+    {
+      "id": "CP00-F06",
+      "path": "apps/web/src/main.tsx",
+      "language": "tsx",
+      "archive": "snapshots/CP00/source/apps/web/src/main.tsx.txt",
+      "bytes": 243,
+      "lines": 10,
+      "sha256": "5687bf5be452cc9e1ddd6f19664accf8a2d727dbc841dc75cf555e9a9f7a8041",
+      "gitStatus": "  ",
+      "fence": "````"
+    },
+    {
+      "id": "CP00-F07",
+      "path": "apps/web/src/App.tsx",
+      "language": "tsx",
+      "archive": "snapshots/CP00/source/apps/web/src/App.tsx.txt",
+      "bytes": 4109,
+      "lines": 134,
+      "sha256": "949ae4f85b699f4a67996e5cfaf8be5262549e5ce15eb2de0c8d2ba717725881",
+      "gitStatus": " M",
+      "fence": "````"
+    },
+    {
+      "id": "CP00-F08",
+      "path": "apps/api/src/main.ts",
+      "language": "ts",
+      "archive": "snapshots/CP00/source/apps/api/src/main.ts.txt",
+      "bytes": 411,
+      "lines": 11,
+      "sha256": "fcfbcf2a4f895a45ec5d2024968edda99209993dfc751c6e9203b2c2e3b7da0e",
+      "gitStatus": " M",
+      "fence": "````"
+    },
+    {
+      "id": "CP00-F09",
+      "path": "apps/api/src/app.module.ts",
+      "language": "ts",
+      "archive": "snapshots/CP00/source/apps/api/src/app.module.ts.txt",
+      "bytes": 1239,
+      "lines": 33,
+      "sha256": "d6d7d79fe1f21dc4ae38949ebd1bf6f777f00c31e51796b13ed01deb1a565d35",
+      "gitStatus": " M",
+      "fence": "````"
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "configuration-or-other",
+      "bytes": 671,
+      "lines": 45,
+      "sha256": "f916ef13523fd597e7944b03488ef2d2eae3a0a9c3add966250a551cffd8584e"
+    },
+    {
+      "path": "README.md",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "documentation",
+      "bytes": 8263,
+      "lines": 117,
+      "sha256": "56d43207dd7a42965f45b4f80cf2cdc3a1509a0907365654129f9a7f8b28435c"
+    },
+    {
+      "path": "apps/.gitkeep",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "configuration-or-other",
+      "bytes": 0,
+      "lines": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/api/.env.example",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "configuration-or-other",
+      "bytes": 954,
+      "lines": null,
+      "sha256": "35a53d82cc84739a98f1054a6f07acf5f05fd8dfa3a8d271367158ee6b4dff24"
+    },
+    {
+      "path": "apps/api/.gitignore",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "configuration-or-other",
+      "bytes": 70,
+      "lines": 3,
+      "sha256": "4b90f5240a92237f4cd8969c847bea3b3db7928cbb25db320640a4d2c5cf1f73"
+    },
+    {
+      "path": "apps/api/.oxlintrc.json",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "configuration-or-other",
+      "bytes": 216,
+      "lines": 10,
+      "sha256": "7b40d890e22052eb2deb1fd77affa3faedb26192a747c6e3abc261b9ad1787ea"
+    },
+    {
+      "path": "apps/api/.prettierrc",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "configuration-or-other",
+      "bytes": 56,
+      "lines": 4,
+      "sha256": "30d23aaa5811720602dec802795cbc172c65bc56eb8c683fc5b12c10dcb05563"
+    },
+    {
+      "path": "apps/api/README.md",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "documentation",
+      "bytes": 7105,
+      "lines": 124,
+      "sha256": "8afed72886fa7911f96de6f0d4f934da81dc1f69c33dde1a578ff55091883794"
+    },
+    {
+      "path": "apps/api/database/acceptance-context.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "database-tooling",
+      "bytes": 8771,
+      "lines": 256,
+      "sha256": "6c27f867183f035b24fa0a06dafa79bd0d9756d10431d9f37388a906e8100864"
+    },
+    {
+      "path": "apps/api/database/acceptance-scenario.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "database-tooling",
+      "bytes": 12610,
+      "lines": 370,
+      "sha256": "74bbe7ab56cdf20b5a1bf61da18fa2a542b3a8ff3f8c0518f146200358f4efa3"
+    },
+    {
+      "path": "apps/api/database/acceptance.integration.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "database-tooling",
+      "bytes": 498,
+      "lines": 14,
+      "sha256": "c55705b29b21fd8c190d7b01a34463253ab156caf26f860145e7b9252968d349"
+    },
+    {
+      "path": "apps/api/database/administration.integration.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "database-tooling",
+      "bytes": 23484,
+      "lines": 639,
+      "sha256": "d61a9bebbc948e6d1210ff76d68d0b319644cf1f385d1c6d997c0960bc270be3"
+    },
+    {
+      "path": "apps/api/database/ai-check.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "database-tooling",
+      "bytes": 13255,
+      "lines": 362,
+      "sha256": "199fa22808b69386d6770d86741fb8c74ddaa523fbe72f3540e5405f845983a5"
+    },
+    {
+      "path": "apps/api/database/ai-check.test.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 6442,
+      "lines": 220,
+      "sha256": "0744a012e9f033e1189081235b9ec2df7c5b7769ea9d069ebe6ed4cd6c5887e2"
+    },
+    {
+      "path": "apps/api/database/ai-evaluate.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "database-tooling",
+      "bytes": 9933,
+      "lines": 321,
+      "sha256": "478da83cdaae3de4554798c80d53261d0b4b0a29e403c3c15d5d31167ccd4772"
+    },
+    {
+      "path": "apps/api/database/ai-evaluate.test.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 3457,
+      "lines": 111,
+      "sha256": "c88f33071e40bef96d515815a112970d5dc4c6eaff3df174e4b57b949328e1ea"
+    },
+    {
+      "path": "apps/api/database/ai-feedback.integration.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "database-tooling",
+      "bytes": 32999,
+      "lines": 950,
+      "sha256": "6aafb837647050baaf4a17714ba8533e175df3762801beede9b7b4387c0e774d"
+    },
+    {
+      "path": "apps/api/database/assignment-fixture.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "database-tooling",
+      "bytes": 2802,
+      "lines": 82,
+      "sha256": "75b00341b2530203c105d7bbab7bf942593500c49ba9c6f794750fcc09ed6a93"
+    },
+    {
+      "path": "apps/api/database/assignments-migration.integration.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "database-tooling",
+      "bytes": 10164,
+      "lines": 274,
+      "sha256": "be8fe59f3d442d40a0f19c22f25f72a548fbf2415f69b828583bed4d4ffeaec5"
+    },
+    {
+      "path": "apps/api/database/auth.integration.mjs",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "database-tooling",
+      "bytes": 13549,
+      "lines": 432,
+      "sha256": "584292ba00281b501a5b74b50a76849e1ec22602b026f48099ab018dca6a5fc7"
+    },
+    {
+      "path": "apps/api/database/authoring.integration.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "database-tooling",
+      "bytes": 31270,
+      "lines": 986,
+      "sha256": "e75e49a2925d5f70bab7ed800f52e56cdd39ee25cb5a1e902d5abc07d87209a4"
+    },
+    {
+      "path": "apps/api/database/bootstrap-admin.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "database-tooling",
+      "bytes": 4770,
+      "lines": 134,
+      "sha256": "e55408c4e7bd3ff6d0ec6b04c8a6fb07fcd9b5fda7ca72397aa7f8760aa6b997"
+    },
+    {
+      "path": "apps/api/database/cli.mjs",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "database-tooling",
+      "bytes": 1618,
+      "lines": 50,
+      "sha256": "1ac53d1e3a4119df5145c5e414412603704961678e76cd6be3f1f85d358d0b24"
+    },
+    {
+      "path": "apps/api/database/connection.mjs",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "database-tooling",
+      "bytes": 1697,
+      "lines": 52,
+      "sha256": "f20af696e4d2675a9b445d7ed0ff06b8b7426ff4736f585d86b7e37eebe7cbd3"
+    },
+    {
+      "path": "apps/api/database/content/ai-writing-evaluation-v1.json",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "content-data",
+      "bytes": 7274,
+      "lines": 183,
+      "sha256": "d3acfcd819118088ac70787f450f9a2b01bc000f70ee2a63b2d57ff02996f9ed"
+    },
+    {
+      "path": "apps/api/database/content/paragraph-writing-v1.json",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "content-data",
+      "bytes": 1827,
+      "lines": 63,
+      "sha256": "a1edcdd3f589061d2295ff1cc7a33ba2bea13383563df85212a78ad1dbc47e7a"
+    },
+    {
+      "path": "apps/api/database/content/writing-1-unit-1.json",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "content-data",
+      "bytes": 57390,
+      "lines": 1602,
+      "sha256": "b7b6e597b0bf16904df4fac72fd0fd93d0802cf3038e94e104cea33ea849fb13"
+    },
+    {
+      "path": "apps/api/database/demo.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "database-tooling",
+      "bytes": 5767,
+      "lines": 153,
+      "sha256": "d22a3830fb495d76fac1d66aef55ec772423d50193d975e35e5aff42e43b42d0"
+    },
+    {
+      "path": "apps/api/database/feedback.integration.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "database-tooling",
+      "bytes": 29806,
+      "lines": 902,
+      "sha256": "91c9ab78800e048b54c127c4b9ddc00778e1f251b9ba21aff4f2f725d6a38e3c"
+    },
+    {
+      "path": "apps/api/database/foundation.test.mjs",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "test",
+      "bytes": 2284,
+      "lines": 62,
+      "sha256": "2f7b7cd9225aebafdc76f3454c532fb6126ef5990c6bb81c06bafe1615a78cc2"
+    },
+    {
+      "path": "apps/api/database/import-unit.mjs",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "database-tooling",
+      "bytes": 8365,
+      "lines": 232,
+      "sha256": "2b346ddb4655dc231a10cfc689c236aa2e8389ceedff43a0ce41e77571d65b25"
+    },
+    {
+      "path": "apps/api/database/import-writing-rubric.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "database-tooling",
+      "bytes": 5223,
+      "lines": 141,
+      "sha256": "47abc715ffda13f83e2de3bac45a526161d847f6b309687d2accbf35c1e5ed26"
+    },
+    {
+      "path": "apps/api/database/integration.mjs",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "database-tooling",
+      "bytes": 7427,
+      "lines": 214,
+      "sha256": "4c2f98d6062bd4f6300a2f53c950c71d5618b4d1bf428356a097a25c2d86db63"
+    },
+    {
+      "path": "apps/api/database/learning.integration.mjs",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "database-tooling",
+      "bytes": 22957,
+      "lines": 634,
+      "sha256": "e61a05d5a12ca53bb2b31f32bd74b6e1c60c5b24b1507ae3aefcc27bbba461b4"
+    },
+    {
+      "path": "apps/api/database/mail-check.mjs",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "database-tooling",
+      "bytes": 1610,
+      "lines": 47,
+      "sha256": "f85441627964ffa255060040ffb5d16628d5ac2d81590139d938e98f0e16532e"
+    },
+    {
+      "path": "apps/api/database/migrate.mjs",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "database-tooling",
+      "bytes": 4452,
+      "lines": 126,
+      "sha256": "acd7d2cdba506d29245f558190b9e28ba3fb99b5f51d1779eabb73eaeaa4bf11"
+    },
+    {
+      "path": "apps/api/database/migrations/001_initial.sql",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "sql-migration",
+      "bytes": 39326,
+      "lines": 796,
+      "sha256": "d297d262313dd8e55aa092ac9603fcc28d5408a3ff84c4ead25a27444816801e"
+    },
+    {
+      "path": "apps/api/database/migrations/002_unit_content.sql",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "sql-migration",
+      "bytes": 1937,
+      "lines": 41,
+      "sha256": "6b6386ac55180f23f5bdc96622e95d4f783af56984507119b4d1ceb0eb4e0221"
+    },
+    {
+      "path": "apps/api/database/migrations/003_writing_workspace.sql",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "sql-migration",
+      "bytes": 495,
+      "lines": 13,
+      "sha256": "797dca527c8f0b8a75c1afa1de5712d36ececf44311d47ee3fe4334b3d789ed7"
+    },
+    {
+      "path": "apps/api/database/migrations/004_teacher_feedback.sql",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "sql-migration",
+      "bytes": 257,
+      "lines": 5,
+      "sha256": "14db56db64b9c70026ff8623ca7ac1e22b7ba8886bfcf1854235acfb7c388a21"
+    },
+    {
+      "path": "apps/api/database/migrations/005_lesson_authoring.sql",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "sql-migration",
+      "bytes": 317,
+      "lines": 5,
+      "sha256": "d0a493a7fe7a0077ad39cfddeec91cac529c3f152fa03130d43179720f185b86"
+    },
+    {
+      "path": "apps/api/database/migrations/006_writing_authoring.sql",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "sql-migration",
+      "bytes": 853,
+      "lines": 13,
+      "sha256": "be9a116a83bd8c0b88284b06d42d0056e49739c484c509746c6b8c8a448b86fd"
+    },
+    {
+      "path": "apps/api/database/migrations/007_practice_space.sql",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "sql-migration",
+      "bytes": 4784,
+      "lines": 63,
+      "sha256": "e5fdf9db8c165dede25dedb8302c02054952baa290d979dd53422896065b5aa2"
+    },
+    {
+      "path": "apps/api/database/migrations/008_work_assignments.sql",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "sql-migration",
+      "bytes": 6666,
+      "lines": 103,
+      "sha256": "eb5f60a5480f9b3ca3921706acdb0e73a212fbf9967e0103b45c49897db4554b"
+    },
+    {
+      "path": "apps/api/database/migrations/009_learning_activity.sql",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "sql-migration",
+      "bytes": 1442,
+      "lines": 25,
+      "sha256": "5ea90b4460c25fa5a26490530c6448a765290247687979bd62319244f76a827b"
+    },
+    {
+      "path": "apps/api/database/migrations/010_staff_learning_access.sql",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "sql-migration",
+      "bytes": 417,
+      "lines": 7,
+      "sha256": "1fa061d32879c25b4124a7766b74bee827842d0f24f401b53f0f30ad16cb06de"
+    },
+    {
+      "path": "apps/api/database/migrations/011_ai_feedback.sql",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "sql-migration",
+      "bytes": 2133,
+      "lines": 46,
+      "sha256": "e3ed0c7d96380f24625010f398372c9db19fc7df031052664aa803dcc4e21bcf"
+    },
+    {
+      "path": "apps/api/database/reports.integration.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "database-tooling",
+      "bytes": 23784,
+      "lines": 630,
+      "sha256": "f9c458b3f6cdb2063d06452ec02e7c5aa535c27db6739dfde9172435aab932a4"
+    },
+    {
+      "path": "apps/api/database/schema-baseline.json",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "database-tooling",
+      "bytes": 1637,
+      "lines": 49,
+      "sha256": "f7d899d2993093ae456c72d7d121c802cf67b0f26d46a277a4b0ef0941a97ed5"
+    },
+    {
+      "path": "apps/api/database/schema.mjs",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "database-tooling",
+      "bytes": 4048,
+      "lines": 97,
+      "sha256": "4aa2b644c00fbaedaa40920c38763a58c00cfcc32b759e0c3f2e58a464be53f7"
+    },
+    {
+      "path": "apps/api/database/seed.mjs",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "database-tooling",
+      "bytes": 2867,
+      "lines": 83,
+      "sha256": "0fcedbb1e6806250493ee3c1ccdd4c52edd9be8705cae4b445877257bfcdaefc"
+    },
+    {
+      "path": "apps/api/database/writing-authoring.integration.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "database-tooling",
+      "bytes": 30725,
+      "lines": 934,
+      "sha256": "403c8d2f247b05f612b18d28bc6b729c3cbced2a94e376e446077ce8247f68b4"
+    },
+    {
+      "path": "apps/api/database/writing.integration.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "database-tooling",
+      "bytes": 14983,
+      "lines": 436,
+      "sha256": "d73b68aa84209c77b005fe977842b1de09e4a013532f04a119bb065e8d111db5"
+    },
+    {
+      "path": "apps/api/nest-cli.json",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "configuration-or-other",
+      "bytes": 179,
+      "lines": 8,
+      "sha256": "84dc81177a0db2270bd71242b910f07982c56eec68285694c9cbffc3911912ba"
+    },
+    {
+      "path": "apps/api/package.json",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "configuration-or-other",
+      "bytes": 3233,
+      "lines": 77,
+      "sha256": "341873defc0bfefb481bba875d5401c090be839223980e725bf926f952169d4d"
+    },
+    {
+      "path": "apps/api/src/administration/administration.controller.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 2458,
+      "lines": 94,
+      "sha256": "e9a82bbfd6aef78bf34d19e410614feed4fcac14d38e14e44d38462880e76f02"
+    },
+    {
+      "path": "apps/api/src/administration/administration.module.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 395,
+      "lines": 11,
+      "sha256": "ebc5c3a72457d632d2c9acc4ae437f022a7f2ef972dfbd6b5dcc69a43de2fd93"
+    },
+    {
+      "path": "apps/api/src/administration/administration.service.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 12278,
+      "lines": 289,
+      "sha256": "e5846c0769ebc7735a2dda161e7800e7295957430de05e084065d923bb363636"
+    },
+    {
+      "path": "apps/api/src/administration/administration.validation.spec.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 2097,
+      "lines": 57,
+      "sha256": "bd7573de918ed590c358c9f77e11dbe0309039bbfef7a28dab6f3b04c6b838b2"
+    },
+    {
+      "path": "apps/api/src/administration/administration.validation.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 1931,
+      "lines": 54,
+      "sha256": "4ca778ae61b3080b6d23e321c3a248053c862d199cbd51a03dcdb38277debfd8"
+    },
+    {
+      "path": "apps/api/src/ai-feedback/ai-contract.spec.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 5802,
+      "lines": 155,
+      "sha256": "711f273317f9ad0a8df48cf3d6c65e6c2477ca9f2066c73f0d76f7340252735b"
+    },
+    {
+      "path": "apps/api/src/ai-feedback/ai-contract.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 7331,
+      "lines": 242,
+      "sha256": "da067af349075f014bed8d80916f502ac04f568a8999121297dfee12b7e1b661"
+    },
+    {
+      "path": "apps/api/src/ai-feedback/ai-feedback.controller.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 1386,
+      "lines": 51,
+      "sha256": "cf7d47d1630fc66d302564cd447388b5d835196fab4c87d4c5cb4ae1c446aec3"
+    },
+    {
+      "path": "apps/api/src/ai-feedback/ai-feedback.module.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 540,
+      "lines": 13,
+      "sha256": "e8ce7f9e9be2a3b44e8fb31df6a888f49f18722c68accb9b371c7451bdc7174d"
+    },
+    {
+      "path": "apps/api/src/ai-feedback/ai-feedback.service.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 10993,
+      "lines": 314,
+      "sha256": "7e87f333dffe521a6ac608ffaadf58d27245b5285b50347b299c6eca4c939590"
+    },
+    {
+      "path": "apps/api/src/ai-feedback/ai-prompt.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 2369,
+      "lines": 27,
+      "sha256": "037fd8e4dbadec7480acfa6429b5df06d54516bd94b279f3c6ec6ff7751ebf83"
+    },
+    {
+      "path": "apps/api/src/ai-feedback/groq-feedback.provider.spec.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 6791,
+      "lines": 182,
+      "sha256": "f14cdcc71a2986f5e9f73ad6d1854536bf296a5a582d2d3b1a57851580ec339b"
+    },
+    {
+      "path": "apps/api/src/ai-feedback/groq-feedback.provider.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 3750,
+      "lines": 116,
+      "sha256": "5fda17e5c858c051eb8d7f65510a43b4365a17d8d925f3446fc34612afe8fa26"
+    },
+    {
+      "path": "apps/api/src/app.controller.spec.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "test",
+      "bytes": 719,
+      "lines": 24,
+      "sha256": "6477b2e9132aaa48f5c9067272744eef0727d661715066b9feb46b2ae23f3c01"
+    },
+    {
+      "path": "apps/api/src/app.controller.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "api-source",
+      "bytes": 439,
+      "lines": 19,
+      "sha256": "89e7ae1e3f9e3d47f90b7cb37f03575f895c955cb878298d76aa6d892ff20fcd"
+    },
+    {
+      "path": "apps/api/src/app.module.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "api-source",
+      "bytes": 1239,
+      "lines": 33,
+      "sha256": "d6d7d79fe1f21dc4ae38949ebd1bf6f777f00c31e51796b13ed01deb1a565d35"
+    },
+    {
+      "path": "apps/api/src/app.service.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "api-source",
+      "bytes": 216,
+      "lines": 8,
+      "sha256": "af3eb849b831044b589aad96432f0a5fb0f709dd54940efc0239528c6730dc52"
+    },
+    {
+      "path": "apps/api/src/assignments/assignment.controller.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 1665,
+      "lines": 62,
+      "sha256": "2e6d15469934dba8dff42e0a516d6707af46ea64325f7c068080c3d6f0dcad60"
+    },
+    {
+      "path": "apps/api/src/assignments/assignment.module.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 367,
+      "lines": 11,
+      "sha256": "e2e76235476c5821aac870ae6707dcb2faf2ee583ec5d595f9341540cca229dc"
+    },
+    {
+      "path": "apps/api/src/assignments/assignment.service.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 11718,
+      "lines": 291,
+      "sha256": "362f0a353ac98f9d96ea20fc68bc198a54054d633de469a9981faf2bacd57576"
+    },
+    {
+      "path": "apps/api/src/assignments/assignment.validation.spec.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 1201,
+      "lines": 36,
+      "sha256": "794a34b59e28a1d9207fbe076233b7d1d75fcaa6f3e8eb5c1f832685c0cd44e8"
+    },
+    {
+      "path": "apps/api/src/assignments/assignment.validation.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 1710,
+      "lines": 55,
+      "sha256": "190357620f5a69c133054e3de10790eb7995894d605eddd5c3a1e1656dcd9b74"
+    },
+    {
+      "path": "apps/api/src/assignments/job-flow.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 4862,
+      "lines": 141,
+      "sha256": "f544b374858a534b1fc6887a706470d8fb1d10fad8eb03489de55591ae0f1c70"
+    },
+    {
+      "path": "apps/api/src/auth/access.guard.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "api-source",
+      "bytes": 2100,
+      "lines": 58,
+      "sha256": "d89c9ff88818335573a42954ef6bed02a40b435ff8317d4f0b1996c7d9e5669b"
+    },
+    {
+      "path": "apps/api/src/auth/auth.config.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "api-source",
+      "bytes": 938,
+      "lines": 28,
+      "sha256": "6df853eb207b71cc7752111fe0c3e3f5a5a91037ccb474e91cee6597a4dfcd4c"
+    },
+    {
+      "path": "apps/api/src/auth/auth.contracts.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "api-source",
+      "bytes": 2174,
+      "lines": 113,
+      "sha256": "bbac790c861f7788bf0d21ec7c18ca290fb73485f3c497dd2b55c2da2a29f426"
+    },
+    {
+      "path": "apps/api/src/auth/auth.controller.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "api-source",
+      "bytes": 3041,
+      "lines": 110,
+      "sha256": "c8c82c40cd1f429ef2bf850ae160bb518a358a54bd747cf2f3c95e75106fe6b8"
+    },
+    {
+      "path": "apps/api/src/auth/auth.module.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "api-source",
+      "bytes": 911,
+      "lines": 31,
+      "sha256": "e9cc7dc97f4cc48a287ac152a38d94cde6e6e240da08d3b39bec73fbc6c80f15"
+    },
+    {
+      "path": "apps/api/src/auth/auth.service.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "api-source",
+      "bytes": 4961,
+      "lines": 142,
+      "sha256": "ca6a011cddbd59dfb6bf77d7a8635da907b0d34a9c3f5824298bf0ef665e3cb3"
+    },
+    {
+      "path": "apps/api/src/auth/auth.validation.spec.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "test",
+      "bytes": 1792,
+      "lines": 61,
+      "sha256": "b4ae50b6406061e943223efc7bdaab6f7163fa923bbf60a802296b6f0a14ee44"
+    },
+    {
+      "path": "apps/api/src/auth/auth.validation.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "api-source",
+      "bytes": 5035,
+      "lines": 203,
+      "sha256": "3de96f71e2ec9e61dfab9e55b441c95b5f62a6b8f32c84765ed6dfe045bb2490"
+    },
+    {
+      "path": "apps/api/src/auth/email-verification.service.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "api-source",
+      "bytes": 4903,
+      "lines": 143,
+      "sha256": "6439e17467a8e937e60487cdd6ae5419905f9b0314a506f9df5a0baa6266b896"
+    },
+    {
+      "path": "apps/api/src/auth/legacy-scrypt.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "api-source",
+      "bytes": 999,
+      "lines": 37,
+      "sha256": "c264228c64e15ed91768e5a0bbc1277f0f6424e7be06482ebd51c5ecf1525655"
+    },
+    {
+      "path": "apps/api/src/auth/mail.service.spec.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "test",
+      "bytes": 2196,
+      "lines": 61,
+      "sha256": "71ac794074247d80b1460be9b56d08a9adbc14fd5dbae56ca1d3282a46210c55"
+    },
+    {
+      "path": "apps/api/src/auth/mail.service.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "api-source",
+      "bytes": 2106,
+      "lines": 63,
+      "sha256": "a8f36ab914ab0e743b0521ac21380073a2ec4d783301a845072e941d4e1eac03"
+    },
+    {
+      "path": "apps/api/src/auth/password-hasher.service.spec.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "test",
+      "bytes": 1665,
+      "lines": 45,
+      "sha256": "378305820a4d98dc8228a6c26d0f077c85d621d294241efef52dd43bd2dbc55e"
+    },
+    {
+      "path": "apps/api/src/auth/password-hasher.service.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "api-source",
+      "bytes": 978,
+      "lines": 32,
+      "sha256": "02529a51f2754e8078653bf96c190971b8066c737c0dee5572f348294e143d6f"
+    },
+    {
+      "path": "apps/api/src/auth/request.guard.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "api-source",
+      "bytes": 1722,
+      "lines": 45,
+      "sha256": "51301d961c12a1099bf4bff2a6846d2630fffece10411e600525c1c90e4f0f18"
+    },
+    {
+      "path": "apps/api/src/auth/session-cookie.spec.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "test",
+      "bytes": 1006,
+      "lines": 26,
+      "sha256": "57a054addacf07a9aa8a4947c041585fb545abfc86b44412d43aab8dd1f01dda"
+    },
+    {
+      "path": "apps/api/src/auth/session-cookie.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "api-source",
+      "bytes": 707,
+      "lines": 27,
+      "sha256": "8fca3f687e54b516482a2e25f67768a20135174370e6f895a64972ad916bb9f3"
+    },
+    {
+      "path": "apps/api/src/auth/session.service.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "api-source",
+      "bytes": 5572,
+      "lines": 157,
+      "sha256": "d59203a941f9a0f7853998aab23864bb2b8015f12ee86b58455ae61356c9bb5b"
+    },
+    {
+      "path": "apps/api/src/authoring/authoring.controller.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 3728,
+      "lines": 133,
+      "sha256": "faa87ca9100d35bf26d6a518624fa141f94c90cbfd7d7466fb12b598b75b1a65"
+    },
+    {
+      "path": "apps/api/src/authoring/authoring.module.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 437,
+      "lines": 14,
+      "sha256": "30b278ebd167e2245c42ea4f32c6b684503d8101b4d9dad6a6a5f92dce3fb14c"
+    },
+    {
+      "path": "apps/api/src/authoring/authoring.service.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 14217,
+      "lines": 336,
+      "sha256": "664b489b6c6df6e5c882853df38400b69136f7dd894ccb304b6b091390e29cd0"
+    },
+    {
+      "path": "apps/api/src/authoring/authoring.validation.spec.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 2819,
+      "lines": 97,
+      "sha256": "e4e0508e7ce7d20dff03003f850080a8b823186960b09a262885ac1c422c0175"
+    },
+    {
+      "path": "apps/api/src/authoring/authoring.validation.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 6097,
+      "lines": 201,
+      "sha256": "e542855cd1e02a71be73b401b73a57df7ca3e0ff99d4481c3b60b821ae6338d8"
+    },
+    {
+      "path": "apps/api/src/authoring/publication.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 8708,
+      "lines": 252,
+      "sha256": "6812f3d0c760491f19b1935341231732a6d21dd74976bf65af08daf418b5ec9c"
+    },
+    {
+      "path": "apps/api/src/database/database.module.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "api-source",
+      "bytes": 224,
+      "lines": 10,
+      "sha256": "38a9cd06f30c8279b776c8631b170d5cbe55e8711ace47015d7f61f83b010c0c"
+    },
+    {
+      "path": "apps/api/src/database/database.service.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "api-source",
+      "bytes": 1572,
+      "lines": 63,
+      "sha256": "37e9182934b83075c7410655934c43173ce6aa9733993848c1f3b8cf4c56273e"
+    },
+    {
+      "path": "apps/api/src/feedback/feedback.controller.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 1934,
+      "lines": 67,
+      "sha256": "45cacfc5fdcfa70e2ad05d6006be923bee2161ebbdec0ffa442fc4a3c6f7da90"
+    },
+    {
+      "path": "apps/api/src/feedback/feedback.module.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 382,
+      "lines": 11,
+      "sha256": "50dc946655ff56dab02e2845117d01e697e0d9278133812ef121cb0a1edefd98"
+    },
+    {
+      "path": "apps/api/src/feedback/feedback.service.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 9579,
+      "lines": 234,
+      "sha256": "81158e531c692ff7260b40e356925b867874798174f5a6707a7fc92b5a25c24e"
+    },
+    {
+      "path": "apps/api/src/feedback/feedback.validation.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 2356,
+      "lines": 89,
+      "sha256": "888003d4cf9a5348d462f83e11243561e54ac19bb91b44f62049974b1eb7b7d4"
+    },
+    {
+      "path": "apps/api/src/learning/catalog.service.spec.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 5777,
+      "lines": 172,
+      "sha256": "3914fd28a72ed9525f0c5ab7d16b2bec41b2b60972b1d5e91d1a888695089557"
+    },
+    {
+      "path": "apps/api/src/learning/catalog.service.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "api-source",
+      "bytes": 10800,
+      "lines": 285,
+      "sha256": "567d07466155fa249bd0d43800c53889b0ee8a654f01a4f4e57ef33c133fb1cd"
+    },
+    {
+      "path": "apps/api/src/learning/grading.spec.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "test",
+      "bytes": 1912,
+      "lines": 62,
+      "sha256": "453a6da84f140e87025cbe8349dfd3d1a95f973e924cfc81568c3a71268df73e"
+    },
+    {
+      "path": "apps/api/src/learning/grading.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "api-source",
+      "bytes": 2135,
+      "lines": 61,
+      "sha256": "77d433bb2acd82dd4902b92c4f92bb5e1fbf5d2fd6ed8e374a2529fea58af282"
+    },
+    {
+      "path": "apps/api/src/learning/learning-activity.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 605,
+      "lines": 17,
+      "sha256": "8023a289e933a6206a58b9f6af308fd3bf5435f7aca7c1fa8b2241df65d70b33"
+    },
+    {
+      "path": "apps/api/src/learning/learning-space.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 357,
+      "lines": 9,
+      "sha256": "477359b7fb16ada0cb64222754a22a621529c6898dfe5de4c90e9795f9e3d506"
+    },
+    {
+      "path": "apps/api/src/learning/learning.contracts.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "api-source",
+      "bytes": 1514,
+      "lines": 68,
+      "sha256": "ee7bcee5adc758788a4f8986277fca7cd1a04a98f761ea8c9dbbda439665bc6e"
+    },
+    {
+      "path": "apps/api/src/learning/learning.controller.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "api-source",
+      "bytes": 2446,
+      "lines": 105,
+      "sha256": "b974a16164b43af14cde96482fb97adfeae4ce87c491f4a0547ee3581e3dcc69"
+    },
+    {
+      "path": "apps/api/src/learning/learning.module.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "api-source",
+      "bytes": 453,
+      "lines": 13,
+      "sha256": "7df897440b75b72e9242b358199d6a15161516649c1caadb8406a1ee4ef16f70"
+    },
+    {
+      "path": "apps/api/src/learning/lesson-flow.spec.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "test",
+      "bytes": 3349,
+      "lines": 100,
+      "sha256": "ff0dc1c01cd6cf004612c7e275a7fd6cd502d6deec36f89c71d3f0ce4882ffc4"
+    },
+    {
+      "path": "apps/api/src/learning/lesson-flow.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "api-source",
+      "bytes": 4141,
+      "lines": 124,
+      "sha256": "224e96ebb991e025309873bfe06702079ae9873e16c40bd3a6c8f6d26176299f"
+    },
+    {
+      "path": "apps/api/src/learning/progress.service.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "api-source",
+      "bytes": 11054,
+      "lines": 285,
+      "sha256": "5077732b52404bb494265d07d544e2371160e5de7c0271cb2f5b105fe9a21880"
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "api-source",
+      "bytes": 411,
+      "lines": 11,
+      "sha256": "fcfbcf2a4f895a45ec5d2024968edda99209993dfc751c6e9203b2c2e3b7da0e"
+    },
+    {
+      "path": "apps/api/src/reports/reports.controller.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 1911,
+      "lines": 66,
+      "sha256": "517b10114f88b8c981f2b55642bc193d7ec7c2e1b0aea2dbfe2f01aba623ae3d"
+    },
+    {
+      "path": "apps/api/src/reports/reports.module.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 345,
+      "lines": 10,
+      "sha256": "ad2d3f17ea25911c22db1581eb0cee5bd686ad3fa7fe43f7b91d9566977e84b5"
+    },
+    {
+      "path": "apps/api/src/reports/reports.queries.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 5286,
+      "lines": 100,
+      "sha256": "6ee4160a82fb717a96fa11af1f4b4f1e093346a915c474fd1d0165e952799529"
+    },
+    {
+      "path": "apps/api/src/reports/reports.service.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 9722,
+      "lines": 205,
+      "sha256": "b09ecc3a45e3f7bb0c7f3573cbb35631f085387bb2e1f21a6a04f89ac89ea679"
+    },
+    {
+      "path": "apps/api/src/reports/reports.validation.spec.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 1082,
+      "lines": 29,
+      "sha256": "8314bab0b70985e13c8188f9cb05221f2b93223b5961910ac6001def92231b50"
+    },
+    {
+      "path": "apps/api/src/reports/reports.validation.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 2142,
+      "lines": 71,
+      "sha256": "0a1c7ee639870228117db2bfe613dd3f80c48d462725fb613a7f38d491aabc48"
+    },
+    {
+      "path": "apps/api/src/writing-authoring/contracts.spec.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 2669,
+      "lines": 97,
+      "sha256": "db07a2116c44f69bd91f142905b990fc3d6a02b67d33998efdec473c14863194"
+    },
+    {
+      "path": "apps/api/src/writing-authoring/contracts.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 4106,
+      "lines": 134,
+      "sha256": "ab3129895bd9766d1999a8abc4b1a3708e4dfe54d2f2bbdd808533611f53d97f"
+    },
+    {
+      "path": "apps/api/src/writing-authoring/task-content.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 2730,
+      "lines": 85,
+      "sha256": "f4da981b7998cb5274c0c8782289c9d147081b856d7cdc16c33c825c6cfcad4a"
+    },
+    {
+      "path": "apps/api/src/writing-authoring/task-publication.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 4161,
+      "lines": 124,
+      "sha256": "cf4a3277963468f3f24159601593c084b4565ef4fd95c4601f315a3d4489429d"
+    },
+    {
+      "path": "apps/api/src/writing-authoring/writing-authoring.controller.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 4208,
+      "lines": 151,
+      "sha256": "5373b3dd4bc8998df42e5e427e074b1b36a542de5a2b323206185b64096285ad"
+    },
+    {
+      "path": "apps/api/src/writing-authoring/writing-authoring.module.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 556,
+      "lines": 14,
+      "sha256": "2d661583cb85bb10ffd5e4279093829180ac7f4263dd54eb38d2ac07b88ac597"
+    },
+    {
+      "path": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 15234,
+      "lines": 369,
+      "sha256": "990f4cadea6c93b8d5d3c540846aa5c6af13f80114e24091b8d88bc9bf1fbcb6"
+    },
+    {
+      "path": "apps/api/src/writing/writing.controller.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 2092,
+      "lines": 81,
+      "sha256": "c54b3a5b7fdcf0cc0500e48a8e9ca8c5c2ca484b9c920b041847363d862fffdb"
+    },
+    {
+      "path": "apps/api/src/writing/writing.module.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 427,
+      "lines": 12,
+      "sha256": "fe561384a3b31eb0a4303daf5beecb9d2249714eae4e567a525b3b0b63c2e290"
+    },
+    {
+      "path": "apps/api/src/writing/writing.service.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 11779,
+      "lines": 290,
+      "sha256": "e057cc98a27cb1db959bd4d061525f7f81c70818ee6a9295bf3bb6ebb070960d"
+    },
+    {
+      "path": "apps/api/src/writing/writing.validation.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "api-source",
+      "bytes": 1168,
+      "lines": 33,
+      "sha256": "bcc3e795b8b4fff019e2714554272daee3beb4be920b38f55db454f0bdeedc87"
+    },
+    {
+      "path": "apps/api/test/app.e2e-spec.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "test",
+      "bytes": 1367,
+      "lines": 49,
+      "sha256": "4f8550759d7b9c96db18335b40c7d696a3d91940cab83c2ad2da7648130dda32"
+    },
+    {
+      "path": "apps/api/tsconfig.build.json",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "configuration-or-other",
+      "bytes": 178,
+      "lines": 8,
+      "sha256": "3519b1e448fa354a5600e24882e4d1c5c6583bff35a875fb001de483ec8e55dd"
+    },
+    {
+      "path": "apps/api/tsconfig.json",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "configuration-or-other",
+      "bytes": 624,
+      "lines": 23,
+      "sha256": "de82d21d7fcafed33ec1b3d9dc81501571168358e718f930f56d824ade5c125f"
+    },
+    {
+      "path": "apps/api/vitest.config.e2e.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "configuration-or-other",
+      "bytes": 245,
+      "lines": 11,
+      "sha256": "1aa4b32d1c2a0268f5ae642d60d636902a29db541b41becf139c1d8ee1366310"
+    },
+    {
+      "path": "apps/api/vitest.config.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "configuration-or-other",
+      "bytes": 354,
+      "lines": 13,
+      "sha256": "21819eb110e9c4a7f351673982aff6d3fa5b43861644943fd96bc2ab6151e389"
+    },
+    {
+      "path": "apps/web/.gitignore",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "configuration-or-other",
+      "bytes": 253,
+      "lines": 24,
+      "sha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8"
+    },
+    {
+      "path": "apps/web/.oxlintrc.json",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "configuration-or-other",
+      "bytes": 245,
+      "lines": 8,
+      "sha256": "b4d344818a1e1bf43997e4744a9153c8eef770c98b58229cd86363dabb85ded4"
+    },
+    {
+      "path": "apps/web/README.md",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "documentation",
+      "bytes": 1278,
+      "lines": 32,
+      "sha256": "fa8aac78b8be1993010b57f41000a243ecba006f6731513fe4ec91e788bf2517"
+    },
+    {
+      "path": "apps/web/index.html",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "configuration-or-other",
+      "bytes": 895,
+      "lines": 24,
+      "sha256": "43f7daa3aef0b2365be62aead64b56296655e3b0a4827555efe8a0aaf5feffbc"
+    },
+    {
+      "path": "apps/web/package.json",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "configuration-or-other",
+      "bytes": 783,
+      "lines": 33,
+      "sha256": "b7a33a0350bc83eef61d71b730010a98856ca4ad178748ae23aa7ffcf3ac9b03"
+    },
+    {
+      "path": "apps/web/public/favicon.svg",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "asset",
+      "bytes": 9522,
+      "lines": null,
+      "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66"
+    },
+    {
+      "path": "apps/web/public/icons.svg",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "asset",
+      "bytes": 5031,
+      "lines": null,
+      "sha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a"
+    },
+    {
+      "path": "apps/web/src/App.css",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 0,
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/web/src/App.test.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "test",
+      "bytes": 1453,
+      "lines": 62,
+      "sha256": "dfabb74766c54198e80269f74ae8f311db9bff6f037f6767be7d3899bbf7242a"
+    },
+    {
+      "path": "apps/web/src/App.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 4109,
+      "lines": 134,
+      "sha256": "949ae4f85b699f4a67996e5cfaf8be5262549e5ce15eb2de0c8d2ba717725881"
+    },
+    {
+      "path": "apps/web/src/features/account/Account.module.css",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 2301,
+      "lines": 119,
+      "sha256": "9bed2490c936eb2e6d1961a7e336d406c21f5671f0ed1b8f7bebd6ed8f6e3baf"
+    },
+    {
+      "path": "apps/web/src/features/account/Account.test.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "test",
+      "bytes": 8895,
+      "lines": 229,
+      "sha256": "f666642f257ed4925d960a203d1b07ab2cdc4f0d9bb7cd1cd418740b1cddd66a"
+    },
+    {
+      "path": "apps/web/src/features/account/AccountContext.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 489,
+      "lines": 17,
+      "sha256": "ca44653b8daff8ccd6299c07d1ce89b9c4492cc267d2ceb138e01b61e8c6b392"
+    },
+    {
+      "path": "apps/web/src/features/account/AccountLayout.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 614,
+      "lines": 27,
+      "sha256": "53a69c6749386d398a994424964f3366eae615c56c89a74a440c7be91a64d00f"
+    },
+    {
+      "path": "apps/web/src/features/account/AccountPage.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 3527,
+      "lines": 110,
+      "sha256": "2a5832cbf92ab2f6a9deeb19c392106140b09f6fbfd2eb00319884a387a943d3"
+    },
+    {
+      "path": "apps/web/src/features/account/AccountProvider.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 1893,
+      "lines": 58,
+      "sha256": "c8f6bb2ce38c44c7e558ef3498a4c6f33a7772f6aa986d0a548ee594a2305672"
+    },
+    {
+      "path": "apps/web/src/features/account/AuthPage.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 7883,
+      "lines": 225,
+      "sha256": "db9e5e3fcad2a89a0f34a615b7afe3586864f58496f0fc8e21c6388bf646c481"
+    },
+    {
+      "path": "apps/web/src/features/account/SurveyDetails.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 1011,
+      "lines": 39,
+      "sha256": "fb787b32d49fe1e600abebf10ba846bd313a843fa1a2e1c6f49fdfebcdb7b2e3"
+    },
+    {
+      "path": "apps/web/src/features/account/VerificationPage.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 4656,
+      "lines": 144,
+      "sha256": "5737bc685370e0db02ef899c759db1637258a460e032e97e7525a1962b8ec7f2"
+    },
+    {
+      "path": "apps/web/src/features/account/WorkspaceHeader.module.css",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 4483,
+      "lines": 267,
+      "sha256": "41b0c68d7f9739a4218f9c56d3f7cccdeb26dd13f007228fc6ee8edd4def97d2"
+    },
+    {
+      "path": "apps/web/src/features/account/WorkspaceHeader.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 6245,
+      "lines": 205,
+      "sha256": "8c18c31526dbd098ad51588c644d213604b20a97514340d468ef203e4a9611ca"
+    },
+    {
+      "path": "apps/web/src/features/account/api.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 1616,
+      "lines": 52,
+      "sha256": "9be3bfecdb9b8fd1d8d11836a3d5fcc232a1f3bb558318d1b15a424f19c6ccb6"
+    },
+    {
+      "path": "apps/web/src/features/account/sign-in-destination.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 1019,
+      "lines": 31,
+      "sha256": "3810f602e72c263d7eeb7f971a2679fc805d1d8a87460dd1887050146d549f0f"
+    },
+    {
+      "path": "apps/web/src/features/administration/AccountAccess.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 3702,
+      "lines": 133,
+      "sha256": "f1476b2f39b4808a39ccade97835c2fab04ec3ab8bb28008270913d0bcab025c"
+    },
+    {
+      "path": "apps/web/src/features/administration/AccountSearch.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 4291,
+      "lines": 139,
+      "sha256": "c5f9429b496c15bba516a52d53e6a6c92d8def84951d79005c01cb65ec8fd77b"
+    },
+    {
+      "path": "apps/web/src/features/administration/Administration.module.css",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 4472,
+      "lines": 251,
+      "sha256": "02470aeb71494f2445257faefb3ce5eee23d0ce7d1150f7f39acfbd6d1da4b54"
+    },
+    {
+      "path": "apps/web/src/features/administration/Administration.test.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 12358,
+      "lines": 341,
+      "sha256": "cd0d087929a1212d944522cdae2e24bf0f1c5e88c4145e3c81a9fcc34db2920e"
+    },
+    {
+      "path": "apps/web/src/features/administration/AdministrationWorkspace.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 1608,
+      "lines": 49,
+      "sha256": "09fdcb54812cf108f26fc727e5894596f6e45584acde6eeace40aedb780c3f36"
+    },
+    {
+      "path": "apps/web/src/features/administration/RoleAssignmentForm.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 6080,
+      "lines": 198,
+      "sha256": "1876c23e7e0b916172c7c3320612d706d5c59927ccb09e2035e728b2a7664c99"
+    },
+    {
+      "path": "apps/web/src/features/administration/RoleCatalog.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 2088,
+      "lines": 72,
+      "sha256": "78c45286aa6b709acd1d6bfd24e5e989f88508b22c467e5b4310f9919ec40961"
+    },
+    {
+      "path": "apps/web/src/features/administration/RoleEndForm.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 6306,
+      "lines": 195,
+      "sha256": "b562e4098e3b0e52b9cfa7da942861d67f47580c1eaafd4e060538b715ca0c3b"
+    },
+    {
+      "path": "apps/web/src/features/administration/RoleEvents.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 3146,
+      "lines": 103,
+      "sha256": "c0e7f2d220f66e541fa0884a612dd1ebf7c2806880c4b0cdbaaed6e7b4a3e4f6"
+    },
+    {
+      "path": "apps/web/src/features/administration/api.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 2994,
+      "lines": 111,
+      "sha256": "17b79de1bc77fc6ee89941dc87bc4334276adc7da9225b1971fc4ec131d0a911"
+    },
+    {
+      "path": "apps/web/src/features/administration/labels.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 875,
+      "lines": 26,
+      "sha256": "9ec93b6f89e32c8e56bf5b4427866d2e4baa2610471b799f88d37e23a6500ee4"
+    },
+    {
+      "path": "apps/web/src/features/assignments/AdministrationHub.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 415,
+      "lines": 12,
+      "sha256": "4338b74c7251651b7e535cacea034270449786dae8f194b324c992670e0d5a8b"
+    },
+    {
+      "path": "apps/web/src/features/assignments/Assignment.test.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 5422,
+      "lines": 169,
+      "sha256": "39b6f547a333cdf0264ff9ae09ffa6d775a0b663c1ced5902daa924fb2b43f9b"
+    },
+    {
+      "path": "apps/web/src/features/assignments/AssignmentDetail.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 13981,
+      "lines": 402,
+      "sha256": "5e784e9ac0b36b5f9f52f38a387f80f74fe47fb206c8578b310542143946434e"
+    },
+    {
+      "path": "apps/web/src/features/assignments/AssignmentWorkspace.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 7840,
+      "lines": 232,
+      "sha256": "742e2e47fdd137acc6aedf3ba0a9bab6fbe86ba9377e7d6540e1d9a0d2f95967"
+    },
+    {
+      "path": "apps/web/src/features/assignments/api.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 3154,
+      "lines": 116,
+      "sha256": "5752bcf64a9c6a32f57843a41a56e8cfee539a6968d770f70fc2584b09304c3e"
+    },
+    {
+      "path": "apps/web/src/features/authoring/ActivityEditor.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 8845,
+      "lines": 277,
+      "sha256": "94ce7c122b29f85cab2948af5d2dc572b5ecfddc5daecad4a5c2ab911b43c9d8"
+    },
+    {
+      "path": "apps/web/src/features/authoring/Authoring.module.css",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 2668,
+      "lines": 154,
+      "sha256": "cf5a83058df0b0452f4377c94c5252cd558891f4e3358a40b05346a9e6d8ab40"
+    },
+    {
+      "path": "apps/web/src/features/authoring/Authoring.test.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 18087,
+      "lines": 557,
+      "sha256": "c7603874be614a0542ac6ac229d006a6bc4f698d3e17c7435f5c5762cab94ada"
+    },
+    {
+      "path": "apps/web/src/features/authoring/AuthoringWorkspace.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 30244,
+      "lines": 898,
+      "sha256": "b132a92c6cdb8fa5dd34481fdf6deea2380f9f01f94458d9f0286103f701785f"
+    },
+    {
+      "path": "apps/web/src/features/authoring/api.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 4484,
+      "lines": 156,
+      "sha256": "cd83093d90f580e3ca653731378f6c246f0f4fb0e07ba2c447711d6106a8f163"
+    },
+    {
+      "path": "apps/web/src/features/feedback/AiFeedback.test.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 17234,
+      "lines": 544,
+      "sha256": "401e9591036a50af17519dac9b6ff6c2a7585a2b07dbc6f36b61bc6530d9fd6c"
+    },
+    {
+      "path": "apps/web/src/features/feedback/AiFeedbackPanel.module.css",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 2065,
+      "lines": 113,
+      "sha256": "b4c5faa2f42ca4ad2a19377e9c2a810077696515a5cbffa98c34f2b1c653d92a"
+    },
+    {
+      "path": "apps/web/src/features/feedback/AiFeedbackPanel.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 17353,
+      "lines": 475,
+      "sha256": "2ee2f0f698679901331bfea9f13a1271c5461721622265e5b3ebfc6d8291f408"
+    },
+    {
+      "path": "apps/web/src/features/feedback/Feedback.test.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 13706,
+      "lines": 400,
+      "sha256": "01360c23fac2ea2fc4b3007d98c47a7aa278e4aac37f58d7019a39c5a2c38d80"
+    },
+    {
+      "path": "apps/web/src/features/feedback/PublishedFeedback.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 1503,
+      "lines": 47,
+      "sha256": "b26d4afe6c508c886bf12ae28d126388d64d361ac847053b417603319c170167"
+    },
+    {
+      "path": "apps/web/src/features/feedback/Teacher.module.css",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 1437,
+      "lines": 74,
+      "sha256": "e3f36115fa35682a8a79b26a4b041668c3ea80ee6d7d6e8fa5c5a007e463ec2a"
+    },
+    {
+      "path": "apps/web/src/features/feedback/TeacherWorkspace.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 25136,
+      "lines": 724,
+      "sha256": "824a093f3931d6a7cb6ef07483fe7cb436636a0b9419d16c50352f829e5655a0"
+    },
+    {
+      "path": "apps/web/src/features/feedback/api.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 4651,
+      "lines": 182,
+      "sha256": "a92314b82ee0edaab45360f99aedac522b5c85a03bd30d01dd0df78054a6274a"
+    },
+    {
+      "path": "apps/web/src/features/home/components/BrandMark.module.css",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 249,
+      "lines": 14,
+      "sha256": "e165999c48a5323cc68ccf9af773f85cc25f8f8ee1d883a715c5669b0cbc5b6c"
+    },
+    {
+      "path": "apps/web/src/features/home/components/BrandMark.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 267,
+      "lines": 13,
+      "sha256": "7c4c9ff985e6fe06806633b03702e6f48716ada341788fc86681d7616e3f78c4"
+    },
+    {
+      "path": "apps/web/src/features/home/components/ExplorePrompt.module.css",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 804,
+      "lines": 52,
+      "sha256": "1b19d45906ec3a3ab09bf1d536eb95a86cb4643046e5e3e0571c55d9cc8192db"
+    },
+    {
+      "path": "apps/web/src/features/home/components/ExplorePrompt.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 514,
+      "lines": 23,
+      "sha256": "86be07397f8ef4834ceff93eded611061221ba8156821895c8405088fc84f26d"
+    },
+    {
+      "path": "apps/web/src/features/home/components/ExploreSection.module.css",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 921,
+      "lines": 57,
+      "sha256": "be59be51a293bed824753a920aeeefd0397b2448cf33063f4b2895aebdd8c78b"
+    },
+    {
+      "path": "apps/web/src/features/home/components/ExploreSection.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 706,
+      "lines": 31,
+      "sha256": "897c3434798667ad71790bf25c7f728c299718975975192d556d58120860565e"
+    },
+    {
+      "path": "apps/web/src/features/home/components/HomeExploration.module.css",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 2180,
+      "lines": 152,
+      "sha256": "0566e25cc4a0e3b015fb5a89e89427e6dea80d1be27e9e8d05af76d334f86f5e"
+    },
+    {
+      "path": "apps/web/src/features/home/components/HomeExploration.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 2649,
+      "lines": 70,
+      "sha256": "559de1c485bb41fd383b9a6b5d66e354cf43ae404006e9d529534db2e176d46a"
+    },
+    {
+      "path": "apps/web/src/features/home/components/HomeHero.module.css",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 341,
+      "lines": 21,
+      "sha256": "3f4bd0a063eb72aa4ed203c67375a043ed1e2bea35fde2cedf25bc3b58bf4828"
+    },
+    {
+      "path": "apps/web/src/features/home/components/HomeHero.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 1255,
+      "lines": 48,
+      "sha256": "8705062caf9af4808a8fdf42625b9bace87ac6fcb0ad68cc8dfb432d5bffad48"
+    },
+    {
+      "path": "apps/web/src/features/home/components/StartMenu.module.css",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 1407,
+      "lines": 78,
+      "sha256": "0e2156cf90807a4e4a6546874897922903fd81494b05cfa9f9b988e4de5cd5d9"
+    },
+    {
+      "path": "apps/web/src/features/home/components/StartMenu.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 1228,
+      "lines": 45,
+      "sha256": "c6a38c95391c67278c6b97f072bf0fa5ed1b8a2c19f4ae956fd0cf1eff4248dc"
+    },
+    {
+      "path": "apps/web/src/features/home/components/StartOrb.module.css",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 1147,
+      "lines": 72,
+      "sha256": "d59f12fb74892c74b2eabd3cb44684dc64e632a9d970d5b3ce8582238cbaccd4"
+    },
+    {
+      "path": "apps/web/src/features/home/components/StartOrb.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 775,
+      "lines": 32,
+      "sha256": "efbd57bcfebbfb92e8d6e5aed7748376858e3ef9c3695c4ee7ed324fa499d3dd"
+    },
+    {
+      "path": "apps/web/src/features/home/pages/HomePage.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 907,
+      "lines": 37,
+      "sha256": "977c9880821e290cac2a6f7217c17e8bbb626a28f39309baf20da0b6d5734975"
+    },
+    {
+      "path": "apps/web/src/features/learning/ActivityAnswer.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 2696,
+      "lines": 96,
+      "sha256": "150fe84074b0bccbe468dc5f120da3828f90b7910b5be33503ced14ac26851c6"
+    },
+    {
+      "path": "apps/web/src/features/learning/CatalogPage.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 7153,
+      "lines": 194,
+      "sha256": "3047fb8ae8db140e75d1fa58b697e2a83d547ec213c1e660506a6895f6bd9369"
+    },
+    {
+      "path": "apps/web/src/features/learning/CourseCatalog.module.css",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 2687,
+      "lines": 154,
+      "sha256": "af1304951165b7a798dd17e7e8fab35ad1e5302e04356090c34a3d8a14f645ff"
+    },
+    {
+      "path": "apps/web/src/features/learning/CourseCatalog.test.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 5236,
+      "lines": 159,
+      "sha256": "a2c5efaae2ed40d276fbaf8c55498bf6154e73f70b9b4629f54baa727f0978e6"
+    },
+    {
+      "path": "apps/web/src/features/learning/Learning.module.css",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 5257,
+      "lines": 315,
+      "sha256": "2e67ecfa17c2f073bdb1d34257c6f2c0d69a5cbab38f3be34c189b3449d0f411"
+    },
+    {
+      "path": "apps/web/src/features/learning/Learning.test.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "test",
+      "bytes": 16989,
+      "lines": 487,
+      "sha256": "7c4409ee39c9762e09b42a9db5e43e4dc96ee95cfaf9013856b815ff78e49d2c"
+    },
+    {
+      "path": "apps/web/src/features/learning/LearningLayout.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 2899,
+      "lines": 109,
+      "sha256": "2f3da4d66a457424dadec66a7410b4314e767f877b61d1b4aada04ba497cf1c3"
+    },
+    {
+      "path": "apps/web/src/features/learning/Lesson.module.css",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 9666,
+      "lines": 536,
+      "sha256": "727d3f7b547f458e5b5e72535c9d86921f4b1eae04926d60ea2a5ec8d4ccf9c2"
+    },
+    {
+      "path": "apps/web/src/features/learning/LessonPage.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 18731,
+      "lines": 580,
+      "sha256": "2adf9e1e52a7804aafec3e149efaa3c18f133f73975485639eabb006b37e296c"
+    },
+    {
+      "path": "apps/web/src/features/learning/LessonTrail.module.css",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 4924,
+      "lines": 285,
+      "sha256": "4f5aeb2e7d86a48e4ccc87523f9d55cf32317ef67f2920a3d2d4c887c0eb60ec"
+    },
+    {
+      "path": "apps/web/src/features/learning/LessonTrail.test.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 3110,
+      "lines": 100,
+      "sha256": "17be5f1528834a251346911967c1688689bc460a567a45d5732e352707a3c039"
+    },
+    {
+      "path": "apps/web/src/features/learning/LessonTrail.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 7253,
+      "lines": 209,
+      "sha256": "761bdff9eb79043646b6cf22e678bf221b0170ec19f5ec36c178aa369337f5b2"
+    },
+    {
+      "path": "apps/web/src/features/learning/PracticeEntryPage.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 129,
+      "lines": 5,
+      "sha256": "8f58a188c385a72d604a81d97b811bfd9234ecb51cf5465c9d47d1100072d72e"
+    },
+    {
+      "path": "apps/web/src/features/learning/WritingTaskPage.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 2091,
+      "lines": 78,
+      "sha256": "1851ea830b063d11099434565c20ab41602d224e4d6a30af4767e51d2db8109a"
+    },
+    {
+      "path": "apps/web/src/features/learning/api.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 5116,
+      "lines": 169,
+      "sha256": "fe27c2f1e50a8d2f26a32bba2b27207830bb1a9416b149b8a113b5e747ac0301"
+    },
+    {
+      "path": "apps/web/src/features/learning/learning-space.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 476,
+      "lines": 14,
+      "sha256": "0528cb6b7bd615b78e96c67c51cfeaf87ab8dde88f789018fdad111a2d092a88"
+    },
+    {
+      "path": "apps/web/src/features/learning/useLessonTransition.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 857,
+      "lines": 30,
+      "sha256": "15cfcea721cc5dc8507f2daff5e50511cb8680de597ffb2c0e4bc3c45fcdc7e6"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/model/survey-options.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 1889,
+      "lines": 42,
+      "sha256": "b7cfe2b1ee0317462ae0b05ede693c4c3586b6a73ace08a1daebc291c546f3db"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/model/survey.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 1989,
+      "lines": 88,
+      "sha256": "0e0da316df83ff7c7c79db093d66f8aa7bc208a22a982d61a9b1c0672f43ab45"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/pages/SurveyPage.module.css",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 3363,
+      "lines": 216,
+      "sha256": "fb88450c3c55c0b1e16a571406a164aefa7e1ce4bed8734e4817ffea0afa8776"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/pages/SurveyPage.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 7880,
+      "lines": 275,
+      "sha256": "bdfe7f4f38857b6f1ba1404286ee8b73fdd1c722b8dcd15380e8e99b196aaf4d"
+    },
+    {
+      "path": "apps/web/src/features/onboarding/storage/onboardingDraftStore.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 970,
+      "lines": 42,
+      "sha256": "919a168ba324e05f99fc8347af852aa2f6379dfd5fc0ec2ae5a3a5f69ee0a202"
+    },
+    {
+      "path": "apps/web/src/features/reports/ReportSummary.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 6106,
+      "lines": 174,
+      "sha256": "3f30890245892943bd148f8f29e16e47328039167e8d51d66c9416c48a1646c2"
+    },
+    {
+      "path": "apps/web/src/features/reports/ReportTables.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 14423,
+      "lines": 394,
+      "sha256": "55b5fbf6e22347ee387cbc539f92c2a63691d5788fdd37f5979be024a004aab6"
+    },
+    {
+      "path": "apps/web/src/features/reports/Reports.module.css",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 7642,
+      "lines": 383,
+      "sha256": "508085c3e9e2de3ff571b1a26576568c6135d1cb276529cfe5d608c9ed0c6d2e"
+    },
+    {
+      "path": "apps/web/src/features/reports/Reports.test.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 13048,
+      "lines": 395,
+      "sha256": "8f5cb4864d39bbf1a9963b5faeddee6ba211794af2fc9031721bf25606a0ae27"
+    },
+    {
+      "path": "apps/web/src/features/reports/ReportsWorkspace.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 13513,
+      "lines": 409,
+      "sha256": "ccdb88c8f8638230ff2e4e6af88ee7a588c02dbe9d5bae0c70ece99599a8aa83"
+    },
+    {
+      "path": "apps/web/src/features/reports/api.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 4272,
+      "lines": 161,
+      "sha256": "973fca2bcf29162f7cccb80ecb453f1b72183634a379ed6b840cb16c56660a4f"
+    },
+    {
+      "path": "apps/web/src/features/staff/EditorArea.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 689,
+      "lines": 23,
+      "sha256": "3810f9b08aea60a109e383207cde58c6315fc8a2a5f863114fa2cc0f514c7dc1"
+    },
+    {
+      "path": "apps/web/src/features/staff/Staff.module.css",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 667,
+      "lines": 30,
+      "sha256": "4495aa4e956c5181b66dbc44bb60197b0223884958b4f323337a576bb0b2ee59"
+    },
+    {
+      "path": "apps/web/src/features/staff/Staff.test.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 6189,
+      "lines": 169,
+      "sha256": "9662815417bbdb1ecd7d5babe5cd3cf8df97d216eec0b09c12f3df53ac968719"
+    },
+    {
+      "path": "apps/web/src/features/staff/StaffLayout.module.css",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 5163,
+      "lines": 259,
+      "sha256": "a6b77b815e27ed668b077dbe1d9dff08d921f4ad82c1c320347a4f8a1199f0f9"
+    },
+    {
+      "path": "apps/web/src/features/staff/StaffLayout.test.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 5160,
+      "lines": 149,
+      "sha256": "aa839f1e4c1ff3113a696e25a32273e784f44bee7ddce07c39a80dfadc7c05bc"
+    },
+    {
+      "path": "apps/web/src/features/staff/StaffLayout.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 8548,
+      "lines": 260,
+      "sha256": "2898b78a12b06035bf4763f0488d690091c240ddfc4241142d20cdfa7c4a38a3"
+    },
+    {
+      "path": "apps/web/src/features/staff/StaffPage.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 4042,
+      "lines": 122,
+      "sha256": "e1f77cd578236c5bc6a13f4d57e37bc7047c9ef7708eafe334d6c8dc3c98fe59"
+    },
+    {
+      "path": "apps/web/src/features/staff/StaffWork.module.css",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 3471,
+      "lines": 168,
+      "sha256": "d0cfc12dd84f12bcdb55737537445fdcf9a514666934628bb73d8c4cda859c48"
+    },
+    {
+      "path": "apps/web/src/features/staff/TeacherArea.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 1395,
+      "lines": 38,
+      "sha256": "e60935d0c7a49b78f8d12b27aec54774455e5d630261949a1e4659f2e1efd352"
+    },
+    {
+      "path": "apps/web/src/features/staff/areas.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 1077,
+      "lines": 44,
+      "sha256": "82a151051399e7e0aa4251ba4f7eed5a9fe32b023a7c7ae68cd0d9320a51f970"
+    },
+    {
+      "path": "apps/web/src/features/staff/navigation.test.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 2973,
+      "lines": 107,
+      "sha256": "9accdaa947e716701424c32c42225b58cf0b4fbd5b64e0a65c790dd1e4844839"
+    },
+    {
+      "path": "apps/web/src/features/staff/navigation.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 4044,
+      "lines": 127,
+      "sha256": "038d5e10fa6d2fbf19c84aa0c7de004dfb6d6f70758e76092d781d785c27098d"
+    },
+    {
+      "path": "apps/web/src/features/writing-authoring/TaskForm.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 11676,
+      "lines": 399,
+      "sha256": "988511435d9bec469db551329c869e8504f9525d8d55a092f268173940b94776"
+    },
+    {
+      "path": "apps/web/src/features/writing-authoring/WritingAuthoring.test.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 15350,
+      "lines": 457,
+      "sha256": "e660a963c004c95cf1ae4da64c7e34f24b1f0b1d4dd17b02bddd6c2b106bb45f"
+    },
+    {
+      "path": "apps/web/src/features/writing-authoring/WritingAuthoringWorkspace.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 24171,
+      "lines": 730,
+      "sha256": "4663be4b99d856ff81f781c771206c7d29f3df7c41d7c909a596992553624527"
+    },
+    {
+      "path": "apps/web/src/features/writing-authoring/api.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 4616,
+      "lines": 165,
+      "sha256": "d3f443b9e7beb4721a7959514e02388f0caf6c3b1e8fd07c8f67637655201f12"
+    },
+    {
+      "path": "apps/web/src/features/writing/Writing.module.css",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 4140,
+      "lines": 247,
+      "sha256": "8a8ae565999fd0f3df6ff1d0f0e54ff72540cb144928bb3618e64d99bb253b91"
+    },
+    {
+      "path": "apps/web/src/features/writing/Writing.test.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 13509,
+      "lines": 395,
+      "sha256": "f8c94d4bd4c8b2c175d65ef3f55707a4a82dbbaee4b7a8d3a1a56f3592041795"
+    },
+    {
+      "path": "apps/web/src/features/writing/WritingBrief.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 2535,
+      "lines": 74,
+      "sha256": "53a446936cf7c8c045eb1526b7bb36264a11482ffbaa94e6771f916da86eb0df"
+    },
+    {
+      "path": "apps/web/src/features/writing/WritingDialog.test.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 1587,
+      "lines": 40,
+      "sha256": "b347034a7178f70cf60c6f9cae383277a67ef1e9d89dbaca9600c2d31ffaf3b5"
+    },
+    {
+      "path": "apps/web/src/features/writing/WritingDialog.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 1854,
+      "lines": 61,
+      "sha256": "c89af8c6ac1fb60564155dde62d97271b68a67d4c7505339ec9d7f77264c3ed3"
+    },
+    {
+      "path": "apps/web/src/features/writing/WritingHub.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 2489,
+      "lines": 83,
+      "sha256": "b5235cef2113fe55c33b1c72263e7343cf146cb094d3603abb3286890a498ae7"
+    },
+    {
+      "path": "apps/web/src/features/writing/WritingWorkspace.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 12258,
+      "lines": 312,
+      "sha256": "15d777392a801c954fb18ef9b786b82bb624685673b306a4a2b21169ebe5a1bd"
+    },
+    {
+      "path": "apps/web/src/features/writing/api.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 3631,
+      "lines": 130,
+      "sha256": "9872d9d03776f84a845a5b3212d932ddd2c8c2852c55a5edd20f16cbf48203f1"
+    },
+    {
+      "path": "apps/web/src/features/writing/draft-storage.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 1240,
+      "lines": 50,
+      "sha256": "9f9be8216137207b4decf969602d2e2f7b249ea21274dc1ca04dbd78ebb52dd6"
+    },
+    {
+      "path": "apps/web/src/features/writing/useWritingDraft.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 6716,
+      "lines": 221,
+      "sha256": "372044d5f81fc580a86de116e98456eeeca8005a32f325faba25b4e11bddcc8c"
+    },
+    {
+      "path": "apps/web/src/features/writing/writing-status.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 241,
+      "lines": 7,
+      "sha256": "91a8629ec2ac1ce73e61f6d7320897b0c64d16d8b093941fd4d095e76703d283"
+    },
+    {
+      "path": "apps/web/src/index.css",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 0,
+      "lines": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "apps/web/src/main.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 243,
+      "lines": 10,
+      "sha256": "5687bf5be452cc9e1ddd6f19664accf8a2d727dbc841dc75cf555e9a9f7a8041"
+    },
+    {
+      "path": "apps/web/src/shared/api/request.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 1965,
+      "lines": 70,
+      "sha256": "e8248b5fb7c827b9eeb669c0fec0c7ca18c2c579b2740140e727d5a1a475a598"
+    },
+    {
+      "path": "apps/web/src/shared/components/Button.module.css",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 2642,
+      "lines": 111,
+      "sha256": "0373c501d6f729db1ec334a9d8765840c8c00a818153a4dee9f3a9c3d5c56e2a"
+    },
+    {
+      "path": "apps/web/src/shared/components/Button.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 709,
+      "lines": 31,
+      "sha256": "4c70f66968e56869194386be5f5ca6f7f62beb2bb9d24994cc13583e5acfafc1"
+    },
+    {
+      "path": "apps/web/src/shared/components/FormControls.module.css",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 1280,
+      "lines": 58,
+      "sha256": "196bb04fa46fa503f34a1bb56b961c752e17d6addc7dee0d5a5be7df53dd9272"
+    },
+    {
+      "path": "apps/web/src/shared/components/FormControls.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 628,
+      "lines": 22,
+      "sha256": "33362512593a0b09540467cd3a8a372d01b7b0605b0c7b74c755869d966ab099"
+    },
+    {
+      "path": "apps/web/src/shared/components/MetricCard.module.css",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 786,
+      "lines": 38,
+      "sha256": "30d1661fa5a481a4c44cd33fb316bdb27ceef155d8c18bd13f65994b1d1c6d46"
+    },
+    {
+      "path": "apps/web/src/shared/components/MetricCard.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 559,
+      "lines": 21,
+      "sha256": "b2d4129b681cfd8491de7118644dcb30588a44cd5df74bdb2f6647558c75c862"
+    },
+    {
+      "path": "apps/web/src/shared/components/OrbRings.module.css",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 1182,
+      "lines": 50,
+      "sha256": "507d76b7380a672f9ab2968d6793903c797cfc9c2eb338cd6489fa4d9f573d07"
+    },
+    {
+      "path": "apps/web/src/shared/components/OrbRings.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 376,
+      "lines": 15,
+      "sha256": "b9a4abf889904714bfc1f0d3b154f137dc4691d8675a9f6d6376c2ce6111dc13"
+    },
+    {
+      "path": "apps/web/src/shared/components/PublicationTarget.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 403,
+      "lines": 16,
+      "sha256": "6f2e33705688ecc1f1bee0baa5388da1325edb2b322c61557fc7e28b14a548e4"
+    },
+    {
+      "path": "apps/web/src/shared/components/UiFoundation.test.tsx",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "test",
+      "bytes": 2896,
+      "lines": 84,
+      "sha256": "f47deada28e9591c3b0ba71d0988667777f1891a90f594faf91906910aa228c7"
+    },
+    {
+      "path": "apps/web/src/shared/draft-backup.ts",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "web-source",
+      "bytes": 1257,
+      "lines": 51,
+      "sha256": "8a6f66a3d761cf7fbde7b8b2b3e402177fe7942b63e785323c59b97cac877084"
+    },
+    {
+      "path": "apps/web/src/shared/pages/NoticePage.module.css",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 986,
+      "lines": 65,
+      "sha256": "3c8b575f698c8c69f06bacbc614cf9f33be2d6893a4f2c5c673df3f10d052878"
+    },
+    {
+      "path": "apps/web/src/shared/pages/NoticePage.tsx",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 637,
+      "lines": 29,
+      "sha256": "0da4e6272057c1f26c80f5908b22977c4d9e8dad971d53e0c63fdb3ac6376950"
+    },
+    {
+      "path": "apps/web/src/styles/global.css",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "web-source",
+      "bytes": 1231,
+      "lines": 63,
+      "sha256": "af71e02f0c435d4aba1968fa2a11728a70f92235960b4cdc4a592df8f9e26b20"
+    },
+    {
+      "path": "apps/web/src/test/setup.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "web-source",
+      "bytes": 165,
+      "lines": 7,
+      "sha256": "e696e3641a7e5ccf290230e22fd4e174a0e7705877c3bfafc22000c2092dea02"
+    },
+    {
+      "path": "apps/web/tsconfig.app.json",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "configuration-or-other",
+      "bytes": 655,
+      "lines": 26,
+      "sha256": "8e5d12ba330e7d86409edec74b95451e0db22ee09b9426c94b5bf817571eddb0"
+    },
+    {
+      "path": "apps/web/tsconfig.json",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "configuration-or-other",
+      "bytes": 119,
+      "lines": 7,
+      "sha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808"
+    },
+    {
+      "path": "apps/web/tsconfig.node.json",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "configuration-or-other",
+      "bytes": 558,
+      "lines": 23,
+      "sha256": "d366cc0827139db39c61815f22491bbfda56c654354a42ad7795143d314e45e8"
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "configuration-or-other",
+      "bytes": 464,
+      "lines": 19,
+      "sha256": "645cda944299c49b969e505ef81b76ad111252c1b0b497e36d308f8d913936c6"
+    },
+    {
+      "path": "bun.lock",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "configuration-or-other",
+      "bytes": 111562,
+      "lines": 1064,
+      "sha256": "1d6efe689218b53c27c4184c5b07c73a350d8567d53d281fc27da002bf8cf683"
+    },
+    {
+      "path": "docs/.gitkeep",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "documentation",
+      "bytes": 0,
+      "lines": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/account-flow.md",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "documentation",
+      "bytes": 6439,
+      "lines": 67,
+      "sha256": "683b126fa11d177322fa1d090ec5182eeea288e302711bba9cc1c8ceda965d30"
+    },
+    {
+      "path": "docs/ai-stage-a.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 5954,
+      "lines": 54,
+      "sha256": "050f49bd99266eb6d904ae2a88c167f796d7b81d6e5d1e67b15d361e6a4a71cb"
+    },
+    {
+      "path": "docs/ai-stage-b.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 11703,
+      "lines": 88,
+      "sha256": "23b2966730c2ccf6abbde20f52ef277e8643a6d7f9eee7fc327fad9e4b7f7233"
+    },
+    {
+      "path": "docs/ai-stage-c.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 10604,
+      "lines": 75,
+      "sha256": "182a4c4b5bb8d041e2a0e365d254813ec1b9e68e63536d92c3470e951324b778"
+    },
+    {
+      "path": "docs/ai-stage-d.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 7710,
+      "lines": 51,
+      "sha256": "bf18f4f3716254bcae28000f2b404af85432cbbcde0dcc430b170074d8394c53"
+    },
+    {
+      "path": "docs/ai-stage-e.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 11132,
+      "lines": 85,
+      "sha256": "cf41fba16ee1ba73ed1819795ccafa9dc04bea3657ce006e67926bf60a54cc4e"
+    },
+    {
+      "path": "docs/course-selector-and-writing-brief.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 3188,
+      "lines": 23,
+      "sha256": "5313b0c002442bdf265932f2980308a7c1cc97515bbf121b3025ff2c914a80a4"
+    },
+    {
+      "path": "docs/demo-guide.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 10195,
+      "lines": 113,
+      "sha256": "9536df797114c3845acd5ddd5be6cb6f08cd6806c5541895b94c07bb7547616f"
+    },
+    {
+      "path": "docs/draft-protection.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 7971,
+      "lines": 56,
+      "sha256": "1b64fd7bb695c1fcd1d9c1cf4a4e838a632b714143fd618bfddba305a7618529"
+    },
+    {
+      "path": "docs/editorial-publication.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 4996,
+      "lines": 46,
+      "sha256": "746b8d1275c6626cf154c0035632a886144f726c9f96c1136ee4b8275e5e4313"
+    },
+    {
+      "path": "docs/feature-map.md",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "documentation",
+      "bytes": 14975,
+      "lines": 174,
+      "sha256": "ae58b1ff02217a6253cbc6de8259dbbc33c82b34416870b92a128b1122768929"
+    },
+    {
+      "path": "docs/learning-unit-one.md",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "documentation",
+      "bytes": 8092,
+      "lines": 87,
+      "sha256": "eb2b348326321e0f47c200ec1216d1f0763bc28a463d04a63592f6f3d4aa2e2f"
+    },
+    {
+      "path": "docs/lesson-authoring.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 9528,
+      "lines": 70,
+      "sha256": "958e3d5f201e8fd95aa88596ef8de1ae96a01d5f1fdaa2cda4ad4efa07e6d499"
+    },
+    {
+      "path": "docs/lesson-screen.md",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "documentation",
+      "bytes": 4666,
+      "lines": 38,
+      "sha256": "a576ca9c613a8d2a67015351e73d2b5db97b0945c54813d7378045de311a005c"
+    },
+    {
+      "path": "docs/lesson-trail.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 7514,
+      "lines": 53,
+      "sha256": "49b7453c3b7eecc54a9bebe5b42afb87af32f546eca1373f7135956dbccb3f9e"
+    },
+    {
+      "path": "docs/operations-reports.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 9216,
+      "lines": 67,
+      "sha256": "4fd3b773709736467f4bb3a1c3063ce003b0efc6a18e182df2badbfc0389db19"
+    },
+    {
+      "path": "docs/release-readiness.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 20115,
+      "lines": 93,
+      "sha256": "4ef145128d294c6798266a924574a1336d760ccbddd02c28b94ee2d6fb9407d3"
+    },
+    {
+      "path": "docs/reports-ui.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 6230,
+      "lines": 46,
+      "sha256": "7402d02df28d68910c10c42e32c4ed909205b2de5504605e6657a505759d4305"
+    },
+    {
+      "path": "docs/roadmap.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 3793,
+      "lines": 27,
+      "sha256": "b2f88d1cc872a038fc3132a539ab1863ee17cc183ea01d8ccde3bfb07790c3e0"
+    },
+    {
+      "path": "docs/role-administration.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 6738,
+      "lines": 72,
+      "sha256": "667c591b59c7cba55bd33bd70f828c55b27516e363644892df7a0aa4e316dd54"
+    },
+    {
+      "path": "docs/role-management.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 7205,
+      "lines": 60,
+      "sha256": "c9f0c80ca450bc7033cdf7240b62e14b90dbab335894386d1c393cb88497b3da"
+    },
+    {
+      "path": "docs/smtp-setup.md",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "documentation",
+      "bytes": 4524,
+      "lines": 55,
+      "sha256": "bf61db5886bdfdd55178f7a225dbe25a22e983f6f0d8f9cc31c32b823121be44"
+    },
+    {
+      "path": "docs/sql-foundation.md",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "documentation",
+      "bytes": 4511,
+      "lines": 62,
+      "sha256": "246a94ff1edb827bab3bf8bb07a7ed2151f3b1081c4ca33b770ddaccc9d55d8e"
+    },
+    {
+      "path": "docs/staff-draft-review.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 7361,
+      "lines": 51,
+      "sha256": "e35adfb03d7d4349468a14d58413be257c5b73704f3f99b45d0d0511c9092af5"
+    },
+    {
+      "path": "docs/staff-sidebar.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 6775,
+      "lines": 58,
+      "sha256": "a2948efeddb0a766ed18077ae4455219c5b41f306227d240d3069cf121a2f648"
+    },
+    {
+      "path": "docs/staff-work-ui.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 8000,
+      "lines": 62,
+      "sha256": "87a8561f46a9d6f046a5d69863aa4cc4351b124c3b6ba839466e99ac9b2f1ce7"
+    },
+    {
+      "path": "docs/teacher-feedback.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 7019,
+      "lines": 49,
+      "sha256": "f2e7b0cb7bc76ceaf61c5e145c7dba7b9098cbc3ccab2f985ef64b57f3516b95"
+    },
+    {
+      "path": "docs/ui-acceptance.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 6624,
+      "lines": 50,
+      "sha256": "511ce8cad794e64a0cfe89147148accd9e06e80d0ad3d3e97d08bf25c9cc766a"
+    },
+    {
+      "path": "docs/ui-foundation.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 4748,
+      "lines": 39,
+      "sha256": "5afd7343d9f82adf1a93f2a43e588ffa76e856ebf86cfb66a71fa049e23b2a9b"
+    },
+    {
+      "path": "docs/work-assignments.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 6989,
+      "lines": 49,
+      "sha256": "ffe8204e465aefb86027cda2db8d96b0deb0dc61b3a6ce8811a44ccd2e3cb9d5"
+    },
+    {
+      "path": "docs/writing-authoring.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 9693,
+      "lines": 62,
+      "sha256": "ca4d2efe1166c1bf77c8c3e01598a6bf7dc090c0305c1dd5cd1a1dc9851c33b4"
+    },
+    {
+      "path": "docs/writing-workspace.md",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "documentation",
+      "bytes": 8254,
+      "lines": 65,
+      "sha256": "7fa3818a9b9c6f7de0727b1c5df6647c6b5d8ee1d4c7f43bc2b9a4379a6b7978"
+    },
+    {
+      "path": "package.json",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": " M",
+      "category": "configuration-or-other",
+      "bytes": 2440,
+      "lines": 47,
+      "sha256": "b616e85efffe9654fcc470a1ac040901914daf7640f1b4039516ac5cf7475f34"
+    },
+    {
+      "path": "packages/.gitkeep",
+      "exists": true,
+      "tracked": true,
+      "gitStatus": "  ",
+      "category": "configuration-or-other",
+      "bytes": 0,
+      "lines": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tools/verify-demo.mjs",
+      "exists": true,
+      "tracked": false,
+      "gitStatus": "??",
+      "category": "tooling",
+      "bytes": 6827,
+      "lines": 219,
+      "sha256": "524630fabae682980fae35a9f5266187b568b91d5fa4130a9a159417370976db"
+    }
+  ],
+  "excludedListedPaths": [
+    {
+      "path": "artifacts/api-local.err.log",
+      "reason": "Log và artifact, không phải source làm baseline"
+    },
+    {
+      "path": "artifacts/api-local.log",
+      "reason": "Log và artifact, không phải source làm baseline"
+    }
+  ]
+}

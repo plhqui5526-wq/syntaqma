@@ -1,0 +1,239 @@
+ M .gitignore
+ M README.md
+ M apps/api/.env.example
+ M apps/api/database/cli.mjs
+ M apps/api/database/integration.mjs
+ M apps/api/database/learning.integration.mjs
+ M apps/api/database/schema-baseline.json
+ M apps/api/database/seed.mjs
+ M apps/api/package.json
+ M apps/api/src/app.module.ts
+ M apps/api/src/auth/auth.validation.ts
+ M apps/api/src/auth/request.guard.ts
+ M apps/api/src/learning/catalog.service.ts
+ M apps/api/src/learning/learning.contracts.ts
+ M apps/api/src/learning/learning.controller.ts
+ M apps/api/src/learning/learning.module.ts
+ M apps/api/src/learning/progress.service.ts
+ M apps/api/src/main.ts
+ M apps/web/index.html
+ M apps/web/src/App.tsx
+ M apps/web/src/features/account/Account.module.css
+ M apps/web/src/features/account/Account.test.tsx
+ M apps/web/src/features/account/AccountLayout.tsx
+ M apps/web/src/features/account/AccountPage.tsx
+ M apps/web/src/features/account/AuthPage.tsx
+ M apps/web/src/features/account/VerificationPage.tsx
+ M apps/web/src/features/home/components/StartOrb.module.css
+ M apps/web/src/features/home/components/StartOrb.tsx
+ M apps/web/src/features/learning/CatalogPage.tsx
+ M apps/web/src/features/learning/Learning.module.css
+ M apps/web/src/features/learning/Learning.test.tsx
+ M apps/web/src/features/learning/LearningLayout.tsx
+ M apps/web/src/features/learning/Lesson.module.css
+ M apps/web/src/features/learning/LessonPage.tsx
+ M apps/web/src/features/learning/api.ts
+ M apps/web/src/features/onboarding/pages/SurveyPage.module.css
+ M apps/web/src/features/onboarding/pages/SurveyPage.tsx
+ M apps/web/src/shared/api/request.ts
+ M apps/web/src/shared/pages/NoticePage.module.css
+ M apps/web/src/styles/global.css
+ M apps/web/vite.config.ts
+ M docs/feature-map.md
+ M docs/learning-unit-one.md
+ M docs/sql-foundation.md
+ M package.json
+?? apps/api/database/acceptance-context.mjs
+?? apps/api/database/acceptance-scenario.mjs
+?? apps/api/database/acceptance.integration.mjs
+?? apps/api/database/administration.integration.mjs
+?? apps/api/database/ai-check.mjs
+?? apps/api/database/ai-check.test.mjs
+?? apps/api/database/ai-evaluate.mjs
+?? apps/api/database/ai-evaluate.test.mjs
+?? apps/api/database/ai-feedback.integration.mjs
+?? apps/api/database/assignment-fixture.mjs
+?? apps/api/database/assignments-migration.integration.mjs
+?? apps/api/database/authoring.integration.mjs
+?? apps/api/database/bootstrap-admin.mjs
+?? apps/api/database/content/ai-writing-evaluation-v1.json
+?? apps/api/database/content/paragraph-writing-v1.json
+?? apps/api/database/demo.mjs
+?? apps/api/database/feedback.integration.mjs
+?? apps/api/database/import-writing-rubric.mjs
+?? apps/api/database/migrations/003_writing_workspace.sql
+?? apps/api/database/migrations/004_teacher_feedback.sql
+?? apps/api/database/migrations/005_lesson_authoring.sql
+?? apps/api/database/migrations/006_writing_authoring.sql
+?? apps/api/database/migrations/007_practice_space.sql
+?? apps/api/database/migrations/008_work_assignments.sql
+?? apps/api/database/migrations/009_learning_activity.sql
+?? apps/api/database/migrations/010_staff_learning_access.sql
+?? apps/api/database/migrations/011_ai_feedback.sql
+?? apps/api/database/reports.integration.mjs
+?? apps/api/database/writing-authoring.integration.mjs
+?? apps/api/database/writing.integration.mjs
+?? apps/api/src/administration/administration.controller.ts
+?? apps/api/src/administration/administration.module.ts
+?? apps/api/src/administration/administration.service.ts
+?? apps/api/src/administration/administration.validation.spec.ts
+?? apps/api/src/administration/administration.validation.ts
+?? apps/api/src/ai-feedback/ai-contract.spec.ts
+?? apps/api/src/ai-feedback/ai-contract.ts
+?? apps/api/src/ai-feedback/ai-feedback.controller.ts
+?? apps/api/src/ai-feedback/ai-feedback.module.ts
+?? apps/api/src/ai-feedback/ai-feedback.service.ts
+?? apps/api/src/ai-feedback/ai-prompt.ts
+?? apps/api/src/ai-feedback/groq-feedback.provider.spec.ts
+?? apps/api/src/ai-feedback/groq-feedback.provider.ts
+?? apps/api/src/assignments/assignment.controller.ts
+?? apps/api/src/assignments/assignment.module.ts
+?? apps/api/src/assignments/assignment.service.ts
+?? apps/api/src/assignments/assignment.validation.spec.ts
+?? apps/api/src/assignments/assignment.validation.ts
+?? apps/api/src/assignments/job-flow.ts
+?? apps/api/src/authoring/authoring.controller.ts
+?? apps/api/src/authoring/authoring.module.ts
+?? apps/api/src/authoring/authoring.service.ts
+?? apps/api/src/authoring/authoring.validation.spec.ts
+?? apps/api/src/authoring/authoring.validation.ts
+?? apps/api/src/authoring/publication.ts
+?? apps/api/src/feedback/feedback.controller.ts
+?? apps/api/src/feedback/feedback.module.ts
+?? apps/api/src/feedback/feedback.service.ts
+?? apps/api/src/feedback/feedback.validation.ts
+?? apps/api/src/learning/catalog.service.spec.ts
+?? apps/api/src/learning/learning-activity.ts
+?? apps/api/src/learning/learning-space.ts
+?? apps/api/src/reports/reports.controller.ts
+?? apps/api/src/reports/reports.module.ts
+?? apps/api/src/reports/reports.queries.ts
+?? apps/api/src/reports/reports.service.ts
+?? apps/api/src/reports/reports.validation.spec.ts
+?? apps/api/src/reports/reports.validation.ts
+?? apps/api/src/writing-authoring/contracts.spec.ts
+?? apps/api/src/writing-authoring/contracts.ts
+?? apps/api/src/writing-authoring/task-content.ts
+?? apps/api/src/writing-authoring/task-publication.ts
+?? apps/api/src/writing-authoring/writing-authoring.controller.ts
+?? apps/api/src/writing-authoring/writing-authoring.module.ts
+?? apps/api/src/writing-authoring/writing-authoring.service.ts
+?? apps/api/src/writing/writing.controller.ts
+?? apps/api/src/writing/writing.module.ts
+?? apps/api/src/writing/writing.service.ts
+?? apps/api/src/writing/writing.validation.ts
+?? apps/web/src/features/account/SurveyDetails.tsx
+?? apps/web/src/features/account/WorkspaceHeader.module.css
+?? apps/web/src/features/account/WorkspaceHeader.tsx
+?? apps/web/src/features/account/sign-in-destination.ts
+?? apps/web/src/features/administration/AccountAccess.tsx
+?? apps/web/src/features/administration/AccountSearch.tsx
+?? apps/web/src/features/administration/Administration.module.css
+?? apps/web/src/features/administration/Administration.test.tsx
+?? apps/web/src/features/administration/AdministrationWorkspace.tsx
+?? apps/web/src/features/administration/RoleAssignmentForm.tsx
+?? apps/web/src/features/administration/RoleCatalog.tsx
+?? apps/web/src/features/administration/RoleEndForm.tsx
+?? apps/web/src/features/administration/RoleEvents.tsx
+?? apps/web/src/features/administration/api.ts
+?? apps/web/src/features/administration/labels.ts
+?? apps/web/src/features/assignments/AdministrationHub.tsx
+?? apps/web/src/features/assignments/Assignment.test.tsx
+?? apps/web/src/features/assignments/AssignmentDetail.tsx
+?? apps/web/src/features/assignments/AssignmentWorkspace.tsx
+?? apps/web/src/features/assignments/api.ts
+?? apps/web/src/features/authoring/ActivityEditor.tsx
+?? apps/web/src/features/authoring/Authoring.module.css
+?? apps/web/src/features/authoring/Authoring.test.tsx
+?? apps/web/src/features/authoring/AuthoringWorkspace.tsx
+?? apps/web/src/features/authoring/api.ts
+?? apps/web/src/features/feedback/AiFeedback.test.tsx
+?? apps/web/src/features/feedback/AiFeedbackPanel.module.css
+?? apps/web/src/features/feedback/AiFeedbackPanel.tsx
+?? apps/web/src/features/feedback/Feedback.test.tsx
+?? apps/web/src/features/feedback/PublishedFeedback.tsx
+?? apps/web/src/features/feedback/Teacher.module.css
+?? apps/web/src/features/feedback/TeacherWorkspace.tsx
+?? apps/web/src/features/feedback/api.ts
+?? apps/web/src/features/learning/CourseCatalog.module.css
+?? apps/web/src/features/learning/CourseCatalog.test.tsx
+?? apps/web/src/features/learning/LessonTrail.module.css
+?? apps/web/src/features/learning/LessonTrail.test.tsx
+?? apps/web/src/features/learning/LessonTrail.tsx
+?? apps/web/src/features/learning/PracticeEntryPage.tsx
+?? apps/web/src/features/learning/WritingTaskPage.tsx
+?? apps/web/src/features/learning/learning-space.ts
+?? apps/web/src/features/onboarding/model/survey-options.ts
+?? apps/web/src/features/reports/ReportSummary.tsx
+?? apps/web/src/features/reports/ReportTables.tsx
+?? apps/web/src/features/reports/Reports.module.css
+?? apps/web/src/features/reports/Reports.test.tsx
+?? apps/web/src/features/reports/ReportsWorkspace.tsx
+?? apps/web/src/features/reports/api.ts
+?? apps/web/src/features/staff/EditorArea.tsx
+?? apps/web/src/features/staff/Staff.module.css
+?? apps/web/src/features/staff/Staff.test.tsx
+?? apps/web/src/features/staff/StaffLayout.module.css
+?? apps/web/src/features/staff/StaffLayout.test.tsx
+?? apps/web/src/features/staff/StaffLayout.tsx
+?? apps/web/src/features/staff/StaffPage.tsx
+?? apps/web/src/features/staff/StaffWork.module.css
+?? apps/web/src/features/staff/TeacherArea.tsx
+?? apps/web/src/features/staff/areas.ts
+?? apps/web/src/features/staff/navigation.test.ts
+?? apps/web/src/features/staff/navigation.ts
+?? apps/web/src/features/writing-authoring/TaskForm.tsx
+?? apps/web/src/features/writing-authoring/WritingAuthoring.test.tsx
+?? apps/web/src/features/writing-authoring/WritingAuthoringWorkspace.tsx
+?? apps/web/src/features/writing-authoring/api.ts
+?? apps/web/src/features/writing/Writing.module.css
+?? apps/web/src/features/writing/Writing.test.tsx
+?? apps/web/src/features/writing/WritingBrief.tsx
+?? apps/web/src/features/writing/WritingDialog.test.tsx
+?? apps/web/src/features/writing/WritingDialog.tsx
+?? apps/web/src/features/writing/WritingHub.tsx
+?? apps/web/src/features/writing/WritingWorkspace.tsx
+?? apps/web/src/features/writing/api.ts
+?? apps/web/src/features/writing/draft-storage.ts
+?? apps/web/src/features/writing/useWritingDraft.ts
+?? apps/web/src/features/writing/writing-status.ts
+?? apps/web/src/shared/components/Button.module.css
+?? apps/web/src/shared/components/Button.tsx
+?? apps/web/src/shared/components/FormControls.module.css
+?? apps/web/src/shared/components/FormControls.tsx
+?? apps/web/src/shared/components/MetricCard.module.css
+?? apps/web/src/shared/components/MetricCard.tsx
+?? apps/web/src/shared/components/OrbRings.module.css
+?? apps/web/src/shared/components/OrbRings.tsx
+?? apps/web/src/shared/components/PublicationTarget.tsx
+?? apps/web/src/shared/components/UiFoundation.test.tsx
+?? apps/web/src/shared/draft-backup.ts
+?? artifacts/api-local.err.log
+?? artifacts/api-local.log
+?? docs/ai-stage-a.md
+?? docs/ai-stage-b.md
+?? docs/ai-stage-c.md
+?? docs/ai-stage-d.md
+?? docs/ai-stage-e.md
+?? docs/course-selector-and-writing-brief.md
+?? docs/demo-guide.md
+?? docs/draft-protection.md
+?? docs/editorial-publication.md
+?? docs/lesson-authoring.md
+?? docs/lesson-trail.md
+?? docs/operations-reports.md
+?? docs/release-readiness.md
+?? docs/reports-ui.md
+?? docs/roadmap.md
+?? docs/role-administration.md
+?? docs/role-management.md
+?? docs/staff-draft-review.md
+?? docs/staff-sidebar.md
+?? docs/staff-work-ui.md
+?? docs/teacher-feedback.md
+?? docs/ui-acceptance.md
+?? docs/ui-foundation.md
+?? docs/work-assignments.md
+?? docs/writing-authoring.md
+?? docs/writing-workspace.md
+?? tools/verify-demo.mjs

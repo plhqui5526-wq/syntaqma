@@ -1,0 +1,148 @@
+[
+  {
+    "area": "teacher",
+    "id": "overview",
+    "label": "Tổng quan",
+    "query": "view=overview",
+    "flows": [
+      "BC01"
+    ]
+  },
+  {
+    "area": "teacher",
+    "id": "feedback",
+    "label": "Phản hồi bài viết",
+    "query": "work=feedback",
+    "flows": [
+      "PH01"
+    ]
+  },
+  {
+    "area": "teacher",
+    "id": "history",
+    "label": "Lịch sử phản hồi",
+    "query": "view=overview&section=history&action=graded",
+    "flows": [
+      "BC01",
+      "BC04"
+    ]
+  },
+  {
+    "area": "teacher",
+    "id": "lessons",
+    "label": "Biên soạn bài học",
+    "query": "work=lessons",
+    "flows": [
+      "ND01"
+    ]
+  },
+  {
+    "area": "teacher",
+    "id": "writing",
+    "label": "Biên soạn đề viết",
+    "query": "work=writing",
+    "flows": [
+      "ND14"
+    ]
+  },
+  {
+    "area": "editor",
+    "id": "overview",
+    "label": "Tổng quan",
+    "query": "view=overview",
+    "flows": [
+      "BC01"
+    ]
+  },
+  {
+    "area": "editor",
+    "id": "lessons",
+    "label": "Duyệt bài học",
+    "query": "work=lessons",
+    "flows": [
+      "ND09"
+    ]
+  },
+  {
+    "area": "editor",
+    "id": "writing",
+    "label": "Duyệt đề viết",
+    "query": "work=writing",
+    "flows": [
+      "ND23"
+    ]
+  },
+  {
+    "area": "editor",
+    "id": "history",
+    "label": "Lịch sử duyệt và xuất bản",
+    "query": "view=overview&section=history",
+    "flows": [
+      "BC01",
+      "BC04"
+    ]
+  },
+  {
+    "area": "admin",
+    "id": "overview",
+    "label": "Tổng quan vận hành",
+    "query": "view=overview&report=mine",
+    "flows": [
+      "BC01"
+    ]
+  },
+  {
+    "area": "admin",
+    "id": "writing-jobs",
+    "label": "Phân công bài viết",
+    "query": "manage=jobs&queue=writing",
+    "flows": [
+      "PC02"
+    ]
+  },
+  {
+    "area": "admin",
+    "id": "content-jobs",
+    "label": "Phân công nội dung",
+    "query": "manage=jobs&queue=content",
+    "flows": [
+      "PC02"
+    ]
+  },
+  {
+    "area": "admin",
+    "id": "accounts",
+    "label": "Tài khoản và quyền",
+    "query": "manage=roles",
+    "flows": [
+      "QT01"
+    ]
+  },
+  {
+    "area": "admin",
+    "id": "team",
+    "label": "Báo cáo đội ngũ",
+    "query": "view=overview&report=team",
+    "flows": [
+      "BC02"
+    ]
+  },
+  {
+    "area": "admin",
+    "id": "learners",
+    "label": "Theo dõi học viên",
+    "query": "view=overview&report=learners",
+    "flows": [
+      "BC06"
+    ]
+  },
+  {
+    "area": "admin",
+    "id": "history",
+    "label": "Nhật ký thao tác của tôi",
+    "query": "view=overview&report=mine&section=history",
+    "flows": [
+      "BC01"
+    ]
+  }
+]

@@ -1,0 +1,4216 @@
+[
+  {
+    "path": ".gitignore",
+    "id": "CP02-F001",
+    "kind": "configuration",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F001.md"
+  },
+  {
+    "path": "README.md",
+    "id": "CP02-F002",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F002.md"
+  },
+  {
+    "path": "apps/.gitkeep",
+    "id": "CP02-F003",
+    "kind": "empty-marker",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F003.md"
+  },
+  {
+    "path": "apps/api/.env.example",
+    "id": "CP02-F004",
+    "kind": "configuration",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F004.md"
+  },
+  {
+    "path": "apps/api/.gitignore",
+    "id": "CP02-F005",
+    "kind": "configuration",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F005.md"
+  },
+  {
+    "path": "apps/api/.oxlintrc.json",
+    "id": "CP02-F006",
+    "kind": "json",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F006.md"
+  },
+  {
+    "path": "apps/api/.prettierrc",
+    "id": "CP02-F007",
+    "kind": "configuration",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F007.md"
+  },
+  {
+    "path": "apps/api/README.md",
+    "id": "CP02-F008",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F008.md"
+  },
+  {
+    "path": "apps/api/database/acceptance-context.mjs",
+    "id": "CP02-F009",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F009.md"
+  },
+  {
+    "path": "apps/api/database/acceptance-scenario.mjs",
+    "id": "CP02-F010",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH12"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F010.md"
+  },
+  {
+    "path": "apps/api/database/acceptance.integration.mjs",
+    "id": "CP02-F011",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F011.md"
+  },
+  {
+    "path": "apps/api/database/administration.integration.mjs",
+    "id": "CP02-F012",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F012.md"
+  },
+  {
+    "path": "apps/api/database/ai-check.mjs",
+    "id": "CP02-F013",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH09"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F013.md"
+  },
+  {
+    "path": "apps/api/database/ai-check.test.mjs",
+    "id": "CP02-F014",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F014.md"
+  },
+  {
+    "path": "apps/api/database/ai-evaluate.mjs",
+    "id": "CP02-F015",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH09"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F015.md"
+  },
+  {
+    "path": "apps/api/database/ai-evaluate.test.mjs",
+    "id": "CP02-F016",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F016.md"
+  },
+  {
+    "path": "apps/api/database/ai-feedback.integration.mjs",
+    "id": "CP02-F017",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F017.md"
+  },
+  {
+    "path": "apps/api/database/assignment-fixture.mjs",
+    "id": "CP02-F018",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F018.md"
+  },
+  {
+    "path": "apps/api/database/assignments-migration.integration.mjs",
+    "id": "CP02-F019",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F019.md"
+  },
+  {
+    "path": "apps/api/database/auth.integration.mjs",
+    "id": "CP02-F020",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F020.md"
+  },
+  {
+    "path": "apps/api/database/authoring.integration.mjs",
+    "id": "CP02-F021",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F021.md"
+  },
+  {
+    "path": "apps/api/database/bootstrap-admin.mjs",
+    "id": "CP02-F022",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH07"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F022.md"
+  },
+  {
+    "path": "apps/api/database/cli.mjs",
+    "id": "CP02-F023",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH02",
+      "VH03",
+      "VH04"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F023.md"
+  },
+  {
+    "path": "apps/api/database/connection.mjs",
+    "id": "CP02-F024",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH01",
+      "VH02",
+      "VH11",
+      "VH13"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F024.md"
+  },
+  {
+    "path": "apps/api/database/content/ai-writing-evaluation-v1.json",
+    "id": "CP02-F025",
+    "kind": "json",
+    "wholeSource": true,
+    "flows": [
+      "VH09"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F025.md"
+  },
+  {
+    "path": "apps/api/database/content/paragraph-writing-v1.json",
+    "id": "CP02-F026",
+    "kind": "json",
+    "wholeSource": true,
+    "flows": [
+      "VH06"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F026.md"
+  },
+  {
+    "path": "apps/api/database/content/writing-1-unit-1.json",
+    "id": "CP02-F027",
+    "kind": "json",
+    "wholeSource": true,
+    "flows": [
+      "VH05"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F027.md"
+  },
+  {
+    "path": "apps/api/database/demo.mjs",
+    "id": "CP02-F028",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH12"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F028.md"
+  },
+  {
+    "path": "apps/api/database/feedback.integration.mjs",
+    "id": "CP02-F029",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F029.md"
+  },
+  {
+    "path": "apps/api/database/foundation.test.mjs",
+    "id": "CP02-F030",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F030.md"
+  },
+  {
+    "path": "apps/api/database/import-unit.mjs",
+    "id": "CP02-F031",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH05"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F031.md"
+  },
+  {
+    "path": "apps/api/database/import-writing-rubric.mjs",
+    "id": "CP02-F032",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH06"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F032.md"
+  },
+  {
+    "path": "apps/api/database/integration.mjs",
+    "id": "CP02-F033",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F033.md"
+  },
+  {
+    "path": "apps/api/database/learning.integration.mjs",
+    "id": "CP02-F034",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F034.md"
+  },
+  {
+    "path": "apps/api/database/mail-check.mjs",
+    "id": "CP02-F035",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH08"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F035.md"
+  },
+  {
+    "path": "apps/api/database/migrate.mjs",
+    "id": "CP02-F036",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH02",
+      "VH03"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F036.md"
+  },
+  {
+    "path": "apps/api/database/migrations/001_initial.sql",
+    "id": "CP02-F037",
+    "kind": "sql",
+    "wholeSource": true,
+    "flows": [
+      "VH03"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F037.md"
+  },
+  {
+    "path": "apps/api/database/migrations/002_unit_content.sql",
+    "id": "CP02-F038",
+    "kind": "sql",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F038.md"
+  },
+  {
+    "path": "apps/api/database/migrations/003_writing_workspace.sql",
+    "id": "CP02-F039",
+    "kind": "sql",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F039.md"
+  },
+  {
+    "path": "apps/api/database/migrations/004_teacher_feedback.sql",
+    "id": "CP02-F040",
+    "kind": "sql",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F040.md"
+  },
+  {
+    "path": "apps/api/database/migrations/005_lesson_authoring.sql",
+    "id": "CP02-F041",
+    "kind": "sql",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F041.md"
+  },
+  {
+    "path": "apps/api/database/migrations/006_writing_authoring.sql",
+    "id": "CP02-F042",
+    "kind": "sql",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F042.md"
+  },
+  {
+    "path": "apps/api/database/migrations/007_practice_space.sql",
+    "id": "CP02-F043",
+    "kind": "sql",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F043.md"
+  },
+  {
+    "path": "apps/api/database/migrations/008_work_assignments.sql",
+    "id": "CP02-F044",
+    "kind": "sql",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F044.md"
+  },
+  {
+    "path": "apps/api/database/migrations/009_learning_activity.sql",
+    "id": "CP02-F045",
+    "kind": "sql",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F045.md"
+  },
+  {
+    "path": "apps/api/database/migrations/010_staff_learning_access.sql",
+    "id": "CP02-F046",
+    "kind": "sql",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F046.md"
+  },
+  {
+    "path": "apps/api/database/migrations/011_ai_feedback.sql",
+    "id": "CP02-F047",
+    "kind": "sql",
+    "wholeSource": true,
+    "flows": [
+      "VH03"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F047.md"
+  },
+  {
+    "path": "apps/api/database/reports.integration.mjs",
+    "id": "CP02-F048",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F048.md"
+  },
+  {
+    "path": "apps/api/database/schema-baseline.json",
+    "id": "CP02-F049",
+    "kind": "json",
+    "wholeSource": true,
+    "flows": [
+      "VH02",
+      "VH03"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F049.md"
+  },
+  {
+    "path": "apps/api/database/schema.mjs",
+    "id": "CP02-F050",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH02",
+      "VH03"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F050.md"
+  },
+  {
+    "path": "apps/api/database/seed.mjs",
+    "id": "CP02-F051",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH04"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F051.md"
+  },
+  {
+    "path": "apps/api/database/writing-authoring.integration.mjs",
+    "id": "CP02-F052",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F052.md"
+  },
+  {
+    "path": "apps/api/database/writing.integration.mjs",
+    "id": "CP02-F053",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F053.md"
+  },
+  {
+    "path": "apps/api/nest-cli.json",
+    "id": "CP02-F054",
+    "kind": "json",
+    "wholeSource": true,
+    "flows": [
+      "VH14"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F054.md"
+  },
+  {
+    "path": "apps/api/package.json",
+    "id": "CP02-F055",
+    "kind": "json",
+    "wholeSource": true,
+    "flows": [
+      "VH01",
+      "VH10",
+      "VH14"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F055.md"
+  },
+  {
+    "path": "apps/api/src/administration/administration.controller.ts",
+    "id": "CP02-F056",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "QT01",
+      "QT03",
+      "QT04",
+      "QT05"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F056.md"
+  },
+  {
+    "path": "apps/api/src/administration/administration.module.ts",
+    "id": "CP02-F057",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "QT01",
+      "QT03",
+      "QT04",
+      "QT06"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F057.md"
+  },
+  {
+    "path": "apps/api/src/administration/administration.service.ts",
+    "id": "CP02-F058",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "QT01",
+      "QT02",
+      "QT03",
+      "QT04",
+      "QT05"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F058.md"
+  },
+  {
+    "path": "apps/api/src/administration/administration.validation.spec.ts",
+    "id": "CP02-F059",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "QT01",
+      "QT03",
+      "QT04",
+      "QT06"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F059.md"
+  },
+  {
+    "path": "apps/api/src/administration/administration.validation.ts",
+    "id": "CP02-F060",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "QT03"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F060.md"
+  },
+  {
+    "path": "apps/api/src/ai-feedback/ai-contract.spec.ts",
+    "id": "CP02-F061",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F061.md"
+  },
+  {
+    "path": "apps/api/src/ai-feedback/ai-contract.ts",
+    "id": "CP02-F062",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "AI02",
+      "AI06"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F062.md"
+  },
+  {
+    "path": "apps/api/src/ai-feedback/ai-feedback.controller.ts",
+    "id": "CP02-F063",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F063.md"
+  },
+  {
+    "path": "apps/api/src/ai-feedback/ai-feedback.module.ts",
+    "id": "CP02-F064",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F064.md"
+  },
+  {
+    "path": "apps/api/src/ai-feedback/ai-feedback.service.ts",
+    "id": "CP02-F065",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "AI01",
+      "AI02",
+      "AI03",
+      "AI04",
+      "AI05",
+      "VH13"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F065.md"
+  },
+  {
+    "path": "apps/api/src/ai-feedback/ai-prompt.ts",
+    "id": "CP02-F066",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "AI06"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F066.md"
+  },
+  {
+    "path": "apps/api/src/ai-feedback/groq-feedback.provider.spec.ts",
+    "id": "CP02-F067",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "AI02",
+      "AI04",
+      "AI06"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F067.md"
+  },
+  {
+    "path": "apps/api/src/ai-feedback/groq-feedback.provider.ts",
+    "id": "CP02-F068",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "AI02",
+      "AI06"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F068.md"
+  },
+  {
+    "path": "apps/api/src/app.controller.spec.ts",
+    "id": "CP02-F069",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F069.md"
+  },
+  {
+    "path": "apps/api/src/app.controller.ts",
+    "id": "CP02-F070",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH05"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F070.md"
+  },
+  {
+    "path": "apps/api/src/app.module.ts",
+    "id": "CP02-F071",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F071.md"
+  },
+  {
+    "path": "apps/api/src/app.service.ts",
+    "id": "CP02-F072",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH05"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F072.md"
+  },
+  {
+    "path": "apps/api/src/assignments/assignment.controller.ts",
+    "id": "CP02-F073",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "PC02",
+      "PC03",
+      "PC04",
+      "PC05"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F073.md"
+  },
+  {
+    "path": "apps/api/src/assignments/assignment.module.ts",
+    "id": "CP02-F074",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F074.md"
+  },
+  {
+    "path": "apps/api/src/assignments/assignment.service.ts",
+    "id": "CP02-F075",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "QT06",
+      "PC02",
+      "PC03",
+      "PC04",
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F075.md"
+  },
+  {
+    "path": "apps/api/src/assignments/assignment.validation.spec.ts",
+    "id": "CP02-F076",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F076.md"
+  },
+  {
+    "path": "apps/api/src/assignments/assignment.validation.ts",
+    "id": "CP02-F077",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F077.md"
+  },
+  {
+    "path": "apps/api/src/assignments/job-flow.ts",
+    "id": "CP02-F078",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH08",
+      "BV07",
+      "PC01",
+      "PC06",
+      "PC07",
+      "PC10",
+      "PH07",
+      "ND08",
+      "ND10",
+      "ND11",
+      "ND22",
+      "ND24",
+      "BC09"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F078.md"
+  },
+  {
+    "path": "apps/api/src/auth/access.guard.ts",
+    "id": "CP02-F079",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH08"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F079.md"
+  },
+  {
+    "path": "apps/api/src/auth/auth.config.ts",
+    "id": "CP02-F080",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F080.md"
+  },
+  {
+    "path": "apps/api/src/auth/auth.contracts.ts",
+    "id": "CP02-F081",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F081.md"
+  },
+  {
+    "path": "apps/api/src/auth/auth.controller.ts",
+    "id": "CP02-F082",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH06",
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08",
+      "TK10"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F082.md"
+  },
+  {
+    "path": "apps/api/src/auth/auth.module.ts",
+    "id": "CP02-F083",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F083.md"
+  },
+  {
+    "path": "apps/api/src/auth/auth.service.ts",
+    "id": "CP02-F084",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK04",
+      "TK08",
+      "VH13"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F084.md"
+  },
+  {
+    "path": "apps/api/src/auth/auth.validation.spec.ts",
+    "id": "CP02-F085",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F085.md"
+  },
+  {
+    "path": "apps/api/src/auth/auth.validation.ts",
+    "id": "CP02-F086",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK04"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F086.md"
+  },
+  {
+    "path": "apps/api/src/auth/email-verification.service.ts",
+    "id": "CP02-F087",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK04",
+      "TK05",
+      "TK06",
+      "TK07"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F087.md"
+  },
+  {
+    "path": "apps/api/src/auth/legacy-scrypt.ts",
+    "id": "CP02-F088",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK08"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F088.md"
+  },
+  {
+    "path": "apps/api/src/auth/mail.service.spec.ts",
+    "id": "CP02-F089",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F089.md"
+  },
+  {
+    "path": "apps/api/src/auth/mail.service.ts",
+    "id": "CP02-F090",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK05"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F090.md"
+  },
+  {
+    "path": "apps/api/src/auth/password-hasher.service.spec.ts",
+    "id": "CP02-F091",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F091.md"
+  },
+  {
+    "path": "apps/api/src/auth/password-hasher.service.ts",
+    "id": "CP02-F092",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK04",
+      "TK08"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F092.md"
+  },
+  {
+    "path": "apps/api/src/auth/request.guard.ts",
+    "id": "CP02-F093",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH08"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F093.md"
+  },
+  {
+    "path": "apps/api/src/auth/session-cookie.spec.ts",
+    "id": "CP02-F094",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F094.md"
+  },
+  {
+    "path": "apps/api/src/auth/session-cookie.ts",
+    "id": "CP02-F095",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F095.md"
+  },
+  {
+    "path": "apps/api/src/auth/session.service.ts",
+    "id": "CP02-F096",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH06",
+      "CH07",
+      "TK08",
+      "TK10",
+      "QT06"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F096.md"
+  },
+  {
+    "path": "apps/api/src/authoring/authoring.controller.ts",
+    "id": "CP02-F097",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND06",
+      "ND07",
+      "ND09"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F097.md"
+  },
+  {
+    "path": "apps/api/src/authoring/authoring.module.ts",
+    "id": "CP02-F098",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND06",
+      "ND07",
+      "ND09"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F098.md"
+  },
+  {
+    "path": "apps/api/src/authoring/authoring.service.ts",
+    "id": "CP02-F099",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "PC01",
+      "PC10",
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND06",
+      "ND07",
+      "ND08",
+      "ND09",
+      "ND10",
+      "ND11",
+      "ND12"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F099.md"
+  },
+  {
+    "path": "apps/api/src/authoring/authoring.validation.spec.ts",
+    "id": "CP02-F100",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND06",
+      "ND07",
+      "ND09"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F100.md"
+  },
+  {
+    "path": "apps/api/src/authoring/authoring.validation.ts",
+    "id": "CP02-F101",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND06"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F101.md"
+  },
+  {
+    "path": "apps/api/src/authoring/publication.ts",
+    "id": "CP02-F102",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND12",
+      "ND25"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F102.md"
+  },
+  {
+    "path": "apps/api/src/database/database.module.ts",
+    "id": "CP02-F103",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH13"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F103.md"
+  },
+  {
+    "path": "apps/api/src/database/database.service.ts",
+    "id": "CP02-F104",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH01",
+      "VH13"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F104.md"
+  },
+  {
+    "path": "apps/api/src/feedback/feedback.controller.ts",
+    "id": "CP02-F105",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "PH01",
+      "PH05",
+      "PH07"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F105.md"
+  },
+  {
+    "path": "apps/api/src/feedback/feedback.module.ts",
+    "id": "CP02-F106",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "PH01",
+      "PH03",
+      "PH04"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F106.md"
+  },
+  {
+    "path": "apps/api/src/feedback/feedback.service.ts",
+    "id": "CP02-F107",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BV10",
+      "PC10",
+      "PH01",
+      "PH04",
+      "PH05",
+      "PH06",
+      "PH07",
+      "AI06"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F107.md"
+  },
+  {
+    "path": "apps/api/src/feedback/feedback.validation.ts",
+    "id": "CP02-F108",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "PH03",
+      "PH04",
+      "PH05"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F108.md"
+  },
+  {
+    "path": "apps/api/src/learning/catalog.service.spec.ts",
+    "id": "CP02-F109",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC06",
+      "HC07",
+      "HC13",
+      "HC14"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F109.md"
+  },
+  {
+    "path": "apps/api/src/learning/catalog.service.ts",
+    "id": "CP02-F110",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC01",
+      "HC05",
+      "HC06",
+      "HC12",
+      "BV01",
+      "ND12",
+      "HC16"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F110.md"
+  },
+  {
+    "path": "apps/api/src/learning/grading.spec.ts",
+    "id": "CP02-F111",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC06",
+      "HC07",
+      "HC13",
+      "HC14"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F111.md"
+  },
+  {
+    "path": "apps/api/src/learning/grading.ts",
+    "id": "CP02-F112",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC08",
+      "HC16"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F112.md"
+  },
+  {
+    "path": "apps/api/src/learning/learning-activity.ts",
+    "id": "CP02-F113",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BC08"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F113.md"
+  },
+  {
+    "path": "apps/api/src/learning/learning-space.ts",
+    "id": "CP02-F114",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC06",
+      "HC07",
+      "HC13",
+      "HC14"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F114.md"
+  },
+  {
+    "path": "apps/api/src/learning/learning.contracts.ts",
+    "id": "CP02-F115",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC06",
+      "HC07",
+      "HC13",
+      "HC14"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F115.md"
+  },
+  {
+    "path": "apps/api/src/learning/learning.controller.ts",
+    "id": "CP02-F116",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC01",
+      "HC06",
+      "HC08",
+      "HC16"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F116.md"
+  },
+  {
+    "path": "apps/api/src/learning/learning.module.ts",
+    "id": "CP02-F117",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC06",
+      "HC07",
+      "HC13",
+      "HC14"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F117.md"
+  },
+  {
+    "path": "apps/api/src/learning/lesson-flow.spec.ts",
+    "id": "CP02-F118",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC06",
+      "HC07",
+      "HC13",
+      "HC14"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F118.md"
+  },
+  {
+    "path": "apps/api/src/learning/lesson-flow.ts",
+    "id": "CP02-F119",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC08",
+      "HC09",
+      "HC10",
+      "HC16"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F119.md"
+  },
+  {
+    "path": "apps/api/src/learning/progress.service.ts",
+    "id": "CP02-F120",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC06",
+      "HC08",
+      "HC09",
+      "HC10",
+      "HC12",
+      "HC14",
+      "HC15",
+      "BC08",
+      "HC16"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F120.md"
+  },
+  {
+    "path": "apps/api/src/main.ts",
+    "id": "CP02-F121",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH01",
+      "VH13"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F121.md"
+  },
+  {
+    "path": "apps/api/src/reports/reports.controller.ts",
+    "id": "CP02-F122",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BC01",
+      "BC02",
+      "BC03",
+      "BC06"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F122.md"
+  },
+  {
+    "path": "apps/api/src/reports/reports.module.ts",
+    "id": "CP02-F123",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BC01",
+      "BC02",
+      "BC03",
+      "BC04",
+      "BC05",
+      "BC06"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F123.md"
+  },
+  {
+    "path": "apps/api/src/reports/reports.queries.ts",
+    "id": "CP02-F124",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "PC10",
+      "BC04",
+      "BC09"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F124.md"
+  },
+  {
+    "path": "apps/api/src/reports/reports.service.ts",
+    "id": "CP02-F125",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BC01",
+      "BC02",
+      "BC03",
+      "BC04",
+      "BC06",
+      "BC08",
+      "BC09"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F125.md"
+  },
+  {
+    "path": "apps/api/src/reports/reports.validation.spec.ts",
+    "id": "CP02-F126",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BC01",
+      "BC02",
+      "BC03",
+      "BC04",
+      "BC05",
+      "BC06"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F126.md"
+  },
+  {
+    "path": "apps/api/src/reports/reports.validation.ts",
+    "id": "CP02-F127",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BC04"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F127.md"
+  },
+  {
+    "path": "apps/api/src/writing-authoring/contracts.spec.ts",
+    "id": "CP02-F128",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND14",
+      "ND15",
+      "ND16",
+      "ND17",
+      "ND19",
+      "ND20",
+      "ND23"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F128.md"
+  },
+  {
+    "path": "apps/api/src/writing-authoring/contracts.ts",
+    "id": "CP02-F129",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND17",
+      "ND19"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F129.md"
+  },
+  {
+    "path": "apps/api/src/writing-authoring/task-content.ts",
+    "id": "CP02-F130",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND15"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F130.md"
+  },
+  {
+    "path": "apps/api/src/writing-authoring/task-publication.ts",
+    "id": "CP02-F131",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND25"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F131.md"
+  },
+  {
+    "path": "apps/api/src/writing-authoring/writing-authoring.controller.ts",
+    "id": "CP02-F132",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND14",
+      "ND15",
+      "ND16",
+      "ND17",
+      "ND19",
+      "ND20",
+      "ND23"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F132.md"
+  },
+  {
+    "path": "apps/api/src/writing-authoring/writing-authoring.module.ts",
+    "id": "CP02-F133",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND14",
+      "ND15",
+      "ND16",
+      "ND17",
+      "ND19",
+      "ND20",
+      "ND23"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F133.md"
+  },
+  {
+    "path": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+    "id": "CP02-F134",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "PC01",
+      "PC10",
+      "ND14",
+      "ND15",
+      "ND19",
+      "ND20",
+      "ND22",
+      "ND23",
+      "ND24",
+      "ND25",
+      "ND26"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F134.md"
+  },
+  {
+    "path": "apps/api/src/writing/writing.controller.ts",
+    "id": "CP02-F135",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BV01",
+      "BV02",
+      "BV04",
+      "BV06",
+      "BV07"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F135.md"
+  },
+  {
+    "path": "apps/api/src/writing/writing.module.ts",
+    "id": "CP02-F136",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BV04",
+      "BV05",
+      "BV06",
+      "BV11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F136.md"
+  },
+  {
+    "path": "apps/api/src/writing/writing.service.ts",
+    "id": "CP02-F137",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC05",
+      "BV01",
+      "BV02",
+      "BV04",
+      "BV06",
+      "BV07",
+      "BV08",
+      "BV09",
+      "BV10",
+      "PC01",
+      "AI06",
+      "BC08"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F137.md"
+  },
+  {
+    "path": "apps/api/src/writing/writing.validation.ts",
+    "id": "CP02-F138",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BV04",
+      "BV05",
+      "BV06",
+      "BV11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F138.md"
+  },
+  {
+    "path": "apps/api/test/app.e2e-spec.ts",
+    "id": "CP02-F139",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH10"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F139.md"
+  },
+  {
+    "path": "apps/api/tsconfig.build.json",
+    "id": "CP02-F140",
+    "kind": "json",
+    "wholeSource": true,
+    "flows": [
+      "VH10"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F140.md"
+  },
+  {
+    "path": "apps/api/tsconfig.json",
+    "id": "CP02-F141",
+    "kind": "json",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F141.md"
+  },
+  {
+    "path": "apps/api/vitest.config.e2e.ts",
+    "id": "CP02-F142",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH10"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F142.md"
+  },
+  {
+    "path": "apps/api/vitest.config.ts",
+    "id": "CP02-F143",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH10"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F143.md"
+  },
+  {
+    "path": "apps/web/.gitignore",
+    "id": "CP02-F144",
+    "kind": "configuration",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F144.md"
+  },
+  {
+    "path": "apps/web/.oxlintrc.json",
+    "id": "CP02-F145",
+    "kind": "json",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F145.md"
+  },
+  {
+    "path": "apps/web/README.md",
+    "id": "CP02-F146",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F146.md"
+  },
+  {
+    "path": "apps/web/index.html",
+    "id": "CP02-F147",
+    "kind": "html",
+    "wholeSource": true,
+    "flows": [
+      "CH01"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F147.md"
+  },
+  {
+    "path": "apps/web/package.json",
+    "id": "CP02-F148",
+    "kind": "json",
+    "wholeSource": true,
+    "flows": [
+      "VH01",
+      "VH10",
+      "VH14"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F148.md"
+  },
+  {
+    "path": "apps/web/public/favicon.svg",
+    "id": "CP02-F149",
+    "kind": "svg",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F149.md"
+  },
+  {
+    "path": "apps/web/public/icons.svg",
+    "id": "CP02-F150",
+    "kind": "svg",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F150.md"
+  },
+  {
+    "path": "apps/web/src/App.css",
+    "id": "CP02-F151",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F151.md"
+  },
+  {
+    "path": "apps/web/src/App.test.tsx",
+    "id": "CP02-F152",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F152.md"
+  },
+  {
+    "path": "apps/web/src/App.tsx",
+    "id": "CP02-F153",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH02",
+      "CH03",
+      "CH09"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F153.md"
+  },
+  {
+    "path": "apps/web/src/features/account/Account.module.css",
+    "id": "CP02-F154",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08",
+      "TK09",
+      "TK10"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F154.md"
+  },
+  {
+    "path": "apps/web/src/features/account/Account.test.tsx",
+    "id": "CP02-F155",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08",
+      "TK09",
+      "TK10"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F155.md"
+  },
+  {
+    "path": "apps/web/src/features/account/AccountContext.ts",
+    "id": "CP02-F156",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08",
+      "TK09",
+      "TK10"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F156.md"
+  },
+  {
+    "path": "apps/web/src/features/account/AccountLayout.tsx",
+    "id": "CP02-F157",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08",
+      "TK09",
+      "TK10"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F157.md"
+  },
+  {
+    "path": "apps/web/src/features/account/AccountPage.tsx",
+    "id": "CP02-F158",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH07",
+      "TK09",
+      "TK10"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F158.md"
+  },
+  {
+    "path": "apps/web/src/features/account/AccountProvider.tsx",
+    "id": "CP02-F159",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH06",
+      "CH07",
+      "CH15",
+      "TK08"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F159.md"
+  },
+  {
+    "path": "apps/web/src/features/account/AuthPage.tsx",
+    "id": "CP02-F160",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK02",
+      "TK03",
+      "TK04",
+      "TK05",
+      "TK08",
+      "CH17"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F160.md"
+  },
+  {
+    "path": "apps/web/src/features/account/SurveyDetails.tsx",
+    "id": "CP02-F161",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK09"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F161.md"
+  },
+  {
+    "path": "apps/web/src/features/account/VerificationPage.tsx",
+    "id": "CP02-F162",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK06",
+      "TK07"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F162.md"
+  },
+  {
+    "path": "apps/web/src/features/account/WorkspaceHeader.module.css",
+    "id": "CP02-F163",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "TK04",
+      "TK06",
+      "TK07",
+      "TK08",
+      "TK09",
+      "TK10"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F163.md"
+  },
+  {
+    "path": "apps/web/src/features/account/WorkspaceHeader.tsx",
+    "id": "CP02-F164",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH09",
+      "CH10",
+      "TK10"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F164.md"
+  },
+  {
+    "path": "apps/web/src/features/account/api.ts",
+    "id": "CP02-F165",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH06",
+      "TK04",
+      "TK08"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F165.md"
+  },
+  {
+    "path": "apps/web/src/features/account/sign-in-destination.ts",
+    "id": "CP02-F166",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK08"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F166.md"
+  },
+  {
+    "path": "apps/web/src/features/administration/AccountAccess.tsx",
+    "id": "CP02-F167",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "QT01",
+      "QT02",
+      "QT03",
+      "QT04",
+      "QT06"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F167.md"
+  },
+  {
+    "path": "apps/web/src/features/administration/AccountSearch.tsx",
+    "id": "CP02-F168",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "QT01"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F168.md"
+  },
+  {
+    "path": "apps/web/src/features/administration/Administration.module.css",
+    "id": "CP02-F169",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "QT01",
+      "QT03",
+      "QT04",
+      "QT06"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F169.md"
+  },
+  {
+    "path": "apps/web/src/features/administration/Administration.test.tsx",
+    "id": "CP02-F170",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "QT01",
+      "QT03",
+      "QT04",
+      "QT06"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F170.md"
+  },
+  {
+    "path": "apps/web/src/features/administration/AdministrationWorkspace.tsx",
+    "id": "CP02-F171",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "QT01"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F171.md"
+  },
+  {
+    "path": "apps/web/src/features/administration/RoleAssignmentForm.tsx",
+    "id": "CP02-F172",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "QT03"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F172.md"
+  },
+  {
+    "path": "apps/web/src/features/administration/RoleCatalog.tsx",
+    "id": "CP02-F173",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "QT02"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F173.md"
+  },
+  {
+    "path": "apps/web/src/features/administration/RoleEndForm.tsx",
+    "id": "CP02-F174",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "QT02",
+      "QT04",
+      "QT06"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F174.md"
+  },
+  {
+    "path": "apps/web/src/features/administration/RoleEvents.tsx",
+    "id": "CP02-F175",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "QT05"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F175.md"
+  },
+  {
+    "path": "apps/web/src/features/administration/api.ts",
+    "id": "CP02-F176",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "QT01",
+      "QT03",
+      "QT04",
+      "QT06"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F176.md"
+  },
+  {
+    "path": "apps/web/src/features/administration/labels.ts",
+    "id": "CP02-F177",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "QT01",
+      "QT03",
+      "QT04",
+      "QT06"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F177.md"
+  },
+  {
+    "path": "apps/web/src/features/assignments/AdministrationHub.tsx",
+    "id": "CP02-F178",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH11"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F178.md"
+  },
+  {
+    "path": "apps/web/src/features/assignments/Assignment.test.tsx",
+    "id": "CP02-F179",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F179.md"
+  },
+  {
+    "path": "apps/web/src/features/assignments/AssignmentDetail.tsx",
+    "id": "CP02-F180",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH02",
+      "PC03",
+      "PC04",
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09",
+      "BC07"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F180.md"
+  },
+  {
+    "path": "apps/web/src/features/assignments/AssignmentWorkspace.tsx",
+    "id": "CP02-F181",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "PC02",
+      "PC03",
+      "BC07",
+      "CH17"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F181.md"
+  },
+  {
+    "path": "apps/web/src/features/assignments/api.ts",
+    "id": "CP02-F182",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "PC05",
+      "PC06",
+      "PC07",
+      "PC08",
+      "PC09"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F182.md"
+  },
+  {
+    "path": "apps/web/src/features/authoring/ActivityEditor.tsx",
+    "id": "CP02-F183",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND04",
+      "ND05",
+      "ND11"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F183.md"
+  },
+  {
+    "path": "apps/web/src/features/authoring/Authoring.module.css",
+    "id": "CP02-F184",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND06",
+      "ND07",
+      "ND09"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F184.md"
+  },
+  {
+    "path": "apps/web/src/features/authoring/Authoring.test.tsx",
+    "id": "CP02-F185",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND06",
+      "ND07",
+      "ND09"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F185.md"
+  },
+  {
+    "path": "apps/web/src/features/authoring/AuthoringWorkspace.tsx",
+    "id": "CP02-F186",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND01",
+      "ND02",
+      "ND03",
+      "ND04",
+      "ND05",
+      "ND06",
+      "ND07",
+      "ND08",
+      "ND09",
+      "ND10",
+      "ND11",
+      "ND12",
+      "ND13"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F186.md"
+  },
+  {
+    "path": "apps/web/src/features/authoring/api.ts",
+    "id": "CP02-F187",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND01"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F187.md"
+  },
+  {
+    "path": "apps/web/src/features/feedback/AiFeedback.test.tsx",
+    "id": "CP02-F188",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "PH01",
+      "PH05",
+      "PH06",
+      "PH07",
+      "PH08"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F188.md"
+  },
+  {
+    "path": "apps/web/src/features/feedback/AiFeedbackPanel.module.css",
+    "id": "CP02-F189",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "PH01",
+      "PH05",
+      "PH06",
+      "PH07",
+      "PH08"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F189.md"
+  },
+  {
+    "path": "apps/web/src/features/feedback/AiFeedbackPanel.tsx",
+    "id": "CP02-F190",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH15",
+      "AI01",
+      "AI02",
+      "AI03",
+      "AI04",
+      "AI05"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F190.md"
+  },
+  {
+    "path": "apps/web/src/features/feedback/Feedback.test.tsx",
+    "id": "CP02-F191",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "PH01",
+      "PH05",
+      "PH06",
+      "PH07",
+      "PH08"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F191.md"
+  },
+  {
+    "path": "apps/web/src/features/feedback/PublishedFeedback.tsx",
+    "id": "CP02-F192",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BV09",
+      "AI06"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F192.md"
+  },
+  {
+    "path": "apps/web/src/features/feedback/Teacher.module.css",
+    "id": "CP02-F193",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "PH01",
+      "PH05",
+      "PH06",
+      "PH07",
+      "PH08"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F193.md"
+  },
+  {
+    "path": "apps/web/src/features/feedback/TeacherWorkspace.tsx",
+    "id": "CP02-F194",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "PH01",
+      "PH02",
+      "PH03",
+      "PH04",
+      "PH05",
+      "PH06",
+      "PH07",
+      "PH08",
+      "AI05",
+      "CH17"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F194.md"
+  },
+  {
+    "path": "apps/web/src/features/feedback/api.ts",
+    "id": "CP02-F195",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "PH05"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F195.md"
+  },
+  {
+    "path": "apps/web/src/features/home/components/BrandMark.module.css",
+    "id": "CP02-F196",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "CH04",
+      "CH05"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F196.md"
+  },
+  {
+    "path": "apps/web/src/features/home/components/BrandMark.tsx",
+    "id": "CP02-F197",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH05"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F197.md"
+  },
+  {
+    "path": "apps/web/src/features/home/components/ExplorePrompt.module.css",
+    "id": "CP02-F198",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "CH04",
+      "CH05"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F198.md"
+  },
+  {
+    "path": "apps/web/src/features/home/components/ExplorePrompt.tsx",
+    "id": "CP02-F199",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH02",
+      "CH05"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F199.md"
+  },
+  {
+    "path": "apps/web/src/features/home/components/ExploreSection.module.css",
+    "id": "CP02-F200",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "CH04",
+      "CH05"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F200.md"
+  },
+  {
+    "path": "apps/web/src/features/home/components/ExploreSection.tsx",
+    "id": "CP02-F201",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH04",
+      "CH05"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F201.md"
+  },
+  {
+    "path": "apps/web/src/features/home/components/HomeExploration.module.css",
+    "id": "CP02-F202",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "CH04",
+      "CH05"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F202.md"
+  },
+  {
+    "path": "apps/web/src/features/home/components/HomeExploration.tsx",
+    "id": "CP02-F203",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH05"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F203.md"
+  },
+  {
+    "path": "apps/web/src/features/home/components/HomeHero.module.css",
+    "id": "CP02-F204",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "CH04",
+      "CH05"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F204.md"
+  },
+  {
+    "path": "apps/web/src/features/home/components/HomeHero.tsx",
+    "id": "CP02-F205",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH04"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F205.md"
+  },
+  {
+    "path": "apps/web/src/features/home/components/StartMenu.module.css",
+    "id": "CP02-F206",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "CH04",
+      "CH05"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F206.md"
+  },
+  {
+    "path": "apps/web/src/features/home/components/StartMenu.tsx",
+    "id": "CP02-F207",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH04"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F207.md"
+  },
+  {
+    "path": "apps/web/src/features/home/components/StartOrb.module.css",
+    "id": "CP02-F208",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "CH04",
+      "CH05"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F208.md"
+  },
+  {
+    "path": "apps/web/src/features/home/components/StartOrb.tsx",
+    "id": "CP02-F209",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH04"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F209.md"
+  },
+  {
+    "path": "apps/web/src/features/home/pages/HomePage.tsx",
+    "id": "CP02-F210",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH04",
+      "CH05"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F210.md"
+  },
+  {
+    "path": "apps/web/src/features/learning/ActivityAnswer.tsx",
+    "id": "CP02-F211",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC07",
+      "ND05",
+      "CH17"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F211.md"
+  },
+  {
+    "path": "apps/web/src/features/learning/CatalogPage.tsx",
+    "id": "CP02-F212",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH09",
+      "HC01",
+      "HC02",
+      "HC03",
+      "HC12",
+      "CH17"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F212.md"
+  },
+  {
+    "path": "apps/web/src/features/learning/CourseCatalog.module.css",
+    "id": "CP02-F213",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "HC06",
+      "HC07",
+      "HC13",
+      "HC14"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F213.md"
+  },
+  {
+    "path": "apps/web/src/features/learning/CourseCatalog.test.tsx",
+    "id": "CP02-F214",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC06",
+      "HC07",
+      "HC13",
+      "HC14"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F214.md"
+  },
+  {
+    "path": "apps/web/src/features/learning/Learning.module.css",
+    "id": "CP02-F215",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "HC06",
+      "HC07",
+      "HC13",
+      "HC14"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F215.md"
+  },
+  {
+    "path": "apps/web/src/features/learning/Learning.test.tsx",
+    "id": "CP02-F216",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC06",
+      "HC07",
+      "HC13",
+      "HC14"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F216.md"
+  },
+  {
+    "path": "apps/web/src/features/learning/LearningLayout.tsx",
+    "id": "CP02-F217",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH07",
+      "CH08",
+      "HC03"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F217.md"
+  },
+  {
+    "path": "apps/web/src/features/learning/Lesson.module.css",
+    "id": "CP02-F218",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "HC06",
+      "HC07",
+      "HC13",
+      "HC14"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F218.md"
+  },
+  {
+    "path": "apps/web/src/features/learning/LessonPage.tsx",
+    "id": "CP02-F219",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH02",
+      "CH15",
+      "HC03",
+      "HC06",
+      "HC07",
+      "HC08",
+      "HC09",
+      "HC10",
+      "HC11",
+      "HC12",
+      "HC13",
+      "HC14",
+      "HC15",
+      "CH17"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F219.md"
+  },
+  {
+    "path": "apps/web/src/features/learning/LessonTrail.module.css",
+    "id": "CP02-F220",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "HC06",
+      "HC07",
+      "HC13",
+      "HC14"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F220.md"
+  },
+  {
+    "path": "apps/web/src/features/learning/LessonTrail.test.tsx",
+    "id": "CP02-F221",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC06",
+      "HC07",
+      "HC13",
+      "HC14"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F221.md"
+  },
+  {
+    "path": "apps/web/src/features/learning/LessonTrail.tsx",
+    "id": "CP02-F222",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC04"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F222.md"
+  },
+  {
+    "path": "apps/web/src/features/learning/PracticeEntryPage.tsx",
+    "id": "CP02-F223",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC01"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F223.md"
+  },
+  {
+    "path": "apps/web/src/features/learning/WritingTaskPage.tsx",
+    "id": "CP02-F224",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BV01"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F224.md"
+  },
+  {
+    "path": "apps/web/src/features/learning/api.ts",
+    "id": "CP02-F225",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "HC01",
+      "HC06",
+      "HC08",
+      "HC16"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F225.md"
+  },
+  {
+    "path": "apps/web/src/features/learning/learning-space.ts",
+    "id": "CP02-F226",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH09"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F226.md"
+  },
+  {
+    "path": "apps/web/src/features/learning/useLessonTransition.ts",
+    "id": "CP02-F227",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH16",
+      "HC09",
+      "HC11"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F227.md"
+  },
+  {
+    "path": "apps/web/src/features/onboarding/model/survey-options.ts",
+    "id": "CP02-F228",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK01",
+      "TK02",
+      "TK03"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F228.md"
+  },
+  {
+    "path": "apps/web/src/features/onboarding/model/survey.ts",
+    "id": "CP02-F229",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK01",
+      "TK02",
+      "TK03"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F229.md"
+  },
+  {
+    "path": "apps/web/src/features/onboarding/pages/SurveyPage.module.css",
+    "id": "CP02-F230",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "TK01",
+      "TK02",
+      "TK03"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F230.md"
+  },
+  {
+    "path": "apps/web/src/features/onboarding/pages/SurveyPage.tsx",
+    "id": "CP02-F231",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK01",
+      "TK02",
+      "TK03"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F231.md"
+  },
+  {
+    "path": "apps/web/src/features/onboarding/storage/onboardingDraftStore.ts",
+    "id": "CP02-F232",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "TK01"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F232.md"
+  },
+  {
+    "path": "apps/web/src/features/reports/ReportSummary.tsx",
+    "id": "CP02-F233",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BC01",
+      "BC04",
+      "BC07",
+      "BC09"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F233.md"
+  },
+  {
+    "path": "apps/web/src/features/reports/ReportTables.tsx",
+    "id": "CP02-F234",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BC02",
+      "BC03",
+      "BC06",
+      "BC07"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F234.md"
+  },
+  {
+    "path": "apps/web/src/features/reports/Reports.module.css",
+    "id": "CP02-F235",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "BC01",
+      "BC02",
+      "BC03",
+      "BC04",
+      "BC05",
+      "BC06"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F235.md"
+  },
+  {
+    "path": "apps/web/src/features/reports/Reports.test.tsx",
+    "id": "CP02-F236",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BC01",
+      "BC02",
+      "BC03",
+      "BC04",
+      "BC05",
+      "BC06"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F236.md"
+  },
+  {
+    "path": "apps/web/src/features/reports/ReportsWorkspace.tsx",
+    "id": "CP02-F237",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BC01",
+      "BC02",
+      "BC03",
+      "BC04",
+      "BC05",
+      "BC06"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F237.md"
+  },
+  {
+    "path": "apps/web/src/features/reports/api.ts",
+    "id": "CP02-F238",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BC01",
+      "BC02",
+      "BC03",
+      "BC04",
+      "BC05",
+      "BC06"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F238.md"
+  },
+  {
+    "path": "apps/web/src/features/staff/EditorArea.tsx",
+    "id": "CP02-F239",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH11"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F239.md"
+  },
+  {
+    "path": "apps/web/src/features/staff/Staff.module.css",
+    "id": "CP02-F240",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "CH08",
+      "CH11",
+      "CH12",
+      "CH13"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F240.md"
+  },
+  {
+    "path": "apps/web/src/features/staff/Staff.test.tsx",
+    "id": "CP02-F241",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH08",
+      "CH11",
+      "CH12",
+      "CH13"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F241.md"
+  },
+  {
+    "path": "apps/web/src/features/staff/StaffLayout.module.css",
+    "id": "CP02-F242",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "CH08",
+      "CH11",
+      "CH12",
+      "CH13"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F242.md"
+  },
+  {
+    "path": "apps/web/src/features/staff/StaffLayout.test.tsx",
+    "id": "CP02-F243",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH08",
+      "CH11",
+      "CH12",
+      "CH13"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F243.md"
+  },
+  {
+    "path": "apps/web/src/features/staff/StaffLayout.tsx",
+    "id": "CP02-F244",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH07",
+      "CH09",
+      "CH11",
+      "CH12",
+      "CH13"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F244.md"
+  },
+  {
+    "path": "apps/web/src/features/staff/StaffPage.tsx",
+    "id": "CP02-F245",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH07",
+      "CH08",
+      "CH11",
+      "CH12"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F245.md"
+  },
+  {
+    "path": "apps/web/src/features/staff/StaffWork.module.css",
+    "id": "CP02-F246",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "CH08",
+      "CH11",
+      "CH12",
+      "CH13"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F246.md"
+  },
+  {
+    "path": "apps/web/src/features/staff/TeacherArea.tsx",
+    "id": "CP02-F247",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH08",
+      "CH11"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F247.md"
+  },
+  {
+    "path": "apps/web/src/features/staff/areas.ts",
+    "id": "CP02-F248",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH08",
+      "CH11"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F248.md"
+  },
+  {
+    "path": "apps/web/src/features/staff/navigation.test.ts",
+    "id": "CP02-F249",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH08",
+      "CH11",
+      "CH12",
+      "CH13"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F249.md"
+  },
+  {
+    "path": "apps/web/src/features/staff/navigation.ts",
+    "id": "CP02-F250",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH12",
+      "BC01"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F250.md"
+  },
+  {
+    "path": "apps/web/src/features/writing-authoring/TaskForm.tsx",
+    "id": "CP02-F251",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND16",
+      "ND17",
+      "ND18",
+      "ND23"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F251.md"
+  },
+  {
+    "path": "apps/web/src/features/writing-authoring/WritingAuthoring.test.tsx",
+    "id": "CP02-F252",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND14",
+      "ND15",
+      "ND16",
+      "ND17",
+      "ND19",
+      "ND20",
+      "ND23"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F252.md"
+  },
+  {
+    "path": "apps/web/src/features/writing-authoring/WritingAuthoringWorkspace.tsx",
+    "id": "CP02-F253",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND14",
+      "ND15",
+      "ND16",
+      "ND18",
+      "ND19",
+      "ND20",
+      "ND21",
+      "ND22",
+      "ND23",
+      "ND24",
+      "ND25",
+      "ND26"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F253.md"
+  },
+  {
+    "path": "apps/web/src/features/writing-authoring/api.ts",
+    "id": "CP02-F254",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND26"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F254.md"
+  },
+  {
+    "path": "apps/web/src/features/writing/Writing.module.css",
+    "id": "CP02-F255",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "BV04",
+      "BV05",
+      "BV06",
+      "BV11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F255.md"
+  },
+  {
+    "path": "apps/web/src/features/writing/Writing.test.tsx",
+    "id": "CP02-F256",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BV04",
+      "BV05",
+      "BV06",
+      "BV11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F256.md"
+  },
+  {
+    "path": "apps/web/src/features/writing/WritingBrief.tsx",
+    "id": "CP02-F257",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BV03"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F257.md"
+  },
+  {
+    "path": "apps/web/src/features/writing/WritingDialog.test.tsx",
+    "id": "CP02-F258",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BV04",
+      "BV05",
+      "BV06",
+      "BV11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F258.md"
+  },
+  {
+    "path": "apps/web/src/features/writing/WritingDialog.tsx",
+    "id": "CP02-F259",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH14",
+      "CH17"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F259.md"
+  },
+  {
+    "path": "apps/web/src/features/writing/WritingHub.tsx",
+    "id": "CP02-F260",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BV02"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F260.md"
+  },
+  {
+    "path": "apps/web/src/features/writing/WritingWorkspace.tsx",
+    "id": "CP02-F261",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH02",
+      "BV01",
+      "BV03",
+      "BV04",
+      "BV05",
+      "BV06",
+      "BV07",
+      "BV09",
+      "BV10",
+      "BV11",
+      "CH17"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F261.md"
+  },
+  {
+    "path": "apps/web/src/features/writing/api.ts",
+    "id": "CP02-F262",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BV01",
+      "BV04"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F262.md"
+  },
+  {
+    "path": "apps/web/src/features/writing/draft-storage.ts",
+    "id": "CP02-F263",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BV03",
+      "BV05"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F263.md"
+  },
+  {
+    "path": "apps/web/src/features/writing/useWritingDraft.ts",
+    "id": "CP02-F264",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BV03",
+      "BV04",
+      "BV05",
+      "BV06",
+      "BV07",
+      "BV08",
+      "BV11"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F264.md"
+  },
+  {
+    "path": "apps/web/src/features/writing/writing-status.ts",
+    "id": "CP02-F265",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BV04",
+      "BV05",
+      "BV06",
+      "BV11"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F265.md"
+  },
+  {
+    "path": "apps/web/src/index.css",
+    "id": "CP02-F266",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F266.md"
+  },
+  {
+    "path": "apps/web/src/main.tsx",
+    "id": "CP02-F267",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH01"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F267.md"
+  },
+  {
+    "path": "apps/web/src/shared/api/request.ts",
+    "id": "CP02-F268",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH15"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F268.md"
+  },
+  {
+    "path": "apps/web/src/shared/components/Button.module.css",
+    "id": "CP02-F269",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F269.md"
+  },
+  {
+    "path": "apps/web/src/shared/components/Button.tsx",
+    "id": "CP02-F270",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH16"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F270.md"
+  },
+  {
+    "path": "apps/web/src/shared/components/FormControls.module.css",
+    "id": "CP02-F271",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F271.md"
+  },
+  {
+    "path": "apps/web/src/shared/components/FormControls.tsx",
+    "id": "CP02-F272",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH16",
+      "CH17"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F272.md"
+  },
+  {
+    "path": "apps/web/src/shared/components/MetricCard.module.css",
+    "id": "CP02-F273",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F273.md"
+  },
+  {
+    "path": "apps/web/src/shared/components/MetricCard.tsx",
+    "id": "CP02-F274",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F274.md"
+  },
+  {
+    "path": "apps/web/src/shared/components/OrbRings.module.css",
+    "id": "CP02-F275",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F275.md"
+  },
+  {
+    "path": "apps/web/src/shared/components/OrbRings.tsx",
+    "id": "CP02-F276",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH16"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F276.md"
+  },
+  {
+    "path": "apps/web/src/shared/components/PublicationTarget.tsx",
+    "id": "CP02-F277",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "ND03"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F277.md"
+  },
+  {
+    "path": "apps/web/src/shared/components/UiFoundation.test.tsx",
+    "id": "CP02-F278",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F278.md"
+  },
+  {
+    "path": "apps/web/src/shared/draft-backup.ts",
+    "id": "CP02-F279",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "BV05",
+      "PH06",
+      "ND07",
+      "ND20"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F279.md"
+  },
+  {
+    "path": "apps/web/src/shared/pages/NoticePage.module.css",
+    "id": "CP02-F280",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F280.md"
+  },
+  {
+    "path": "apps/web/src/shared/pages/NoticePage.tsx",
+    "id": "CP02-F281",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH03"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F281.md"
+  },
+  {
+    "path": "apps/web/src/styles/global.css",
+    "id": "CP02-F282",
+    "kind": "css",
+    "wholeSource": true,
+    "flows": [
+      "CH16"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F282.md"
+  },
+  {
+    "path": "apps/web/src/test/setup.ts",
+    "id": "CP02-F283",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH10"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F283.md"
+  },
+  {
+    "path": "apps/web/tsconfig.app.json",
+    "id": "CP02-F284",
+    "kind": "json",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F284.md"
+  },
+  {
+    "path": "apps/web/tsconfig.json",
+    "id": "CP02-F285",
+    "kind": "json",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F285.md"
+  },
+  {
+    "path": "apps/web/tsconfig.node.json",
+    "id": "CP02-F286",
+    "kind": "json",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F286.md"
+  },
+  {
+    "path": "apps/web/vite.config.ts",
+    "id": "CP02-F287",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "VH01",
+      "VH10",
+      "VH14"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F287.md"
+  },
+  {
+    "path": "bun.lock",
+    "id": "CP02-F288",
+    "kind": "lock",
+    "wholeSource": true,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F288.md"
+  },
+  {
+    "path": "docs/.gitkeep",
+    "id": "CP02-F289",
+    "kind": "empty-marker",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F289.md"
+  },
+  {
+    "path": "docs/account-flow.md",
+    "id": "CP02-F290",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F290.md"
+  },
+  {
+    "path": "docs/ai-stage-a.md",
+    "id": "CP02-F291",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F291.md"
+  },
+  {
+    "path": "docs/ai-stage-b.md",
+    "id": "CP02-F292",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F292.md"
+  },
+  {
+    "path": "docs/ai-stage-c.md",
+    "id": "CP02-F293",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F293.md"
+  },
+  {
+    "path": "docs/ai-stage-d.md",
+    "id": "CP02-F294",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F294.md"
+  },
+  {
+    "path": "docs/ai-stage-e.md",
+    "id": "CP02-F295",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F295.md"
+  },
+  {
+    "path": "docs/course-selector-and-writing-brief.md",
+    "id": "CP02-F296",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F296.md"
+  },
+  {
+    "path": "docs/demo-guide.md",
+    "id": "CP02-F297",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F297.md"
+  },
+  {
+    "path": "docs/draft-protection.md",
+    "id": "CP02-F298",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F298.md"
+  },
+  {
+    "path": "docs/editorial-publication.md",
+    "id": "CP02-F299",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F299.md"
+  },
+  {
+    "path": "docs/feature-map.md",
+    "id": "CP02-F300",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F300.md"
+  },
+  {
+    "path": "docs/learning-unit-one.md",
+    "id": "CP02-F301",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F301.md"
+  },
+  {
+    "path": "docs/lesson-authoring.md",
+    "id": "CP02-F302",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F302.md"
+  },
+  {
+    "path": "docs/lesson-screen.md",
+    "id": "CP02-F303",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F303.md"
+  },
+  {
+    "path": "docs/lesson-trail.md",
+    "id": "CP02-F304",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F304.md"
+  },
+  {
+    "path": "docs/operations-reports.md",
+    "id": "CP02-F305",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F305.md"
+  },
+  {
+    "path": "docs/release-readiness.md",
+    "id": "CP02-F306",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F306.md"
+  },
+  {
+    "path": "docs/reports-ui.md",
+    "id": "CP02-F307",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F307.md"
+  },
+  {
+    "path": "docs/roadmap.md",
+    "id": "CP02-F308",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F308.md"
+  },
+  {
+    "path": "docs/role-administration.md",
+    "id": "CP02-F309",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F309.md"
+  },
+  {
+    "path": "docs/role-management.md",
+    "id": "CP02-F310",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F310.md"
+  },
+  {
+    "path": "docs/smtp-setup.md",
+    "id": "CP02-F311",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F311.md"
+  },
+  {
+    "path": "docs/sql-foundation.md",
+    "id": "CP02-F312",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F312.md"
+  },
+  {
+    "path": "docs/staff-draft-review.md",
+    "id": "CP02-F313",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F313.md"
+  },
+  {
+    "path": "docs/staff-sidebar.md",
+    "id": "CP02-F314",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F314.md"
+  },
+  {
+    "path": "docs/staff-work-ui.md",
+    "id": "CP02-F315",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F315.md"
+  },
+  {
+    "path": "docs/teacher-feedback.md",
+    "id": "CP02-F316",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F316.md"
+  },
+  {
+    "path": "docs/ui-acceptance.md",
+    "id": "CP02-F317",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F317.md"
+  },
+  {
+    "path": "docs/ui-foundation.md",
+    "id": "CP02-F318",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F318.md"
+  },
+  {
+    "path": "docs/work-assignments.md",
+    "id": "CP02-F319",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F319.md"
+  },
+  {
+    "path": "docs/writing-authoring.md",
+    "id": "CP02-F320",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F320.md"
+  },
+  {
+    "path": "docs/writing-workspace.md",
+    "id": "CP02-F321",
+    "kind": "documentation",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F321.md"
+  },
+  {
+    "path": "package.json",
+    "id": "CP02-F322",
+    "kind": "json",
+    "wholeSource": true,
+    "flows": [
+      "VH01",
+      "VH10"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F322.md"
+  },
+  {
+    "path": "packages/.gitkeep",
+    "id": "CP02-F323",
+    "kind": "empty-marker",
+    "wholeSource": false,
+    "flows": [
+      "CH01",
+      "CH16"
+    ],
+    "relation": "Phụ thuộc/style/config/dữ liệu/test/tài liệu; không tự coi là điểm vào web",
+    "cp01Report": "files/CP01-F323.md"
+  },
+  {
+    "path": "tools/verify-demo.mjs",
+    "id": "CP02-F324",
+    "kind": "script",
+    "wholeSource": true,
+    "flows": [
+      "VH12"
+    ],
+    "relation": "Có trích dẫn trực tiếp ở bước luồng",
+    "cp01Report": "files/CP01-F324.md"
+  }
+]

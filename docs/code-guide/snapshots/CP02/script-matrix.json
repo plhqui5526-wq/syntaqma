@@ -1,0 +1,716 @@
+[
+  {
+    "file": "apps/api/package.json",
+    "name": "test:ai-feedback:integration",
+    "command": "bun run build && node database/ai-feedback.integration.mjs",
+    "line": 10,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "ai:evaluate",
+    "command": "node database/ai-evaluate.mjs",
+    "line": 11,
+    "flows": [
+      "VH09"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "ai:check",
+    "command": "node database/ai-check.mjs",
+    "line": 12,
+    "flows": [
+      "VH09"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "mail:check",
+    "command": "node database/mail-check.mjs",
+    "line": 13,
+    "flows": [
+      "VH08"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "test:auth:integration",
+    "command": "bun run build && node database/auth.integration.mjs",
+    "line": 14,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "db:status",
+    "command": "node database/cli.mjs status",
+    "line": 15,
+    "flows": [
+      "VH02"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "db:migrate",
+    "command": "node database/cli.mjs migrate",
+    "line": 16,
+    "flows": [
+      "VH03"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "db:baseline",
+    "command": "node database/cli.mjs baseline",
+    "line": 17,
+    "flows": [
+      "VH03"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "db:seed",
+    "command": "node database/cli.mjs seed",
+    "line": 18,
+    "flows": [
+      "VH04"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "test:database",
+    "command": "node --test database/foundation.test.mjs",
+    "line": 19,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "test:database:integration",
+    "command": "node database/integration.mjs",
+    "line": 20,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "build",
+    "command": "nest build",
+    "line": 21,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "deploy",
+    "command": "nest deploy",
+    "line": 22,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "format",
+    "command": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "line": 23,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "start",
+    "command": "nest start",
+    "line": 24,
+    "flows": [
+      "VH01"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "start:dev",
+    "command": "nest start --watch",
+    "line": 25,
+    "flows": [
+      "VH01"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "start:debug",
+    "command": "nest start --debug --watch",
+    "line": 26,
+    "flows": [
+      "VH01"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "start:prod",
+    "command": "node dist/main.js",
+    "line": 27,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "lint",
+    "command": "oxlint --type-aware src/ test/",
+    "line": 28,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "test",
+    "command": "vitest run",
+    "line": 29,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "test:watch",
+    "command": "vitest",
+    "line": 30,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "test:cov",
+    "command": "vitest run --coverage",
+    "line": 31,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "test:debug",
+    "command": "vitest --inspect-brk --no-file-parallelism",
+    "line": 32,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "test:e2e",
+    "command": "vitest run --config ./vitest.config.e2e.ts",
+    "line": 33,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "content:check",
+    "command": "node database/import-unit.mjs",
+    "line": 34,
+    "flows": [
+      "VH05"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "content:import",
+    "command": "node database/import-unit.mjs --apply",
+    "line": 35,
+    "flows": [
+      "VH05"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "test:learning:integration",
+    "command": "bun run build && node database/learning.integration.mjs",
+    "line": 36,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "admin:bootstrap",
+    "command": "node database/bootstrap-admin.mjs",
+    "line": 37,
+    "flows": [
+      "VH07"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "test:administration:integration",
+    "command": "bun run build && node database/administration.integration.mjs",
+    "line": 38,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "content:rubric",
+    "command": "node database/import-writing-rubric.mjs",
+    "line": 39,
+    "flows": [
+      "VH06"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "test:writing:integration",
+    "command": "bun run build && node database/writing.integration.mjs",
+    "line": 40,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "test:feedback:integration",
+    "command": "bun run build && node database/feedback.integration.mjs",
+    "line": 41,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "test:authoring:integration",
+    "command": "bun run build && node database/authoring.integration.mjs",
+    "line": 42,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "test:writing-authoring:integration",
+    "command": "bun run build && node database/writing-authoring.integration.mjs",
+    "line": 43,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "test:reports:integration",
+    "command": "bun run build && node database/reports.integration.mjs",
+    "line": 44,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "apps/api/package.json",
+    "name": "test:acceptance:integration",
+    "command": "bun run build && node database/acceptance.integration.mjs",
+    "line": 45,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "apps/web/package.json",
+    "name": "dev",
+    "command": "vite",
+    "line": 7,
+    "flows": [
+      "VH01"
+    ]
+  },
+  {
+    "file": "apps/web/package.json",
+    "name": "build",
+    "command": "tsc -b && vite build",
+    "line": 8,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "apps/web/package.json",
+    "name": "lint",
+    "command": "oxlint",
+    "line": 9,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "apps/web/package.json",
+    "name": "preview",
+    "command": "vite preview",
+    "line": 10,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "apps/web/package.json",
+    "name": "test",
+    "command": "vitest run",
+    "line": 11,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "test:ai-feedback:integration",
+    "command": "bun run --filter api test:ai-feedback:integration",
+    "line": 10,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "ai:evaluate",
+    "command": "bun run --filter api ai:evaluate",
+    "line": 11,
+    "flows": [
+      "VH09"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "ai:check",
+    "command": "bun run --filter api ai:check",
+    "line": 12,
+    "flows": [
+      "VH09"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "mail:check",
+    "command": "bun run --filter api mail:check",
+    "line": 13,
+    "flows": [
+      "VH08"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "test:auth:integration",
+    "command": "bun run --filter api test:auth:integration",
+    "line": 14,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "db:status",
+    "command": "bun run --filter api db:status",
+    "line": 15,
+    "flows": [
+      "VH02"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "db:migrate",
+    "command": "bun run --filter api db:migrate",
+    "line": 16,
+    "flows": [
+      "VH03"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "db:baseline",
+    "command": "bun run --filter api db:baseline",
+    "line": 17,
+    "flows": [
+      "VH03"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "db:seed",
+    "command": "bun run --filter api db:seed",
+    "line": 18,
+    "flows": [
+      "VH04"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "test:database",
+    "command": "bun run --filter api test:database",
+    "line": 19,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "test:database:integration",
+    "command": "bun run --filter api test:database:integration",
+    "line": 20,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "test:e2e",
+    "command": "bun run --filter api test:e2e",
+    "line": 21,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "check:toolchain",
+    "command": "bun --version && node --version && git --version",
+    "line": 22,
+    "flows": [
+      "VH01"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "check:repo",
+    "command": "git status --short && git diff --check",
+    "line": 23,
+    "flows": [
+      "VH01"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "dev:web",
+    "command": "bun run --filter web dev",
+    "line": 24,
+    "flows": [
+      "VH01"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "dev:api",
+    "command": "bun run --filter api start:dev",
+    "line": 25,
+    "flows": [
+      "VH01"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "lint:web",
+    "command": "bun run --filter web lint",
+    "line": 26,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "lint:api",
+    "command": "bun run --filter api lint",
+    "line": 27,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "test:api",
+    "command": "bun run --filter api test",
+    "line": 28,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "build:web",
+    "command": "bun run --filter web build",
+    "line": 29,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "build:api",
+    "command": "bun run --filter api build",
+    "line": 30,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "test:web",
+    "command": "bun run --filter web test",
+    "line": 31,
+    "flows": [
+      "VH10",
+      "VH14"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "content:check",
+    "command": "bun run --filter api content:check",
+    "line": 32,
+    "flows": [
+      "VH05"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "content:import",
+    "command": "bun run --filter api content:import",
+    "line": 33,
+    "flows": [
+      "VH05"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "test:learning:integration",
+    "command": "bun run --filter api test:learning:integration",
+    "line": 34,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "admin:bootstrap",
+    "command": "bun run --filter api admin:bootstrap",
+    "line": 35,
+    "flows": [
+      "VH07"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "test:administration:integration",
+    "command": "bun run --filter api test:administration:integration",
+    "line": 36,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "content:rubric",
+    "command": "bun run --filter api content:rubric",
+    "line": 37,
+    "flows": [
+      "VH06"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "test:writing:integration",
+    "command": "bun run --filter api test:writing:integration",
+    "line": 38,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "test:feedback:integration",
+    "command": "bun run --filter api test:feedback:integration",
+    "line": 39,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "test:authoring:integration",
+    "command": "bun run --filter api test:authoring:integration",
+    "line": 40,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "test:writing-authoring:integration",
+    "command": "bun run --filter api test:writing-authoring:integration",
+    "line": 41,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "test:reports:integration",
+    "command": "bun run --filter api test:reports:integration",
+    "line": 42,
+    "flows": [
+      "VH11"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "verify:demo",
+    "command": "node tools/verify-demo.mjs",
+    "line": 43,
+    "flows": [
+      "VH12"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "demo:local",
+    "command": "bun run build:api && bun run build:web && node apps/api/database/demo.mjs",
+    "line": 44,
+    "flows": [
+      "VH12"
+    ]
+  },
+  {
+    "file": "package.json",
+    "name": "test:acceptance:integration",
+    "command": "bun run --filter api test:acceptance:integration",
+    "line": 45,
+    "flows": [
+      "VH11"
+    ]
+  }
+]

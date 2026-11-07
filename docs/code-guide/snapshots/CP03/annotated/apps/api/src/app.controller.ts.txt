@@ -1,0 +1,29 @@
+/**
+ * Các endpoint giới thiệu: GET / trên API khác trang chủ HTML do Vite phục vụ.
+ */
+import { Controller, Get } from '@nestjs/common';
+import { AppService } from './app.service.js';
+
+@Controller()
+export class AppController {
+  constructor(private readonly appService: AppService) {}
+
+  /**
+   * Trả lời giới thiệu dạng chuỗi cho endpoint gốc API; kiểm thử HTTP có thể gọi tuyến này.
+   */
+  @Get()
+  getIntroduction(): string {
+    return this.appService.getIntroduction();
+  }
+
+  /**
+   * Bọc lời giới thiệu trong { message } cho request nền từ HomePage.
+   * Trang chủ hiện chỉ log message, không dùng nó thay nội dung giới thiệu đang render.
+   */
+  @Get('api/introduction')
+  getIntroductionApi(): { message: string } {
+    return {
+      message: this.appService.getIntroduction(),
+    };
+  }
+}

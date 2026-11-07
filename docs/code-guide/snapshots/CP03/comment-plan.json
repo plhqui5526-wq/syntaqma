@@ -1,0 +1,1717 @@
+[
+  {
+    "file": "apps/web/index.html",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 16,
+        "beforeLine": 2,
+        "text": "<!-- HTML đầu vào của Syntaqma; trình duyệt tải tệp này trước khi React chạy. -->\n",
+        "explanation": [
+          "HTML đầu vào của Syntaqma; trình duyệt tải tệp này trước khi React chạy."
+        ],
+        "addedLines": 1
+      },
+      {
+        "key": "<div id=\"root\"></div>",
+        "offset": 779,
+        "beforeLine": 21,
+        "text": "    <!-- React gắn cây giao diện vào phần tử root; đây chưa phải HTML của một trang nghiệp vụ. -->\n",
+        "explanation": [
+          "React gắn cây giao diện vào phần tử root; đây chưa phải HTML của một trang nghiệp vụ."
+        ],
+        "addedLines": 1
+      },
+      {
+        "key": "<script type=\"module\" src=\"/src/main.tsx\"></script>",
+        "offset": 805,
+        "beforeLine": 22,
+        "text": "    <!-- Vite phục vụ module main.tsx; module đó khởi động React và router. -->\n",
+        "explanation": [
+          "Vite phục vụ module main.tsx; module đó khởi động React và router."
+        ],
+        "addedLines": 1
+      }
+    ]
+  },
+  {
+    "file": "apps/web/vite.config.ts",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Cấu hình máy chủ phát triển, plugin React và môi trường kiểm thử giao diện.\n */\n",
+        "explanation": [
+          "Cấu hình máy chủ phát triển, plugin React và môi trường kiểm thử giao diện."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export default defineConfig({",
+        "offset": 89,
+        "beforeLine": 4,
+        "text": "/**\n * Vite đọc đối tượng cấu hình này khi chạy dev/build; phần test được Vitest sử dụng.\n * Đây không phải cấu hình reverse proxy/hosting cho mọi môi trường triển khai.\n */\n",
+        "explanation": [
+          "Vite đọc đối tượng cấu hình này khi chạy dev/build; phần test được Vitest sử dụng.",
+          "Đây không phải cấu hình reverse proxy/hosting cho mọi môi trường triển khai."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "test: {",
+        "offset": 141,
+        "beforeLine": 6,
+        "text": "  /**\n   * Kiểm thử component trong DOM giả lập; setup dùng chung và giới hạn hai worker.\n   */\n",
+        "explanation": [
+          "Kiểm thử component trong DOM giả lập; setup dùng chung và giới hạn hai worker."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "server: {",
+        "offset": 314,
+        "beforeLine": 12,
+        "text": "  /**\n   * Web phát triển dùng cổng 5173 cố định; /api được chuyển tới API_PROXY_TARGET.\n   * Proxy giúp UI gọi đường dẫn cùng origin; nó không bật CORS trên NestJS.\n   */\n",
+        "explanation": [
+          "Web phát triển dùng cổng 5173 cố định; /api được chuyển tới API_PROXY_TARGET.",
+          "Proxy giúp UI gọi đường dẫn cùng origin; nó không bật CORS trên NestJS."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/main.tsx",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Điểm vào giao diện: nạp CSS chung rồi gắn App vào HTML đã tải.\n */\n",
+        "explanation": [
+          "Điểm vào giao diện: nạp CSS chung rồi gắn App vào HTML đã tải."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "createRoot(document.getElementById('root')!).render(",
+        "offset": 143,
+        "beforeLine": 6,
+        "text": "/**\n * createRoot nhận phần tử root của index.html và dựng cây React.\n * StrictMode hỗ trợ kiểm tra trong môi trường phát triển; effect có thể được setup/cleanup lại.\n */\n",
+        "explanation": [
+          "createRoot nhận phần tử root của index.html và dựng cây React.",
+          "StrictMode hỗ trợ kiểm tra trong môi trường phát triển; effect có thể được setup/cleanup lại."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Bản đồ URL của giao diện và các layout dùng chung; nghiệp vụ nằm ở các trang con.\n */\n",
+        "explanation": [
+          "Bản đồ URL của giao diện và các layout dùng chung; nghiệp vụ nằm ở các trang con."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "const createAppRouter = () =>",
+        "offset": 1208,
+        "beforeLine": 29,
+        "text": "/**\n * Tạo router theo pathname; hai Route không path chỉ bọc layout/AccountProvider.\n * staffAreas sinh ba vùng vai trò, còn Route * chỉ xử lý URL khi React đã tải thành công.\n */\n",
+        "explanation": [
+          "Tạo router theo pathname; hai Route không path chỉ bọc layout/AccountProvider.",
+          "staffAreas sinh ba vùng vai trò, còn Route * chỉ xử lý URL khi React đã tải thành công."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "export default function App() {",
+        "offset": 3953,
+        "beforeLine": 131,
+        "text": "/**\n * Giữ một router cho vòng đời App bằng lazy initializer của useState.\n * Render lại vì state/context thay đổi không tạo lại toàn bộ lịch sử điều hướng.\n */\n",
+        "explanation": [
+          "Giữ một router cho vòng đời App bằng lazy initializer của useState.",
+          "Render lại vì state/context thay đổi không tạo lại toàn bộ lịch sử điều hướng."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/account/AccountContext.ts",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Hợp đồng trạng thái tài khoản dùng chung; Provider cung cấp dữ liệu, hook lấy dữ liệu.\n */\n",
+        "explanation": [
+          "Hợp đồng trạng thái tài khoản dùng chung; Provider cung cấp dữ liệu, hook lấy dữ liệu."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function useAccount() {",
+        "offset": 331,
+        "beforeLine": 13,
+        "text": "/**\n * Lấy session/loading/error và các hàm cập nhật từ AccountProvider gần nhất.\n * Báo lỗi nếu component được ghép ngoài Provider để không dùng nhầm một phiên mặc định.\n */\n",
+        "explanation": [
+          "Lấy session/loading/error và các hàm cập nhật từ AccountProvider gần nhất.",
+          "Báo lỗi nếu component được ghép ngoài Provider để không dùng nhầm một phiên mặc định."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/account/AccountProvider.tsx",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Quản lý phiên đăng nhập phía React và ngăn phản hồi cũ ghi đè trạng thái mới.\n */\n",
+        "explanation": [
+          "Quản lý phiên đăng nhập phía React và ngăn phản hồi cũ ghi đè trạng thái mới."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function AccountProvider({ children }: { children: ReactNode }) {",
+        "offset": 250,
+        "beforeLine": 7,
+        "text": "/**\n * Đặt session/loading/error vào context để router và các trang dùng cùng trạng thái.\n * Mỗi lần kiểm tra/nhận phiên mới tăng generation; response chỉ được nhận nếu còn đúng thế hệ.\n */\n",
+        "explanation": [
+          "Đặt session/loading/error vào context để router và các trang dùng cùng trạng thái.",
+          "Mỗi lần kiểm tra/nhận phiên mới tăng generation; response chỉ được nhận nếu còn đúng thế hệ."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "const acceptSession = useCallback((next: Session) => {",
+        "offset": 514,
+        "beforeLine": 12,
+        "text": "  /**\n   * Nhận ngay kết quả đăng nhập/đăng xuất đã xác nhận và vô hiệu response đang chờ cũ.\n   * Hàm này cập nhật UI, không tự tạo hoặc thu hồi cookie phía máy chủ.\n   */\n",
+        "explanation": [
+          "Nhận ngay kết quả đăng nhập/đăng xuất đã xác nhận và vô hiệu response đang chờ cũ.",
+          "Hàm này cập nhật UI, không tự tạo hoặc thu hồi cookie phía máy chủ."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "const refresh = useCallback(async () => {",
+        "offset": 670,
+        "beforeLine": 18,
+        "text": "  /**\n   * Kiểm tra lại session/quyền theo yêu cầu người dùng, giữ session cũ nếu lỗi mạng.\n   * Mỗi nhánh chỉ đổi state nếu generation chưa bị một hành động mới thay thế.\n   */\n",
+        "explanation": [
+          "Kiểm tra lại session/quyền theo yêu cầu người dùng, giữ session cũ nếu lỗi mạng.",
+          "Mỗi nhánh chỉ đổi state nếu generation chưa bị một hành động mới thay thế."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "useEffect(() => {",
+        "offset": 1132,
+        "beforeLine": 32,
+        "text": "  /**\n   * Nạp phiên khi Provider mount; cờ cancelled chặn setState sau cleanup.\n   * Cleanup không hủy request HTTP, chỉ bỏ kết quả không còn phù hợp.\n   */\n",
+        "explanation": [
+          "Nạp phiên khi Provider mount; cờ cancelled chặn setState sau cleanup.",
+          "Cleanup không hủy request HTTP, chỉ bỏ kết quả không còn phù hợp."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/account/api.ts",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Client tài khoản: kiểm tra cấu trúc dữ liệu API trước khi đưa vào state React.\n */\n",
+        "explanation": [
+          "Client tài khoản: kiểm tra cấu trúc dữ liệu API trước khi đưa vào state React."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "const sessionSchema = z.discriminatedUnion",
+        "offset": 423,
+        "beforeLine": 14,
+        "text": "/**\n * Phân biệt rõ anonymous và authenticated; user chỉ được dùng khi thuộc nhánh hợp lệ.\n */\n",
+        "explanation": [
+          "Phân biệt rõ anonymous và authenticated; user chỉ được dùng khi thuộc nhánh hợp lệ."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "async session() {",
+        "offset": 776,
+        "beforeLine": 22,
+        "text": "  /**\n   * GET session kèm cookie qua request dùng chung, rồi Zod kiểm tra hình dạng phản hồi.\n   * Lỗi mạng hoặc dữ liệu sai cấu trúc được Provider xử lý, không tự coi là anonymous.\n   */\n",
+        "explanation": [
+          "GET session kèm cookie qua request dùng chung, rồi Zod kiểm tra hình dạng phản hồi.",
+          "Lỗi mạng hoặc dữ liệu sai cấu trúc được Provider xử lý, không tự coi là anonymous."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/shared/api/request.ts",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Đường gửi HTTP dùng chung của UI; chuẩn hóa lỗi để form giữ và hiển thị dữ liệu đang nhập.\n */\n",
+        "explanation": [
+          "Đường gửi HTTP dùng chung của UI; chuẩn hóa lỗi để form giữ và hiển thị dữ liệu đang nhập."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export class ApiError extends Error {",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Mang HTTP status, lỗi từng trường, code nghiệp vụ và thời gian chờ về màn hình gọi.\n * Lớp chỉ đóng gói thông tin; không tự retry hoặc đổi trạng thái đăng nhập.\n */\n",
+        "explanation": [
+          "Mang HTTP status, lỗi từng trường, code nghiệp vụ và thời gian chờ về màn hình gọi.",
+          "Lớp chỉ đóng gói thông tin; không tự retry hoặc đổi trạng thái đăng nhập."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "constructor(",
+        "offset": 142,
+        "beforeLine": 6,
+        "text": "  /**\n   * Lưu thông tin lỗi đã đọc từ response hoặc lỗi kết nối để caller quyết định cách phục hồi.\n   */\n",
+        "explanation": [
+          "Lưu thông tin lỗi đã đọc từ response hoặc lỗi kết nối để caller quyết định cách phục hồi."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export async function request(",
+        "offset": 460,
+        "beforeLine": 21,
+        "text": "/**\n * Không có body thì GET, có body thì POST; luôn gửi cookie của origin được phép.\n * POST có JSON và header nhận diện; 204 trả null, lỗi được đổi thành ApiError để caller xử lý.\n */\n",
+        "explanation": [
+          "Không có body thì GET, có body thì POST; luôn gửi cookie của origin được phép.",
+          "POST có JSON và header nhận diện; 204 trả null, lỗi được đổi thành ApiError để caller xử lý."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/account/WorkspaceHeader.tsx",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Khung học, pill Study/Practice và popup hồ sơ tái sử dụng ở header/sidebar.\n */\n",
+        "explanation": [
+          "Khung học, pill Study/Practice và popup hồ sơ tái sử dụng ở header/sidebar."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "function insideDialog(target: EventTarget | null) {",
+        "offset": 385,
+        "beforeLine": 9,
+        "text": "/**\n * Nhận diện phần tử thuộc dialog để tương tác trong hộp thoại không bị coi là rời popup.\n * Đây là kiểm tra DOM, không phải kiểm tra quyền.\n */\n",
+        "explanation": [
+          "Nhận diện phần tử thuộc dialog để tương tác trong hộp thoại không bị coi là rời popup.",
+          "Đây là kiểm tra DOM, không phải kiểm tra quyền."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "export function WorkspaceLayout() {",
+        "offset": 532,
+        "beforeLine": 15,
+        "text": "/**\n * Bọc các trang học/tài khoản bằng header và vùng Outlet của router.\n * Đổi trang con giữ cấu trúc khung; từng trang tự quản lý dữ liệu nghiệp vụ.\n */\n",
+        "explanation": [
+          "Bọc các trang học/tài khoản bằng header và vùng Outlet của router.",
+          "Đổi trang con giữ cấu trúc khung; từng trang tự quản lý dữ liệu nghiệp vụ."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "function WorkspaceHeader() {",
+        "offset": 743,
+        "beforeLine": 26,
+        "text": "/**\n * Lấy quyền học từ session và chọn tab theo pathname, giữ thứ tự Study rồi Practice.\n * data-active-index đưa vị trí tab cho CSS trượt nền; click tab đúng trang danh mục không đẩy lịch sử lặp.\n */\n",
+        "explanation": [
+          "Lấy quyền học từ session và chọn tab theo pathname, giữ thứ tự Study rồi Practice.",
+          "data-active-index đưa vị trí tab cho CSS trượt nền; click tab đúng trang danh mục không đẩy lịch sử lặp."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "export function ProfileMenu({",
+        "offset": 2761,
+        "beforeLine": 96,
+        "text": "/**\n * Mở thông tin đã có trong session và các liên kết phù hợp với quyền/vị trí đặt avatar.\n * Component cha dùng location.key để tạo popup đóng khi điều hướng; đây không phải form sửa hồ sơ.\n */\n",
+        "explanation": [
+          "Mở thông tin đã có trong session và các liên kết phù hợp với quyền/vị trí đặt avatar.",
+          "Component cha dùng location.key để tạo popup đóng khi điều hướng; đây không phải form sửa hồ sơ."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "useEffect(() => {",
+        "offset": 3205,
+        "beforeLine": 113,
+        "text": "  /**\n   * Chỉ đăng ký listener khi popup mở và gỡ đúng listener trong cleanup.\n   * Bên trong dialog có cơ chế đóng/focus riêng nên popup tránh can thiệp vào dialog đó.\n   */\n",
+        "explanation": [
+          "Chỉ đăng ký listener khi popup mở và gỡ đúng listener trong cleanup.",
+          "Bên trong dialog có cơ chế đóng/focus riêng nên popup tránh can thiệp vào dialog đó."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "function closeOutside(event: PointerEvent) {",
+        "offset": 3255,
+        "beforeLine": 115,
+        "text": "    /**\n     * Click/chạm ngoài popup đóng menu, trừ khi đích tương tác thuộc một dialog.\n     */\n",
+        "explanation": [
+          "Click/chạm ngoài popup đóng menu, trừ khi đích tương tác thuộc một dialog."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "function closeWithEscape(event: KeyboardEvent) {",
+        "offset": 3498,
+        "beforeLine": 124,
+        "text": "    /**\n     * Escape chưa bị xử lý sẽ đóng popup; nếu focus đang ở popup thì trả về nút avatar.\n     * Không giành Escape đã được dialog hoặc thành phần con xử lý.\n     */\n",
+        "explanation": [
+          "Escape chưa bị xử lý sẽ đóng popup; nếu focus đang ở popup thì trả về nút avatar.",
+          "Không giành Escape đã được dialog hoặc thành phần con xử lý."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/staff/areas.ts",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Danh mục vùng làm việc; quyền cụ thể quyết định vùng hiển thị, không chỉ tên vai trò.\n */\n",
+        "explanation": [
+          "Danh mục vùng làm việc; quyền cụ thể quyết định vùng hiển thị, không chỉ tên vai trò."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function canOpenArea(user: StaffUser, area: StaffArea) {",
+        "offset": 783,
+        "beforeLine": 36,
+        "text": "/**\n * Một quyền thuộc danh sách của vùng là đủ để mở vùng đó.\n * Ví dụ giáo viên có quyền soạn hoặc chấm; từng trang con/API vẫn kiểm tra quyền thao tác riêng.\n */\n",
+        "explanation": [
+          "Một quyền thuộc danh sách của vùng là đủ để mở vùng đó.",
+          "Ví dụ giáo viên có quyền soạn hoặc chấm; từng trang con/API vẫn kiểm tra quyền thao tác riêng."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "export function accessibleStaffAreas(user: StaffUser) {",
+        "offset": 945,
+        "beforeLine": 42,
+        "text": "/**\n * Lọc danh mục vùng theo quyền phiên hiện tại để dựng lựa chọn và liên kết.\n * Hàm không thay đổi phân công vai trò hoặc giao việc trong CSDL.\n */\n",
+        "explanation": [
+          "Lọc danh mục vùng theo quyền phiên hiện tại để dựng lựa chọn và liên kết.",
+          "Hàm không thay đổi phân công vai trò hoặc giao việc trong CSDL."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/staff/navigation.ts",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Tạo mục sidebar, nhận diện mục hiện tại và dựng URL với bộ lọc phù hợp.\n */\n",
+        "explanation": [
+          "Tạo mục sidebar, nhận diện mục hiện tại và dựng URL với bộ lọc phù hợp."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function staffNavigation(area: StaffArea, user: StaffUser) {",
+        "offset": 133,
+        "beforeLine": 5,
+        "text": "/**\n * Sinh danh sách mục công việc/báo cáo theo vùng và quyền.\n * Query là đích điều hướng trong cùng Route; không tạo một endpoint mới cho mỗi mục.\n */\n",
+        "explanation": [
+          "Sinh danh sách mục công việc/báo cáo theo vùng và quyền.",
+          "Query là đích điều hướng trong cùng Route; không tạo một endpoint mới cho mỗi mục."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "const add = (id: string, label: string, group: string, query: string) =>",
+        "offset": 234,
+        "beforeLine": 7,
+        "text": "  /**\n   * Gom một mục có id ổn định, nhãn, nhóm và query vào danh sách điều hướng.\n   */\n",
+        "explanation": [
+          "Gom một mục có id ổn định, nhãn, nhóm và query vào danh sách điều hướng."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function currentStaffPage(",
+        "offset": 2078,
+        "beforeLine": 71,
+        "text": "/**\n * Đọc query và quyền để chọn đúng mục đang mở, gồm các URL mặc định cũ.\n * Nếu query không khớp mục được phép, trả mục đầu của danh sách vùng.\n */\n",
+        "explanation": [
+          "Đọc query và quyền để chọn đúng mục đang mở, gồm các URL mặc định cũ.",
+          "Nếu query không khớp mục được phép, trả mục đầu của danh sách vùng."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "export function staffDestination(",
+        "offset": 3301,
+        "beforeLine": 111,
+        "text": "/**\n * Dựng URL mới từ mục được chọn; chỉ mang theo các bộ lọc dùng chung giữa hai ngữ cảnh.\n * Không giữ page/person/job đã chọn khi đổi sang bảng hoặc hàng chờ khác.\n */\n",
+        "explanation": [
+          "Dựng URL mới từ mục được chọn; chỉ mang theo các bộ lọc dùng chung giữa hai ngữ cảnh.",
+          "Không giữ page/person/job đã chọn khi đổi sang bảng hoặc hàng chờ khác."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/staff/StaffPage.tsx",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Cửa vào vùng nhân sự: kiểm tra phiên/quyền trước khi dựng layout và tải module công việc.\n */\n",
+        "explanation": [
+          "Cửa vào vùng nhân sự: kiểm tra phiên/quyền trước khi dựng layout và tải module công việc."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "const AdministrationWorkspace = lazy(() =>",
+        "offset": 521,
+        "beforeLine": 11,
+        "text": "/**\n * Lazy import trì hoãn tải mã quản trị tới lúc vùng đó thực sự được render.\n */\n",
+        "explanation": [
+          "Lazy import trì hoãn tải mã quản trị tới lúc vùng đó thực sự được render."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "function StaffGate({",
+        "offset": 1047,
+        "beforeLine": 29,
+        "text": "/**\n * Chờ kiểm tra phiên; lỗi mạng có nút thử lại, thiếu phiên mang returnTo sang /login.\n * Đã đăng nhập còn cần quyền mở vùng; đây là lớp giao diện, API vẫn bảo vệ thao tác.\n */\n",
+        "explanation": [
+          "Chờ kiểm tra phiên; lỗi mạng có nút thử lại, thiếu phiên mang returnTo sang /login.",
+          "Đã đăng nhập còn cần quyền mở vùng; đây là lớp giao diện, API vẫn bảo vệ thao tác."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "export function StaffPage({ area }: { area?: StaffArea }) {",
+        "offset": 2330,
+        "beforeLine": 75,
+        "text": "/**\n * Bọc nội dung trong gate chung để vùng công việc không dựng trước khi được cho phép.\n */\n",
+        "explanation": [
+          "Bọc nội dung trong gate chung để vùng công việc không dựng trước khi được cho phép."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "function StaffContent({ area }: { area?: StaffArea }) {",
+        "offset": 2489,
+        "beforeLine": 83,
+        "text": "/**\n * Chọn báo cáo hoặc module công việc theo area/query và đặt trong StaffLayout.\n * Suspense chỉ là trạng thái tải mã; không tự cấp quyền hoặc phân công một bài cụ thể.\n */\n",
+        "explanation": [
+          "Chọn báo cáo hoặc module công việc theo area/query và đặt trong StaffLayout.",
+          "Suspense chỉ là trạng thái tải mã; không tự cấp quyền hoặc phân công một bài cụ thể."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/staff/StaffLayout.tsx",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Sidebar nhân sự và menu điện thoại: điều hướng, focus, cuộn nền và kiểm tra lại phiên.\n */\n",
+        "explanation": [
+          "Sidebar nhân sự và menu điện thoại: điều hướng, focus, cuộn nền và kiểm tra lại phiên."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function StaffLayout({",
+        "offset": 693,
+        "beforeLine": 24,
+        "text": "/**\n * Ghép lựa chọn vùng, nhóm sidebar, hồ sơ và nội dung công việc.\n * Menu mở gắn với location.key; URL thay đổi khiến menu cũ không còn ở trạng thái mở.\n */\n",
+        "explanation": [
+          "Ghép lựa chọn vùng, nhóm sidebar, hồ sơ và nội dung công việc.",
+          "Menu mở gắn với location.key; URL thay đổi khiến menu cũ không còn ở trạng thái mở."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "useEffect(() => {",
+        "offset": 1686,
+        "beforeLine": 51,
+        "text": "  /**\n   * Theo dõi breakpoint cùng ngưỡng với CSS; đổi kích thước sẽ đóng drawer.\n   * Listener được gỡ khi unmount, không giữ handler từ layout cũ.\n   */\n",
+        "explanation": [
+          "Theo dõi breakpoint cùng ngưỡng với CSS; đổi kích thước sẽ đóng drawer.",
+          "Listener được gỡ khi unmount, không giữ handler từ layout cũ."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "useEffect(() => {",
+        "offset": 1991,
+        "beforeLine": 62,
+        "text": "  /**\n   * Đưa focus tới tiêu đề khi đổi mục công việc/vùng để người dùng bàn phím nhận biết trang mới.\n   * Thay bộ lọc trong cùng mục không đổi pageIdentity.\n   */\n",
+        "explanation": [
+          "Đưa focus tới tiêu đề khi đổi mục công việc/vùng để người dùng bàn phím nhận biết trang mới.",
+          "Thay bộ lọc trong cùng mục không đổi pageIdentity."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "useEffect(() => {",
+        "offset": 2064,
+        "beforeLine": 66,
+        "text": "  /**\n   * Drawer mở trên màn hình nhỏ sẽ khóa cuộn nền và focus nút đóng.\n   * Cleanup khôi phục overflow, gỡ listener và trả focus nếu vẫn ở breakpoint điện thoại.\n   */\n",
+        "explanation": [
+          "Drawer mở trên màn hình nhỏ sẽ khóa cuộn nền và focus nút đóng.",
+          "Cleanup khôi phục overflow, gỡ listener và trả focus nếu vẫn ở breakpoint điện thoại."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "function keyboard(event: KeyboardEvent) {",
+        "offset": 2301,
+        "beforeLine": 72,
+        "text": "    /**\n     * Escape đóng drawer và Tab giữ focus bên trong; dialog con được ưu tiên xử lý riêng.\n     * Nếu popup hồ sơ đang mở thì để popup nhận Escape trước thay vì đóng cả hai lớp.\n     */\n",
+        "explanation": [
+          "Escape đóng drawer và Tab giữ focus bên trong; dialog con được ưu tiên xử lý riêng.",
+          "Nếu popup hồ sơ đang mở thì để popup nhận Escape trước thay vì đóng cả hai lớp."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/learning/LearningLayout.tsx",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Gate truy cập vùng học và các thành phần trình bày chung; CP03 chú thích riêng LearningGate.\n */\n",
+        "explanation": [
+          "Gate truy cập vùng học và các thành phần trình bày chung; CP03 chú thích riêng LearningGate."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function LearningGate({ children }: { children: ReactNode }) {",
+        "offset": 311,
+        "beforeLine": 8,
+        "text": "/**\n * Chờ phiên và quyền HOC_KHOA_HOC trước khi render trang học; thiếu phiên chuyển login với returnTo.\n * Lỗi kiểm tra lại phiên không tự xóa phiên đã xác thực hoặc nội dung đang nhập; API vẫn kiểm tra quyền.\n */\n",
+        "explanation": [
+          "Chờ phiên và quyền HOC_KHOA_HOC trước khi render trang học; thiếu phiên chuyển login với returnTo.",
+          "Lỗi kiểm tra lại phiên không tự xóa phiên đã xác thực hoặc nội dung đang nhập; API vẫn kiểm tra quyền."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/account/sign-in-destination.ts",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Chọn đích sau đăng nhập theo đường quay lại được phép và quyền hiện hành.\n */\n",
+        "explanation": [
+          "Chọn đích sau đăng nhập theo đường quay lại được phép và quyền hiện hành."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function signInDestination(user: StaffUser, returnTo: unknown) {",
+        "offset": 151,
+        "beforeLine": 5,
+        "text": "/**\n * Chỉ dùng returnTo nếu pathname thuộc các tuyến học/vùng nhân sự người này được phép vào.\n * Nếu không, ưu tiên /learn khi có quyền học, rồi một vùng nhân sự, /studio hoặc /account.\n */\n",
+        "explanation": [
+          "Chỉ dùng returnTo nếu pathname thuộc các tuyến học/vùng nhân sự người này được phép vào.",
+          "Nếu không, ưu tiên /learn khi có quyền học, rồi một vùng nhân sự, /studio hoặc /account."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/home/pages/HomePage.tsx",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Trang chủ ghép phần mở đầu/khám phá và điều khiển trạng thái menu bắt đầu.\n */\n",
+        "explanation": [
+          "Trang chủ ghép phần mở đầu/khám phá và điều khiển trạng thái menu bắt đầu."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function HomePage() {",
+        "offset": 162,
+        "beforeLine": 5,
+        "text": "/**\n * Giữ state menu tại trang chủ rồi truyền xuống HomeHero; nội dung giới thiệu tĩnh vẫn được render độc lập.\n */\n",
+        "explanation": [
+          "Giữ state menu tại trang chủ rồi truyền xuống HomeHero; nội dung giới thiệu tĩnh vẫn được render độc lập."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "function handleToggleMenu() {",
+        "offset": 247,
+        "beforeLine": 8,
+        "text": "  /**\n   * Đảo trạng thái mở/đóng menu bằng functional update để luôn dùng state mới nhất.\n   */\n",
+        "explanation": [
+          "Đảo trạng thái mở/đóng menu bằng functional update để luôn dùng state mới nhất."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "async function loadIntroduction() {",
+        "offset": 358,
+        "beforeLine": 13,
+        "text": "    /**\n     * Gọi API giới thiệu khi trang mount; kết quả hiện chỉ ghi console, chưa thay văn bản trên màn hình.\n     * Lỗi được catch bên ngoài và log; không có retry giao diện riêng cho request này.\n     */\n",
+        "explanation": [
+          "Gọi API giới thiệu khi trang mount; kết quả hiện chỉ ghi console, chưa thay văn bản trên màn hình.",
+          "Lỗi được catch bên ngoài và log; không có retry giao diện riêng cho request này."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/home/components/HomeHero.tsx",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Phần mở đầu trang chủ: ghép orb/menu và xử lý Escape khi menu mở.\n */\n",
+        "explanation": [
+          "Phần mở đầu trang chủ: ghép orb/menu và xử lý Escape khi menu mở."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function HomeHero({ isMenuOpen, onToggleMenu }: HomeHeroProps) {",
+        "offset": 338,
+        "beforeLine": 13,
+        "text": "/**\n * Nhận trạng thái menu từ HomePage và giữ ref tới nút orb để có thể trả focus.\n */\n",
+        "explanation": [
+          "Nhận trạng thái menu từ HomePage và giữ ref tới nút orb để có thể trả focus."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "useEffect(() => {",
+        "offset": 461,
+        "beforeLine": 16,
+        "text": "  /**\n   * Chỉ nghe bàn phím lúc menu mở; dọn listener khi đóng hoặc props thay đổi.\n   */\n",
+        "explanation": [
+          "Chỉ nghe bàn phím lúc menu mở; dọn listener khi đóng hoặc props thay đổi."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "function handleEventKeydown(event: KeyboardEvent) {",
+        "offset": 525,
+        "beforeLine": 21,
+        "text": "    /**\n     * Escape gọi callback đóng menu rồi đưa focus về nút Bắt đầu.\n     */\n",
+        "explanation": [
+          "Escape gọi callback đóng menu rồi đưa focus về nút Bắt đầu."
+        ],
+        "addedLines": 3
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/home/components/StartOrb.tsx",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Nút Bắt đầu ở trang chủ; vòng trang trí và chuyển động do OrbRings/CSS đảm nhiệm.\n */\n",
+        "explanation": [
+          "Nút Bắt đầu ở trang chủ; vòng trang trí và chuyển động do OrbRings/CSS đảm nhiệm."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function StartOrb({ isOpen, onToggle, buttonRef }: StartOrbProps) {",
+        "offset": 252,
+        "beforeLine": 11,
+        "text": "/**\n * Chuyển click và ref về trang cha; data-state/aria-expanded phản ánh trạng thái menu.\n * Component không tự điều hướng hoặc gọi API khi bấm orb.\n */\n",
+        "explanation": [
+          "Chuyển click và ref về trang cha; data-state/aria-expanded phản ánh trạng thái menu.",
+          "Component không tự điều hướng hoặc gọi API khi bấm orb."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/home/components/StartMenu.tsx",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Các lối đi từ orb trang chủ, hiển thị khác nhau theo phiên đăng nhập.\n */\n",
+        "explanation": [
+          "Các lối đi từ orb trang chủ, hiển thị khác nhau theo phiên đăng nhập."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function StartMenu({ isOpen }: StartMenuProps) {",
+        "offset": 195,
+        "beforeLine": 9,
+        "text": "/**\n * Menu đóng dùng inert/aria-hidden để các link không còn nhận tương tác.\n * Khách đi khảo sát/đăng nhập; người đã đăng nhập hiện có link tới /account.\n */\n",
+        "explanation": [
+          "Menu đóng dùng inert/aria-hidden để các link không còn nhận tương tác.",
+          "Khách đi khảo sát/đăng nhập; người đã đăng nhập hiện có link tới /account."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/home/components/ExplorePrompt.tsx",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Liên kết fragment để cuộn từ phần mở đầu tới vùng khám phá cùng trang.\n */\n",
+        "explanation": [
+          "Liên kết fragment để cuộn từ phần mở đầu tới vùng khám phá cùng trang."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function ExplorePrompt({ targetId }: ExplorePromptProps) {",
+        "offset": 104,
+        "beforeLine": 7,
+        "text": "/**\n * Dựng anchor #targetId; trình duyệt xử lý cuộn, không gửi request API hoặc đổi Route.\n */\n",
+        "explanation": [
+          "Dựng anchor #targetId; trình duyệt xử lý cuộn, không gửi request API hoặc đổi Route."
+        ],
+        "addedLines": 3
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/home/components/BrandMark.tsx",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Biểu trưng dạng Link dùng chung ở trang chủ và các trang bắt đầu.\n */\n",
+        "explanation": [
+          "Biểu trưng dạng Link dùng chung ở trang chủ và các trang bắt đầu."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function BrandMark() {",
+        "offset": 87,
+        "beforeLine": 4,
+        "text": "/**\n * Đưa người dùng về / qua router; không cần tải lại toàn bộ HTML như nhập URL mới.\n */\n",
+        "explanation": [
+          "Đưa người dùng về / qua router; không cần tải lại toàn bộ HTML như nhập URL mới."
+        ],
+        "addedLines": 3
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/shared/pages/NoticePage.tsx",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Trang thông báo dùng chung, bao gồm fallback URL không tồn tại sau khi React đã tải.\n */\n",
+        "explanation": [
+          "Trang thông báo dùng chung, bao gồm fallback URL không tồn tại sau khi React đã tải."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function NoticePage({",
+        "offset": 160,
+        "beforeLine": 10,
+        "text": "/**\n * Hiển thị thông điệp do router/trang cha cung cấp và liên kết về trang chủ.\n * Không xử lý lỗi kết nối host/cổng xảy ra trước khi ứng dụng được tải.\n */\n",
+        "explanation": [
+          "Hiển thị thông điệp do router/trang cha cung cấp và liên kết về trang chủ.",
+          "Không xử lý lỗi kết nối host/cổng xảy ra trước khi ứng dụng được tải."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/shared/components/Button.tsx",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Nút giao diện chung giữ hành vi native và bổ sung biến thể/trạng thái chờ.\n */\n",
+        "explanation": [
+          "Nút giao diện chung giữ hành vi native và bổ sung biến thể/trạng thái chờ."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function Button({",
+        "offset": 219,
+        "beforeLine": 9,
+        "text": "/**\n * Mặc định type=button để không vô tình submit form; caller muốn nộp phải chỉ định submit.\n * loading giữ nhãn nhưng vô hiệu click cùng disabled, không tự chạy hay retry một thao tác.\n */\n",
+        "explanation": [
+          "Mặc định type=button để không vô tình submit form; caller muốn nộp phải chỉ định submit.",
+          "loading giữ nhãn nhưng vô hiệu click cùng disabled, không tự chạy hay retry một thao tác."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/shared/components/FormControls.tsx",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Input/Select/Textarea dùng chung chỉ ghép class, vẫn chuyển các props native về DOM.\n */\n",
+        "explanation": [
+          "Input/Select/Textarea dùng chung chỉ ghép class, vẫn chuyển các props native về DOM."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function Input({ className = '', ...props }: ComponentProps<'input'>) {",
+        "offset": 94,
+        "beforeLine": 4,
+        "text": "/**\n * Giữ type/value/onChange/name/disabled theo caller và thêm lớp style; state ở trang sử dụng.\n */\n",
+        "explanation": [
+          "Giữ type/value/onChange/name/disabled theo caller và thêm lớp style; state ở trang sử dụng."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function Select({ className = '', ...props }: ComponentProps<'select'>) {",
+        "offset": 252,
+        "beforeLine": 8,
+        "text": "/**\n * Giữ hành vi chọn mục native và dữ liệu options từ children; không tự gọi API khi đổi giá trị.\n */\n",
+        "explanation": [
+          "Giữ hành vi chọn mục native và dữ liệu options từ children; không tự gọi API khi đổi giá trị."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function Textarea({",
+        "offset": 413,
+        "beforeLine": 12,
+        "text": "/**\n * Thêm lớp vùng nhập nhiều dòng và giữ props native.\n * Enter trong textarea nhập dòng mới; gửi bài vẫn do form/nút của màn hình quyết định.\n */\n",
+        "explanation": [
+          "Thêm lớp vùng nhập nhiều dòng và giữ props native.",
+          "Enter trong textarea nhập dòng mới; gửi bài vẫn do form/nút của màn hình quyết định."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/shared/components/OrbRings.tsx",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Các vòng trang trí tái sử dụng của orb, không phải các điều khiển riêng.\n */\n",
+        "explanation": [
+          "Các vòng trang trí tái sử dụng của orb, không phải các điều khiển riêng."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function OrbRings({ count = 2 }: { count?: 2 | 3 }) {",
+        "offset": 45,
+        "beforeLine": 3,
+        "text": "/**\n * Sinh hai hoặc ba vòng theo count; aria-hidden bỏ phần trang trí khỏi nội dung đọc.\n * CSS của vòng/phần tử cha quyết định xoay hay đứng yên, không có timer JavaScript ở đây.\n */\n",
+        "explanation": [
+          "Sinh hai hoặc ba vòng theo count; aria-hidden bỏ phần trang trí khỏi nội dung đọc.",
+          "CSS của vòng/phần tử cha quyết định xoay hay đứng yên, không có timer JavaScript ở đây."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/writing/WritingDialog.tsx",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Khung dialog tái sử dụng; việc hủy/xác nhận nghiệp vụ do màn hình cha cung cấp.\n */\n",
+        "explanation": [
+          "Khung dialog tái sử dụng; việc hủy/xác nhận nghiệp vụ do màn hình cha cung cấp."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function WritingDialog({",
+        "offset": 127,
+        "beforeLine": 5,
+        "text": "/**\n * Khi mount, khóa cuộn và chuyển focus vào điều khiển đầu; cleanup trả focus/overflow cũ.\n * onKeyDown giữ Tab trong dialog và giao Escape cho onClose của caller, không tự gửi form.\n */\n",
+        "explanation": [
+          "Khi mount, khóa cuộn và chuyển focus vào điều khiển đầu; cleanup trả focus/overflow cũ.",
+          "onKeyDown giữ Tab trong dialog và giao Escape cho onClose của caller, không tự gửi form."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "useEffect(() => {",
+        "offset": 507,
+        "beforeLine": 19,
+        "text": "  /**\n   * Lưu phần tử focus và overflow trước khi mở để đóng dialog không làm mất vị trí tương tác.\n   */\n",
+        "explanation": [
+          "Lưu phần tử focus và overflow trước khi mở để đóng dialog không làm mất vị trí tương tác."
+        ],
+        "addedLines": 3
+      }
+    ]
+  },
+  {
+    "file": "apps/api/src/main.ts",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Điểm vào API NestJS; các guard và dịch vụ được ghép qua AppModule.\n */\n",
+        "explanation": [
+          "Điểm vào API NestJS; các guard và dịch vụ được ghép qua AppModule."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "async function bootstrap() {",
+        "offset": 162,
+        "beforeLine": 5,
+        "text": "/**\n * Tạo app, giới hạn JSON 512kb, bật shutdown hooks và lắng nghe PORT (mặc định 3000).\n * Không bật CORS tại đây; UI phát triển gọi /api qua proxy, origin của request ghi được guard kiểm tra.\n */\n",
+        "explanation": [
+          "Tạo app, giới hạn JSON 512kb, bật shutdown hooks và lắng nghe PORT (mặc định 3000).",
+          "Không bật CORS tại đây; UI phát triển gọi /api qua proxy, origin của request ghi được guard kiểm tra."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/api/src/app.module.ts",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Module gốc NestJS: ghép các module nghiệp vụ, controller và provider giới thiệu.\n */\n",
+        "explanation": [
+          "Module gốc NestJS: ghép các module nghiệp vụ, controller và provider giới thiệu."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "@Module({",
+        "offset": 890,
+        "beforeLine": 16,
+        "text": "/**\n * Nest dùng metadata này để dựng dependency injection và đăng ký các endpoint.\n * Import module làm chức năng có thể được định tuyến; không tự thực hiện phân công/công bố nghiệp vụ.\n */\n",
+        "explanation": [
+          "Nest dùng metadata này để dựng dependency injection và đăng ký các endpoint.",
+          "Import module làm chức năng có thể được định tuyến; không tự thực hiện phân công/công bố nghiệp vụ."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/api/src/app.controller.ts",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Các endpoint giới thiệu: GET / trên API khác trang chủ HTML do Vite phục vụ.\n */\n",
+        "explanation": [
+          "Các endpoint giới thiệu: GET / trên API khác trang chủ HTML do Vite phục vụ."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "@Get()",
+        "offset": 200,
+        "beforeLine": 8,
+        "text": "  /**\n   * Trả lời giới thiệu dạng chuỗi cho endpoint gốc API; kiểm thử HTTP có thể gọi tuyến này.\n   */\n",
+        "explanation": [
+          "Trả lời giới thiệu dạng chuỗi cho endpoint gốc API; kiểm thử HTTP có thể gọi tuyến này."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "@Get('api/introduction')",
+        "offset": 290,
+        "beforeLine": 13,
+        "text": "  /**\n   * Bọc lời giới thiệu trong { message } cho request nền từ HomePage.\n   * Trang chủ hiện chỉ log message, không dùng nó thay nội dung giới thiệu đang render.\n   */\n",
+        "explanation": [
+          "Bọc lời giới thiệu trong { message } cho request nền từ HomePage.",
+          "Trang chủ hiện chỉ log message, không dùng nó thay nội dung giới thiệu đang render."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/api/src/app.service.ts",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Nguồn lời giới thiệu tĩnh cho các endpoint AppController.\n */\n",
+        "explanation": [
+          "Nguồn lời giới thiệu tĩnh cho các endpoint AppController."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "getIntroduction(): string {",
+        "offset": 86,
+        "beforeLine": 5,
+        "text": "  /**\n   * Trả chuỗi giới thiệu hiện có trong source; không đọc SQL hoặc dịch vụ bên ngoài.\n   */\n",
+        "explanation": [
+          "Trả chuỗi giới thiệu hiện có trong source; không đọc SQL hoặc dịch vụ bên ngoài."
+        ],
+        "addedLines": 3
+      }
+    ]
+  },
+  {
+    "file": "apps/api/src/auth/auth.controller.ts",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Controller tài khoản; CP03 chú thích nhánh đọc session, các thao tác tài khoản đọc sâu ở CP04.\n */\n",
+        "explanation": [
+          "Controller tài khoản; CP03 chú thích nhánh đọc session, các thao tác tài khoản đọc sâu ở CP04."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "@Get('session')",
+        "offset": 1723,
+        "beforeLine": 67,
+        "text": "  /**\n   * Đọc cookie của request và nhờ SessionService xác định phiên/quyền hiện hành.\n   * GET này không tạo phiên mới nhưng session hợp lệ có cập nhật mốc sử dụng cuối.\n   */\n",
+        "explanation": [
+          "Đọc cookie của request và nhờ SessionService xác định phiên/quyền hiện hành.",
+          "GET này không tạo phiên mới nhưng session hợp lệ có cập nhật mốc sử dụng cuối."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/api/src/auth/session.service.ts",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Dịch vụ phiên: token ngẫu nhiên ở cookie, chỉ lưu/so hash trong CSDL và nạp lại quyền.\n */\n",
+        "explanation": [
+          "Dịch vụ phiên: token ngẫu nhiên ở cookie, chỉ lưu/so hash trong CSDL và nạp lại quyền."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "const tokenHash = (token: string) =>",
+        "offset": 980,
+        "beforeLine": 37,
+        "text": "/**\n * Dùng SHA-256 để tra token phiên/IP đã băm; đây không phải thuật toán băm mật khẩu người dùng.\n */\n",
+        "explanation": [
+          "Dùng SHA-256 để tra token phiên/IP đã băm; đây không phải thuật toán băm mật khẩu người dùng."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "async loadUser(accountId: string): Promise<AccountUserResponse | null> {",
+        "offset": 1176,
+        "beforeLine": 44,
+        "text": "  /**\n   * Chỉ nạp tài khoản hoạt động và email đã xác minh; đọc hồ sơ, khảo sát và phân công còn hiệu lực.\n   * Lọc/khử trùng vai trò/quyền theo danh mục trước khi trả cho UI hoặc guard.\n   */\n",
+        "explanation": [
+          "Chỉ nạp tài khoản hoạt động và email đã xác minh; đọc hồ sơ, khảo sát và phân công còn hiệu lực.",
+          "Lọc/khử trùng vai trò/quyền theo danh mục trước khi trả cho UI hoặc guard."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "async create(accountId: string, metadata: SessionMetadata) {",
+        "offset": 3262,
+        "beforeLine": 99,
+        "text": "  /**\n   * Tạo token ngẫu nhiên và thời hạn sau khi loadUser xác nhận tài khoản hợp lệ.\n   * Ghi hash token/metadata vào phiên; token gốc chỉ trả cho controller để đặt cookie.\n   */\n",
+        "explanation": [
+          "Tạo token ngẫu nhiên và thời hạn sau khi loadUser xác nhận tài khoản hợp lệ.",
+          "Ghi hash token/metadata vào phiên; token gốc chỉ trả cho controller để đặt cookie."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "async get(token?: string): Promise<SessionResponse> {",
+        "offset": 4388,
+        "beforeLine": 128,
+        "text": "  /**\n   * Thiếu/sai định dạng/hết hạn/thu hồi thì trả anonymous, không biến thành lỗi mạng.\n   * Phiên còn hợp lệ phải nạp lại tài khoản/quyền; có user mới cập nhật lanCuoiSuDung.\n   */\n",
+        "explanation": [
+          "Thiếu/sai định dạng/hết hạn/thu hồi thì trả anonymous, không biến thành lỗi mạng.",
+          "Phiên còn hợp lệ phải nạp lại tài khoản/quyền; có user mới cập nhật lanCuoiSuDung."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "async revoke(token?: string): Promise<void> {",
+        "offset": 5245,
+        "beforeLine": 149,
+        "text": "  /**\n   * Đánh dấu thu hồi phiên theo hash nếu token đúng định dạng.\n   * Giữ lịch sử phiên; không xóa tài khoản hoặc nội dung học.\n   */\n",
+        "explanation": [
+          "Đánh dấu thu hồi phiên theo hash nếu token đúng định dạng.",
+          "Giữ lịch sử phiên; không xóa tài khoản hoặc nội dung học."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/api/src/auth/session-cookie.ts",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Đọc cookie phiên và thống nhất tùy chọn cookie khi đăng nhập/đăng xuất.\n */\n",
+        "explanation": [
+          "Đọc cookie phiên và thống nhất tùy chọn cookie khi đăng nhập/đăng xuất."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function readSessionCookie(header?: string): string | undefined {",
+        "offset": 148,
+        "beforeLine": 6,
+        "text": "/**\n * Tách Cookie header và chỉ lấy cookie có đúng tên; decode lỗi trả undefined.\n * Giá trị vẫn cần SessionService kiểm tra định dạng, hash, hạn và trạng thái.\n */\n",
+        "explanation": [
+          "Tách Cookie header và chỉ lấy cookie có đúng tên; decode lỗi trả undefined.",
+          "Giá trị vẫn cần SessionService kiểm tra định dạng, hash, hạn và trạng thái."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "export function cookieOptions(expires: Date): CookieOptions {",
+        "offset": 529,
+        "beforeLine": 19,
+        "text": "/**\n * Cookie HttpOnly/SameSite=Lax/path=/; secure phụ thuộc origin HTTPS được cấu hình.\n * expires được caller dùng cho cả đặt phiên mới lẫn làm hết hạn khi đăng xuất.\n */\n",
+        "explanation": [
+          "Cookie HttpOnly/SameSite=Lax/path=/; secure phụ thuộc origin HTTPS được cấu hình.",
+          "expires được caller dùng cho cả đặt phiên mới lẫn làm hết hạn khi đăng xuất."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/api/src/auth/auth.config.ts",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Các giá trị cấu hình xác thực có kiểm tra; không chứa khóa hay mật khẩu riêng.\n */\n",
+        "explanation": [
+          "Các giá trị cấu hình xác thực có kiểm tra; không chứa khóa hay mật khẩu riêng."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function webOrigin(): string {",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Chuẩn hóa WEB_ORIGIN và chỉ cho HTTP localhost trong phát triển, còn production cần HTTPS.\n * Guard request ghi dùng origin này; hàm không tự cấu hình CORS trên app.\n */\n",
+        "explanation": [
+          "Chuẩn hóa WEB_ORIGIN và chỉ cho HTTP localhost trong phát triển, còn production cần HTTPS.",
+          "Guard request ghi dùng origin này; hàm không tự cấu hình CORS trên app."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "export function secureCookies(): boolean {",
+        "offset": 505,
+        "beforeLine": 18,
+        "text": "/**\n * Chọn secure cho cookie theo giao thức origin đã qua kiểm tra.\n */\n",
+        "explanation": [
+          "Chọn secure cho cookie theo giao thức origin đã qua kiểm tra."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export function sessionTtlMs(): number {",
+        "offset": 604,
+        "beforeLine": 22,
+        "text": "/**\n * Đọc số ngày sống phiên trong khoảng 1–90 và chuyển sang mili giây.\n * Cấu hình sai ném lỗi thay vì tạo phiên với thời hạn không xác định.\n */\n",
+        "explanation": [
+          "Đọc số ngày sống phiên trong khoảng 1–90 và chuyển sang mili giây.",
+          "Cấu hình sai ném lỗi thay vì tạo phiên với thời hạn không xác định."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/api/src/auth/access.guard.ts",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Lớp bảo vệ endpoint bằng phiên và quyền; tách khỏi việc chỉ ẩn/hiện màn hình React.\n */\n",
+        "explanation": [
+          "Lớp bảo vệ endpoint bằng phiên và quyền; tách khỏi việc chỉ ẩn/hiện màn hình React."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "export const RequirePermissions = (...permissions: PermissionName[]) =>",
+        "offset": 600,
+        "beforeLine": 18,
+        "text": "/**\n * Ghi metadata quyền lên controller/method; PermissionGuard sẽ đọc metadata khi có request.\n * Khai báo này không tự cấp quyền cho tài khoản.\n */\n",
+        "explanation": [
+          "Ghi metadata quyền lên controller/method; PermissionGuard sẽ đọc metadata khi có request.",
+          "Khai báo này không tự cấp quyền cho tài khoản."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "async canActivate(context: ExecutionContext): Promise<boolean> {",
+        "offset": 845,
+        "beforeLine": 24,
+        "text": "  /**\n   * Đọc cookie và nạp session; không authenticated thì trả lỗi 401.\n   * Đặt user đã xác thực lên request để controller và PermissionGuard dùng tiếp.\n   */\n",
+        "explanation": [
+          "Đọc cookie và nạp session; không authenticated thì trả lỗi 401.",
+          "Đặt user đã xác thực lên request để controller và PermissionGuard dùng tiếp."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "canActivate(context: ExecutionContext): boolean {",
+        "offset": 1403,
+        "beforeLine": 39,
+        "text": "  /**\n   * Lấy quyền ở method hoặc controller; yêu cầu mọi quyền đã khai báo đều có trong user.\n   * Thiếu phiên trả 401, thiếu quyền trả 403; sở hữu/phân công còn do service nghiệp vụ kiểm tra.\n   */\n",
+        "explanation": [
+          "Lấy quyền ở method hoặc controller; yêu cầu mọi quyền đã khai báo đều có trong user.",
+          "Thiếu phiên trả 401, thiếu quyền trả 403; sở hữu/phân công còn do service nghiệp vụ kiểm tra."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/api/src/auth/request.guard.ts",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Kiểm tra origin/header và giới hạn request ghi trong bộ nhớ tiến trình API.\n */\n",
+        "explanation": [
+          "Kiểm tra origin/header và giới hạn request ghi trong bộ nhớ tiến trình API."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "canActivate(context: ExecutionContext): boolean {",
+        "offset": 380,
+        "beforeLine": 10,
+        "text": "  /**\n   * GET/HEAD/OPTIONS đi qua; request ghi phải có header nhận diện và origin được phép nếu có Origin.\n   * Dọn cửa sổ hết hạn khi xử lý request, rồi giới hạn theo IP/path; không có cron hay retry tự động.\n   */\n",
+        "explanation": [
+          "GET/HEAD/OPTIONS đi qua; request ghi phải có header nhận diện và origin được phép nếu có Origin.",
+          "Dọn cửa sổ hết hạn khi xử lý request, rồi giới hạn theo IP/path; không có cron hay retry tự động."
+        ],
+        "addedLines": 4
+      }
+    ]
+  },
+  {
+    "file": "apps/api/src/database/database.service.ts",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Pool MySQL và transaction dùng chung của API; CP03 đọc cả vòng đời để truy vết khởi động/phiên.\n */\n",
+        "explanation": [
+          "Pool MySQL và transaction dùng chung của API; CP03 đọc cả vòng đời để truy vết khởi động/phiên."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "getPool(): Pool {",
+        "offset": 313,
+        "beforeLine": 13,
+        "text": "  /**\n   * Trả pool đã tạo để service mượn kết nối/truy vấn; không tạo pool mới mỗi lần gọi.\n   */\n",
+        "explanation": [
+          "Trả pool đã tạo để service mượn kết nối/truy vấn; không tạo pool mới mỗi lần gọi."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "async transaction<T>(",
+        "offset": 439,
+        "beforeLine": 18,
+        "text": "  /**\n   * Giữ mọi bước trong callback trên cùng connection, commit khi callback hoàn tất.\n   * Lỗi sẽ rollback; rollback lỗi thì hủy connection, còn bình thường finally trả connection về pool.\n   */\n",
+        "explanation": [
+          "Giữ mọi bước trong callback trên cùng connection, commit khi callback hoàn tất.",
+          "Lỗi sẽ rollback; rollback lỗi thì hủy connection, còn bình thường finally trả connection về pool."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "constructor() {",
+        "offset": 1008,
+        "beforeLine": 41,
+        "text": "  /**\n   * Đọc DATABASE_URL để tạo pool; mỗi connection mới đặt múi giờ UTC cho truy vấn.\n   * Chỉ đọc biến môi trường tại runtime; không nhúng giá trị kết nối vào source/tài liệu.\n   */\n",
+        "explanation": [
+          "Đọc DATABASE_URL để tạo pool; mỗi connection mới đặt múi giờ UTC cho truy vấn.",
+          "Chỉ đọc biến môi trường tại runtime; không nhúng giá trị kết nối vào source/tài liệu."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "async onModuleInit(): Promise<void> {",
+        "offset": 1408,
+        "beforeLine": 56,
+        "text": "  /**\n   * Nest gọi lúc khởi tạo module để thử SELECT 1.\n   * Đây chỉ là kiểm tra kết nối; không kiểm tra hoặc áp dụng migration/schema.\n   */\n",
+        "explanation": [
+          "Nest gọi lúc khởi tạo module để thử SELECT 1.",
+          "Đây chỉ là kiểm tra kết nối; không kiểm tra hoặc áp dụng migration/schema."
+        ],
+        "addedLines": 4
+      },
+      {
+        "key": "async onModuleDestroy(): Promise<void> {",
+        "offset": 1492,
+        "beforeLine": 60,
+        "text": "  /**\n   * Khi Nest shutdown có hook, đóng pool để giải phóng các kết nối.\n   */\n",
+        "explanation": [
+          "Khi Nest shutdown có hook, đóng pool để giải phóng các kết nối."
+        ],
+        "addedLines": 3
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/staff/StaffLayout.module.css",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Bố trí sidebar/khung nhân sự, trạng thái điều hướng và breakpoint khớp StaffLayout.tsx.\n */\n",
+        "explanation": [
+          "Bố trí sidebar/khung nhân sự, trạng thái điều hướng và breakpoint khớp StaffLayout.tsx."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": ".layout {",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Màu nhận diện vùng lấy từ data-tone, còn màu primary dùng chung cho điều hướng hiện tại.\n */\n",
+        "explanation": [
+          "Màu nhận diện vùng lấy từ data-tone, còn màu primary dùng chung cho điều hướng hiện tại."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": ".sidebar {",
+        "offset": 292,
+        "beforeLine": 16,
+        "text": "/**\n * Desktop giữ sidebar rộng 256px cố định; phần main chừa đúng chiều rộng này.\n */\n",
+        "explanation": [
+          "Desktop giữ sidebar rộng 256px cố định; phần main chừa đúng chiều rộng này."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": ".group a[aria-current='page'] {",
+        "offset": 1960,
+        "beforeLine": 99,
+        "text": "/**\n * aria-current từ navigation.ts đánh dấu đúng liên kết đang mở; CSS chỉ biểu diễn trạng thái.\n */\n",
+        "explanation": [
+          "aria-current từ navigation.ts đánh dấu đúng liên kết đang mở; CSS chỉ biểu diễn trạng thái."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": ".skip {",
+        "offset": 4123,
+        "beforeLine": 207,
+        "text": "/**\n * Liên kết bỏ qua ẩn khỏi tầm nhìn cho đến khi nhận focus bàn phím, rồi dẫn tới nội dung.\n */\n",
+        "explanation": [
+          "Liên kết bỏ qua ẩn khỏi tầm nhìn cho đến khi nhận focus bàn phím, rồi dẫn tới nội dung."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "@media (max-width: 1023px) {",
+        "offset": 4360,
+        "beforeLine": 221,
+        "text": "/**\n * Ngưỡng phải khớp mobileQuery trong TSX; drawer trên nền và main không còn chừa sidebar.\n */\n",
+        "explanation": [
+          "Ngưỡng phải khớp mobileQuery trong TSX; drawer trên nền và main không còn chừa sidebar."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "@media (prefers-reduced-motion: reduce) {",
+        "offset": 5080,
+        "beforeLine": 255,
+        "text": "/**\n * Tắt transition theo lựa chọn giảm chuyển động; không đổi đích điều hướng.\n */\n",
+        "explanation": [
+          "Tắt transition theo lựa chọn giảm chuyển động; không đổi đích điều hướng."
+        ],
+        "addedLines": 3
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/account/WorkspaceHeader.module.css",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Style pill/avatar dùng chung; data/aria từ component quyết định trạng thái.\n */\n",
+        "explanation": [
+          "Style pill/avatar dùng chung; data/aria từ component quyết định trạng thái."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": ".header {",
+        "offset": 200,
+        "beforeLine": 17,
+        "text": "/**\n * Ba cột đặt thương hiệu, pill ở giữa và avatar; giữ vùng chạm tối thiểu cho điều khiển.\n */\n",
+        "explanation": [
+          "Ba cột đặt thương hiệu, pill ở giữa và avatar; giữ vùng chạm tối thiểu cho điều khiển."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": ".pill {",
+        "offset": 942,
+        "beforeLine": 54,
+        "text": "/**\n * Hai tab giữ vị trí cố định; nền cursor nằm dưới và trượt thay vì hoán đổi thứ tự link.\n */\n",
+        "explanation": [
+          "Hai tab giữ vị trí cố định; nền cursor nằm dưới và trượt thay vì hoán đổi thứ tự link."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": ".cursor {",
+        "offset": 1200,
+        "beforeLine": 70,
+        "text": "/**\n * Nền chỉ phản ánh data-active-index, không nhận pointer và không điều hướng riêng.\n */\n",
+        "explanation": [
+          "Nền chỉ phản ánh data-active-index, không nhận pointer và không điều hướng riêng."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": ".profile {",
+        "offset": 2204,
+        "beforeLine": 126,
+        "text": "/**\n * Popup hồ sơ được component đóng/mở; CSS bố trí panel cạnh avatar.\n */\n",
+        "explanation": [
+          "Popup hồ sơ được component đóng/mở; CSS bố trí panel cạnh avatar."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "@media (max-width: 600px) {",
+        "offset": 3381,
+        "beforeLine": 205,
+        "text": "/**\n * Thu chiều rộng tab và dùng monogram để header vừa màn hình nhỏ, không ẩn tab còn lại.\n */\n",
+        "explanation": [
+          "Thu chiều rộng tab và dùng monogram để header vừa màn hình nhỏ, không ẩn tab còn lại."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": "@media (prefers-reduced-motion: reduce) {",
+        "offset": 3529,
+        "beforeLine": 219,
+        "text": "/**\n * Giảm chuyển động bằng CSS, giữ nguyên trạng thái tab và hành vi bàn phím.\n */\n",
+        "explanation": [
+          "Giảm chuyển động bằng CSS, giữ nguyên trạng thái tab và hành vi bàn phím."
+        ],
+        "addedLines": 3
+      },
+      {
+        "key": ".profile[data-placement='sidebar'] {",
+        "offset": 3620,
+        "beforeLine": 226,
+        "text": "/**\n * Cùng ProfileMenu đặt ở sidebar mở panel lên phía trên thay vì dùng vị trí của header.\n */\n",
+        "explanation": [
+          "Cùng ProfileMenu đặt ở sidebar mở panel lên phía trên thay vì dùng vị trí của header."
+        ],
+        "addedLines": 3
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/shared/components/Button.module.css",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Style các biến thể nút và trạng thái native do Button.tsx chuyển xuống DOM.\n */\n",
+        "explanation": [
+          "Style các biến thể nút và trạng thái native do Button.tsx chuyển xuống DOM."
+        ],
+        "addedLines": 3
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/shared/components/FormControls.module.css",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Style điều khiển nhập/chọn dùng chung; trạng thái giá trị và validation ở trang sử dụng.\n */\n",
+        "explanation": [
+          "Style điều khiển nhập/chọn dùng chung; trạng thái giá trị và validation ở trang sử dụng."
+        ],
+        "addedLines": 3
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/shared/components/OrbRings.module.css",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Vòng orb trang trí; selector phần tử cha quyết định animation tương ứng.\n */\n",
+        "explanation": [
+          "Vòng orb trang trí; selector phần tử cha quyết định animation tương ứng."
+        ],
+        "addedLines": 3
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/home/components/HomeHero.module.css",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Bố trí hero trang chủ; vị trí menu/orb do layout và state TSX phối hợp.\n */\n",
+        "explanation": [
+          "Bố trí hero trang chủ; vị trí menu/orb do layout và state TSX phối hợp."
+        ],
+        "addedLines": 3
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/home/components/StartOrb.module.css",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Style orb trang chủ, trạng thái mở/hover/focus và chuyển động trang trí.\n */\n",
+        "explanation": [
+          "Style orb trang chủ, trạng thái mở/hover/focus và chuyển động trang trí."
+        ],
+        "addedLines": 3
+      }
+    ]
+  },
+  {
+    "file": "apps/web/src/features/home/components/StartMenu.module.css",
+    "insertions": [
+      {
+        "key": "Tổng quan tệp",
+        "offset": 0,
+        "beforeLine": 1,
+        "text": "/**\n * Style menu bắt đầu theo data-state; khả năng tương tác còn do inert/aria-hidden trong TSX.\n */\n",
+        "explanation": [
+          "Style menu bắt đầu theo data-state; khả năng tương tác còn do inert/aria-hidden trong TSX."
+        ],
+        "addedLines": 3
+      }
+    ]
+  }
+]

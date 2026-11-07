@@ -1,0 +1,2 @@
+JSON report written to C:/Users/lenovo/Documents/Codex/2026-10-30/min/.syntaqma-code-guide-cp03/guide/snapshots/CP03/tests-web.json
+$ vitest run "--reporter=json" --outputFile "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\.syntaqma-code-guide-cp03\\guide\\snapshots\\CP03\\tests-web.json" src/App.test.tsx src/features/account/Account.test.tsx src/features/staff/Staff.test.tsx src/features/staff/StaffLayout.test.tsx src/features/staff/navigation.test.ts src/features/writing/WritingDialog.test.tsx src/shared/components/UiFoundation.test.tsx

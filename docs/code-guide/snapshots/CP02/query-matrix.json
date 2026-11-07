@@ -1,0 +1,92 @@
+[
+  [
+    "course",
+    "/learn /practice",
+    "Chọn/thu và nhớ khóa học",
+    "HC02"
+  ],
+  [
+    "logout",
+    "/account",
+    "logout=1 đổi tiêu đề và hiện Hủy; POST logout chỉ khi bấm nút",
+    "TK10"
+  ],
+  [
+    "id,token (fragment)",
+    "/verify-email",
+    "Đọc một lần rồi replaceState bỏ fragment",
+    "TK06"
+  ],
+  [
+    "returnTo (router state)",
+    "/login",
+    "Đích quay lại do gate truyền; kiểm tra đích được phép",
+    "TK08"
+  ],
+  [
+    "work",
+    "/studio/teacher /studio/editor",
+    "feedback/lessons/writing; mặc định tùy area/quyền",
+    "CH12"
+  ],
+  [
+    "view,section",
+    "/studio/*",
+    "overview/history; staff layout dùng sidebar",
+    "BC01"
+  ],
+  [
+    "manage,queue",
+    "/studio/admin",
+    "roles/jobs; writing/content",
+    "PC02"
+  ],
+  [
+    "status,space,q,page,job",
+    "/studio/admin?manage=jobs",
+    "Lọc/tìm/phân trang/chọn job; filter reset page",
+    "PC02"
+  ],
+  [
+    "ownerId (API)",
+    "GET /api/assignments",
+    "Service nhận bộ lọc ownerId; UI hiện không có ô lọc này",
+    "PC02"
+  ],
+  [
+    "report,reportRole,person",
+    "/studio/admin?view=overview",
+    "mine/team/learners; vai trò báo cáo và nhân sự",
+    "BC02"
+  ],
+  [
+    "month,space,action,page,q",
+    "/studio/*?view=overview",
+    "Kỳ tháng/không gian/bảng chi tiết; không phải mọi filter tác động summary",
+    "BC04"
+  ],
+  [
+    "days",
+    "Báo cáo learners",
+    "0/7/14/30/60/90; lọc bảng inactive",
+    "BC06"
+  ],
+  [
+    "space (API)",
+    "Learning/writing open/catalog",
+    "parseSpace, phân biệt Study/Practice; không suy space từ màu UI",
+    "HC01"
+  ],
+  [
+    "q,accountId (API)",
+    "Administration",
+    "Tìm tài khoản và giới hạn nhật ký vai trò",
+    "QT01"
+  ],
+  [
+    "revision,key/requestId,action",
+    "POST nghiệp vụ",
+    "Phiên bản/ý định gửi và action; không phải tham số điều hướng URL",
+    "HC15"
+  ]
+]

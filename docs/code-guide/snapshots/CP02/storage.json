@@ -1,0 +1,98 @@
+[
+  {
+    "file": "apps/web/src/features/learning/CatalogPage.tsx",
+    "line": 28,
+    "owner": "CatalogContent.<useEffect callback @24>",
+    "expression": "sessionStorage.setItem(memoryKey, selectedId)"
+  },
+  {
+    "file": "apps/web/src/features/learning/CatalogPage.tsx",
+    "line": 30,
+    "owner": "CatalogContent.<useEffect callback @24>",
+    "expression": "sessionStorage.getItem(memoryKey)"
+  },
+  {
+    "file": "apps/web/src/features/learning/CatalogPage.tsx",
+    "line": 104,
+    "owner": "CatalogContent.<data.courses.map callback @89>.<onClick callback @101>",
+    "expression": "sessionStorage.removeItem(memoryKey)"
+  },
+  {
+    "file": "apps/web/src/features/learning/LessonPage.tsx",
+    "line": 75,
+    "owner": "LessonWorkspace.<useEffect callback @66>.<Promise.all([learningApi.lesson(id, space), learningApi.open callback @69>",
+    "expression": "sessionStorage.getItem(draftKey)"
+  },
+  {
+    "file": "apps/web/src/features/learning/LessonPage.tsx",
+    "line": 134,
+    "owner": "LessonWorkspace.storeDrafts",
+    "expression": "sessionStorage.setItem( draftKey, JSON.stringify({ version: lesson?.contentVersion, drafts: next }), )"
+  },
+  {
+    "file": "apps/web/src/features/onboarding/storage/onboardingDraftStore.ts",
+    "line": 11,
+    "owner": "readOnboardingDraft",
+    "expression": "sessionStorage.getItem(STORAGE_KEY)"
+  },
+  {
+    "file": "apps/web/src/features/onboarding/storage/onboardingDraftStore.ts",
+    "line": 33,
+    "owner": "writeOnboardingDraft",
+    "expression": "sessionStorage.setItem(STORAGE_KEY, JSON.stringify(validDraft))"
+  },
+  {
+    "file": "apps/web/src/features/onboarding/storage/onboardingDraftStore.ts",
+    "line": 38,
+    "owner": "clearOnboardingDraft",
+    "expression": "sessionStorage.removeItem(STORAGE_KEY)"
+  },
+  {
+    "file": "apps/web/src/features/writing/draft-storage.ts",
+    "line": 18,
+    "owner": "readDraft",
+    "expression": "sessionStorage.getItem(key)"
+  },
+  {
+    "file": "apps/web/src/features/writing/draft-storage.ts",
+    "line": 44,
+    "owner": "writeDraft",
+    "expression": "sessionStorage.setItem(key, JSON.stringify(value))"
+  },
+  {
+    "file": "apps/web/src/features/writing/draft-storage.ts",
+    "line": 45,
+    "owner": "writeDraft",
+    "expression": "sessionStorage.removeItem(key)"
+  },
+  {
+    "file": "apps/web/src/shared/draft-backup.ts",
+    "line": 8,
+    "owner": "readBackup",
+    "expression": "sessionStorage.getItem(key)"
+  },
+  {
+    "file": "apps/web/src/shared/draft-backup.ts",
+    "line": 18,
+    "owner": "storeBackup",
+    "expression": "sessionStorage.setItem(key, JSON.stringify(value))"
+  },
+  {
+    "file": "apps/web/src/shared/draft-backup.ts",
+    "line": 27,
+    "owner": "removeBackup",
+    "expression": "sessionStorage.removeItem(key)"
+  },
+  {
+    "file": "apps/web/src/shared/draft-backup.ts",
+    "line": 39,
+    "owner": "readTextBackup",
+    "expression": "sessionStorage.getItem(key)"
+  },
+  {
+    "file": "apps/web/src/shared/draft-backup.ts",
+    "line": 46,
+    "owner": "storeTextBackup",
+    "expression": "sessionStorage.setItem(key, value)"
+  }
+]

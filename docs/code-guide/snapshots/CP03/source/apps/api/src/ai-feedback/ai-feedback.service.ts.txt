@@ -1,0 +1,314 @@
+import {
+  ConflictException,
+  HttpException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import { randomUUID } from 'node:crypto';
+import type { PoolConnection, RowDataPacket } from 'mysql2/promise';
+import { DatabaseService } from '../database/database.service.js';
+import { FeedbackService } from '../feedback/feedback.service.js';
+import { jsonValue } from '../learning/learning.contracts.js';
+import {
+  aiInputHash,
+  vietnamDay,
+  type AiInput,
+  type AiRequest,
+  type AiTask,
+} from './ai-contract.js';
+import { aiModel, aiPromptVersion, aiSchemaVersion } from './ai-prompt.js';
+import {
+  AiProviderError,
+  GroqFeedbackProvider,
+} from './groq-feedback.provider.js';
+
+@Injectable()
+export class AiFeedbackService {
+  constructor(
+    private readonly database: DatabaseService,
+    private readonly feedback: FeedbackService,
+    private readonly provider: GroqFeedbackProvider,
+  ) {}
+
+  // Lock order for AI operations: quota -> submission/assignment -> AI run.
+  // No transaction remains open while waiting for the external provider.
+  private async quota(c: PoolConnection) {
+    const [[quota]] = await c.execute<RowDataPacket[]>(
+      'SELECT * FROM HanMucGoiYAI WHERE maHanMuc=1 FOR UPDATE',
+    );
+    const [[clock]] = await c.query<RowDataPacket[]>(
+      'SELECT UTC_TIMESTAMP(3) AS now',
+    );
+    const now = clock!.now as Date;
+    await c.execute(
+      "UPDATE LanGoiYAI SET trangThai='failed',maLoi='INTERRUPTED',thoiDiemKetThuc=? WHERE trangThai='processing' AND hetHanXuLy<=?",
+      [now, now],
+    );
+    if (quota!.lanDangXuLy) {
+      const [[active]] = await c.execute<RowDataPacket[]>(
+        'SELECT trangThai FROM LanGoiYAI WHERE maLanGoi=?',
+        [quota!.lanDangXuLy],
+      );
+      if (!active || active.trangThai !== 'processing') {
+        await c.execute(
+          'UPDATE HanMucGoiYAI SET lanDangXuLy=NULL WHERE maHanMuc=1',
+        );
+        quota!.lanDangXuLy = null;
+      }
+    }
+    return { quota: quota!, now };
+  }
+  private input(row: RowDataPacket): AiInput {
+    return {
+      content: row.content as string,
+      task: jsonValue<AiTask>(row.anhChupDeBai),
+    };
+  }
+  private present(
+    run: RowDataPacket,
+    row: RowDataPacket,
+    assignment: RowDataPacket,
+  ) {
+    return {
+      id: run.maLanGoi,
+      submissionId: run.baiNopId,
+      status: run.trangThai,
+      provider: run.nhaCungCap,
+      model: run.model,
+      promptVersion: run.phienBanPrompt,
+      schemaVersion: run.phienBanCauTruc,
+      createdAt: run.thoiDiemTao,
+      finishedAt: run.thoiDiemKetThuc,
+      errorCode: run.maLoi,
+      feedback: run.trangThai === 'succeeded' ? jsonValue(run.ketQua) : null,
+      usage: {
+        input: run.tokenDauVao,
+        output: run.tokenDauRa,
+        total: run.tongToken,
+      },
+      canApply:
+        run.trangThai === 'succeeded' &&
+        row.trangThai !== 'DaDanhGia' &&
+        run.phienBanPhanCong === assignment.phienBan,
+      requiresTeacherReview: true,
+    };
+  }
+  async list(teacher: string, submission: string) {
+    return this.database.transaction(async (c) => {
+      await this.quota(c);
+      const { row, assignment } = await this.feedback.load(
+        c,
+        teacher,
+        submission,
+        true,
+      );
+      const [runs] = await c.execute<RowDataPacket[]>(
+        'SELECT * FROM LanGoiYAI WHERE baiNopId=? AND nguoiYeuCauId=? ORDER BY thoiDiemTao DESC,maLanGoi DESC LIMIT 5',
+        [submission, teacher],
+      );
+      return {
+        enabled: this.provider.isEnabled(),
+        suggestions: runs.map((run) => this.present(run, row, assignment)),
+      };
+    });
+  }
+  async get(teacher: string, submission: string, id: string) {
+    return this.database.transaction(async (c) => {
+      await this.quota(c);
+      const { row, assignment } = await this.feedback.load(
+        c,
+        teacher,
+        submission,
+        true,
+      );
+      const [[run]] = await c.execute<RowDataPacket[]>(
+        'SELECT * FROM LanGoiYAI WHERE maLanGoi=? AND baiNopId=? AND nguoiYeuCauId=?',
+        [id, submission, teacher],
+      );
+      if (!run) throw new NotFoundException('Không tìm thấy gợi ý AI của bạn.');
+      return this.present(run, row, assignment);
+    });
+  }
+  async create(teacher: string, submission: string, request: AiRequest) {
+    const reserved = await this.database.transaction(async (c) => {
+      const { quota, now } = await this.quota(c);
+      const { row, assignment } = await this.feedback.load(
+        c,
+        teacher,
+        submission,
+        true,
+      );
+      const [[duplicate]] = await c.execute<RowDataPacket[]>(
+        'SELECT * FROM LanGoiYAI WHERE nguoiYeuCauId=? AND khoaYeuCau=?',
+        [teacher, request.key],
+      );
+      if (duplicate) {
+        if (
+          duplicate.baiNopId !== submission ||
+          Boolean(duplicate.taoLai) !== request.regenerate
+        )
+          throw new ConflictException(
+            'Mã yêu cầu AI đã dùng cho thao tác khác.',
+          );
+        return { existing: this.present(duplicate, row, assignment) };
+      }
+      if (row.trangThai === 'DaDanhGia')
+        throw new ConflictException(
+          'Phản hồi đã công bố; không tạo gợi ý mới trên lần nộp này.',
+        );
+      const input = this.input(row),
+        hash = aiInputHash(input);
+      const [[cached]] = await c.execute<RowDataPacket[]>(
+        'SELECT * FROM LanGoiYAI WHERE baiNopId=? AND nguoiYeuCauId=? AND dauVaoHash=? AND phienBanPhanCong=? ORDER BY thoiDiemTao DESC,maLanGoi DESC LIMIT 1',
+        [submission, teacher, hash, assignment.phienBan],
+      );
+      if (cached && !request.regenerate)
+        return { existing: this.present(cached, row, assignment) };
+      if (cached?.trangThai === 'processing')
+        throw new ConflictException(
+          'Một gợi ý đang được tạo. Không tạo lại hoặc gửi lại tự động.',
+        );
+      this.provider.assertConfigured();
+      const { day, start } = vietnamDay(now);
+      const daily = quota.ngayVietNam === day ? Number(quota.soLanNgay) : 0;
+      const reservedTokens =
+        quota.ngayVietNam === day ? Number(quota.tokenDuPhongNgay) : 0;
+      const [[counts]] = await c.execute<RowDataPacket[]>(
+        `SELECT COUNT(*) AS allRuns,
+        COALESCE(SUM(baiNopId=?),0) AS submissionRuns,
+        COALESCE(SUM(thoiDiemTao>=?),0) AS todayRuns FROM LanGoiYAI WHERE nguoiYeuCauId=?`,
+        [submission, start, teacher],
+      );
+      if (Number(counts!.submissionRuns) >= 2)
+        throw new HttpException(
+          'Mỗi Giáo viên được tạo tối đa hai gợi ý cho một lần nộp. Bạn vẫn có thể chấm thủ công.',
+          429,
+        );
+      if (
+        daily >= 20 ||
+        reservedTokens + 8000 > 160000 ||
+        Number(counts!.todayRuns) >= 10
+      )
+        throw new HttpException(
+          'Đã đạt giới hạn AI trong ngày. Bạn vẫn có thể chấm thủ công.',
+          429,
+        );
+      if (
+        quota.lanDangXuLy ||
+        (quota.choPhepSau && (quota.choPhepSau as Date) > now)
+      ) {
+        const retryAfterSeconds = Math.max(
+          1,
+          Math.ceil(
+            (((quota.choPhepSau as Date | null)?.getTime() ??
+              now.getTime() + 60000) -
+              now.getTime()) /
+              1000,
+          ),
+        );
+        throw new HttpException(
+          {
+            message: 'AI đang bận hoặc cần chờ quota. Không gửi lại tự động.',
+            retryAfterSeconds,
+          },
+          429,
+        );
+      }
+      const id = randomUUID();
+      await c.execute(
+        `INSERT INTO LanGoiYAI (maLanGoi,baiNopId,nguoiYeuCauId,congViecId,phienBanPhanCong,khoaYeuCau,dauVaoHash,taoLai,nhaCungCap,model,phienBanPrompt,phienBanCauTruc,trangThai,thoiDiemTao,hetHanXuLy)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?, 'processing',?,?)`,
+        [
+          id,
+          submission,
+          teacher,
+          assignment.maCongViec,
+          assignment.phienBan,
+          request.key,
+          hash,
+          request.regenerate,
+          'groq',
+          aiModel,
+          aiPromptVersion,
+          aiSchemaVersion,
+          now,
+          new Date(now.getTime() + 90000),
+        ],
+      );
+      await c.execute(
+        'UPDATE HanMucGoiYAI SET ngayVietNam=?,soLanNgay=?,tokenDuPhongNgay=?,lanDangXuLy=?,choPhepSau=? WHERE maHanMuc=1',
+        [
+          day,
+          daily + 1,
+          reservedTokens + 8000,
+          id,
+          new Date(now.getTime() + 60000),
+        ],
+      );
+      return { id, input, assignmentVersion: assignment.phienBan as number };
+    });
+    if (reserved.existing) return reserved.existing;
+    let result:
+      Awaited<ReturnType<GroqFeedbackProvider['generate']>> | undefined;
+    let failure: AiProviderError | undefined;
+    try {
+      result = await this.provider.generate(reserved.input!);
+    } catch (error) {
+      failure =
+        error instanceof AiProviderError
+          ? error
+          : new AiProviderError('PROVIDER_UNAVAILABLE');
+    }
+    await this.database.transaction(async (c) => {
+      const { now } = await this.quota(c);
+      const [[run]] = await c.execute<RowDataPacket[]>(
+        'SELECT * FROM LanGoiYAI WHERE maLanGoi=?',
+        [reserved.id!],
+      );
+      if (!run || run.trangThai !== 'processing') return;
+      let cancelled: string | null = null;
+      try {
+        const { row, assignment } = await this.feedback.load(
+          c,
+          teacher,
+          submission,
+          true,
+        );
+        if (row.trangThai === 'DaDanhGia') cancelled = 'ALREADY_PUBLISHED';
+        else if (assignment.phienBan !== reserved.assignmentVersion)
+          cancelled = 'ASSIGNMENT_CHANGED';
+      } catch (error) {
+        if (
+          error instanceof HttpException &&
+          [403, 404].includes(error.getStatus())
+        )
+          cancelled = 'ACCESS_CHANGED';
+        else throw error;
+      }
+      const status = cancelled ? 'cancelled' : failure ? 'failed' : 'succeeded';
+      await c.execute(
+        'UPDATE LanGoiYAI SET trangThai=?,ketQua=?,maLoi=?,tokenDauVao=?,tokenDauRa=?,tongToken=?,thoiDiemKetThuc=? WHERE maLanGoi=?',
+        [
+          status,
+          status === 'succeeded' ? JSON.stringify(result!.feedback) : null,
+          cancelled ?? failure?.code ?? null,
+          result?.usage.input ?? null,
+          result?.usage.output ?? null,
+          result?.usage.total ?? null,
+          now,
+          reserved.id!,
+        ],
+      );
+      await c.execute(
+        'UPDATE HanMucGoiYAI SET lanDangXuLy=NULL WHERE maHanMuc=1 AND lanDangXuLy=?',
+        [reserved.id!],
+      );
+      if (failure?.retryAfterSeconds)
+        await c.execute(
+          'UPDATE HanMucGoiYAI SET choPhepSau=GREATEST(choPhepSau,?) WHERE maHanMuc=1',
+          [new Date(now.getTime() + failure.retryAfterSeconds * 1000)],
+        );
+    });
+    return this.get(teacher, submission, reserved.id!);
+  }
+}

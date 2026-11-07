@@ -1,0 +1,153 @@
+[
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 32,
+    "props": {
+      "element": "{ <AccountProvider> <Outlet /> </AccountProvider> }"
+    }
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 39,
+    "props": {
+      "path": "\"/studio\"",
+      "element": "{<StaffPage />}"
+    }
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 41,
+    "props": {
+      "key": "{area.id}",
+      "path": "{area.path}",
+      "element": "{<StaffPage area={area} />}"
+    }
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 48,
+    "props": {
+      "element": "{<WorkspaceLayout />}"
+    }
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 49,
+    "props": {
+      "path": "\"/learn/writing\"",
+      "element": "{ <LearningGate> <WritingHub /> </LearningGate> }"
+    }
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 57,
+    "props": {
+      "path": "\"/learn/writing/:id\"",
+      "element": "{ <LearningGate> <WritingTaskPage /> </LearningGate> }"
+    }
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 65,
+    "props": {
+      "path": "\"/learn\"",
+      "element": "{ <LearningGate> <CatalogPage /> </LearningGate> }"
+    }
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 73,
+    "props": {
+      "path": "\"/practice/lessons/:id\"",
+      "element": "{ <LearningGate> <LessonPage space=\"practice\" /> </LearningGate> }"
+    }
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 81,
+    "props": {
+      "path": "\"/practice/writing/:id\"",
+      "element": "{ <LearningGate> <WritingTaskPage space=\"practice\" /> </LearningGate> }"
+    }
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 89,
+    "props": {
+      "path": "\"/practice\"",
+      "element": "{ <LearningGate> <PracticeEntryPage /> </LearningGate> }"
+    }
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 97,
+    "props": {
+      "path": "\"/learn/lessons/:id\"",
+      "element": "{ <LearningGate> <LessonPage /> </LearningGate> }"
+    }
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 105,
+    "props": {
+      "path": "\"/account\"",
+      "element": "{<AccountPage />}"
+    }
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 107,
+    "props": {
+      "path": "\"/\"",
+      "element": "{<HomePage />}"
+    }
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 108,
+    "props": {
+      "path": "\"/survey\"",
+      "element": "{<SurveyPage />}"
+    }
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 109,
+    "props": {
+      "path": "\"/register\"",
+      "element": "{<AuthPage key=\"register\" mode=\"register\" />}"
+    }
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 113,
+    "props": {
+      "path": "\"/login\"",
+      "element": "{<AuthPage key=\"login\" mode=\"login\" />}"
+    }
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 114,
+    "props": {
+      "path": "\"/verify-email\"",
+      "element": "{<VerificationPage />}"
+    }
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 115,
+    "props": {
+      "path": "\"/resend-verification\"",
+      "element": "{<ResendVerificationPage />}"
+    }
+  },
+  {
+    "file": "apps/web/src/App.tsx",
+    "line": 119,
+    "props": {
+      "path": "\"*\"",
+      "element": "{ <NoticePage title=\"Không tìm thấy trang\" description=\"Địa chỉ này không có trên Syntaqma. Bạn có thể trở về trang chủ để tiếp tục.\" /> }"
+    }
+  }
+]

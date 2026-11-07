@@ -1,0 +1,185 @@
+{
+  "startedAt": "2026-11-05T13:01:31.273Z",
+  "status": "passed",
+  "sourceFingerprint": "f5330ffdb914a4b35a5bfdee4d7dfa3ee325a9b61d30b9399ae70f2e2c2287df",
+  "checks": [
+    {
+      "id": "build-api",
+      "label": "Build API",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 3141,
+      "log": "build-api.log"
+    },
+    {
+      "id": "build-web",
+      "label": "Build giao diện",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 4387,
+      "log": "build-web.log"
+    },
+    {
+      "id": "lint-api",
+      "label": "Kiểm tra mã API",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 422,
+      "log": "lint-api.log"
+    },
+    {
+      "id": "lint-web",
+      "label": "Kiểm tra mã giao diện",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 180,
+      "log": "lint-web.log"
+    },
+    {
+      "id": "unit-api",
+      "label": "Kiểm thử API",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 4155,
+      "log": "unit-api.log"
+    },
+    {
+      "id": "unit-web",
+      "label": "Kiểm thử giao diện",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 35377,
+      "log": "unit-web.log"
+    },
+    {
+      "id": "ai-tools",
+      "label": "Công cụ AI ngoại tuyến",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 178,
+      "log": "ai-tools.log"
+    },
+    {
+      "id": "http-smoke",
+      "label": "Kiểm thử HTTP nền",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 2289,
+      "log": "http-smoke.log"
+    },
+    {
+      "id": "sql-contract",
+      "label": "Kiểm tra hợp đồng SQL",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 163,
+      "log": "sql-contract.log"
+    },
+    {
+      "id": "content",
+      "label": "Kiểm tra gói nội dung thật Unit 1",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 182,
+      "log": "content.log"
+    },
+    {
+      "id": "sql",
+      "label": "Nền SQL",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 4859,
+      "log": "sql.log"
+    },
+    {
+      "id": "auth",
+      "label": "Tài khoản/xác minh email",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 6495,
+      "log": "auth.log"
+    },
+    {
+      "id": "roles",
+      "label": "Quản trị vai trò",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 6527,
+      "log": "roles.log"
+    },
+    {
+      "id": "learning",
+      "label": "Học và tiến độ",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 9042,
+      "log": "learning.log"
+    },
+    {
+      "id": "writing",
+      "label": "Viết và nộp bài",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 7610,
+      "log": "writing.log"
+    },
+    {
+      "id": "feedback",
+      "label": "Phân công và phản hồi",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 8408,
+      "log": "feedback.log"
+    },
+    {
+      "id": "ai-feedback",
+      "label": "Gợi ý AI: quyền, lưu và quota (không gọi thật)",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 7594,
+      "log": "ai-feedback.log"
+    },
+    {
+      "id": "authoring",
+      "label": "Soạn/duyệt/xuất bản bài học và Practice",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 10491,
+      "log": "authoring.log"
+    },
+    {
+      "id": "tasks",
+      "label": "Soạn/duyệt/xuất bản đề viết",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 11698,
+      "log": "tasks.log"
+    },
+    {
+      "id": "migration",
+      "label": "Chuyển dữ liệu cũ",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 4477,
+      "log": "migration.log"
+    },
+    {
+      "id": "reports",
+      "label": "Báo cáo với hơn 100 dòng",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 6991,
+      "log": "reports.log"
+    },
+    {
+      "id": "acceptance",
+      "label": "Chuỗi xuyên suốt nhiều vai trò",
+      "status": "passed",
+      "exitCode": 0,
+      "durationMs": 9846,
+      "log": "acceptance.log"
+    }
+  ],
+  "finishedAt": "2026-11-05T13:03:56.095Z",
+  "testDatabaseEmpty": true
+}

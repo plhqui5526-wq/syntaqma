@@ -1,0 +1,11 @@
+{
+  "checkpoint": "CP03",
+  "snapshotId": "CP03-S01",
+  "preparedAtUtc": "2026-11-06T11:33:17.239Z",
+  "sourceParts": 21,
+  "embeddedFiles": 200,
+  "annotationFiles": 45,
+  "commentsPlanned": 143,
+  "sourceModified": false,
+  "applicationTestsRun": false
+}

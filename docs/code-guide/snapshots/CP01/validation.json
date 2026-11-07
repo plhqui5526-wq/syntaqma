@@ -1,0 +1,40 @@
+{
+  "checkpoint": "CP01",
+  "snapshotId": "CP01-S01",
+  "checkedAtUtc": "2026-11-06T03:35:36.320Z",
+  "phase": "published",
+  "status": "passed",
+  "sourceFilesVerified": 324,
+  "fullSourceSnapshotsVerified": 286,
+  "embeddedBlocksVerified": 286,
+  "fileReportsVerified": 324,
+  "namedFunctionEntriesVerified": 669,
+  "anonymousCallbacksIndexed": 1466,
+  "symbolAndReferenceLocationsVerified": 5385,
+  "fileEdgesVerified": 851,
+  "resolvedCallTargetsVerified": 1472,
+  "localLinksVerified": 10254,
+  "parseErrors": [],
+  "productFileSetUnchanged": true,
+  "allCp00HashesUnchanged": true,
+  "existingGuideFilesPreserved": 20,
+  "guideReadmeUpdateOnly": true,
+  "headAndIndexUnchanged": true,
+  "preexistingGitStatesUnchanged": true,
+  "newGitPaths": 619,
+  "codeFingerprint": {
+    "value": "f5330ffdb914a4b35a5bfdee4d7dfa3ee325a9b61d30b9399ae70f2e2c2287df",
+    "files": 272
+  },
+  "productionCommentsAdded": 0,
+  "applicationTestsRun": false,
+  "browserChecksRun": false,
+  "databaseAccessed": false,
+  "smtpOrGroqCalled": false,
+  "notes": [
+    "Static inventory validation only; no runtime behavior proof",
+    "Framework/callback/type references distinguished from direct calls",
+    "38 documentation/empty-marker files indexed by metadata, not copied as source",
+    "CP02 flow IDs and detailed behavior mapping remain pending"
+  ]
+}

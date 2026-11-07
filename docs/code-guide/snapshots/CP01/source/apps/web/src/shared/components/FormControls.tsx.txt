@@ -1,0 +1,22 @@
+import type { ComponentProps } from 'react';
+import styles from './FormControls.module.css';
+
+export function Input({ className = '', ...props }: ComponentProps<'input'>) {
+  return <input {...props} className={`${styles.control} ${className}`} />;
+}
+
+export function Select({ className = '', ...props }: ComponentProps<'select'>) {
+  return <select {...props} className={`${styles.control} ${className}`} />;
+}
+
+export function Textarea({
+  className = '',
+  ...props
+}: ComponentProps<'textarea'>) {
+  return (
+    <textarea
+      {...props}
+      className={`${styles.control} ${styles.textarea} ${className}`}
+    />
+  );
+}

@@ -1,0 +1,234 @@
+{
+  "checkpoint": "CP03",
+  "snapshotId": "CP03-S01",
+  "sourceAppliedAtUtc": "2026-11-06T11:37:22.682Z",
+  "publishedBeforeCommentsAtUtc": "2026-11-06T11:35:25.520Z",
+  "files": [
+    {
+      "file": "apps/web/index.html",
+      "beforeSha256": "43f7daa3aef0b2365be62aead64b56296655e3b0a4827555efe8a0aaf5feffbc",
+      "afterSha256": "23229cac9fa014b287f70fcb5e35197e73af1baad4f5369568dae40f32f4b1e2"
+    },
+    {
+      "file": "apps/web/vite.config.ts",
+      "beforeSha256": "645cda944299c49b969e505ef81b76ad111252c1b0b497e36d308f8d913936c6",
+      "afterSha256": "64c58974307f181dd7908356b1e3672fe100676af3a2808f44e90871b240f0be"
+    },
+    {
+      "file": "apps/web/src/main.tsx",
+      "beforeSha256": "5687bf5be452cc9e1ddd6f19664accf8a2d727dbc841dc75cf555e9a9f7a8041",
+      "afterSha256": "f89d88425c5491c3e3012c9840ed77fd0c20f8a37f7843391832753be315ffcf"
+    },
+    {
+      "file": "apps/web/src/App.tsx",
+      "beforeSha256": "949ae4f85b699f4a67996e5cfaf8be5262549e5ce15eb2de0c8d2ba717725881",
+      "afterSha256": "dc0bf9496753e0482ca1c26e22b2e55dbb48a3a28f89afcd7cb864c963a018f5"
+    },
+    {
+      "file": "apps/web/src/features/account/AccountContext.ts",
+      "beforeSha256": "ca44653b8daff8ccd6299c07d1ce89b9c4492cc267d2ceb138e01b61e8c6b392",
+      "afterSha256": "a1064d49eaa705ddcac66b9319388625c44ebe9c9483551dadafb0de7f953018"
+    },
+    {
+      "file": "apps/web/src/features/account/AccountProvider.tsx",
+      "beforeSha256": "c8f6bb2ce38c44c7e558ef3498a4c6f33a7772f6aa986d0a548ee594a2305672",
+      "afterSha256": "fadeed907fea4a13d6739fbf1116c6af20326880e944346c9cef424d96a13434"
+    },
+    {
+      "file": "apps/web/src/features/account/api.ts",
+      "beforeSha256": "9be3bfecdb9b8fd1d8d11836a3d5fcc232a1f3bb558318d1b15a424f19c6ccb6",
+      "afterSha256": "f8e701a4d1c72aaa39d16e113b6fd4d8f5ab0d6008eed02832d4366ba7477f68"
+    },
+    {
+      "file": "apps/web/src/shared/api/request.ts",
+      "beforeSha256": "e8248b5fb7c827b9eeb669c0fec0c7ca18c2c579b2740140e727d5a1a475a598",
+      "afterSha256": "bee7b0a40c80ef1709d29b3ecc41046f4c7dcb5408c2f3e9704cda37ae039267"
+    },
+    {
+      "file": "apps/web/src/features/account/WorkspaceHeader.tsx",
+      "beforeSha256": "8c18c31526dbd098ad51588c644d213604b20a97514340d468ef203e4a9611ca",
+      "afterSha256": "c6e2f8aa4346a7a913f9a548b7d0c53960a7e6e198da9f93167828cd4c1eb7da"
+    },
+    {
+      "file": "apps/web/src/features/staff/areas.ts",
+      "beforeSha256": "82a151051399e7e0aa4251ba4f7eed5a9fe32b023a7c7ae68cd0d9320a51f970",
+      "afterSha256": "d4f987f5e2011f1f18a90d19fb6f914ad862f58db40ca8763adb316fda84e550"
+    },
+    {
+      "file": "apps/web/src/features/staff/navigation.ts",
+      "beforeSha256": "038d5e10fa6d2fbf19c84aa0c7de004dfb6d6f70758e76092d781d785c27098d",
+      "afterSha256": "8aa720a52c6c74d8ffd069c44c72c70a41ed5f757bdb562a5da659496d431199"
+    },
+    {
+      "file": "apps/web/src/features/staff/StaffPage.tsx",
+      "beforeSha256": "e1f77cd578236c5bc6a13f4d57e37bc7047c9ef7708eafe334d6c8dc3c98fe59",
+      "afterSha256": "287f4f10c72f41760aa2ea2647d40c2d5ca76f85946032a6fa46462f4ed5e1f8"
+    },
+    {
+      "file": "apps/web/src/features/staff/StaffLayout.tsx",
+      "beforeSha256": "2898b78a12b06035bf4763f0488d690091c240ddfc4241142d20cdfa7c4a38a3",
+      "afterSha256": "548e0b1940997f27b7141ad26102b36e985eb2ab625cc5e47358d342f2269167"
+    },
+    {
+      "file": "apps/web/src/features/learning/LearningLayout.tsx",
+      "beforeSha256": "2f3da4d66a457424dadec66a7410b4314e767f877b61d1b4aada04ba497cf1c3",
+      "afterSha256": "0b4f59de8de16766ef1d9680746a4c906ff08308f4f4213bed3a842a13c2c65e"
+    },
+    {
+      "file": "apps/web/src/features/account/sign-in-destination.ts",
+      "beforeSha256": "3810f602e72c263d7eeb7f971a2679fc805d1d8a87460dd1887050146d549f0f",
+      "afterSha256": "2b92e426c010e338511d35ae77082e16f836e9e215de2f1c2082b08bc93c901d"
+    },
+    {
+      "file": "apps/web/src/features/home/pages/HomePage.tsx",
+      "beforeSha256": "977c9880821e290cac2a6f7217c17e8bbb626a28f39309baf20da0b6d5734975",
+      "afterSha256": "a2e81da584b70a21bed406ab89cbbb8b996f71194268d9d760a09ad584f5f4ae"
+    },
+    {
+      "file": "apps/web/src/features/home/components/HomeHero.tsx",
+      "beforeSha256": "8705062caf9af4808a8fdf42625b9bace87ac6fcb0ad68cc8dfb432d5bffad48",
+      "afterSha256": "ea5a46e2aa20082aefe6b60abf840fca521c373a433ba2178b2adf42832cc8f4"
+    },
+    {
+      "file": "apps/web/src/features/home/components/StartOrb.tsx",
+      "beforeSha256": "efbd57bcfebbfb92e8d6e5aed7748376858e3ef9c3695c4ee7ed324fa499d3dd",
+      "afterSha256": "3392ad404d0926ccd65da4a4d71dd684ef05316e00063dfa56ea7a847dc83d4d"
+    },
+    {
+      "file": "apps/web/src/features/home/components/StartMenu.tsx",
+      "beforeSha256": "c6a38c95391c67278c6b97f072bf0fa5ed1b8a2c19f4ae956fd0cf1eff4248dc",
+      "afterSha256": "ce4fbb9a2e6f4458a9481a7094327170c28947764c524ef1d9433a63e3d3e409"
+    },
+    {
+      "file": "apps/web/src/features/home/components/ExplorePrompt.tsx",
+      "beforeSha256": "86be07397f8ef4834ceff93eded611061221ba8156821895c8405088fc84f26d",
+      "afterSha256": "1578c48f0b94e95e8b70263d1cb358fd7aa00d29890ee0637c7a9635921b97f0"
+    },
+    {
+      "file": "apps/web/src/features/home/components/BrandMark.tsx",
+      "beforeSha256": "7c4c9ff985e6fe06806633b03702e6f48716ada341788fc86681d7616e3f78c4",
+      "afterSha256": "79c8e8433ad67defc5e36b285cd1b15ee71c80196c9006f2e3f5c7436dfb53ec"
+    },
+    {
+      "file": "apps/web/src/shared/pages/NoticePage.tsx",
+      "beforeSha256": "0da4e6272057c1f26c80f5908b22977c4d9e8dad971d53e0c63fdb3ac6376950",
+      "afterSha256": "cf98ba116555160c65478f27293a45441c7d4e829c710f10327cbf7de8fbb589"
+    },
+    {
+      "file": "apps/web/src/shared/components/Button.tsx",
+      "beforeSha256": "4c70f66968e56869194386be5f5ca6f7f62beb2bb9d24994cc13583e5acfafc1",
+      "afterSha256": "ead78995dca41d9b84e182540ee337e6a1be13ce9ce2e7c04d7a4393469d8514"
+    },
+    {
+      "file": "apps/web/src/shared/components/FormControls.tsx",
+      "beforeSha256": "33362512593a0b09540467cd3a8a372d01b7b0605b0c7b74c755869d966ab099",
+      "afterSha256": "51e72427dd2f3dee72c0ec1a9cd6d9b4ce2d6f4543c89ece37d7e365c917c3ce"
+    },
+    {
+      "file": "apps/web/src/shared/components/OrbRings.tsx",
+      "beforeSha256": "b9a4abf889904714bfc1f0d3b154f137dc4691d8675a9f6d6376c2ce6111dc13",
+      "afterSha256": "7a4ecb783739f70372fa1a12652ea334d3ebac127e84db84aa5bd2eb934a7383"
+    },
+    {
+      "file": "apps/web/src/features/writing/WritingDialog.tsx",
+      "beforeSha256": "c89af8c6ac1fb60564155dde62d97271b68a67d4c7505339ec9d7f77264c3ed3",
+      "afterSha256": "801fdd2c5d34f02a06d9a8282d52a14550fac2901598a684447f37ddd72d2b17"
+    },
+    {
+      "file": "apps/api/src/main.ts",
+      "beforeSha256": "fcfbcf2a4f895a45ec5d2024968edda99209993dfc751c6e9203b2c2e3b7da0e",
+      "afterSha256": "99630fdb3411840066e63f11f72e4e1ee84ed30c98bd80a10aef7a5234cc0522"
+    },
+    {
+      "file": "apps/api/src/app.module.ts",
+      "beforeSha256": "d6d7d79fe1f21dc4ae38949ebd1bf6f777f00c31e51796b13ed01deb1a565d35",
+      "afterSha256": "71ffeece03ad977ae836d452700e5dac7a92eae17353ad71117f0b092c609055"
+    },
+    {
+      "file": "apps/api/src/app.controller.ts",
+      "beforeSha256": "89e7ae1e3f9e3d47f90b7cb37f03575f895c955cb878298d76aa6d892ff20fcd",
+      "afterSha256": "ce40ec152c677a546ad1c8011c4a15c1e32ea90080cb29c378ee12268c96439c"
+    },
+    {
+      "file": "apps/api/src/app.service.ts",
+      "beforeSha256": "af3eb849b831044b589aad96432f0a5fb0f709dd54940efc0239528c6730dc52",
+      "afterSha256": "a3f64a07fbec26279caa79b9ff0eab6c6a3bbe54f947c957954ab40dd753513b"
+    },
+    {
+      "file": "apps/api/src/auth/auth.controller.ts",
+      "beforeSha256": "c8c82c40cd1f429ef2bf850ae160bb518a358a54bd747cf2f3c95e75106fe6b8",
+      "afterSha256": "95d4c2d37c5ff02b4d0ece527ea6bf9dae17710d5a659208fe93b50fcea0ef04"
+    },
+    {
+      "file": "apps/api/src/auth/session.service.ts",
+      "beforeSha256": "d59203a941f9a0f7853998aab23864bb2b8015f12ee86b58455ae61356c9bb5b",
+      "afterSha256": "6c20ca51135a6f67f6e7e7a1ccebe75ee4a98efd0fb60f4ea0800efed047447a"
+    },
+    {
+      "file": "apps/api/src/auth/session-cookie.ts",
+      "beforeSha256": "8fca3f687e54b516482a2e25f67768a20135174370e6f895a64972ad916bb9f3",
+      "afterSha256": "b7e7aa536c32c389f08d5ec5b6d255004796331abbe64f5015368b0028c86e31"
+    },
+    {
+      "file": "apps/api/src/auth/auth.config.ts",
+      "beforeSha256": "6df853eb207b71cc7752111fe0c3e3f5a5a91037ccb474e91cee6597a4dfcd4c",
+      "afterSha256": "fab6b27951b26ad93781d302ff58874481dfe77be411c0f26f3d53a4d25f97d3"
+    },
+    {
+      "file": "apps/api/src/auth/access.guard.ts",
+      "beforeSha256": "d89c9ff88818335573a42954ef6bed02a40b435ff8317d4f0b1996c7d9e5669b",
+      "afterSha256": "d5c819ee69fac7c19a8c284e9f85f1b91aedf1db162a280d1a162f569b1a1d04"
+    },
+    {
+      "file": "apps/api/src/auth/request.guard.ts",
+      "beforeSha256": "51301d961c12a1099bf4bff2a6846d2630fffece10411e600525c1c90e4f0f18",
+      "afterSha256": "9ede6f1f424742524b9a29b343e46db60993bb08a335309c3ae3ae5b03b397eb"
+    },
+    {
+      "file": "apps/api/src/database/database.service.ts",
+      "beforeSha256": "37e9182934b83075c7410655934c43173ce6aa9733993848c1f3b8cf4c56273e",
+      "afterSha256": "cdf62495c00ffe02b9cb783fca43e3aa6ef61d3efbf81e0183bd09fafdce4491"
+    },
+    {
+      "file": "apps/web/src/features/staff/StaffLayout.module.css",
+      "beforeSha256": "a6b77b815e27ed668b077dbe1d9dff08d921f4ad82c1c320347a4f8a1199f0f9",
+      "afterSha256": "c3a81a7fdff60b0e7fd793a98df680fe4fce4ce207ee40900d071be221c9992f"
+    },
+    {
+      "file": "apps/web/src/features/account/WorkspaceHeader.module.css",
+      "beforeSha256": "41b0c68d7f9739a4218f9c56d3f7cccdeb26dd13f007228fc6ee8edd4def97d2",
+      "afterSha256": "32696685e495f8bb28f35e4fa78a11398bb09c9fea10db9bed9fa02c9c070eea"
+    },
+    {
+      "file": "apps/web/src/shared/components/Button.module.css",
+      "beforeSha256": "0373c501d6f729db1ec334a9d8765840c8c00a818153a4dee9f3a9c3d5c56e2a",
+      "afterSha256": "83d36e1ecbb27ababee5e5e4240f65589f54d9d7944f2e8e2fb6eb344c241a79"
+    },
+    {
+      "file": "apps/web/src/shared/components/FormControls.module.css",
+      "beforeSha256": "196bb04fa46fa503f34a1bb56b961c752e17d6addc7dee0d5a5be7df53dd9272",
+      "afterSha256": "0e12ae049d92dbf86a4374f6b61984047c8307554225f51e3617ea8a39245c11"
+    },
+    {
+      "file": "apps/web/src/shared/components/OrbRings.module.css",
+      "beforeSha256": "507d76b7380a672f9ab2968d6793903c797cfc9c2eb338cd6489fa4d9f573d07",
+      "afterSha256": "0cfbf0ba7f220535a67e1453c74dfbb9e73a7488f469ebdab3b6e02eecc580be"
+    },
+    {
+      "file": "apps/web/src/features/home/components/HomeHero.module.css",
+      "beforeSha256": "3f4bd0a063eb72aa4ed203c67375a043ed1e2bea35fde2cedf25bc3b58bf4828",
+      "afterSha256": "a21bad561e313d0cad19bcb3db97b760095c2acbb4650e987d570685318675f1"
+    },
+    {
+      "file": "apps/web/src/features/home/components/StartOrb.module.css",
+      "beforeSha256": "d59f12fb74892c74b2eabd3cb44684dc64e632a9d970d5b3ce8582238cbaccd4",
+      "afterSha256": "7e2fdf6798ef8e5604f410643118e14c8a664f41649852dc49fd4a133e72ba72"
+    },
+    {
+      "file": "apps/web/src/features/home/components/StartMenu.module.css",
+      "beforeSha256": "0e2156cf90807a4e4a6546874897922903fd81494b05cfa9f9b988e4de5cd5d9",
+      "afterSha256": "b35e900b922f2e1aed028ce5e68127427b467a954bd7efd392131804b5440646"
+    }
+  ],
+  "onlyCommentInsertions": true
+}

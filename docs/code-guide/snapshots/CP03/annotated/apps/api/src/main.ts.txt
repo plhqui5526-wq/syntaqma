@@ -1,0 +1,18 @@
+/**
+ * Điểm vào API NestJS; các guard và dịch vụ được ghép qua AppModule.
+ */
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module.js';
+import type { NestExpressApplication } from '@nestjs/platform-express';
+
+/**
+ * Tạo app, giới hạn JSON 512kb, bật shutdown hooks và lắng nghe PORT (mặc định 3000).
+ * Không bật CORS tại đây; UI phát triển gọi /api qua proxy, origin của request ghi được guard kiểm tra.
+ */
+async function bootstrap() {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
+  app.useBodyParser('json', { limit: '512kb' });
+  app.enableShutdownHooks();
+  await app.listen(process.env.PORT ?? 3000);
+}
+await bootstrap();

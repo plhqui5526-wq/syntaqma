@@ -1,0 +1,5 @@
+ALTER TABLE `BanNhapBaiHoc`
+  ADD COLUMN `hocPhanDichId` VARCHAR(191) NULL,
+  ADD COLUMN `noiDungBienSoan` JSON NULL,
+  ADD COLUMN `khoaLanLuu` VARCHAR(64) NULL,
+  ADD CONSTRAINT `BanNhapBaiHoc_hocPhanDichId_fkey` FOREIGN KEY (`hocPhanDichId`) REFERENCES `HocPhan` (`maHocPhan`) ON DELETE RESTRICT ON UPDATE CASCADE;

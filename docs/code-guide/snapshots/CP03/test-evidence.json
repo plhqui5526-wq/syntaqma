@@ -1,0 +1,266 @@
+{
+  "checkpoint": "CP03",
+  "webTests": 37,
+  "apiTests": 4,
+  "files": [
+    {
+      "file": "apps/web/src/App.test.tsx",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "homepage has a main heading",
+          "status": "passed",
+          "duration": 244.79799999999977
+        },
+        {
+          "name": "homepage has a start button",
+          "status": "passed",
+          "duration": 24.530500000000757
+        },
+        {
+          "name": "homepage has three explore sections",
+          "status": "passed",
+          "duration": 37.35609999999997
+        },
+        {
+          "name": "homepage link exists and link to homepage",
+          "status": "passed",
+          "duration": 37.4425999999994
+        },
+        {
+          "name": "explore link exists and link to exploration",
+          "status": "passed",
+          "duration": 32.075699999999415
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/account/Account.test.tsx",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "account journey keeps input after login failure and keeps the account after logout failure",
+          "status": "passed",
+          "duration": 1410.8112
+        },
+        {
+          "name": "account journey preserves survey on failed registration and sends it on the successful retry",
+          "status": "passed",
+          "duration": 1377.6227999999992
+        },
+        {
+          "name": "account journey does not confirm a link automatically and removes the token from the address bar",
+          "status": "passed",
+          "duration": 62.07630000000063
+        },
+        {
+          "name": "account journey shows a recoverable expired-link error",
+          "status": "passed",
+          "duration": 82.67180000000008
+        },
+        {
+          "name": "account journey does not let a slow initial session request overwrite a successful login",
+          "status": "passed",
+          "duration": 762.908300000001
+        },
+        {
+          "name": "account journey returns to an allowed protected destination after sign-in",
+          "status": "passed",
+          "duration": 745.0155999999988
+        },
+        {
+          "name": "account journey offers a session retry without redirecting the user on a network error",
+          "status": "passed",
+          "duration": 84.3721000000005
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/staff/navigation.test.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "limits teacher destinations to assigned capabilities and matches legacy defaults",
+          "status": "passed",
+          "duration": 3.4027000000000953
+        },
+        {
+          "name": "keeps old administrator overview and job detail URLs mapped to the right menu item",
+          "status": "passed",
+          "duration": 0.3738000000003012
+        },
+        {
+          "name": "carries month and space across reports without retaining a stale person or page",
+          "status": "passed",
+          "duration": 0.6965999999997621
+        },
+        {
+          "name": "preserves queue filters but clears the selected assignment when changing queues",
+          "status": "passed",
+          "duration": 0.9283000000000357
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/staff/Staff.test.tsx",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "staff draft pages opens /studio/editor with an explicit role heading for the right permission",
+          "status": "passed",
+          "duration": 275.96350000000166
+        },
+        {
+          "name": "staff draft pages opens /studio/teacher with an explicit role heading for the right permission",
+          "status": "passed",
+          "duration": 44.9916000000012
+        },
+        {
+          "name": "staff draft pages opens /studio/teacher with an explicit role heading for the right permission",
+          "status": "passed",
+          "duration": 49.943199999999706
+        },
+        {
+          "name": "staff draft pages opens /studio/admin with an explicit role heading for the right permission",
+          "status": "passed",
+          "duration": 374.60459999999875
+        },
+        {
+          "name": "staff draft pages rejects direct access to /studio/editor for an unrelated permission",
+          "status": "passed",
+          "duration": 26.505699999999706
+        },
+        {
+          "name": "staff draft pages rejects direct access to /studio/teacher for an unrelated permission",
+          "status": "passed",
+          "duration": 28.14849999999933
+        },
+        {
+          "name": "staff draft pages rejects direct access to /studio/admin for an unrelated permission",
+          "status": "passed",
+          "duration": 32.27479999999923
+        },
+        {
+          "name": "staff draft pages rejects direct access to /studio/admin for an unrelated permission",
+          "status": "passed",
+          "duration": 21.306300000000192
+        },
+        {
+          "name": "staff draft pages redirects an anonymous visitor to login",
+          "status": "passed",
+          "duration": 39.229199999999764
+        },
+        {
+          "name": "staff draft pages exposes only assigned spaces on the account page and supports multiple permissions",
+          "status": "passed",
+          "duration": 245.5717999999997
+        },
+        {
+          "name": "staff draft pages removes the page after a refreshed session no longer has its permission",
+          "status": "passed",
+          "duration": 112.11000000000058
+        },
+        {
+          "name": "staff draft pages keeps the role page hidden on session error and can retry",
+          "status": "passed",
+          "duration": 90.91520000000128
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/staff/StaffLayout.test.tsx",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "shows only permitted work with one active destination and keeps browser history",
+          "status": "passed",
+          "duration": 430.85059999999976
+        },
+        {
+          "name": "retains the month and space in report links after Back",
+          "status": "passed",
+          "duration": 123.96270000000004
+        },
+        {
+          "name": "opens an explicit mobile drawer, traps focus and restores it after Escape",
+          "status": "passed",
+          "duration": 290.9213
+        },
+        {
+          "name": "closes the profile before the drawer and closes the drawer after choosing work",
+          "status": "passed",
+          "duration": 343.46489999999994
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/features/writing/WritingDialog.test.tsx",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "locks background scroll, keeps keyboard focus inside, and restores both on Escape",
+          "status": "passed",
+          "duration": 474.93870000000015
+        }
+      ]
+    },
+    {
+      "file": "apps/web/src/shared/components/UiFoundation.test.tsx",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "prevents duplicate loading actions while retaining the button label",
+          "status": "passed",
+          "duration": 299.53250000000025
+        },
+        {
+          "name": "submits only an explicit submit button inside a form",
+          "status": "passed",
+          "duration": 125.02250000000004
+        },
+        {
+          "name": "preserves native input labels, values, form fields and disabled controls",
+          "status": "passed",
+          "duration": 215.3176999999996
+        },
+        {
+          "name": "distinguishes zero from missing KPI data and keeps cards non-interactive",
+          "status": "passed",
+          "duration": 20.70769999999993
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/app.controller.spec.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "AppController root returns the Syntaqma introduction",
+          "status": "passed",
+          "duration": 3840.7360000000003
+        }
+      ]
+    },
+    {
+      "file": "apps/api/src/auth/session-cookie.spec.ts",
+      "status": "passed",
+      "tests": [
+        {
+          "name": "session cookies finds only the named cookie and handles corrupt encoding",
+          "status": "passed",
+          "duration": 3.1807000000000016
+        },
+        {
+          "name": "session cookies uses HttpOnly, SameSite and HTTPS in production",
+          "status": "passed",
+          "duration": 2.869699999999966
+        },
+        {
+          "name": "session cookies refuses an insecure production origin",
+          "status": "passed",
+          "duration": 1.9773000000000138
+        }
+      ]
+    }
+  ]
+}

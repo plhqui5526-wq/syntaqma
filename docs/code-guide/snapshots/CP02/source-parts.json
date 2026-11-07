@@ -1,0 +1,1323 @@
+[
+  {
+    "group": "CH",
+    "doc": "sources/CH-01.md",
+    "files": [
+      "apps/web/index.html",
+      "apps/web/vite.config.ts",
+      "apps/web/src/main.tsx",
+      "apps/web/src/App.tsx",
+      "apps/web/src/features/account/AccountProvider.tsx",
+      "apps/web/src/features/home/components/ExplorePrompt.tsx",
+      "apps/web/src/features/writing/WritingWorkspace.tsx",
+      "apps/web/src/features/learning/LessonPage.tsx"
+    ]
+  },
+  {
+    "group": "CH",
+    "doc": "sources/CH-02.md",
+    "files": [
+      "apps/web/src/features/assignments/AssignmentDetail.tsx",
+      "apps/web/src/shared/pages/NoticePage.tsx",
+      "apps/web/src/features/home/pages/HomePage.tsx",
+      "apps/web/src/features/home/components/HomeHero.tsx",
+      "apps/web/src/features/home/components/StartOrb.tsx",
+      "apps/web/src/features/home/components/StartMenu.tsx",
+      "apps/web/src/features/home/components/BrandMark.tsx",
+      "apps/web/src/features/home/components/HomeExploration.tsx",
+      "apps/api/src/app.controller.ts",
+      "apps/api/src/app.service.ts",
+      "apps/web/src/features/account/api.ts",
+      "apps/api/src/auth/auth.controller.ts",
+      "apps/api/src/auth/session.service.ts",
+      "apps/web/src/features/account/AccountPage.tsx",
+      "apps/web/src/features/learning/LearningLayout.tsx",
+      "apps/web/src/features/staff/StaffPage.tsx"
+    ]
+  },
+  {
+    "group": "CH",
+    "doc": "sources/CH-03.md",
+    "files": [
+      "apps/web/src/features/staff/StaffLayout.tsx",
+      "apps/web/src/features/staff/areas.ts",
+      "apps/web/src/features/staff/TeacherArea.tsx",
+      "apps/api/src/auth/access.guard.ts",
+      "apps/api/src/auth/request.guard.ts",
+      "apps/api/src/assignments/job-flow.ts",
+      "apps/web/src/features/account/WorkspaceHeader.tsx",
+      "apps/web/src/features/learning/learning-space.ts",
+      "apps/web/src/features/learning/CatalogPage.tsx",
+      "apps/web/src/features/staff/EditorArea.tsx",
+      "apps/web/src/features/assignments/AdministrationHub.tsx",
+      "apps/web/src/features/staff/navigation.ts",
+      "apps/web/src/features/writing/WritingDialog.tsx",
+      "apps/web/src/shared/api/request.ts"
+    ]
+  },
+  {
+    "group": "CH",
+    "doc": "sources/CH-04.md",
+    "files": [
+      "apps/web/src/features/feedback/AiFeedbackPanel.tsx",
+      "apps/web/src/shared/components/Button.tsx",
+      "apps/web/src/shared/components/FormControls.tsx",
+      "apps/web/src/shared/components/OrbRings.tsx",
+      "apps/web/src/features/learning/useLessonTransition.ts",
+      "apps/web/src/styles/global.css",
+      "apps/web/src/features/learning/ActivityAnswer.tsx",
+      "apps/web/src/features/account/AuthPage.tsx"
+    ]
+  },
+  {
+    "group": "CH",
+    "doc": "sources/CH-05.md",
+    "files": [
+      "apps/web/src/features/feedback/TeacherWorkspace.tsx",
+      "apps/web/src/features/assignments/AssignmentWorkspace.tsx",
+      "apps/api/src/auth/auth.contracts.ts",
+      "apps/api/src/auth/session-cookie.ts",
+      "apps/api/src/auth/auth.service.ts",
+      "apps/api/src/auth/email-verification.service.ts"
+    ]
+  },
+  {
+    "group": "CH",
+    "doc": "sources/CH-06.md",
+    "files": [
+      "apps/api/src/auth/auth.validation.ts",
+      "apps/api/src/database/database.service.ts",
+      "apps/api/src/auth/password-hasher.service.ts",
+      "apps/api/src/auth/mail.service.ts",
+      "apps/api/src/auth/auth.config.ts",
+      "apps/api/src/auth/legacy-scrypt.ts",
+      "apps/web/src/features/writing/WritingHub.tsx",
+      "apps/web/src/features/onboarding/pages/SurveyPage.tsx",
+      "apps/web/src/features/account/VerificationPage.tsx",
+      "apps/web/src/features/learning/PracticeEntryPage.tsx",
+      "apps/web/src/features/learning/WritingTaskPage.tsx",
+      "apps/web/src/features/account/AccountLayout.tsx",
+      "apps/web/src/features/account/AccountContext.ts",
+      "apps/web/src/features/account/Account.module.css",
+      "apps/web/src/features/account/SurveyDetails.tsx",
+      "apps/web/src/features/account/sign-in-destination.ts",
+      "apps/web/src/features/onboarding/model/survey.ts",
+      "apps/web/src/features/onboarding/storage/onboardingDraftStore.ts"
+    ]
+  },
+  {
+    "group": "CH",
+    "doc": "sources/CH-07.md",
+    "files": [
+      "apps/web/src/features/onboarding/model/survey-options.ts",
+      "apps/web/src/features/account/WorkspaceHeader.module.css",
+      "apps/web/src/features/administration/AdministrationWorkspace.tsx",
+      "apps/web/src/features/staff/StaffWork.module.css",
+      "apps/web/src/features/assignments/api.ts",
+      "apps/web/src/features/administration/Administration.module.css",
+      "apps/web/src/shared/draft-backup.ts",
+      "apps/web/src/features/feedback/api.ts",
+      "apps/web/src/features/feedback/AiFeedbackPanel.module.css",
+      "apps/web/src/features/feedback/PublishedFeedback.tsx",
+      "apps/web/src/features/feedback/Teacher.module.css",
+      "apps/web/src/features/home/components/BrandMark.module.css"
+    ]
+  },
+  {
+    "group": "CH",
+    "doc": "sources/CH-08.md",
+    "files": [
+      "apps/web/src/features/home/components/ExplorePrompt.module.css",
+      "apps/web/src/features/home/components/ExploreSection.tsx",
+      "apps/web/src/features/home/components/HomeExploration.module.css",
+      "apps/web/src/features/home/components/HomeHero.module.css",
+      "apps/web/src/features/home/components/StartMenu.module.css",
+      "apps/web/src/features/home/components/StartOrb.module.css",
+      "apps/web/src/features/learning/api.ts",
+      "apps/web/src/features/learning/Lesson.module.css",
+      "apps/web/src/features/learning/LessonTrail.tsx"
+    ]
+  },
+  {
+    "group": "CH",
+    "doc": "sources/CH-09.md",
+    "files": [
+      "apps/web/src/features/learning/Learning.module.css",
+      "apps/web/src/features/learning/CourseCatalog.module.css",
+      "apps/web/src/features/learning/LessonTrail.module.css",
+      "apps/web/src/features/writing/api.ts",
+      "apps/web/src/features/onboarding/pages/SurveyPage.module.css"
+    ]
+  },
+  {
+    "group": "CH",
+    "doc": "sources/CH-10.md",
+    "files": [
+      "apps/web/src/features/authoring/AuthoringWorkspace.tsx"
+    ]
+  },
+  {
+    "group": "CH",
+    "doc": "sources/CH-11.md",
+    "files": [
+      "apps/web/src/features/writing-authoring/WritingAuthoringWorkspace.tsx",
+      "apps/web/src/features/staff/StaffLayout.module.css",
+      "apps/web/src/features/staff/Staff.module.css"
+    ]
+  },
+  {
+    "group": "CH",
+    "doc": "sources/CH-12.md",
+    "files": [
+      "apps/web/src/features/reports/ReportsWorkspace.tsx",
+      "apps/web/src/shared/components/PublicationTarget.tsx",
+      "apps/web/src/features/writing-authoring/api.ts",
+      "apps/web/src/features/writing-authoring/TaskForm.tsx",
+      "apps/web/src/features/authoring/Authoring.module.css",
+      "apps/web/src/features/writing/Writing.module.css",
+      "apps/web/src/features/writing/writing-status.ts"
+    ]
+  },
+  {
+    "group": "CH",
+    "doc": "sources/CH-13.md",
+    "files": [
+      "apps/web/src/features/writing/useWritingDraft.ts",
+      "apps/web/src/features/writing/WritingBrief.tsx",
+      "apps/web/src/features/writing/draft-storage.ts",
+      "apps/web/src/shared/components/Button.module.css",
+      "apps/web/src/shared/components/FormControls.module.css",
+      "apps/web/src/shared/components/OrbRings.module.css",
+      "apps/web/src/shared/pages/NoticePage.module.css",
+      "apps/web/public/favicon.svg",
+      "apps/web/src/features/administration/api.ts",
+      "apps/web/src/features/administration/AccountSearch.tsx",
+      "apps/web/src/features/administration/AccountAccess.tsx",
+      "apps/web/src/features/administration/RoleCatalog.tsx",
+      "apps/web/src/features/administration/RoleEvents.tsx",
+      "apps/web/src/features/administration/labels.ts",
+      "apps/web/src/features/authoring/api.ts"
+    ]
+  },
+  {
+    "group": "CH",
+    "doc": "sources/CH-14.md",
+    "files": [
+      "apps/web/src/features/authoring/ActivityEditor.tsx",
+      "apps/web/src/features/home/components/ExploreSection.module.css",
+      "apps/web/src/features/reports/api.ts",
+      "apps/web/src/features/reports/ReportSummary.tsx",
+      "apps/web/src/features/reports/ReportTables.tsx"
+    ]
+  },
+  {
+    "group": "CH",
+    "doc": "sources/CH-15.md",
+    "files": [
+      "apps/web/src/features/reports/Reports.module.css",
+      "apps/web/src/features/administration/RoleAssignmentForm.tsx",
+      "apps/web/src/features/administration/RoleEndForm.tsx",
+      "apps/web/src/shared/components/MetricCard.tsx",
+      "apps/web/src/shared/components/MetricCard.module.css"
+    ]
+  },
+  {
+    "group": "TK",
+    "doc": "sources/TK-01.md",
+    "files": [
+      "apps/web/src/features/onboarding/pages/SurveyPage.tsx",
+      "apps/web/src/features/onboarding/storage/onboardingDraftStore.ts",
+      "apps/web/src/features/account/AuthPage.tsx",
+      "apps/web/src/features/account/api.ts",
+      "apps/api/src/auth/auth.controller.ts",
+      "apps/api/src/auth/auth.validation.ts",
+      "apps/api/src/auth/auth.service.ts",
+      "apps/api/src/auth/password-hasher.service.ts",
+      "apps/api/src/auth/email-verification.service.ts",
+      "apps/api/src/auth/mail.service.ts"
+    ]
+  },
+  {
+    "group": "TK",
+    "doc": "sources/TK-02.md",
+    "files": [
+      "apps/web/src/features/account/VerificationPage.tsx",
+      "apps/api/src/auth/legacy-scrypt.ts",
+      "apps/api/src/auth/session.service.ts",
+      "apps/web/src/features/account/AccountProvider.tsx",
+      "apps/web/src/features/account/sign-in-destination.ts",
+      "apps/web/src/features/account/AccountPage.tsx",
+      "apps/web/src/features/account/SurveyDetails.tsx",
+      "apps/web/src/features/account/WorkspaceHeader.tsx",
+      "apps/api/src/auth/session-cookie.ts",
+      "apps/api/src/auth/request.guard.ts",
+      "apps/api/src/auth/access.guard.ts",
+      "apps/api/src/database/database.service.ts",
+      "apps/api/src/auth/auth.contracts.ts",
+      "apps/api/src/auth/auth.config.ts",
+      "apps/web/src/shared/components/Button.tsx",
+      "apps/web/src/features/account/AccountLayout.tsx",
+      "apps/web/src/features/account/AccountContext.ts",
+      "apps/web/src/shared/api/request.ts",
+      "apps/web/src/features/account/Account.module.css"
+    ]
+  },
+  {
+    "group": "TK",
+    "doc": "sources/TK-03.md",
+    "files": [
+      "apps/web/src/features/staff/areas.ts",
+      "apps/web/src/shared/components/FormControls.tsx",
+      "apps/web/src/features/onboarding/model/survey.ts",
+      "apps/web/src/features/onboarding/model/survey-options.ts",
+      "apps/web/src/features/account/WorkspaceHeader.module.css",
+      "apps/web/src/features/onboarding/pages/SurveyPage.module.css",
+      "apps/web/src/features/home/components/BrandMark.tsx",
+      "apps/web/src/shared/components/Button.module.css",
+      "apps/web/src/shared/components/FormControls.module.css",
+      "apps/web/src/features/home/components/BrandMark.module.css"
+    ]
+  },
+  {
+    "group": "HC",
+    "doc": "sources/HC-01.md",
+    "files": [
+      "apps/web/src/features/learning/CatalogPage.tsx",
+      "apps/web/src/features/learning/PracticeEntryPage.tsx",
+      "apps/web/src/features/learning/api.ts",
+      "apps/api/src/learning/learning.controller.ts",
+      "apps/api/src/learning/catalog.service.ts",
+      "apps/web/src/features/learning/LearningLayout.tsx"
+    ]
+  },
+  {
+    "group": "HC",
+    "doc": "sources/HC-02.md",
+    "files": [
+      "apps/web/src/features/learning/LessonPage.tsx",
+      "apps/web/src/features/learning/LessonTrail.tsx",
+      "apps/api/src/writing/writing.service.ts",
+      "apps/api/src/learning/progress.service.ts"
+    ]
+  },
+  {
+    "group": "HC",
+    "doc": "sources/HC-03.md",
+    "files": [
+      "apps/web/src/features/learning/ActivityAnswer.tsx",
+      "apps/api/src/learning/grading.ts",
+      "apps/api/src/learning/lesson-flow.ts",
+      "apps/web/src/features/learning/useLessonTransition.ts",
+      "apps/api/src/database/database.service.ts",
+      "apps/api/src/learning/learning.contracts.ts",
+      "apps/api/src/learning/learning-space.ts",
+      "apps/api/src/auth/access.guard.ts",
+      "apps/api/src/auth/request.guard.ts",
+      "apps/api/src/learning/learning-activity.ts",
+      "apps/api/src/assignments/job-flow.ts",
+      "apps/api/src/writing/writing.validation.ts",
+      "apps/web/src/features/learning/Lesson.module.css",
+      "apps/web/src/shared/components/Button.tsx",
+      "apps/web/src/features/learning/learning-space.ts"
+    ]
+  },
+  {
+    "group": "HC",
+    "doc": "sources/HC-04.md",
+    "files": [
+      "apps/web/src/features/learning/Learning.module.css",
+      "apps/web/src/features/learning/CourseCatalog.module.css",
+      "apps/web/src/shared/components/OrbRings.tsx",
+      "apps/web/src/features/account/AccountContext.ts",
+      "apps/web/src/features/writing/WritingDialog.tsx",
+      "apps/web/src/shared/api/request.ts",
+      "apps/web/src/features/learning/LessonTrail.module.css",
+      "apps/web/src/features/writing/Writing.module.css",
+      "apps/web/src/shared/components/Button.module.css",
+      "apps/web/src/shared/components/OrbRings.module.css"
+    ]
+  },
+  {
+    "group": "HC",
+    "doc": "sources/HC-05.md",
+    "files": [
+      "apps/api/src/auth/auth.contracts.ts",
+      "apps/api/src/auth/session.service.ts",
+      "apps/api/src/auth/session-cookie.ts",
+      "apps/api/src/auth/auth.config.ts",
+      "apps/web/src/features/account/api.ts",
+      "apps/web/src/features/onboarding/model/survey.ts"
+    ]
+  },
+  {
+    "group": "BV",
+    "doc": "sources/BV-01.md",
+    "files": [
+      "apps/web/src/features/learning/WritingTaskPage.tsx",
+      "apps/web/src/features/writing/api.ts",
+      "apps/api/src/writing/writing.controller.ts",
+      "apps/api/src/writing/writing.service.ts",
+      "apps/api/src/learning/catalog.service.ts",
+      "apps/web/src/features/writing/WritingWorkspace.tsx",
+      "apps/web/src/features/writing/WritingHub.tsx",
+      "apps/web/src/features/writing/WritingBrief.tsx"
+    ]
+  },
+  {
+    "group": "BV",
+    "doc": "sources/BV-02.md",
+    "files": [
+      "apps/web/src/features/writing/useWritingDraft.ts",
+      "apps/web/src/features/writing/draft-storage.ts",
+      "apps/api/src/assignments/job-flow.ts",
+      "apps/web/src/features/feedback/PublishedFeedback.tsx",
+      "apps/api/src/feedback/feedback.service.ts",
+      "apps/api/src/database/database.service.ts",
+      "apps/api/src/learning/learning.contracts.ts",
+      "apps/api/src/feedback/feedback.validation.ts",
+      "apps/api/src/ai-feedback/ai-contract.ts",
+      "apps/api/src/learning/learning-space.ts",
+      "apps/api/src/learning/lesson-flow.ts",
+      "apps/api/src/auth/access.guard.ts",
+      "apps/api/src/auth/request.guard.ts"
+    ]
+  },
+  {
+    "group": "BV",
+    "doc": "sources/BV-03.md",
+    "files": [
+      "apps/api/src/writing/writing.validation.ts",
+      "apps/api/src/learning/learning-activity.ts",
+      "apps/web/src/features/feedback/api.ts",
+      "apps/web/src/shared/api/request.ts",
+      "apps/web/src/shared/components/Button.tsx",
+      "apps/web/src/features/learning/learning-space.ts",
+      "apps/web/src/features/learning/LearningLayout.tsx",
+      "apps/web/src/features/account/AccountContext.ts",
+      "apps/web/src/features/writing/Writing.module.css",
+      "apps/web/src/features/writing/writing-status.ts",
+      "apps/web/src/shared/components/FormControls.tsx",
+      "apps/web/src/features/writing/WritingDialog.tsx",
+      "apps/web/src/shared/components/Button.module.css",
+      "apps/web/src/shared/components/FormControls.module.css",
+      "apps/api/src/ai-feedback/ai-prompt.ts",
+      "apps/api/src/auth/auth.contracts.ts",
+      "apps/api/src/auth/session.service.ts",
+      "apps/api/src/auth/session-cookie.ts",
+      "apps/api/src/auth/auth.config.ts",
+      "apps/web/src/features/account/api.ts"
+    ]
+  },
+  {
+    "group": "BV",
+    "doc": "sources/BV-04.md",
+    "files": [
+      "apps/web/src/features/onboarding/model/survey.ts",
+      "apps/web/src/features/learning/Learning.module.css"
+    ]
+  },
+  {
+    "group": "QT",
+    "doc": "sources/QT-01.md",
+    "files": [
+      "apps/web/src/features/administration/AccountSearch.tsx",
+      "apps/web/src/features/administration/AdministrationWorkspace.tsx",
+      "apps/api/src/administration/administration.controller.ts",
+      "apps/api/src/administration/administration.service.ts",
+      "apps/web/src/features/administration/AccountAccess.tsx",
+      "apps/web/src/features/administration/RoleCatalog.tsx",
+      "apps/web/src/features/administration/RoleEndForm.tsx",
+      "apps/web/src/features/administration/RoleAssignmentForm.tsx",
+      "apps/api/src/administration/administration.validation.ts",
+      "apps/web/src/features/administration/RoleEvents.tsx"
+    ]
+  },
+  {
+    "group": "QT",
+    "doc": "sources/QT-02.md",
+    "files": [
+      "apps/api/src/auth/session.service.ts",
+      "apps/api/src/assignments/assignment.service.ts",
+      "apps/api/src/auth/access.guard.ts",
+      "apps/api/src/auth/request.guard.ts",
+      "apps/api/src/database/database.service.ts",
+      "apps/api/src/auth/auth.contracts.ts",
+      "apps/api/src/learning/learning.contracts.ts",
+      "apps/api/src/assignments/job-flow.ts",
+      "apps/api/src/assignments/assignment.validation.ts",
+      "apps/api/src/auth/session-cookie.ts",
+      "apps/api/src/auth/auth.config.ts",
+      "apps/web/src/features/staff/StaffWork.module.css",
+      "apps/web/src/shared/components/Button.tsx",
+      "apps/web/src/features/administration/api.ts",
+      "apps/web/src/features/administration/labels.ts"
+    ]
+  },
+  {
+    "group": "QT",
+    "doc": "sources/QT-03.md",
+    "files": [
+      "apps/web/src/features/administration/Administration.module.css",
+      "apps/web/src/shared/components/FormControls.tsx",
+      "apps/web/src/shared/api/request.ts",
+      "apps/web/src/features/writing/WritingDialog.tsx",
+      "apps/web/src/features/account/AccountContext.ts",
+      "apps/web/src/features/staff/areas.ts",
+      "apps/web/src/features/account/api.ts",
+      "apps/web/src/features/writing/Writing.module.css",
+      "apps/web/src/shared/components/Button.module.css",
+      "apps/web/src/shared/components/FormControls.module.css",
+      "apps/web/src/features/onboarding/model/survey.ts"
+    ]
+  },
+  {
+    "group": "PC",
+    "doc": "sources/PC-01.md",
+    "files": [
+      "apps/api/src/writing/writing.service.ts",
+      "apps/api/src/authoring/authoring.service.ts",
+      "apps/api/src/writing-authoring/writing-authoring.service.ts",
+      "apps/api/src/assignments/job-flow.ts",
+      "apps/web/src/features/assignments/AssignmentWorkspace.tsx"
+    ]
+  },
+  {
+    "group": "PC",
+    "doc": "sources/PC-02.md",
+    "files": [
+      "apps/api/src/assignments/assignment.controller.ts",
+      "apps/api/src/assignments/assignment.service.ts",
+      "apps/web/src/features/assignments/AssignmentDetail.tsx",
+      "apps/api/src/feedback/feedback.service.ts",
+      "apps/api/src/reports/reports.queries.ts",
+      "apps/api/src/auth/access.guard.ts",
+      "apps/api/src/auth/request.guard.ts",
+      "apps/api/src/administration/administration.validation.ts",
+      "apps/api/src/assignments/assignment.validation.ts",
+      "apps/api/src/database/database.service.ts"
+    ]
+  },
+  {
+    "group": "PC",
+    "doc": "sources/PC-03.md",
+    "files": [
+      "apps/api/src/learning/learning.contracts.ts",
+      "apps/api/src/auth/auth.contracts.ts",
+      "apps/api/src/auth/session.service.ts",
+      "apps/api/src/auth/session-cookie.ts",
+      "apps/api/src/auth/auth.config.ts",
+      "apps/api/src/authoring/authoring.validation.ts",
+      "apps/api/src/authoring/publication.ts",
+      "apps/api/src/feedback/feedback.validation.ts",
+      "apps/api/src/ai-feedback/ai-contract.ts",
+      "apps/api/src/reports/reports.validation.ts",
+      "apps/api/src/writing-authoring/contracts.ts"
+    ]
+  },
+  {
+    "group": "PC",
+    "doc": "sources/PC-04.md",
+    "files": [
+      "apps/api/src/writing-authoring/task-content.ts",
+      "apps/api/src/writing-authoring/task-publication.ts",
+      "apps/api/src/learning/learning-activity.ts",
+      "apps/api/src/learning/catalog.service.ts",
+      "apps/api/src/learning/learning-space.ts",
+      "apps/api/src/writing/writing.validation.ts",
+      "apps/web/src/features/staff/StaffWork.module.css",
+      "apps/web/src/shared/components/Button.tsx",
+      "apps/web/src/shared/components/FormControls.tsx",
+      "apps/web/src/features/writing/WritingDialog.tsx",
+      "apps/web/src/features/assignments/api.ts",
+      "apps/web/src/features/administration/Administration.module.css",
+      "apps/web/src/shared/api/request.ts"
+    ]
+  },
+  {
+    "group": "PC",
+    "doc": "sources/PC-05.md",
+    "files": [
+      "apps/web/src/features/writing/Writing.module.css",
+      "apps/web/src/shared/components/Button.module.css",
+      "apps/web/src/shared/components/FormControls.module.css",
+      "apps/api/src/ai-feedback/ai-prompt.ts",
+      "apps/api/src/learning/lesson-flow.ts"
+    ]
+  },
+  {
+    "group": "PH",
+    "doc": "sources/PH-01.md",
+    "files": [
+      "apps/web/src/features/feedback/TeacherWorkspace.tsx",
+      "apps/api/src/feedback/feedback.controller.ts",
+      "apps/api/src/feedback/feedback.service.ts",
+      "apps/api/src/feedback/feedback.validation.ts",
+      "apps/web/src/features/feedback/api.ts"
+    ]
+  },
+  {
+    "group": "PH",
+    "doc": "sources/PH-02.md",
+    "files": [
+      "apps/api/src/assignments/job-flow.ts",
+      "apps/api/src/auth/access.guard.ts",
+      "apps/api/src/auth/request.guard.ts",
+      "apps/api/src/database/database.service.ts",
+      "apps/api/src/learning/learning.contracts.ts",
+      "apps/api/src/ai-feedback/ai-contract.ts",
+      "apps/web/src/features/staff/StaffWork.module.css",
+      "apps/web/src/shared/components/Button.tsx",
+      "apps/web/src/shared/components/FormControls.tsx",
+      "apps/web/src/features/feedback/PublishedFeedback.tsx",
+      "apps/web/src/shared/draft-backup.ts",
+      "apps/web/src/features/account/AccountContext.ts",
+      "apps/web/src/features/writing/WritingDialog.tsx"
+    ]
+  },
+  {
+    "group": "PH",
+    "doc": "sources/PH-03.md",
+    "files": [
+      "apps/web/src/features/feedback/AiFeedbackPanel.tsx",
+      "apps/web/src/features/feedback/Teacher.module.css",
+      "apps/web/src/shared/api/request.ts",
+      "apps/web/src/features/writing/Writing.module.css",
+      "apps/web/src/shared/components/Button.module.css",
+      "apps/web/src/shared/components/FormControls.module.css",
+      "apps/api/src/ai-feedback/ai-prompt.ts",
+      "apps/api/src/auth/auth.contracts.ts",
+      "apps/api/src/auth/session.service.ts",
+      "apps/api/src/auth/session-cookie.ts",
+      "apps/api/src/auth/auth.config.ts"
+    ]
+  },
+  {
+    "group": "PH",
+    "doc": "sources/PH-04.md",
+    "files": [
+      "apps/web/src/features/account/api.ts",
+      "apps/web/src/features/onboarding/model/survey.ts",
+      "apps/web/src/features/feedback/AiFeedbackPanel.module.css"
+    ]
+  },
+  {
+    "group": "AI",
+    "doc": "sources/AI-01.md",
+    "files": [
+      "apps/web/src/features/feedback/AiFeedbackPanel.tsx",
+      "apps/api/src/ai-feedback/ai-feedback.service.ts",
+      "apps/api/src/ai-feedback/ai-contract.ts",
+      "apps/api/src/ai-feedback/groq-feedback.provider.ts"
+    ]
+  },
+  {
+    "group": "AI",
+    "doc": "sources/AI-02.md",
+    "files": [
+      "apps/web/src/features/feedback/TeacherWorkspace.tsx",
+      "apps/api/src/ai-feedback/ai-prompt.ts",
+      "apps/api/src/feedback/feedback.service.ts",
+      "apps/web/src/features/feedback/PublishedFeedback.tsx",
+      "apps/api/src/writing/writing.service.ts"
+    ]
+  },
+  {
+    "group": "AI",
+    "doc": "sources/AI-03.md",
+    "files": [
+      "apps/api/src/feedback/feedback.validation.ts",
+      "apps/api/src/database/database.service.ts",
+      "apps/api/src/learning/learning.contracts.ts",
+      "apps/api/src/assignments/job-flow.ts",
+      "apps/api/src/learning/learning-activity.ts",
+      "apps/api/src/learning/catalog.service.ts",
+      "apps/api/src/learning/learning-space.ts",
+      "apps/api/src/writing/writing.validation.ts",
+      "apps/web/src/shared/components/Button.tsx",
+      "apps/web/src/shared/components/FormControls.tsx",
+      "apps/web/src/shared/api/request.ts",
+      "apps/web/src/shared/draft-backup.ts",
+      "apps/web/src/features/writing/WritingDialog.tsx",
+      "apps/web/src/features/feedback/api.ts",
+      "apps/web/src/features/feedback/AiFeedbackPanel.module.css"
+    ]
+  },
+  {
+    "group": "AI",
+    "doc": "sources/AI-04.md",
+    "files": [
+      "apps/web/src/features/staff/StaffWork.module.css",
+      "apps/web/src/features/account/AccountContext.ts",
+      "apps/web/src/features/feedback/Teacher.module.css",
+      "apps/web/src/features/writing/Writing.module.css",
+      "apps/web/src/shared/components/Button.module.css",
+      "apps/web/src/shared/components/FormControls.module.css",
+      "apps/api/src/learning/lesson-flow.ts",
+      "apps/web/src/features/account/api.ts",
+      "apps/web/src/features/onboarding/model/survey.ts"
+    ]
+  },
+  {
+    "group": "ND",
+    "doc": "sources/ND-01.md",
+    "files": [
+      "apps/web/src/features/authoring/AuthoringWorkspace.tsx",
+      "apps/web/src/features/authoring/api.ts",
+      "apps/api/src/authoring/authoring.service.ts"
+    ]
+  },
+  {
+    "group": "ND",
+    "doc": "sources/ND-02.md",
+    "files": [
+      "apps/web/src/shared/components/PublicationTarget.tsx",
+      "apps/web/src/features/authoring/ActivityEditor.tsx",
+      "apps/web/src/features/learning/ActivityAnswer.tsx",
+      "apps/api/src/authoring/authoring.validation.ts",
+      "apps/api/src/assignments/job-flow.ts",
+      "apps/api/src/authoring/publication.ts",
+      "apps/api/src/learning/catalog.service.ts"
+    ]
+  },
+  {
+    "group": "ND",
+    "doc": "sources/ND-03.md",
+    "files": [
+      "apps/web/src/features/writing-authoring/WritingAuthoringWorkspace.tsx",
+      "apps/api/src/writing-authoring/writing-authoring.service.ts",
+      "apps/api/src/writing-authoring/task-content.ts"
+    ]
+  },
+  {
+    "group": "ND",
+    "doc": "sources/ND-04.md",
+    "files": [
+      "apps/web/src/features/writing-authoring/TaskForm.tsx",
+      "apps/api/src/writing-authoring/contracts.ts",
+      "apps/api/src/writing-authoring/task-publication.ts",
+      "apps/web/src/features/writing-authoring/api.ts",
+      "apps/api/src/database/database.service.ts",
+      "apps/api/src/learning/learning.contracts.ts",
+      "apps/api/src/learning/learning-space.ts",
+      "apps/api/src/learning/lesson-flow.ts",
+      "apps/web/src/shared/components/Button.tsx",
+      "apps/web/src/shared/components/FormControls.tsx",
+      "apps/web/src/features/staff/StaffWork.module.css",
+      "apps/web/src/shared/draft-backup.ts",
+      "apps/web/src/features/account/AccountContext.ts"
+    ]
+  },
+  {
+    "group": "ND",
+    "doc": "sources/ND-05.md",
+    "files": [
+      "apps/web/src/features/writing/WritingDialog.tsx",
+      "apps/web/src/features/authoring/Authoring.module.css",
+      "apps/web/src/shared/api/request.ts",
+      "apps/web/src/features/learning/api.ts",
+      "apps/web/src/features/learning/Lesson.module.css",
+      "apps/web/src/features/learning/learning-space.ts",
+      "apps/web/src/features/writing/Writing.module.css",
+      "apps/web/src/shared/components/Button.module.css"
+    ]
+  },
+  {
+    "group": "ND",
+    "doc": "sources/ND-06.md",
+    "files": [
+      "apps/web/src/shared/components/FormControls.module.css",
+      "apps/web/src/features/account/api.ts",
+      "apps/web/src/features/onboarding/model/survey.ts"
+    ]
+  },
+  {
+    "group": "BC",
+    "doc": "sources/BC-01.md",
+    "files": [
+      "apps/web/src/features/reports/ReportsWorkspace.tsx",
+      "apps/web/src/features/staff/navigation.ts",
+      "apps/api/src/reports/reports.controller.ts",
+      "apps/api/src/reports/reports.service.ts",
+      "apps/web/src/features/reports/ReportSummary.tsx",
+      "apps/web/src/features/reports/ReportTables.tsx"
+    ]
+  },
+  {
+    "group": "BC",
+    "doc": "sources/BC-02.md",
+    "files": [
+      "apps/api/src/reports/reports.validation.ts",
+      "apps/api/src/reports/reports.queries.ts",
+      "apps/web/src/features/assignments/AssignmentWorkspace.tsx",
+      "apps/web/src/features/assignments/AssignmentDetail.tsx",
+      "apps/api/src/learning/learning-activity.ts",
+      "apps/api/src/learning/progress.service.ts",
+      "apps/api/src/writing/writing.service.ts"
+    ]
+  },
+  {
+    "group": "BC",
+    "doc": "sources/BC-03.md",
+    "files": [
+      "apps/api/src/assignments/job-flow.ts",
+      "apps/api/src/learning/learning-space.ts",
+      "apps/api/src/database/database.service.ts",
+      "apps/api/src/learning/catalog.service.ts",
+      "apps/api/src/learning/learning.contracts.ts",
+      "apps/api/src/learning/grading.ts",
+      "apps/api/src/learning/lesson-flow.ts",
+      "apps/api/src/auth/access.guard.ts",
+      "apps/api/src/administration/administration.validation.ts",
+      "apps/api/src/assignments/assignment.service.ts",
+      "apps/api/src/writing/writing.validation.ts",
+      "apps/web/src/features/staff/StaffWork.module.css",
+      "apps/web/src/shared/components/Button.tsx"
+    ]
+  },
+  {
+    "group": "BC",
+    "doc": "sources/BC-04.md",
+    "files": [
+      "apps/web/src/shared/components/FormControls.tsx",
+      "apps/web/src/features/writing/WritingDialog.tsx",
+      "apps/web/src/features/assignments/api.ts",
+      "apps/web/src/features/administration/Administration.module.css",
+      "apps/web/src/shared/api/request.ts",
+      "apps/web/src/shared/components/MetricCard.tsx",
+      "apps/web/src/features/reports/api.ts",
+      "apps/web/src/features/reports/Reports.module.css",
+      "apps/web/src/features/staff/areas.ts",
+      "apps/web/src/features/writing/Writing.module.css"
+    ]
+  },
+  {
+    "group": "BC",
+    "doc": "sources/BC-05.md",
+    "files": [
+      "apps/web/src/shared/components/Button.module.css",
+      "apps/web/src/shared/components/FormControls.module.css",
+      "apps/web/src/shared/components/MetricCard.module.css",
+      "apps/api/src/assignments/assignment.validation.ts",
+      "apps/api/src/auth/auth.contracts.ts",
+      "apps/api/src/auth/session.service.ts",
+      "apps/api/src/auth/session-cookie.ts",
+      "apps/api/src/auth/auth.config.ts",
+      "apps/web/src/features/account/api.ts",
+      "apps/web/src/features/onboarding/model/survey.ts"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-01.md",
+    "files": [
+      "package.json",
+      "apps/web/package.json",
+      "apps/api/package.json",
+      "apps/web/vite.config.ts",
+      "apps/api/src/main.ts",
+      "apps/api/src/database/database.service.ts",
+      "apps/api/database/connection.mjs",
+      "apps/api/database/cli.mjs",
+      "apps/api/database/migrate.mjs",
+      "apps/api/database/schema.mjs",
+      "apps/api/database/schema-baseline.json"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-02.md",
+    "files": [
+      "apps/api/database/migrations/001_initial.sql",
+      "apps/api/database/migrations/011_ai_feedback.sql",
+      "apps/api/database/seed.mjs",
+      "apps/api/database/import-unit.mjs"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-03.md",
+    "files": [
+      "apps/api/database/content/writing-1-unit-1.json"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-04.md",
+    "files": [
+      "apps/api/database/import-writing-rubric.mjs",
+      "apps/api/database/content/paragraph-writing-v1.json",
+      "apps/api/database/bootstrap-admin.mjs",
+      "apps/api/database/mail-check.mjs",
+      "apps/api/database/ai-check.mjs",
+      "apps/api/database/ai-evaluate.mjs",
+      "apps/api/database/content/ai-writing-evaluation-v1.json",
+      "apps/api/vitest.config.ts",
+      "apps/api/vitest.config.e2e.ts",
+      "apps/api/test/app.e2e-spec.ts",
+      "apps/web/src/test/setup.ts",
+      "apps/api/tsconfig.build.json"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-05.md",
+    "files": [
+      "apps/api/database/integration.mjs",
+      "apps/api/database/acceptance-context.mjs",
+      "apps/api/database/auth.integration.mjs"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-06.md",
+    "files": [
+      "apps/api/database/learning.integration.mjs",
+      "apps/api/database/assignments-migration.integration.mjs",
+      "apps/api/database/acceptance.integration.mjs",
+      "tools/verify-demo.mjs",
+      "apps/api/database/demo.mjs"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-07.md",
+    "files": [
+      "apps/api/database/acceptance-scenario.mjs",
+      "apps/api/src/ai-feedback/ai-feedback.service.ts",
+      "apps/api/src/auth/auth.service.ts",
+      "apps/api/nest-cli.json",
+      ".gitignore",
+      "apps/api/.env.example",
+      "apps/api/.gitignore",
+      "apps/api/.oxlintrc.json",
+      "apps/api/.prettierrc"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-08.md",
+    "files": [
+      "apps/api/database/administration.integration.mjs",
+      "apps/api/database/ai-check.test.mjs",
+      "apps/api/database/ai-evaluate.test.mjs"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-09.md",
+    "files": [
+      "apps/api/database/ai-feedback.integration.mjs",
+      "apps/api/database/assignment-fixture.mjs"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-10.md",
+    "files": [
+      "apps/api/database/authoring.integration.mjs"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-11.md",
+    "files": [
+      "apps/api/database/feedback.integration.mjs",
+      "apps/api/database/foundation.test.mjs",
+      "apps/api/database/migrations/002_unit_content.sql",
+      "apps/api/database/migrations/003_writing_workspace.sql",
+      "apps/api/database/migrations/004_teacher_feedback.sql",
+      "apps/api/database/migrations/005_lesson_authoring.sql",
+      "apps/api/database/migrations/006_writing_authoring.sql",
+      "apps/api/database/migrations/007_practice_space.sql",
+      "apps/api/database/migrations/008_work_assignments.sql",
+      "apps/api/database/migrations/009_learning_activity.sql",
+      "apps/api/database/migrations/010_staff_learning_access.sql"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-12.md",
+    "files": [
+      "apps/api/database/reports.integration.mjs"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-13.md",
+    "files": [
+      "apps/api/database/writing-authoring.integration.mjs",
+      "apps/api/database/writing.integration.mjs"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-14.md",
+    "files": [
+      "apps/api/src/administration/administration.controller.ts",
+      "apps/api/src/administration/administration.module.ts",
+      "apps/api/src/administration/administration.service.ts",
+      "apps/api/src/administration/administration.validation.spec.ts",
+      "apps/api/src/administration/administration.validation.ts",
+      "apps/api/src/ai-feedback/ai-contract.spec.ts",
+      "apps/api/src/ai-feedback/ai-contract.ts",
+      "apps/api/src/ai-feedback/ai-feedback.controller.ts",
+      "apps/api/src/ai-feedback/ai-feedback.module.ts",
+      "apps/api/src/ai-feedback/ai-prompt.ts",
+      "apps/api/src/ai-feedback/groq-feedback.provider.spec.ts",
+      "apps/api/src/ai-feedback/groq-feedback.provider.ts",
+      "apps/api/src/app.controller.spec.ts",
+      "apps/api/src/app.controller.ts",
+      "apps/api/src/app.module.ts",
+      "apps/api/src/app.service.ts"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-15.md",
+    "files": [
+      "apps/api/src/assignments/assignment.controller.ts",
+      "apps/api/src/assignments/assignment.module.ts",
+      "apps/api/src/assignments/assignment.service.ts",
+      "apps/api/src/assignments/assignment.validation.spec.ts",
+      "apps/api/src/assignments/assignment.validation.ts",
+      "apps/api/src/assignments/job-flow.ts",
+      "apps/api/src/auth/access.guard.ts",
+      "apps/api/src/auth/auth.config.ts",
+      "apps/api/src/auth/auth.contracts.ts",
+      "apps/api/src/auth/auth.controller.ts",
+      "apps/api/src/auth/auth.module.ts",
+      "apps/api/src/auth/auth.validation.spec.ts",
+      "apps/api/src/auth/auth.validation.ts",
+      "apps/api/src/auth/email-verification.service.ts",
+      "apps/api/src/auth/legacy-scrypt.ts"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-16.md",
+    "files": [
+      "apps/api/src/auth/mail.service.spec.ts",
+      "apps/api/src/auth/mail.service.ts",
+      "apps/api/src/auth/password-hasher.service.spec.ts",
+      "apps/api/src/auth/password-hasher.service.ts",
+      "apps/api/src/auth/request.guard.ts",
+      "apps/api/src/auth/session-cookie.spec.ts",
+      "apps/api/src/auth/session-cookie.ts",
+      "apps/api/src/auth/session.service.ts",
+      "apps/api/src/authoring/authoring.controller.ts",
+      "apps/api/src/authoring/authoring.module.ts",
+      "apps/api/src/authoring/authoring.service.ts",
+      "apps/api/src/authoring/authoring.validation.spec.ts",
+      "apps/api/src/authoring/authoring.validation.ts"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-17.md",
+    "files": [
+      "apps/api/src/authoring/publication.ts",
+      "apps/api/src/database/database.module.ts",
+      "apps/api/src/feedback/feedback.controller.ts",
+      "apps/api/src/feedback/feedback.module.ts",
+      "apps/api/src/feedback/feedback.service.ts",
+      "apps/api/src/feedback/feedback.validation.ts",
+      "apps/api/src/learning/catalog.service.spec.ts",
+      "apps/api/src/learning/catalog.service.ts",
+      "apps/api/src/learning/grading.spec.ts",
+      "apps/api/src/learning/grading.ts",
+      "apps/api/src/learning/learning-activity.ts",
+      "apps/api/src/learning/learning-space.ts",
+      "apps/api/src/learning/learning.contracts.ts"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-18.md",
+    "files": [
+      "apps/api/src/learning/learning.controller.ts",
+      "apps/api/src/learning/learning.module.ts",
+      "apps/api/src/learning/lesson-flow.spec.ts",
+      "apps/api/src/learning/lesson-flow.ts",
+      "apps/api/src/learning/progress.service.ts",
+      "apps/api/src/reports/reports.controller.ts",
+      "apps/api/src/reports/reports.module.ts",
+      "apps/api/src/reports/reports.queries.ts",
+      "apps/api/src/reports/reports.service.ts",
+      "apps/api/src/reports/reports.validation.spec.ts",
+      "apps/api/src/reports/reports.validation.ts",
+      "apps/api/src/writing-authoring/contracts.spec.ts",
+      "apps/api/src/writing-authoring/contracts.ts"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-19.md",
+    "files": [
+      "apps/api/src/writing-authoring/task-content.ts",
+      "apps/api/src/writing-authoring/task-publication.ts",
+      "apps/api/src/writing-authoring/writing-authoring.controller.ts",
+      "apps/api/src/writing-authoring/writing-authoring.module.ts",
+      "apps/api/src/writing-authoring/writing-authoring.service.ts",
+      "apps/api/src/writing/writing.controller.ts",
+      "apps/api/src/writing/writing.module.ts",
+      "apps/api/src/writing/writing.service.ts",
+      "apps/api/src/writing/writing.validation.ts",
+      "apps/api/tsconfig.json",
+      "apps/web/.gitignore",
+      "apps/web/.oxlintrc.json",
+      "apps/web/index.html",
+      "apps/web/public/favicon.svg",
+      "apps/web/public/icons.svg",
+      "apps/web/src/App.css",
+      "apps/web/src/App.test.tsx"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-20.md",
+    "files": [
+      "apps/web/src/App.tsx",
+      "apps/web/src/features/account/Account.module.css",
+      "apps/web/src/features/account/Account.test.tsx",
+      "apps/web/src/features/account/AccountContext.ts",
+      "apps/web/src/features/account/AccountLayout.tsx",
+      "apps/web/src/features/account/AccountPage.tsx",
+      "apps/web/src/features/account/AccountProvider.tsx",
+      "apps/web/src/features/account/AuthPage.tsx",
+      "apps/web/src/features/account/SurveyDetails.tsx",
+      "apps/web/src/features/account/VerificationPage.tsx",
+      "apps/web/src/features/account/WorkspaceHeader.module.css"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-21.md",
+    "files": [
+      "apps/web/src/features/account/WorkspaceHeader.tsx",
+      "apps/web/src/features/account/api.ts",
+      "apps/web/src/features/account/sign-in-destination.ts",
+      "apps/web/src/features/administration/AccountAccess.tsx",
+      "apps/web/src/features/administration/AccountSearch.tsx",
+      "apps/web/src/features/administration/Administration.module.css",
+      "apps/web/src/features/administration/Administration.test.tsx",
+      "apps/web/src/features/administration/AdministrationWorkspace.tsx",
+      "apps/web/src/features/administration/RoleAssignmentForm.tsx"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-22.md",
+    "files": [
+      "apps/web/src/features/administration/RoleCatalog.tsx",
+      "apps/web/src/features/administration/RoleEndForm.tsx",
+      "apps/web/src/features/administration/RoleEvents.tsx",
+      "apps/web/src/features/administration/api.ts",
+      "apps/web/src/features/administration/labels.ts",
+      "apps/web/src/features/assignments/AdministrationHub.tsx",
+      "apps/web/src/features/assignments/Assignment.test.tsx",
+      "apps/web/src/features/assignments/AssignmentDetail.tsx",
+      "apps/web/src/features/assignments/AssignmentWorkspace.tsx"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-23.md",
+    "files": [
+      "apps/web/src/features/assignments/api.ts",
+      "apps/web/src/features/authoring/ActivityEditor.tsx",
+      "apps/web/src/features/authoring/Authoring.module.css",
+      "apps/web/src/features/authoring/Authoring.test.tsx"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-24.md",
+    "files": [
+      "apps/web/src/features/authoring/AuthoringWorkspace.tsx",
+      "apps/web/src/features/authoring/api.ts"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-25.md",
+    "files": [
+      "apps/web/src/features/feedback/AiFeedback.test.tsx",
+      "apps/web/src/features/feedback/AiFeedbackPanel.module.css",
+      "apps/web/src/features/feedback/AiFeedbackPanel.tsx"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-26.md",
+    "files": [
+      "apps/web/src/features/feedback/Feedback.test.tsx",
+      "apps/web/src/features/feedback/PublishedFeedback.tsx",
+      "apps/web/src/features/feedback/Teacher.module.css",
+      "apps/web/src/features/feedback/TeacherWorkspace.tsx"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-27.md",
+    "files": [
+      "apps/web/src/features/feedback/api.ts",
+      "apps/web/src/features/home/components/BrandMark.module.css",
+      "apps/web/src/features/home/components/BrandMark.tsx",
+      "apps/web/src/features/home/components/ExplorePrompt.module.css",
+      "apps/web/src/features/home/components/ExplorePrompt.tsx",
+      "apps/web/src/features/home/components/ExploreSection.module.css",
+      "apps/web/src/features/home/components/ExploreSection.tsx",
+      "apps/web/src/features/home/components/HomeExploration.module.css",
+      "apps/web/src/features/home/components/HomeExploration.tsx",
+      "apps/web/src/features/home/components/HomeHero.module.css",
+      "apps/web/src/features/home/components/HomeHero.tsx",
+      "apps/web/src/features/home/components/StartMenu.module.css",
+      "apps/web/src/features/home/components/StartMenu.tsx",
+      "apps/web/src/features/home/components/StartOrb.module.css",
+      "apps/web/src/features/home/components/StartOrb.tsx",
+      "apps/web/src/features/home/pages/HomePage.tsx",
+      "apps/web/src/features/learning/ActivityAnswer.tsx",
+      "apps/web/src/features/learning/CatalogPage.tsx",
+      "apps/web/src/features/learning/CourseCatalog.module.css"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-28.md",
+    "files": [
+      "apps/web/src/features/learning/CourseCatalog.test.tsx",
+      "apps/web/src/features/learning/Learning.module.css",
+      "apps/web/src/features/learning/Learning.test.tsx",
+      "apps/web/src/features/learning/LearningLayout.tsx"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-29.md",
+    "files": [
+      "apps/web/src/features/learning/Lesson.module.css",
+      "apps/web/src/features/learning/LessonPage.tsx"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-30.md",
+    "files": [
+      "apps/web/src/features/learning/LessonTrail.module.css",
+      "apps/web/src/features/learning/LessonTrail.test.tsx",
+      "apps/web/src/features/learning/LessonTrail.tsx",
+      "apps/web/src/features/learning/PracticeEntryPage.tsx",
+      "apps/web/src/features/learning/WritingTaskPage.tsx",
+      "apps/web/src/features/learning/api.ts",
+      "apps/web/src/features/learning/learning-space.ts",
+      "apps/web/src/features/learning/useLessonTransition.ts",
+      "apps/web/src/features/onboarding/model/survey-options.ts",
+      "apps/web/src/features/onboarding/model/survey.ts",
+      "apps/web/src/features/onboarding/pages/SurveyPage.module.css"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-31.md",
+    "files": [
+      "apps/web/src/features/onboarding/pages/SurveyPage.tsx",
+      "apps/web/src/features/onboarding/storage/onboardingDraftStore.ts",
+      "apps/web/src/features/reports/ReportSummary.tsx",
+      "apps/web/src/features/reports/ReportTables.tsx",
+      "apps/web/src/features/reports/Reports.module.css"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-32.md",
+    "files": [
+      "apps/web/src/features/reports/Reports.test.tsx",
+      "apps/web/src/features/reports/ReportsWorkspace.tsx",
+      "apps/web/src/features/reports/api.ts",
+      "apps/web/src/features/staff/EditorArea.tsx",
+      "apps/web/src/features/staff/Staff.module.css",
+      "apps/web/src/features/staff/Staff.test.tsx"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-33.md",
+    "files": [
+      "apps/web/src/features/staff/StaffLayout.module.css",
+      "apps/web/src/features/staff/StaffLayout.test.tsx",
+      "apps/web/src/features/staff/StaffLayout.tsx",
+      "apps/web/src/features/staff/StaffPage.tsx",
+      "apps/web/src/features/staff/StaffWork.module.css",
+      "apps/web/src/features/staff/TeacherArea.tsx",
+      "apps/web/src/features/staff/areas.ts",
+      "apps/web/src/features/staff/navigation.test.ts",
+      "apps/web/src/features/staff/navigation.ts"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-34.md",
+    "files": [
+      "apps/web/src/features/writing-authoring/TaskForm.tsx",
+      "apps/web/src/features/writing-authoring/WritingAuthoring.test.tsx"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-35.md",
+    "files": [
+      "apps/web/src/features/writing-authoring/WritingAuthoringWorkspace.tsx",
+      "apps/web/src/features/writing-authoring/api.ts",
+      "apps/web/src/features/writing/Writing.module.css"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-36.md",
+    "files": [
+      "apps/web/src/features/writing/Writing.test.tsx",
+      "apps/web/src/features/writing/WritingBrief.tsx",
+      "apps/web/src/features/writing/WritingDialog.test.tsx",
+      "apps/web/src/features/writing/WritingDialog.tsx",
+      "apps/web/src/features/writing/WritingHub.tsx",
+      "apps/web/src/features/writing/WritingWorkspace.tsx",
+      "apps/web/src/features/writing/api.ts",
+      "apps/web/src/features/writing/draft-storage.ts",
+      "apps/web/src/features/writing/useWritingDraft.ts",
+      "apps/web/src/features/writing/writing-status.ts",
+      "apps/web/src/index.css",
+      "apps/web/src/main.tsx"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-37.md",
+    "files": [
+      "apps/web/src/shared/api/request.ts",
+      "apps/web/src/shared/components/Button.module.css",
+      "apps/web/src/shared/components/Button.tsx",
+      "apps/web/src/shared/components/FormControls.module.css",
+      "apps/web/src/shared/components/FormControls.tsx",
+      "apps/web/src/shared/components/MetricCard.module.css",
+      "apps/web/src/shared/components/MetricCard.tsx",
+      "apps/web/src/shared/components/OrbRings.module.css",
+      "apps/web/src/shared/components/OrbRings.tsx",
+      "apps/web/src/shared/components/PublicationTarget.tsx",
+      "apps/web/src/shared/components/UiFoundation.test.tsx",
+      "apps/web/src/shared/draft-backup.ts",
+      "apps/web/src/shared/pages/NoticePage.module.css",
+      "apps/web/src/shared/pages/NoticePage.tsx",
+      "apps/web/src/styles/global.css",
+      "apps/web/tsconfig.app.json",
+      "apps/web/tsconfig.json",
+      "apps/web/tsconfig.node.json"
+    ]
+  },
+  {
+    "group": "VH",
+    "doc": "sources/VH-38.md",
+    "files": [
+      "bun.lock"
+    ]
+  }
+]

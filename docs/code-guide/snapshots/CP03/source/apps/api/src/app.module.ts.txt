@@ -1,0 +1,33 @@
+import { AiFeedbackModule } from './ai-feedback/ai-feedback.module.js';
+import { ReportsModule } from './reports/reports.module.js';
+import { AssignmentModule } from './assignments/assignment.module.js';
+import { Module } from '@nestjs/common';
+import { AppController } from './app.controller.js';
+import { AppService } from './app.service.js';
+import { DatabaseModule } from './database/database.module.js';
+import { AuthModule } from './auth/auth.module.js';
+import { LearningModule } from './learning/learning.module.js';
+import { AdministrationModule } from './administration/administration.module.js';
+import { WritingModule } from './writing/writing.module.js';
+import { FeedbackModule } from './feedback/feedback.module.js';
+import { AuthoringModule } from './authoring/authoring.module.js';
+import { WritingAuthoringModule } from './writing-authoring/writing-authoring.module.js';
+
+@Module({
+  imports: [
+    DatabaseModule,
+    AuthModule,
+    LearningModule,
+    AdministrationModule,
+    AssignmentModule,
+    ReportsModule,
+    WritingModule,
+    FeedbackModule,
+    AiFeedbackModule,
+    AuthoringModule,
+    WritingAuthoringModule,
+  ],
+  controllers: [AppController],
+  providers: [AppService],
+})
+export class AppModule {}

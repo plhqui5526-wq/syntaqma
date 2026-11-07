@@ -1,0 +1,100 @@
+{
+  "checkpoint": "CP03",
+  "status": "passed",
+  "checkedAtUtc": "2026-11-06T11:39:17.612Z",
+  "checks": [
+    {
+      "id": "tests-api",
+      "command": [
+        "bun.exe",
+        "run",
+        "test",
+        "--reporter=json",
+        "--outputFile",
+        "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\.syntaqma-code-guide-cp03\\guide\\snapshots\\CP03\\tests-api.json",
+        "src/app.controller.spec.ts",
+        "src/auth/session-cookie.spec.ts"
+      ],
+      "cwd": "C:/Users/lenovo/syntaqma/apps/api",
+      "startedAtUtc": "2026-11-06T11:38:34.193Z",
+      "finishedAtUtc": "2026-11-06T11:38:44.956Z",
+      "exitCode": 0,
+      "log": "snapshots/CP03/checks/tests-api.txt"
+    },
+    {
+      "id": "tests-web",
+      "command": [
+        "bun.exe",
+        "run",
+        "test",
+        "--reporter=json",
+        "--outputFile",
+        "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\.syntaqma-code-guide-cp03\\guide\\snapshots\\CP03\\tests-web.json",
+        "src/App.test.tsx",
+        "src/features/account/Account.test.tsx",
+        "src/features/staff/Staff.test.tsx",
+        "src/features/staff/StaffLayout.test.tsx",
+        "src/features/staff/navigation.test.ts",
+        "src/features/writing/WritingDialog.test.tsx",
+        "src/shared/components/UiFoundation.test.tsx"
+      ],
+      "cwd": "C:/Users/lenovo/syntaqma/apps/web",
+      "startedAtUtc": "2026-11-06T11:38:34.020Z",
+      "finishedAtUtc": "2026-11-06T11:39:02.543Z",
+      "exitCode": 0,
+      "log": "snapshots/CP03/checks/tests-web.txt"
+    },
+    {
+      "id": "lint-web",
+      "command": [
+        "bun.exe",
+        "run",
+        "lint"
+      ],
+      "cwd": "C:/Users/lenovo/syntaqma/apps/web",
+      "startedAtUtc": "2026-11-06T11:39:02.545Z",
+      "finishedAtUtc": "2026-11-06T11:39:03.112Z",
+      "exitCode": 0,
+      "log": "snapshots/CP03/checks/lint-web.txt"
+    },
+    {
+      "id": "lint-api",
+      "command": [
+        "bun.exe",
+        "run",
+        "lint"
+      ],
+      "cwd": "C:/Users/lenovo/syntaqma/apps/api",
+      "startedAtUtc": "2026-11-06T11:39:02.558Z",
+      "finishedAtUtc": "2026-11-06T11:39:06.145Z",
+      "exitCode": 0,
+      "log": "snapshots/CP03/checks/lint-api.txt"
+    },
+    {
+      "id": "build-web",
+      "command": [
+        "bun.exe",
+        "run",
+        "build"
+      ],
+      "cwd": "C:/Users/lenovo/syntaqma/apps/web",
+      "startedAtUtc": "2026-11-06T11:39:06.146Z",
+      "finishedAtUtc": "2026-11-06T11:39:16.158Z",
+      "exitCode": 0,
+      "log": "snapshots/CP03/checks/build-web.txt"
+    },
+    {
+      "id": "build-api",
+      "command": [
+        "bun.exe",
+        "run",
+        "build"
+      ],
+      "cwd": "C:/Users/lenovo/syntaqma/apps/api",
+      "startedAtUtc": "2026-11-06T11:39:06.159Z",
+      "finishedAtUtc": "2026-11-06T11:39:17.610Z",
+      "exitCode": 0,
+      "log": "snapshots/CP03/checks/build-api.txt"
+    }
+  ]
+}

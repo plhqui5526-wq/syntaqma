@@ -1,0 +1,44 @@
+import type { Session } from '../account/api';
+
+export const staffAreas = [
+  {
+    id: 'editor',
+    role: 'BienTapVien',
+    title: 'Biên tập viên',
+    path: '/studio/editor',
+    permissions: ['KIEM_DUYET_NOI_DUNG'],
+    tone: 'pink',
+    mark: 'B',
+  },
+  {
+    id: 'teacher',
+    role: 'GiaoVien',
+    title: 'Giáo viên',
+    path: '/studio/teacher',
+    permissions: ['BIEN_SOAN_NOI_DUNG', 'DANH_GIA_BAI_VIET'],
+    tone: 'blue',
+    mark: 'G',
+  },
+  {
+    id: 'admin',
+    role: 'QuanTriVien',
+    title: 'Quản trị viên',
+    path: '/studio/admin',
+    permissions: ['VAN_HANH_HE_THONG'],
+    tone: 'green',
+    mark: 'Q',
+  },
+] as const;
+
+export type StaffArea = (typeof staffAreas)[number];
+export type StaffUser = Extract<Session, { status: 'authenticated' }>['user'];
+
+export function canOpenArea(user: StaffUser, area: StaffArea) {
+  return area.permissions.some((permission) =>
+    user.permissions.includes(permission),
+  );
+}
+
+export function accessibleStaffAreas(user: StaffUser) {
+  return staffAreas.filter((area) => canOpenArea(user, area));
+}

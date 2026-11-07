@@ -1,0 +1,18 @@
+{
+  "checkpoint": "CP00",
+  "status": "passed",
+  "phase": "installed",
+  "checkedAtUtc": "2026-11-05T14:57:56.135Z",
+  "existingFileHashesUnchanged": true,
+  "existingGitStateUnchanged": true,
+  "gitHeadAndIndexUnchanged": true,
+  "runtimeFingerprintUnchanged": true,
+  "codeFingerprint": "f5330ffdb914a4b35a5bfdee4d7dfa3ee325a9b61d30b9399ae70f2e2c2287df",
+  "embeddedWholeFilesVerified": 9,
+  "snapshotBytesMatch": true,
+  "embeddedTextMatches": true,
+  "localDocumentLinksChecked": 30,
+  "newFilesOnlyUnderCodeGuide": true,
+  "sourceCommentsAdded": 0,
+  "applicationTestsRunInCP00": false
+}

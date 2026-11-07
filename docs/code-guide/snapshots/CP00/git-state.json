@@ -1,0 +1,968 @@
+{
+  "head": "49e89c48adbecf224eeb4f5173f9673aa704cb8a",
+  "branch": "main",
+  "indexSha256": "8dc87122ddc101b69fcc9fa9ca7fa9835a804f6378c64f89926503278abda803",
+  "counts": {
+    "changedTracked": 45,
+    "staged": 0,
+    "untracked": 194
+  },
+  "statusEntries": [
+    {
+      "code": " M",
+      "path": ".gitignore"
+    },
+    {
+      "code": " M",
+      "path": "README.md"
+    },
+    {
+      "code": " M",
+      "path": "apps/api/.env.example"
+    },
+    {
+      "code": " M",
+      "path": "apps/api/database/cli.mjs"
+    },
+    {
+      "code": " M",
+      "path": "apps/api/database/integration.mjs"
+    },
+    {
+      "code": " M",
+      "path": "apps/api/database/learning.integration.mjs"
+    },
+    {
+      "code": " M",
+      "path": "apps/api/database/schema-baseline.json"
+    },
+    {
+      "code": " M",
+      "path": "apps/api/database/seed.mjs"
+    },
+    {
+      "code": " M",
+      "path": "apps/api/package.json"
+    },
+    {
+      "code": " M",
+      "path": "apps/api/src/app.module.ts"
+    },
+    {
+      "code": " M",
+      "path": "apps/api/src/auth/auth.validation.ts"
+    },
+    {
+      "code": " M",
+      "path": "apps/api/src/auth/request.guard.ts"
+    },
+    {
+      "code": " M",
+      "path": "apps/api/src/learning/catalog.service.ts"
+    },
+    {
+      "code": " M",
+      "path": "apps/api/src/learning/learning.contracts.ts"
+    },
+    {
+      "code": " M",
+      "path": "apps/api/src/learning/learning.controller.ts"
+    },
+    {
+      "code": " M",
+      "path": "apps/api/src/learning/learning.module.ts"
+    },
+    {
+      "code": " M",
+      "path": "apps/api/src/learning/progress.service.ts"
+    },
+    {
+      "code": " M",
+      "path": "apps/api/src/main.ts"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/index.html"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/App.tsx"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/features/account/Account.module.css"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/features/account/Account.test.tsx"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/features/account/AccountLayout.tsx"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/features/account/AccountPage.tsx"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/features/account/AuthPage.tsx"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/features/account/VerificationPage.tsx"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/features/home/components/StartOrb.module.css"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/features/home/components/StartOrb.tsx"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/features/learning/CatalogPage.tsx"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/features/learning/Learning.module.css"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/features/learning/Learning.test.tsx"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/features/learning/LearningLayout.tsx"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/features/learning/Lesson.module.css"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/features/learning/LessonPage.tsx"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/features/learning/api.ts"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/features/onboarding/pages/SurveyPage.module.css"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/features/onboarding/pages/SurveyPage.tsx"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/shared/api/request.ts"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/shared/pages/NoticePage.module.css"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/src/styles/global.css"
+    },
+    {
+      "code": " M",
+      "path": "apps/web/vite.config.ts"
+    },
+    {
+      "code": " M",
+      "path": "docs/feature-map.md"
+    },
+    {
+      "code": " M",
+      "path": "docs/learning-unit-one.md"
+    },
+    {
+      "code": " M",
+      "path": "docs/sql-foundation.md"
+    },
+    {
+      "code": " M",
+      "path": "package.json"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/acceptance-context.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/acceptance-scenario.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/acceptance.integration.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/administration.integration.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/ai-check.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/ai-check.test.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/ai-evaluate.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/ai-evaluate.test.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/ai-feedback.integration.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/assignment-fixture.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/assignments-migration.integration.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/authoring.integration.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/bootstrap-admin.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/content/ai-writing-evaluation-v1.json"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/content/paragraph-writing-v1.json"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/demo.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/feedback.integration.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/import-writing-rubric.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/migrations/003_writing_workspace.sql"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/migrations/004_teacher_feedback.sql"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/migrations/005_lesson_authoring.sql"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/migrations/006_writing_authoring.sql"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/migrations/007_practice_space.sql"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/migrations/008_work_assignments.sql"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/migrations/009_learning_activity.sql"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/migrations/010_staff_learning_access.sql"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/migrations/011_ai_feedback.sql"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/reports.integration.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/writing-authoring.integration.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/database/writing.integration.mjs"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/administration/administration.controller.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/administration/administration.module.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/administration/administration.service.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/administration/administration.validation.spec.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/administration/administration.validation.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/ai-feedback/ai-contract.spec.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/ai-feedback/ai-contract.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/ai-feedback/ai-feedback.controller.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/ai-feedback/ai-feedback.module.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/ai-feedback/ai-feedback.service.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/ai-feedback/ai-prompt.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/ai-feedback/groq-feedback.provider.spec.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/ai-feedback/groq-feedback.provider.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/assignments/assignment.controller.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/assignments/assignment.module.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/assignments/assignment.service.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/assignments/assignment.validation.spec.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/assignments/assignment.validation.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/assignments/job-flow.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/authoring/authoring.controller.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/authoring/authoring.module.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/authoring/authoring.service.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/authoring/authoring.validation.spec.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/authoring/authoring.validation.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/authoring/publication.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/feedback/feedback.controller.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/feedback/feedback.module.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/feedback/feedback.service.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/feedback/feedback.validation.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/learning/catalog.service.spec.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/learning/learning-activity.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/learning/learning-space.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/reports/reports.controller.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/reports/reports.module.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/reports/reports.queries.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/reports/reports.service.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/reports/reports.validation.spec.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/reports/reports.validation.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/writing-authoring/contracts.spec.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/writing-authoring/contracts.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/writing-authoring/task-content.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/writing-authoring/task-publication.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/writing-authoring/writing-authoring.controller.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/writing-authoring/writing-authoring.module.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/writing-authoring/writing-authoring.service.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/writing/writing.controller.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/writing/writing.module.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/writing/writing.service.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/api/src/writing/writing.validation.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/account/SurveyDetails.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/account/WorkspaceHeader.module.css"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/account/WorkspaceHeader.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/account/sign-in-destination.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/administration/AccountAccess.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/administration/AccountSearch.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/administration/Administration.module.css"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/administration/Administration.test.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/administration/AdministrationWorkspace.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/administration/RoleAssignmentForm.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/administration/RoleCatalog.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/administration/RoleEndForm.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/administration/RoleEvents.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/administration/api.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/administration/labels.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/assignments/AdministrationHub.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/assignments/Assignment.test.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/assignments/AssignmentDetail.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/assignments/AssignmentWorkspace.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/assignments/api.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/authoring/ActivityEditor.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/authoring/Authoring.module.css"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/authoring/Authoring.test.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/authoring/AuthoringWorkspace.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/authoring/api.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/feedback/AiFeedback.test.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/feedback/AiFeedbackPanel.module.css"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/feedback/AiFeedbackPanel.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/feedback/Feedback.test.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/feedback/PublishedFeedback.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/feedback/Teacher.module.css"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/feedback/TeacherWorkspace.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/feedback/api.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/learning/CourseCatalog.module.css"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/learning/CourseCatalog.test.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/learning/LessonTrail.module.css"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/learning/LessonTrail.test.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/learning/LessonTrail.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/learning/PracticeEntryPage.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/learning/WritingTaskPage.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/learning/learning-space.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/onboarding/model/survey-options.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/reports/ReportSummary.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/reports/ReportTables.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/reports/Reports.module.css"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/reports/Reports.test.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/reports/ReportsWorkspace.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/reports/api.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/staff/EditorArea.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/staff/Staff.module.css"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/staff/Staff.test.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/staff/StaffLayout.module.css"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/staff/StaffLayout.test.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/staff/StaffLayout.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/staff/StaffPage.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/staff/StaffWork.module.css"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/staff/TeacherArea.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/staff/areas.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/staff/navigation.test.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/staff/navigation.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/writing-authoring/TaskForm.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/writing-authoring/WritingAuthoring.test.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/writing-authoring/WritingAuthoringWorkspace.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/writing-authoring/api.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/writing/Writing.module.css"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/writing/Writing.test.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/writing/WritingBrief.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/writing/WritingDialog.test.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/writing/WritingDialog.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/writing/WritingHub.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/writing/WritingWorkspace.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/writing/api.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/writing/draft-storage.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/writing/useWritingDraft.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/features/writing/writing-status.ts"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/shared/components/Button.module.css"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/shared/components/Button.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/shared/components/FormControls.module.css"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/shared/components/FormControls.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/shared/components/MetricCard.module.css"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/shared/components/MetricCard.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/shared/components/OrbRings.module.css"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/shared/components/OrbRings.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/shared/components/PublicationTarget.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/shared/components/UiFoundation.test.tsx"
+    },
+    {
+      "code": "??",
+      "path": "apps/web/src/shared/draft-backup.ts"
+    },
+    {
+      "code": "??",
+      "path": "artifacts/api-local.err.log"
+    },
+    {
+      "code": "??",
+      "path": "artifacts/api-local.log"
+    },
+    {
+      "code": "??",
+      "path": "docs/ai-stage-a.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/ai-stage-b.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/ai-stage-c.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/ai-stage-d.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/ai-stage-e.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/course-selector-and-writing-brief.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/demo-guide.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/draft-protection.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/editorial-publication.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/lesson-authoring.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/lesson-trail.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/operations-reports.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/release-readiness.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/reports-ui.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/roadmap.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/role-administration.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/role-management.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/staff-draft-review.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/staff-sidebar.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/staff-work-ui.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/teacher-feedback.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/ui-acceptance.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/ui-foundation.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/work-assignments.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/writing-authoring.md"
+    },
+    {
+      "code": "??",
+      "path": "docs/writing-workspace.md"
+    },
+    {
+      "code": "??",
+      "path": "tools/verify-demo.mjs"
+    }
+  ]
+}

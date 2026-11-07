@@ -1,0 +1,15 @@
+import styles from './OrbRings.module.css';
+
+export function OrbRings({ count = 2 }: { count?: 2 | 3 }) {
+  return (
+    <span
+      className={styles.rings}
+      data-ring-count={count}
+      aria-hidden="true"
+    >
+      <span className={styles.outer} />
+      {count === 3 && <span className={styles.middle} />}
+      <span className={styles.inner} />
+    </span>
+  );
+}

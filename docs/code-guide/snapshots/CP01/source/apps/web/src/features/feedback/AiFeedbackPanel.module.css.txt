@@ -1,0 +1,113 @@
+.panel {
+  min-width: 0;
+  margin-block: var(--space-6);
+  padding: var(--space-6);
+  border: 1px solid var(--color-primary-soft);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+.heading {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.heading h3 {
+  margin: var(--space-2) 0;
+  color: var(--color-primary);
+}
+.heading p {
+  margin-top: 0;
+  max-width: 70ch;
+}
+.eyebrow {
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.badge {
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  margin-block: var(--space-4);
+}
+.history {
+  display: grid;
+  gap: var(--space-2);
+  margin-block: var(--space-4);
+  max-width: 36rem;
+}
+.result {
+  min-width: 0;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-4);
+}
+.preview {
+  display: grid;
+  gap: var(--space-6);
+}
+.preview > div {
+  min-width: 0;
+}
+.preview h4 {
+  margin-block: var(--space-4) var(--space-2);
+}
+.preview p,
+.inline p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.criterion {
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+.criterion p {
+  margin-bottom: 0;
+}
+.inline {
+  margin-block: var(--space-4);
+}
+.inline summary {
+  cursor: pointer;
+  padding-block: var(--space-3);
+}
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  min-height: 44px;
+}
+.consent input {
+  flex: 0 0 auto;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15rem;
+}
+.message {
+  color: var(--color-danger);
+}
+@media (min-width: 1000px) {
+  .preview {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .panel {
+    padding: var(--space-4);
+  }
+  .actions > button {
+    flex: 1 1 10rem;
+  }
+}

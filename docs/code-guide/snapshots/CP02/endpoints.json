@@ -1,0 +1,1177 @@
+[
+  {
+    "id": "HTTP001",
+    "method": "GET",
+    "path": "/api/administration/accounts",
+    "class": "AdministrationController",
+    "handler": "accounts",
+    "file": "apps/api/src/administration/administration.controller.ts",
+    "line": 35,
+    "decoratorLine": 35,
+    "endLine": 39,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "VAN_HANH_HE_THONG"
+    ],
+    "source": "@Get('accounts') @Header('Cache-Control', 'no-store') accounts(@Query('q') query: unknown) { return this.administration.accounts(parseAccountSearch(query)); }"
+  },
+  {
+    "id": "HTTP002",
+    "method": "GET",
+    "path": "/api/administration/role-events",
+    "class": "AdministrationController",
+    "handler": "events",
+    "file": "apps/api/src/administration/administration.controller.ts",
+    "line": 41,
+    "decoratorLine": 41,
+    "endLine": 47,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "VAN_HANH_HE_THONG"
+    ],
+    "source": "@Get('role-events') @Header('Cache-Control', 'no-store') events(@Query('accountId') accountId: unknown) { return this.administration.events( accountId === undefined ? undefined : parseAdministrationId(accountId), ); }"
+  },
+  {
+    "id": "HTTP003",
+    "method": "GET",
+    "path": "/api/administration/roles",
+    "class": "AdministrationController",
+    "handler": "roles",
+    "file": "apps/api/src/administration/administration.controller.ts",
+    "line": 49,
+    "decoratorLine": 49,
+    "endLine": 53,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "VAN_HANH_HE_THONG"
+    ],
+    "source": "@Get('roles') @Header('Cache-Control', 'no-store') roles() { return this.administration.roles(); }"
+  },
+  {
+    "id": "HTTP004",
+    "method": "GET",
+    "path": "/api/administration/accounts/:id",
+    "class": "AdministrationController",
+    "handler": "account",
+    "file": "apps/api/src/administration/administration.controller.ts",
+    "line": 55,
+    "decoratorLine": 55,
+    "endLine": 59,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "VAN_HANH_HE_THONG"
+    ],
+    "source": "@Get('accounts/:id') @Header('Cache-Control', 'no-store') account(@Param('id') id: string) { return this.administration.account(parseAdministrationId(id)); }"
+  },
+  {
+    "id": "HTTP005",
+    "method": "POST",
+    "path": "/api/administration/accounts/:id/role-assignments/:assignmentId/end",
+    "class": "AdministrationController",
+    "handler": "end",
+    "file": "apps/api/src/administration/administration.controller.ts",
+    "line": 61,
+    "decoratorLine": 61,
+    "endLine": 76,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "VAN_HANH_HE_THONG"
+    ],
+    "source": "@Post('accounts/:id/role-assignments/:assignmentId/end') @HttpCode(200) @Header('Cache-Control', 'no-store') end( @Req() request: AuthenticatedRequest, @Param('id') id: string, @Param('assignmentId') assignmentId: string, @Body() body: unknown, ) { return this.administration.end( request.authenticatedUser.id, parseAdministrationId(id), parseAdministrationId(assignmentId), parseRoleReason(body).reason, ); }"
+  },
+  {
+    "id": "HTTP006",
+    "method": "POST",
+    "path": "/api/administration/accounts/:id/role-assignments",
+    "class": "AdministrationController",
+    "handler": "assign",
+    "file": "apps/api/src/administration/administration.controller.ts",
+    "line": 78,
+    "decoratorLine": 78,
+    "endLine": 93,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "VAN_HANH_HE_THONG"
+    ],
+    "source": "@Post('accounts/:id/role-assignments') @HttpCode(200) @Header('Cache-Control', 'no-store') assign( @Req() request: AuthenticatedRequest, @Param('id') id: string, @Body() body: unknown, ) { if (!id || id.length > 191) throw new BadRequestException('Mã tài khoản chưa hợp lệ.'); return this.administration.assign( request.authenticatedUser.id, id, parseAssignRole(body), ); }"
+  },
+  {
+    "id": "HTTP007",
+    "method": "POST",
+    "path": "/api/feedback/submissions/:id/ai-suggestion",
+    "class": "AiFeedbackController",
+    "handler": "create",
+    "file": "apps/api/src/ai-feedback/ai-feedback.controller.ts",
+    "line": 27,
+    "decoratorLine": 27,
+    "endLine": 36,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "DANH_GIA_BAI_VIET"
+    ],
+    "source": "@Post(':id/ai-suggestion') @HttpCode(200) @Header('Cache-Control', 'no-store') create( @Req() r: AuthenticatedRequest, @Param('id') id: string, @Body() body: unknown, ) { return this.ai.create(r.authenticatedUser.id, id, parseAiRequest(body)); }"
+  },
+  {
+    "id": "HTTP008",
+    "method": "GET",
+    "path": "/api/feedback/submissions/:id/ai-suggestions",
+    "class": "AiFeedbackController",
+    "handler": "list",
+    "file": "apps/api/src/ai-feedback/ai-feedback.controller.ts",
+    "line": 37,
+    "decoratorLine": 37,
+    "endLine": 41,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "DANH_GIA_BAI_VIET"
+    ],
+    "source": "@Get(':id/ai-suggestions') @Header('Cache-Control', 'no-store') list(@Req() r: AuthenticatedRequest, @Param('id') id: string) { return this.ai.list(r.authenticatedUser.id, id); }"
+  },
+  {
+    "id": "HTTP009",
+    "method": "GET",
+    "path": "/api/feedback/submissions/:id/ai-suggestions/:runId",
+    "class": "AiFeedbackController",
+    "handler": "get",
+    "file": "apps/api/src/ai-feedback/ai-feedback.controller.ts",
+    "line": 42,
+    "decoratorLine": 42,
+    "endLine": 50,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "DANH_GIA_BAI_VIET"
+    ],
+    "source": "@Get(':id/ai-suggestions/:runId') @Header('Cache-Control', 'no-store') get( @Req() r: AuthenticatedRequest, @Param('id') id: string, @Param('runId') runId: string, ) { return this.ai.get(r.authenticatedUser.id, id, runId); }"
+  },
+  {
+    "id": "HTTP010",
+    "method": "GET",
+    "path": "/",
+    "class": "AppController",
+    "handler": "getIntroduction",
+    "file": "apps/api/src/app.controller.ts",
+    "line": 8,
+    "decoratorLine": 8,
+    "endLine": 11,
+    "guards": [],
+    "permissions": [],
+    "source": "@Get() getIntroduction(): string { return this.appService.getIntroduction(); }"
+  },
+  {
+    "id": "HTTP011",
+    "method": "GET",
+    "path": "/api/introduction",
+    "class": "AppController",
+    "handler": "getIntroductionApi",
+    "file": "apps/api/src/app.controller.ts",
+    "line": 13,
+    "decoratorLine": 13,
+    "endLine": 18,
+    "guards": [],
+    "permissions": [],
+    "source": "@Get('api/introduction') getIntroductionApi(): { message: string } { return { message: this.appService.getIntroduction(), }; }"
+  },
+  {
+    "id": "HTTP012",
+    "method": "GET",
+    "path": "/api/assignments",
+    "class": "AssignmentController",
+    "handler": "list",
+    "file": "apps/api/src/assignments/assignment.controller.ts",
+    "line": 30,
+    "decoratorLine": 30,
+    "endLine": 34,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "VAN_HANH_HE_THONG"
+    ],
+    "source": "@Get() @Header('Cache-Control', 'no-store') list(@Query() query: Record<string, unknown>) { return this.assignments.list(query); }"
+  },
+  {
+    "id": "HTTP013",
+    "method": "GET",
+    "path": "/api/assignments/:id",
+    "class": "AssignmentController",
+    "handler": "detail",
+    "file": "apps/api/src/assignments/assignment.controller.ts",
+    "line": 36,
+    "decoratorLine": 36,
+    "endLine": 40,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "VAN_HANH_HE_THONG"
+    ],
+    "source": "@Get(':id') @Header('Cache-Control', 'no-store') detail(@Param('id') id: string) { return this.assignments.detail(parseAdministrationId(id)); }"
+  },
+  {
+    "id": "HTTP014",
+    "method": "GET",
+    "path": "/api/assignments/:id/candidates",
+    "class": "AssignmentController",
+    "handler": "candidates",
+    "file": "apps/api/src/assignments/assignment.controller.ts",
+    "line": 42,
+    "decoratorLine": 42,
+    "endLine": 46,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "VAN_HANH_HE_THONG"
+    ],
+    "source": "@Get(':id/candidates') @Header('Cache-Control', 'no-store') candidates(@Param('id') id: string, @Query('q') query?: string) { return this.assignments.candidates(parseAdministrationId(id), query ?? ''); }"
+  },
+  {
+    "id": "HTTP015",
+    "method": "POST",
+    "path": "/api/assignments/:id/change",
+    "class": "AssignmentController",
+    "handler": "change",
+    "file": "apps/api/src/assignments/assignment.controller.ts",
+    "line": 48,
+    "decoratorLine": 48,
+    "endLine": 61,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "VAN_HANH_HE_THONG"
+    ],
+    "source": "@Post(':id/change') @HttpCode(200) @Header('Cache-Control', 'no-store') change( @Req() req: AuthenticatedRequest, @Param('id') id: string, @Body() body: unknown, ) { return this.assignments.change( req.authenticatedUser.id, parseAdministrationId(id), assignmentInput(body), ); }"
+  },
+  {
+    "id": "HTTP016",
+    "method": "POST",
+    "path": "/api/auth/register",
+    "class": "AuthController",
+    "handler": "register",
+    "file": "apps/api/src/auth/auth.controller.ts",
+    "line": 40,
+    "decoratorLine": 40,
+    "endLine": 44,
+    "guards": [
+      "AuthRequestGuard"
+    ],
+    "permissions": [],
+    "source": "@Post('register') @Header('Cache-Control', 'no-store') register(@Body() body: unknown) { return this.auth.register(parseRegisterInput(body)); }"
+  },
+  {
+    "id": "HTTP017",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "class": "AuthController",
+    "handler": "login",
+    "file": "apps/api/src/auth/auth.controller.ts",
+    "line": 46,
+    "decoratorLine": 46,
+    "endLine": 65,
+    "guards": [
+      "AuthRequestGuard"
+    ],
+    "permissions": [],
+    "source": "@Post('login') @HttpCode(200) @Header('Cache-Control', 'no-store') async login( @Body() body: unknown, @Req() request: Request, @Res({ passthrough: true }) response: Response, ) { const result = await this.auth.login(parseLoginInput(body), { ipAddress: request.ip, userAgent: request.get('user-agent'), }); await this.sessions.revoke(readSessionCookie(request.headers.cookie)); response.cookie( SESSION_COOKIE, result.token, cookieOptions(result.expiresAt), ); return result.response; }"
+  },
+  {
+    "id": "HTTP018",
+    "method": "GET",
+    "path": "/api/auth/session",
+    "class": "AuthController",
+    "handler": "session",
+    "file": "apps/api/src/auth/auth.controller.ts",
+    "line": 67,
+    "decoratorLine": 67,
+    "endLine": 71,
+    "guards": [
+      "AuthRequestGuard"
+    ],
+    "permissions": [],
+    "source": "@Get('session') @Header('Cache-Control', 'no-store') session(@Req() request: Request) { return this.sessions.get(readSessionCookie(request.headers.cookie)); }"
+  },
+  {
+    "id": "HTTP019",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "class": "AuthController",
+    "handler": "me",
+    "file": "apps/api/src/auth/auth.controller.ts",
+    "line": 73,
+    "decoratorLine": 73,
+    "endLine": 78,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard"
+    ],
+    "permissions": [],
+    "source": "@Get('me') @UseGuards(SessionAuthGuard) @Header('Cache-Control', 'no-store') me(@Req() request: AuthenticatedRequest) { return request.authenticatedUser; }"
+  },
+  {
+    "id": "HTTP020",
+    "method": "POST",
+    "path": "/api/auth/logout",
+    "class": "AuthController",
+    "handler": "logout",
+    "file": "apps/api/src/auth/auth.controller.ts",
+    "line": 80,
+    "decoratorLine": 80,
+    "endLine": 89,
+    "guards": [
+      "AuthRequestGuard"
+    ],
+    "permissions": [],
+    "source": "@Post('logout') @HttpCode(204) @Header('Cache-Control', 'no-store') async logout( @Req() request: Request, @Res({ passthrough: true }) response: Response, ) { await this.sessions.revoke(readSessionCookie(request.headers.cookie)); response.cookie(SESSION_COOKIE, '', cookieOptions(new Date(0))); }"
+  },
+  {
+    "id": "HTTP021",
+    "method": "POST",
+    "path": "/api/auth/verify-email",
+    "class": "AuthController",
+    "handler": "verify",
+    "file": "apps/api/src/auth/auth.controller.ts",
+    "line": 91,
+    "decoratorLine": 91,
+    "endLine": 98,
+    "guards": [
+      "AuthRequestGuard"
+    ],
+    "permissions": [],
+    "source": "@Post('verify-email') @HttpCode(200) @Header('Cache-Control', 'no-store') async verify(@Body() body: unknown) { const input = parseVerificationInput(body); await this.verification.confirm(input.id, input.token); return { status: 'verified' as const }; }"
+  },
+  {
+    "id": "HTTP022",
+    "method": "POST",
+    "path": "/api/auth/resend-verification",
+    "class": "AuthController",
+    "handler": "resend",
+    "file": "apps/api/src/auth/auth.controller.ts",
+    "line": 100,
+    "decoratorLine": 100,
+    "endLine": 109,
+    "guards": [
+      "AuthRequestGuard"
+    ],
+    "permissions": [],
+    "source": "@Post('resend-verification') @HttpCode(202) @Header('Cache-Control', 'no-store') async resend(@Body() body: unknown) { await this.verification.resend(parseEmailInput(body)); return { message: 'Nếu tài khoản còn chờ xác minh, thư sẽ được gửi tới email này. Bạn có thể yêu cầu lại sau một phút.', }; }"
+  },
+  {
+    "id": "HTTP023",
+    "method": "GET",
+    "path": "/api/authoring/lessons/contexts",
+    "class": "AuthoringController",
+    "handler": "contexts",
+    "file": "apps/api/src/authoring/authoring.controller.ts",
+    "line": 27,
+    "decoratorLine": 27,
+    "endLine": 29,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "BIEN_SOAN_NOI_DUNG"
+    ],
+    "source": "@Get('contexts') @Header('Cache-Control', 'no-store') contexts() { return this.service.contexts(); }"
+  },
+  {
+    "id": "HTTP024",
+    "method": "GET",
+    "path": "/api/authoring/lessons",
+    "class": "AuthoringController",
+    "handler": "list",
+    "file": "apps/api/src/authoring/authoring.controller.ts",
+    "line": 30,
+    "decoratorLine": 30,
+    "endLine": 34,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "BIEN_SOAN_NOI_DUNG"
+    ],
+    "source": "@Get() @Header('Cache-Control', 'no-store') list( @Req() r: AuthenticatedRequest, ) { return this.service.list(r.authenticatedUser.id); }"
+  },
+  {
+    "id": "HTTP025",
+    "method": "POST",
+    "path": "/api/authoring/lessons",
+    "class": "AuthoringController",
+    "handler": "create",
+    "file": "apps/api/src/authoring/authoring.controller.ts",
+    "line": 35,
+    "decoratorLine": 35,
+    "endLine": 42,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "BIEN_SOAN_NOI_DUNG"
+    ],
+    "source": "@Post() @HttpCode(200) @Header('Cache-Control', 'no-store') create( @Req() r: AuthenticatedRequest, @Body() b: { unitId: string; key: string }, ) { if (!b || typeof b.unitId !== 'string') throw new BadRequestException('Chọn Unit.'); return this.service.create(r.authenticatedUser.id, b.unitId, b.key); }"
+  },
+  {
+    "id": "HTTP026",
+    "method": "GET",
+    "path": "/api/authoring/lessons/:id",
+    "class": "AuthoringController",
+    "handler": "get",
+    "file": "apps/api/src/authoring/authoring.controller.ts",
+    "line": 43,
+    "decoratorLine": 43,
+    "endLine": 48,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "BIEN_SOAN_NOI_DUNG"
+    ],
+    "source": "@Get(':id') @Header('Cache-Control', 'no-store') get( @Req() r: AuthenticatedRequest, @Param('id') id: string, ) { return this.service.get(r.authenticatedUser.id, id); }"
+  },
+  {
+    "id": "HTTP027",
+    "method": "POST",
+    "path": "/api/authoring/lessons/:id/save",
+    "class": "AuthoringController",
+    "handler": "save",
+    "file": "apps/api/src/authoring/authoring.controller.ts",
+    "line": 49,
+    "decoratorLine": 49,
+    "endLine": 55,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "BIEN_SOAN_NOI_DUNG"
+    ],
+    "source": "@Post(':id/save') @HttpCode(200) @Header('Cache-Control', 'no-store') save( @Req() r: AuthenticatedRequest, @Param('id') id: string, @Body() b: unknown, ) { return this.service.save(r.authenticatedUser.id, id, parseLesson(b)); }"
+  },
+  {
+    "id": "HTTP028",
+    "method": "POST",
+    "path": "/api/authoring/lessons/:id/submit",
+    "class": "AuthoringController",
+    "handler": "submit",
+    "file": "apps/api/src/authoring/authoring.controller.ts",
+    "line": 56,
+    "decoratorLine": 56,
+    "endLine": 69,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "BIEN_SOAN_NOI_DUNG"
+    ],
+    "source": "@Post(':id/submit') @HttpCode(200) @Header('Cache-Control', 'no-store') submit( @Req() r: AuthenticatedRequest, @Param('id') id: string, @Body() b: unknown, ) { return this.service.submit( r.authenticatedUser.id, id, revisionInput(b).revision, ); }"
+  },
+  {
+    "id": "HTTP029",
+    "method": "GET",
+    "path": "/api/editorial/lessons",
+    "class": "EditorialController",
+    "handler": "list",
+    "file": "apps/api/src/authoring/authoring.controller.ts",
+    "line": 76,
+    "decoratorLine": 76,
+    "endLine": 80,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "KIEM_DUYET_NOI_DUNG"
+    ],
+    "source": "@Get() @Header('Cache-Control', 'no-store') list( @Req() r: AuthenticatedRequest, ) { return this.service.list(r.authenticatedUser.id, true); }"
+  },
+  {
+    "id": "HTTP030",
+    "method": "GET",
+    "path": "/api/editorial/lessons/:id",
+    "class": "EditorialController",
+    "handler": "get",
+    "file": "apps/api/src/authoring/authoring.controller.ts",
+    "line": 81,
+    "decoratorLine": 81,
+    "endLine": 86,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "KIEM_DUYET_NOI_DUNG"
+    ],
+    "source": "@Get(':id') @Header('Cache-Control', 'no-store') get( @Req() r: AuthenticatedRequest, @Param('id') id: string, ) { return this.service.get(r.authenticatedUser.id, id, true); }"
+  },
+  {
+    "id": "HTTP031",
+    "method": "POST",
+    "path": "/api/editorial/lessons/:id/decision",
+    "class": "EditorialController",
+    "handler": "decide",
+    "file": "apps/api/src/authoring/authoring.controller.ts",
+    "line": 87,
+    "decoratorLine": 87,
+    "endLine": 118,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "KIEM_DUYET_NOI_DUNG"
+    ],
+    "source": "@Post(':id/decision') @HttpCode(200) @Header('Cache-Control', 'no-store') decide( @Req() r: AuthenticatedRequest, @Param('id') id: string, @Body() b: { revision: number; key: string; decision: 'approve' | 'revise'; note: string; }, ) { const input = revisionInput(b); if ( !['approve', 'revise'].includes(b.decision) || typeof b.note !== 'string' || !b.note.trim() || b.note.length > 10000 ) throw new BadRequestException( 'Chọn quyết định và nhập ghi chú (tối đa 10.000 ký tự).', ); return this.service.decide( r.authenticatedUser.id, id, input.revision, b.decision, b.note, ); }"
+  },
+  {
+    "id": "HTTP032",
+    "method": "POST",
+    "path": "/api/editorial/lessons/:id/publish",
+    "class": "EditorialController",
+    "handler": "publish",
+    "file": "apps/api/src/authoring/authoring.controller.ts",
+    "line": 119,
+    "decoratorLine": 119,
+    "endLine": 132,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "KIEM_DUYET_NOI_DUNG"
+    ],
+    "source": "@Post(':id/publish') @HttpCode(200) @Header('Cache-Control', 'no-store') publish( @Req() r: AuthenticatedRequest, @Param('id') id: string, @Body() b: unknown, ) { return this.service.publish( r.authenticatedUser.id, id, revisionInput(b).revision, ); }"
+  },
+  {
+    "id": "HTTP033",
+    "method": "GET",
+    "path": "/api/feedback/submissions",
+    "class": "FeedbackController",
+    "handler": "list",
+    "file": "apps/api/src/feedback/feedback.controller.ts",
+    "line": 27,
+    "decoratorLine": 27,
+    "endLine": 31,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "DANH_GIA_BAI_VIET"
+    ],
+    "source": "@Get() @Header('Cache-Control', 'no-store') list( @Req() r: AuthenticatedRequest, ) { return this.feedback.list(r.authenticatedUser.id); }"
+  },
+  {
+    "id": "HTTP034",
+    "method": "GET",
+    "path": "/api/feedback/submissions/:id",
+    "class": "FeedbackController",
+    "handler": "get",
+    "file": "apps/api/src/feedback/feedback.controller.ts",
+    "line": 32,
+    "decoratorLine": 32,
+    "endLine": 37,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "DANH_GIA_BAI_VIET"
+    ],
+    "source": "@Get(':id') @Header('Cache-Control', 'no-store') get( @Req() r: AuthenticatedRequest, @Param('id') id: string, ) { return this.feedback.get(r.authenticatedUser.id, id); }"
+  },
+  {
+    "id": "HTTP035",
+    "method": "POST",
+    "path": "/api/feedback/submissions/:id/draft",
+    "class": "FeedbackController",
+    "handler": "save",
+    "file": "apps/api/src/feedback/feedback.controller.ts",
+    "line": 38,
+    "decoratorLine": 38,
+    "endLine": 44,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "DANH_GIA_BAI_VIET"
+    ],
+    "source": "@Post(':id/draft') @HttpCode(200) @Header('Cache-Control', 'no-store') save( @Req() r: AuthenticatedRequest, @Param('id') id: string, @Body() body: unknown, ) { return this.feedback.save(r.authenticatedUser.id, id, parseFeedback(body)); }"
+  },
+  {
+    "id": "HTTP036",
+    "method": "POST",
+    "path": "/api/feedback/submissions/:id/publish",
+    "class": "FeedbackController",
+    "handler": "publish",
+    "file": "apps/api/src/feedback/feedback.controller.ts",
+    "line": 45,
+    "decoratorLine": 45,
+    "endLine": 66,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "DANH_GIA_BAI_VIET"
+    ],
+    "source": "@Post(':id/publish') @HttpCode(200) @Header('Cache-Control', 'no-store') publish( @Req() r: AuthenticatedRequest, @Param('id') id: string, @Body() body: { revision: number; conclusion: 'revise' | 'complete' }, ) { if ( !body || !Number.isSafeInteger(body.revision) || body.revision < 1 || !['revise', 'complete'].includes(body.conclusion) ) throw new BadRequestException('Kết luận chưa hợp lệ.'); return this.feedback.publish( r.authenticatedUser.id, id, body.revision, body.conclusion, ); }"
+  },
+  {
+    "id": "HTTP037",
+    "method": "GET",
+    "path": "/api/learning/catalog",
+    "class": "LearningController",
+    "handler": "catalogPage",
+    "file": "apps/api/src/learning/learning.controller.ts",
+    "line": 34,
+    "decoratorLine": 34,
+    "endLine": 44,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "HOC_KHOA_HOC"
+    ],
+    "source": "@Get('catalog') @Header('Cache-Control', 'no-store') catalogPage( @Req() request: AuthenticatedRequest, @Query('space') space?: string, ) { return this.catalog.catalog( request.authenticatedUser.id, parseSpace(space), ); }"
+  },
+  {
+    "id": "HTTP038",
+    "method": "GET",
+    "path": "/api/learning/lessons/:id",
+    "class": "LearningController",
+    "handler": "lesson",
+    "file": "apps/api/src/learning/learning.controller.ts",
+    "line": 46,
+    "decoratorLine": 46,
+    "endLine": 58,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "HOC_KHOA_HOC"
+    ],
+    "source": "@Get('lessons/:id') @Header('Cache-Control', 'no-store') lesson( @Req() request: AuthenticatedRequest, @Param('id') id: string, @Query('space') space?: string, ) { return this.catalog.accessibleLesson( request.authenticatedUser.id, id, parseSpace(space), ); }"
+  },
+  {
+    "id": "HTTP039",
+    "method": "GET",
+    "path": "/api/learning/writing-tasks/:id",
+    "class": "LearningController",
+    "handler": "writingTask",
+    "file": "apps/api/src/learning/learning.controller.ts",
+    "line": 60,
+    "decoratorLine": 60,
+    "endLine": 72,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "HOC_KHOA_HOC"
+    ],
+    "source": "@Get('writing-tasks/:id') @Header('Cache-Control', 'no-store') writingTask( @Req() request: AuthenticatedRequest, @Param('id') id: string, @Query('space') space?: string, ) { return this.catalog.writingTask( request.authenticatedUser.id, id, parseSpace(space), ); }"
+  },
+  {
+    "id": "HTTP040",
+    "method": "POST",
+    "path": "/api/learning/lessons/:id/open",
+    "class": "LearningController",
+    "handler": "open",
+    "file": "apps/api/src/learning/learning.controller.ts",
+    "line": 74,
+    "decoratorLine": 74,
+    "endLine": 87,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "HOC_KHOA_HOC"
+    ],
+    "source": "@Post('lessons/:id/open') @HttpCode(200) @Header('Cache-Control', 'no-store') open( @Req() request: AuthenticatedRequest, @Param('id') id: string, @Query('space') space?: string, ) { return this.progress.open( request.authenticatedUser.id, id, parseSpace(space), ); }"
+  },
+  {
+    "id": "HTTP041",
+    "method": "POST",
+    "path": "/api/learning/lessons/:id/progress",
+    "class": "LearningController",
+    "handler": "save",
+    "file": "apps/api/src/learning/learning.controller.ts",
+    "line": 89,
+    "decoratorLine": 89,
+    "endLine": 104,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "HOC_KHOA_HOC"
+    ],
+    "source": "@Post('lessons/:id/progress') @HttpCode(200) @Header('Cache-Control', 'no-store') save( @Req() request: AuthenticatedRequest, @Param('id') id: string, @Body() body: unknown, @Query('space') space?: string, ) { return this.progress.save( request.authenticatedUser.id, id, parseProgressInput(body), parseSpace(space), ); }"
+  },
+  {
+    "id": "HTTP042",
+    "method": "GET",
+    "path": "/api/reports/mine",
+    "class": "ReportsController",
+    "handler": "mine",
+    "file": "apps/api/src/reports/reports.controller.ts",
+    "line": 28,
+    "decoratorLine": 28,
+    "endLine": 44,
+    "guards": [
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [],
+    "source": "@Get('mine') @Header('Cache-Control', 'no-store') mine( @Req() req: AuthenticatedRequest, @Query() query: Record<string, unknown>, ) { const q = reportQuery(query); if ( !rolePermissions[q.role].some((p) => req.authenticatedUser.permissions.includes(p), ) ) throw new ForbiddenException( 'Bạn chưa có quyền xem báo cáo của vai trò này.', ); return this.reports.person(q, req.authenticatedUser.id); }"
+  },
+  {
+    "id": "HTTP043",
+    "method": "GET",
+    "path": "/api/reports/team",
+    "class": "ReportsController",
+    "handler": "team",
+    "file": "apps/api/src/reports/reports.controller.ts",
+    "line": 45,
+    "decoratorLine": 45,
+    "endLine": 50,
+    "guards": [
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "VAN_HANH_HE_THONG"
+    ],
+    "source": "@Get('team') @RequirePermissions('VAN_HANH_HE_THONG') @Header('Cache-Control', 'no-store') team(@Query() query: Record<string, unknown>) { return this.reports.team(reportQuery(query)); }"
+  },
+  {
+    "id": "HTTP044",
+    "method": "GET",
+    "path": "/api/reports/team/:id",
+    "class": "ReportsController",
+    "handler": "person",
+    "file": "apps/api/src/reports/reports.controller.ts",
+    "line": 51,
+    "decoratorLine": 51,
+    "endLine": 56,
+    "guards": [
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "VAN_HANH_HE_THONG"
+    ],
+    "source": "@Get('team/:id') @RequirePermissions('VAN_HANH_HE_THONG') @Header('Cache-Control', 'no-store') person(@Param('id') id: string, @Query() query: Record<string, unknown>) { return this.reports.person(reportQuery(query), parseAdministrationId(id)); }"
+  },
+  {
+    "id": "HTTP045",
+    "method": "GET",
+    "path": "/api/reports/learners",
+    "class": "ReportsController",
+    "handler": "learners",
+    "file": "apps/api/src/reports/reports.controller.ts",
+    "line": 57,
+    "decoratorLine": 57,
+    "endLine": 65,
+    "guards": [
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "VAN_HANH_HE_THONG"
+    ],
+    "source": "@Get('learners') @RequirePermissions('VAN_HANH_HE_THONG') @Header('Cache-Control', 'no-store') learners(@Query() query: Record<string, unknown>) { return this.reports.learners( reportQuery(query), inactivityDays(query.days), ); }"
+  },
+  {
+    "id": "HTTP046",
+    "method": "GET",
+    "path": "/api/writing-authoring/drafts/contexts",
+    "class": "WritingAuthoringController",
+    "handler": "contexts",
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts",
+    "line": 28,
+    "decoratorLine": 28,
+    "endLine": 30,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "BIEN_SOAN_NOI_DUNG"
+    ],
+    "source": "@Get('contexts') @Header('Cache-Control', 'no-store') contexts() { return this.service.contexts(); }"
+  },
+  {
+    "id": "HTTP047",
+    "method": "GET",
+    "path": "/api/writing-authoring/drafts",
+    "class": "WritingAuthoringController",
+    "handler": "list",
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts",
+    "line": 31,
+    "decoratorLine": 31,
+    "endLine": 35,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "BIEN_SOAN_NOI_DUNG"
+    ],
+    "source": "@Get() @Header('Cache-Control', 'no-store') list( @Req() r: AuthenticatedRequest, ) { return this.service.list(r.authenticatedUser.id); }"
+  },
+  {
+    "id": "HTTP048",
+    "method": "POST",
+    "path": "/api/writing-authoring/drafts",
+    "class": "WritingAuthoringController",
+    "handler": "create",
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts",
+    "line": 36,
+    "decoratorLine": 36,
+    "endLine": 48,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "BIEN_SOAN_NOI_DUNG"
+    ],
+    "source": "@Post() @HttpCode(200) @Header('Cache-Control', 'no-store') create( @Req() r: AuthenticatedRequest, @Body() b: { unitId: string; key: string; inherit: boolean }, ) { if (!b || typeof b.unitId !== 'string' || typeof b.inherit !== 'boolean') throw new BadRequestException('Chọn Unit và cách tạo bản nháp.'); return this.service.create( r.authenticatedUser.id, b.unitId, b.key, b.inherit, ); }"
+  },
+  {
+    "id": "HTTP049",
+    "method": "GET",
+    "path": "/api/writing-authoring/drafts/:id",
+    "class": "WritingAuthoringController",
+    "handler": "get",
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts",
+    "line": 49,
+    "decoratorLine": 49,
+    "endLine": 54,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "BIEN_SOAN_NOI_DUNG"
+    ],
+    "source": "@Get(':id') @Header('Cache-Control', 'no-store') get( @Req() r: AuthenticatedRequest, @Param('id') id: string, ) { return this.service.get(r.authenticatedUser.id, id); }"
+  },
+  {
+    "id": "HTTP050",
+    "method": "POST",
+    "path": "/api/writing-authoring/drafts/:id/save",
+    "class": "WritingAuthoringController",
+    "handler": "save",
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts",
+    "line": 55,
+    "decoratorLine": 55,
+    "endLine": 61,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "BIEN_SOAN_NOI_DUNG"
+    ],
+    "source": "@Post(':id/save') @HttpCode(200) @Header('Cache-Control', 'no-store') save( @Req() r: AuthenticatedRequest, @Param('id') id: string, @Body() b: unknown, ) { return this.service.save(r.authenticatedUser.id, id, parseTask(b)); }"
+  },
+  {
+    "id": "HTTP051",
+    "method": "POST",
+    "path": "/api/writing-authoring/drafts/:id/submit",
+    "class": "WritingAuthoringController",
+    "handler": "submit",
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts",
+    "line": 62,
+    "decoratorLine": 62,
+    "endLine": 75,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "BIEN_SOAN_NOI_DUNG"
+    ],
+    "source": "@Post(':id/submit') @HttpCode(200) @Header('Cache-Control', 'no-store') submit( @Req() r: AuthenticatedRequest, @Param('id') id: string, @Body() b: unknown, ) { return this.service.submit( r.authenticatedUser.id, id, revisionInput(b).revision, ); }"
+  },
+  {
+    "id": "HTTP052",
+    "method": "POST",
+    "path": "/api/writing-authoring/drafts/:id/successor",
+    "class": "WritingAuthoringController",
+    "handler": "successor",
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts",
+    "line": 76,
+    "decoratorLine": 76,
+    "endLine": 89,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "BIEN_SOAN_NOI_DUNG"
+    ],
+    "source": "@Post(':id/successor') @HttpCode(200) @Header('Cache-Control', 'no-store') successor( @Req() r: AuthenticatedRequest, @Param('id') id: string, @Body() b: unknown, ) { return this.service.successor( r.authenticatedUser.id, id, revisionInput(b).key, ); }"
+  },
+  {
+    "id": "HTTP053",
+    "method": "GET",
+    "path": "/api/writing-editorial/drafts",
+    "class": "WritingEditorialController",
+    "handler": "list",
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts",
+    "line": 96,
+    "decoratorLine": 96,
+    "endLine": 100,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "KIEM_DUYET_NOI_DUNG"
+    ],
+    "source": "@Get() @Header('Cache-Control', 'no-store') list( @Req() r: AuthenticatedRequest, ) { return this.service.list(r.authenticatedUser.id, true); }"
+  },
+  {
+    "id": "HTTP054",
+    "method": "GET",
+    "path": "/api/writing-editorial/drafts/:id",
+    "class": "WritingEditorialController",
+    "handler": "get",
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts",
+    "line": 101,
+    "decoratorLine": 101,
+    "endLine": 106,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "KIEM_DUYET_NOI_DUNG"
+    ],
+    "source": "@Get(':id') @Header('Cache-Control', 'no-store') get( @Req() r: AuthenticatedRequest, @Param('id') id: string, ) { return this.service.get(r.authenticatedUser.id, id, true); }"
+  },
+  {
+    "id": "HTTP055",
+    "method": "POST",
+    "path": "/api/writing-editorial/drafts/:id/decision",
+    "class": "WritingEditorialController",
+    "handler": "decide",
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts",
+    "line": 107,
+    "decoratorLine": 107,
+    "endLine": 136,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "KIEM_DUYET_NOI_DUNG"
+    ],
+    "source": "@Post(':id/decision') @HttpCode(200) @Header('Cache-Control', 'no-store') decide( @Req() r: AuthenticatedRequest, @Param('id') id: string, @Body() b: { revision: number; key: string; decision: 'approve' | 'revise'; note: string; }, ) { const input = revisionInput(b); if ( !['approve', 'revise'].includes(b.decision) || typeof b.note !== 'string' || !b.note.trim() || b.note.length > 10000 ) throw new BadRequestException('Cần quyết định và ghi chú hợp lệ.'); return this.service.decide( r.authenticatedUser.id, id, input.revision, b.decision, b.note, ); }"
+  },
+  {
+    "id": "HTTP056",
+    "method": "POST",
+    "path": "/api/writing-editorial/drafts/:id/publish",
+    "class": "WritingEditorialController",
+    "handler": "publish",
+    "file": "apps/api/src/writing-authoring/writing-authoring.controller.ts",
+    "line": 137,
+    "decoratorLine": 137,
+    "endLine": 150,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "KIEM_DUYET_NOI_DUNG"
+    ],
+    "source": "@Post(':id/publish') @HttpCode(200) @Header('Cache-Control', 'no-store') publish( @Req() r: AuthenticatedRequest, @Param('id') id: string, @Body() b: unknown, ) { return this.service.publish( r.authenticatedUser.id, id, revisionInput(b).revision, ); }"
+  },
+  {
+    "id": "HTTP057",
+    "method": "GET",
+    "path": "/api/writing/workspaces",
+    "class": "WritingController",
+    "handler": "list",
+    "file": "apps/api/src/writing/writing.controller.ts",
+    "line": 29,
+    "decoratorLine": 29,
+    "endLine": 33,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "HOC_KHOA_HOC"
+    ],
+    "source": "@Get('workspaces') @Header('Cache-Control', 'no-store') list(@Req() request: AuthenticatedRequest) { return this.writing.list(request.authenticatedUser.id); }"
+  },
+  {
+    "id": "HTTP058",
+    "method": "POST",
+    "path": "/api/writing/tasks/:id/open",
+    "class": "WritingController",
+    "handler": "open",
+    "file": "apps/api/src/writing/writing.controller.ts",
+    "line": 34,
+    "decoratorLine": 34,
+    "endLine": 47,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "HOC_KHOA_HOC"
+    ],
+    "source": "@Post('tasks/:id/open') @HttpCode(200) @Header('Cache-Control', 'no-store') open( @Req() request: AuthenticatedRequest, @Param('id') id: string, @Query('space') space?: string, ) { return this.writing.open( request.authenticatedUser.id, id, parseSpace(space), ); }"
+  },
+  {
+    "id": "HTTP059",
+    "method": "GET",
+    "path": "/api/writing/workspaces/:id",
+    "class": "WritingController",
+    "handler": "get",
+    "file": "apps/api/src/writing/writing.controller.ts",
+    "line": 48,
+    "decoratorLine": 48,
+    "endLine": 52,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "HOC_KHOA_HOC"
+    ],
+    "source": "@Get('workspaces/:id') @Header('Cache-Control', 'no-store') get(@Req() request: AuthenticatedRequest, @Param('id') id: string) { return this.writing.get(request.authenticatedUser.id, id); }"
+  },
+  {
+    "id": "HTTP060",
+    "method": "POST",
+    "path": "/api/writing/workspaces/:id/draft",
+    "class": "WritingController",
+    "handler": "save",
+    "file": "apps/api/src/writing/writing.controller.ts",
+    "line": 53,
+    "decoratorLine": 53,
+    "endLine": 66,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "HOC_KHOA_HOC"
+    ],
+    "source": "@Post('workspaces/:id/draft') @HttpCode(200) @Header('Cache-Control', 'no-store') save( @Req() request: AuthenticatedRequest, @Param('id') id: string, @Body() body: unknown, ) { return this.writing.save( request.authenticatedUser.id, id, draftInput(body), ); }"
+  },
+  {
+    "id": "HTTP061",
+    "method": "POST",
+    "path": "/api/writing/workspaces/:id/submissions",
+    "class": "WritingController",
+    "handler": "submit",
+    "file": "apps/api/src/writing/writing.controller.ts",
+    "line": 67,
+    "decoratorLine": 67,
+    "endLine": 80,
+    "guards": [
+      "AuthRequestGuard",
+      "SessionAuthGuard",
+      "PermissionGuard"
+    ],
+    "permissions": [
+      "HOC_KHOA_HOC"
+    ],
+    "source": "@Post('workspaces/:id/submissions') @HttpCode(200) @Header('Cache-Control', 'no-store') submit( @Req() request: AuthenticatedRequest, @Param('id') id: string, @Body() body: unknown, ) { return this.writing.submit( request.authenticatedUser.id, id, writingInput(body), ); }"
+  }
+]

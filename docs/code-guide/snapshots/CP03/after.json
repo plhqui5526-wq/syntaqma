@@ -1,0 +1,3256 @@
+{
+  "checkpoint": "CP03",
+  "snapshotId": "CP03-S01",
+  "checkedAtUtc": "2026-11-06T11:42:46.693Z",
+  "files": [
+    {
+      "path": ".gitignore",
+      "id": "CP03-F001",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "f916ef13523fd597e7944b03488ef2d2eae3a0a9c3add966250a551cffd8584e",
+      "afterSha256": "f916ef13523fd597e7944b03488ef2d2eae3a0a9c3add966250a551cffd8584e",
+      "beforeLines": 45,
+      "afterLines": 45,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "README.md",
+      "id": "CP03-F002",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "56d43207dd7a42965f45b4f80cf2cdc3a1509a0907365654129f9a7f8b28435c",
+      "afterSha256": "56d43207dd7a42965f45b4f80cf2cdc3a1509a0907365654129f9a7f8b28435c",
+      "beforeLines": 117,
+      "afterLines": 117,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/.gitkeep",
+      "id": "CP03-F003",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "afterSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "beforeLines": 0,
+      "afterLines": 0,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/.env.example",
+      "id": "CP03-F004",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "35a53d82cc84739a98f1054a6f07acf5f05fd8dfa3a8d271367158ee6b4dff24",
+      "afterSha256": "35a53d82cc84739a98f1054a6f07acf5f05fd8dfa3a8d271367158ee6b4dff24",
+      "beforeLines": 24,
+      "afterLines": 24,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/.gitignore",
+      "id": "CP03-F005",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "4b90f5240a92237f4cd8969c847bea3b3db7928cbb25db320640a4d2c5cf1f73",
+      "afterSha256": "4b90f5240a92237f4cd8969c847bea3b3db7928cbb25db320640a4d2c5cf1f73",
+      "beforeLines": 3,
+      "afterLines": 3,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/.oxlintrc.json",
+      "id": "CP03-F006",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "7b40d890e22052eb2deb1fd77affa3faedb26192a747c6e3abc261b9ad1787ea",
+      "afterSha256": "7b40d890e22052eb2deb1fd77affa3faedb26192a747c6e3abc261b9ad1787ea",
+      "beforeLines": 10,
+      "afterLines": 10,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/.prettierrc",
+      "id": "CP03-F007",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "30d23aaa5811720602dec802795cbc172c65bc56eb8c683fc5b12c10dcb05563",
+      "afterSha256": "30d23aaa5811720602dec802795cbc172c65bc56eb8c683fc5b12c10dcb05563",
+      "beforeLines": 4,
+      "afterLines": 4,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/README.md",
+      "id": "CP03-F008",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "8afed72886fa7911f96de6f0d4f934da81dc1f69c33dde1a578ff55091883794",
+      "afterSha256": "8afed72886fa7911f96de6f0d4f934da81dc1f69c33dde1a578ff55091883794",
+      "beforeLines": 124,
+      "afterLines": 124,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/acceptance-context.mjs",
+      "id": "CP03-F009",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "6c27f867183f035b24fa0a06dafa79bd0d9756d10431d9f37388a906e8100864",
+      "afterSha256": "6c27f867183f035b24fa0a06dafa79bd0d9756d10431d9f37388a906e8100864",
+      "beforeLines": 256,
+      "afterLines": 256,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/acceptance-scenario.mjs",
+      "id": "CP03-F010",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "74bbe7ab56cdf20b5a1bf61da18fa2a542b3a8ff3f8c0518f146200358f4efa3",
+      "afterSha256": "74bbe7ab56cdf20b5a1bf61da18fa2a542b3a8ff3f8c0518f146200358f4efa3",
+      "beforeLines": 370,
+      "afterLines": 370,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/acceptance.integration.mjs",
+      "id": "CP03-F011",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "c55705b29b21fd8c190d7b01a34463253ab156caf26f860145e7b9252968d349",
+      "afterSha256": "c55705b29b21fd8c190d7b01a34463253ab156caf26f860145e7b9252968d349",
+      "beforeLines": 14,
+      "afterLines": 14,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/administration.integration.mjs",
+      "id": "CP03-F012",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "d61a9bebbc948e6d1210ff76d68d0b319644cf1f385d1c6d997c0960bc270be3",
+      "afterSha256": "d61a9bebbc948e6d1210ff76d68d0b319644cf1f385d1c6d997c0960bc270be3",
+      "beforeLines": 639,
+      "afterLines": 639,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/ai-check.mjs",
+      "id": "CP03-F013",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "199fa22808b69386d6770d86741fb8c74ddaa523fbe72f3540e5405f845983a5",
+      "afterSha256": "199fa22808b69386d6770d86741fb8c74ddaa523fbe72f3540e5405f845983a5",
+      "beforeLines": 362,
+      "afterLines": 362,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/ai-check.test.mjs",
+      "id": "CP03-F014",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "0744a012e9f033e1189081235b9ec2df7c5b7769ea9d069ebe6ed4cd6c5887e2",
+      "afterSha256": "0744a012e9f033e1189081235b9ec2df7c5b7769ea9d069ebe6ed4cd6c5887e2",
+      "beforeLines": 220,
+      "afterLines": 220,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/ai-evaluate.mjs",
+      "id": "CP03-F015",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "478da83cdaae3de4554798c80d53261d0b4b0a29e403c3c15d5d31167ccd4772",
+      "afterSha256": "478da83cdaae3de4554798c80d53261d0b4b0a29e403c3c15d5d31167ccd4772",
+      "beforeLines": 321,
+      "afterLines": 321,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/ai-evaluate.test.mjs",
+      "id": "CP03-F016",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "c88f33071e40bef96d515815a112970d5dc4c6eaff3df174e4b57b949328e1ea",
+      "afterSha256": "c88f33071e40bef96d515815a112970d5dc4c6eaff3df174e4b57b949328e1ea",
+      "beforeLines": 111,
+      "afterLines": 111,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/ai-feedback.integration.mjs",
+      "id": "CP03-F017",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "6aafb837647050baaf4a17714ba8533e175df3762801beede9b7b4387c0e774d",
+      "afterSha256": "6aafb837647050baaf4a17714ba8533e175df3762801beede9b7b4387c0e774d",
+      "beforeLines": 950,
+      "afterLines": 950,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/assignment-fixture.mjs",
+      "id": "CP03-F018",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "75b00341b2530203c105d7bbab7bf942593500c49ba9c6f794750fcc09ed6a93",
+      "afterSha256": "75b00341b2530203c105d7bbab7bf942593500c49ba9c6f794750fcc09ed6a93",
+      "beforeLines": 82,
+      "afterLines": 82,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/assignments-migration.integration.mjs",
+      "id": "CP03-F019",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "be8fe59f3d442d40a0f19c22f25f72a548fbf2415f69b828583bed4d4ffeaec5",
+      "afterSha256": "be8fe59f3d442d40a0f19c22f25f72a548fbf2415f69b828583bed4d4ffeaec5",
+      "beforeLines": 274,
+      "afterLines": 274,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/auth.integration.mjs",
+      "id": "CP03-F020",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "584292ba00281b501a5b74b50a76849e1ec22602b026f48099ab018dca6a5fc7",
+      "afterSha256": "584292ba00281b501a5b74b50a76849e1ec22602b026f48099ab018dca6a5fc7",
+      "beforeLines": 432,
+      "afterLines": 432,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/authoring.integration.mjs",
+      "id": "CP03-F021",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e75e49a2925d5f70bab7ed800f52e56cdd39ee25cb5a1e902d5abc07d87209a4",
+      "afterSha256": "e75e49a2925d5f70bab7ed800f52e56cdd39ee25cb5a1e902d5abc07d87209a4",
+      "beforeLines": 986,
+      "afterLines": 986,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/bootstrap-admin.mjs",
+      "id": "CP03-F022",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e55408c4e7bd3ff6d0ec6b04c8a6fb07fcd9b5fda7ca72397aa7f8760aa6b997",
+      "afterSha256": "e55408c4e7bd3ff6d0ec6b04c8a6fb07fcd9b5fda7ca72397aa7f8760aa6b997",
+      "beforeLines": 134,
+      "afterLines": 134,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/cli.mjs",
+      "id": "CP03-F023",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "1ac53d1e3a4119df5145c5e414412603704961678e76cd6be3f1f85d358d0b24",
+      "afterSha256": "1ac53d1e3a4119df5145c5e414412603704961678e76cd6be3f1f85d358d0b24",
+      "beforeLines": 50,
+      "afterLines": 50,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/connection.mjs",
+      "id": "CP03-F024",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "f20af696e4d2675a9b445d7ed0ff06b8b7426ff4736f585d86b7e37eebe7cbd3",
+      "afterSha256": "f20af696e4d2675a9b445d7ed0ff06b8b7426ff4736f585d86b7e37eebe7cbd3",
+      "beforeLines": 52,
+      "afterLines": 52,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/content/ai-writing-evaluation-v1.json",
+      "id": "CP03-F025",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "d3acfcd819118088ac70787f450f9a2b01bc000f70ee2a63b2d57ff02996f9ed",
+      "afterSha256": "d3acfcd819118088ac70787f450f9a2b01bc000f70ee2a63b2d57ff02996f9ed",
+      "beforeLines": 183,
+      "afterLines": 183,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/content/paragraph-writing-v1.json",
+      "id": "CP03-F026",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "a1edcdd3f589061d2295ff1cc7a33ba2bea13383563df85212a78ad1dbc47e7a",
+      "afterSha256": "a1edcdd3f589061d2295ff1cc7a33ba2bea13383563df85212a78ad1dbc47e7a",
+      "beforeLines": 63,
+      "afterLines": 63,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/content/writing-1-unit-1.json",
+      "id": "CP03-F027",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "b7b6e597b0bf16904df4fac72fd0fd93d0802cf3038e94e104cea33ea849fb13",
+      "afterSha256": "b7b6e597b0bf16904df4fac72fd0fd93d0802cf3038e94e104cea33ea849fb13",
+      "beforeLines": 1602,
+      "afterLines": 1602,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/demo.mjs",
+      "id": "CP03-F028",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "d22a3830fb495d76fac1d66aef55ec772423d50193d975e35e5aff42e43b42d0",
+      "afterSha256": "d22a3830fb495d76fac1d66aef55ec772423d50193d975e35e5aff42e43b42d0",
+      "beforeLines": 153,
+      "afterLines": 153,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/feedback.integration.mjs",
+      "id": "CP03-F029",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "91c9ab78800e048b54c127c4b9ddc00778e1f251b9ba21aff4f2f725d6a38e3c",
+      "afterSha256": "91c9ab78800e048b54c127c4b9ddc00778e1f251b9ba21aff4f2f725d6a38e3c",
+      "beforeLines": 902,
+      "afterLines": 902,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/foundation.test.mjs",
+      "id": "CP03-F030",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "2f7b7cd9225aebafdc76f3454c532fb6126ef5990c6bb81c06bafe1615a78cc2",
+      "afterSha256": "2f7b7cd9225aebafdc76f3454c532fb6126ef5990c6bb81c06bafe1615a78cc2",
+      "beforeLines": 62,
+      "afterLines": 62,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/import-unit.mjs",
+      "id": "CP03-F031",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "2b346ddb4655dc231a10cfc689c236aa2e8389ceedff43a0ce41e77571d65b25",
+      "afterSha256": "2b346ddb4655dc231a10cfc689c236aa2e8389ceedff43a0ce41e77571d65b25",
+      "beforeLines": 232,
+      "afterLines": 232,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/import-writing-rubric.mjs",
+      "id": "CP03-F032",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "47abc715ffda13f83e2de3bac45a526161d847f6b309687d2accbf35c1e5ed26",
+      "afterSha256": "47abc715ffda13f83e2de3bac45a526161d847f6b309687d2accbf35c1e5ed26",
+      "beforeLines": 141,
+      "afterLines": 141,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/integration.mjs",
+      "id": "CP03-F033",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "4c2f98d6062bd4f6300a2f53c950c71d5618b4d1bf428356a097a25c2d86db63",
+      "afterSha256": "4c2f98d6062bd4f6300a2f53c950c71d5618b4d1bf428356a097a25c2d86db63",
+      "beforeLines": 214,
+      "afterLines": 214,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/learning.integration.mjs",
+      "id": "CP03-F034",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e61a05d5a12ca53bb2b31f32bd74b6e1c60c5b24b1507ae3aefcc27bbba461b4",
+      "afterSha256": "e61a05d5a12ca53bb2b31f32bd74b6e1c60c5b24b1507ae3aefcc27bbba461b4",
+      "beforeLines": 634,
+      "afterLines": 634,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/mail-check.mjs",
+      "id": "CP03-F035",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "f85441627964ffa255060040ffb5d16628d5ac2d81590139d938e98f0e16532e",
+      "afterSha256": "f85441627964ffa255060040ffb5d16628d5ac2d81590139d938e98f0e16532e",
+      "beforeLines": 47,
+      "afterLines": 47,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/migrate.mjs",
+      "id": "CP03-F036",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "acd7d2cdba506d29245f558190b9e28ba3fb99b5f51d1779eabb73eaeaa4bf11",
+      "afterSha256": "acd7d2cdba506d29245f558190b9e28ba3fb99b5f51d1779eabb73eaeaa4bf11",
+      "beforeLines": 126,
+      "afterLines": 126,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/migrations/001_initial.sql",
+      "id": "CP03-F037",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "d297d262313dd8e55aa092ac9603fcc28d5408a3ff84c4ead25a27444816801e",
+      "afterSha256": "d297d262313dd8e55aa092ac9603fcc28d5408a3ff84c4ead25a27444816801e",
+      "beforeLines": 796,
+      "afterLines": 796,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/migrations/002_unit_content.sql",
+      "id": "CP03-F038",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "6b6386ac55180f23f5bdc96622e95d4f783af56984507119b4d1ceb0eb4e0221",
+      "afterSha256": "6b6386ac55180f23f5bdc96622e95d4f783af56984507119b4d1ceb0eb4e0221",
+      "beforeLines": 41,
+      "afterLines": 41,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/migrations/003_writing_workspace.sql",
+      "id": "CP03-F039",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "797dca527c8f0b8a75c1afa1de5712d36ececf44311d47ee3fe4334b3d789ed7",
+      "afterSha256": "797dca527c8f0b8a75c1afa1de5712d36ececf44311d47ee3fe4334b3d789ed7",
+      "beforeLines": 13,
+      "afterLines": 13,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/migrations/004_teacher_feedback.sql",
+      "id": "CP03-F040",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "14db56db64b9c70026ff8623ca7ac1e22b7ba8886bfcf1854235acfb7c388a21",
+      "afterSha256": "14db56db64b9c70026ff8623ca7ac1e22b7ba8886bfcf1854235acfb7c388a21",
+      "beforeLines": 5,
+      "afterLines": 5,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/migrations/005_lesson_authoring.sql",
+      "id": "CP03-F041",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "d0a493a7fe7a0077ad39cfddeec91cac529c3f152fa03130d43179720f185b86",
+      "afterSha256": "d0a493a7fe7a0077ad39cfddeec91cac529c3f152fa03130d43179720f185b86",
+      "beforeLines": 5,
+      "afterLines": 5,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/migrations/006_writing_authoring.sql",
+      "id": "CP03-F042",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "be9a116a83bd8c0b88284b06d42d0056e49739c484c509746c6b8c8a448b86fd",
+      "afterSha256": "be9a116a83bd8c0b88284b06d42d0056e49739c484c509746c6b8c8a448b86fd",
+      "beforeLines": 13,
+      "afterLines": 13,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/migrations/007_practice_space.sql",
+      "id": "CP03-F043",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e5fdf9db8c165dede25dedb8302c02054952baa290d979dd53422896065b5aa2",
+      "afterSha256": "e5fdf9db8c165dede25dedb8302c02054952baa290d979dd53422896065b5aa2",
+      "beforeLines": 63,
+      "afterLines": 63,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/migrations/008_work_assignments.sql",
+      "id": "CP03-F044",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "eb5f60a5480f9b3ca3921706acdb0e73a212fbf9967e0103b45c49897db4554b",
+      "afterSha256": "eb5f60a5480f9b3ca3921706acdb0e73a212fbf9967e0103b45c49897db4554b",
+      "beforeLines": 103,
+      "afterLines": 103,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/migrations/009_learning_activity.sql",
+      "id": "CP03-F045",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "5ea90b4460c25fa5a26490530c6448a765290247687979bd62319244f76a827b",
+      "afterSha256": "5ea90b4460c25fa5a26490530c6448a765290247687979bd62319244f76a827b",
+      "beforeLines": 25,
+      "afterLines": 25,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/migrations/010_staff_learning_access.sql",
+      "id": "CP03-F046",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "1fa061d32879c25b4124a7766b74bee827842d0f24f401b53f0f30ad16cb06de",
+      "afterSha256": "1fa061d32879c25b4124a7766b74bee827842d0f24f401b53f0f30ad16cb06de",
+      "beforeLines": 7,
+      "afterLines": 7,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/migrations/011_ai_feedback.sql",
+      "id": "CP03-F047",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e3ed0c7d96380f24625010f398372c9db19fc7df031052664aa803dcc4e21bcf",
+      "afterSha256": "e3ed0c7d96380f24625010f398372c9db19fc7df031052664aa803dcc4e21bcf",
+      "beforeLines": 46,
+      "afterLines": 46,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/reports.integration.mjs",
+      "id": "CP03-F048",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "f9c458b3f6cdb2063d06452ec02e7c5aa535c27db6739dfde9172435aab932a4",
+      "afterSha256": "f9c458b3f6cdb2063d06452ec02e7c5aa535c27db6739dfde9172435aab932a4",
+      "beforeLines": 630,
+      "afterLines": 630,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/schema-baseline.json",
+      "id": "CP03-F049",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "f7d899d2993093ae456c72d7d121c802cf67b0f26d46a277a4b0ef0941a97ed5",
+      "afterSha256": "f7d899d2993093ae456c72d7d121c802cf67b0f26d46a277a4b0ef0941a97ed5",
+      "beforeLines": 49,
+      "afterLines": 49,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/schema.mjs",
+      "id": "CP03-F050",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "4aa2b644c00fbaedaa40920c38763a58c00cfcc32b759e0c3f2e58a464be53f7",
+      "afterSha256": "4aa2b644c00fbaedaa40920c38763a58c00cfcc32b759e0c3f2e58a464be53f7",
+      "beforeLines": 97,
+      "afterLines": 97,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/seed.mjs",
+      "id": "CP03-F051",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "0fcedbb1e6806250493ee3c1ccdd4c52edd9be8705cae4b445877257bfcdaefc",
+      "afterSha256": "0fcedbb1e6806250493ee3c1ccdd4c52edd9be8705cae4b445877257bfcdaefc",
+      "beforeLines": 83,
+      "afterLines": 83,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/writing-authoring.integration.mjs",
+      "id": "CP03-F052",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "403c8d2f247b05f612b18d28bc6b729c3cbced2a94e376e446077ce8247f68b4",
+      "afterSha256": "403c8d2f247b05f612b18d28bc6b729c3cbced2a94e376e446077ce8247f68b4",
+      "beforeLines": 934,
+      "afterLines": 934,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/database/writing.integration.mjs",
+      "id": "CP03-F053",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "d73b68aa84209c77b005fe977842b1de09e4a013532f04a119bb065e8d111db5",
+      "afterSha256": "d73b68aa84209c77b005fe977842b1de09e4a013532f04a119bb065e8d111db5",
+      "beforeLines": 436,
+      "afterLines": 436,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/nest-cli.json",
+      "id": "CP03-F054",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "84dc81177a0db2270bd71242b910f07982c56eec68285694c9cbffc3911912ba",
+      "afterSha256": "84dc81177a0db2270bd71242b910f07982c56eec68285694c9cbffc3911912ba",
+      "beforeLines": 8,
+      "afterLines": 8,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/package.json",
+      "id": "CP03-F055",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "341873defc0bfefb481bba875d5401c090be839223980e725bf926f952169d4d",
+      "afterSha256": "341873defc0bfefb481bba875d5401c090be839223980e725bf926f952169d4d",
+      "beforeLines": 77,
+      "afterLines": 77,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/administration/administration.controller.ts",
+      "id": "CP03-F056",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e9a82bbfd6aef78bf34d19e410614feed4fcac14d38e14e44d38462880e76f02",
+      "afterSha256": "e9a82bbfd6aef78bf34d19e410614feed4fcac14d38e14e44d38462880e76f02",
+      "beforeLines": 94,
+      "afterLines": 94,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/administration/administration.module.ts",
+      "id": "CP03-F057",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "ebc5c3a72457d632d2c9acc4ae437f022a7f2ef972dfbd6b5dcc69a43de2fd93",
+      "afterSha256": "ebc5c3a72457d632d2c9acc4ae437f022a7f2ef972dfbd6b5dcc69a43de2fd93",
+      "beforeLines": 11,
+      "afterLines": 11,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/administration/administration.service.ts",
+      "id": "CP03-F058",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e5846c0769ebc7735a2dda161e7800e7295957430de05e084065d923bb363636",
+      "afterSha256": "e5846c0769ebc7735a2dda161e7800e7295957430de05e084065d923bb363636",
+      "beforeLines": 289,
+      "afterLines": 289,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/administration/administration.validation.spec.ts",
+      "id": "CP03-F059",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "bd7573de918ed590c358c9f77e11dbe0309039bbfef7a28dab6f3b04c6b838b2",
+      "afterSha256": "bd7573de918ed590c358c9f77e11dbe0309039bbfef7a28dab6f3b04c6b838b2",
+      "beforeLines": 57,
+      "afterLines": 57,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/administration/administration.validation.ts",
+      "id": "CP03-F060",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "4ca778ae61b3080b6d23e321c3a248053c862d199cbd51a03dcdb38277debfd8",
+      "afterSha256": "4ca778ae61b3080b6d23e321c3a248053c862d199cbd51a03dcdb38277debfd8",
+      "beforeLines": 54,
+      "afterLines": 54,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/ai-feedback/ai-contract.spec.ts",
+      "id": "CP03-F061",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "711f273317f9ad0a8df48cf3d6c65e6c2477ca9f2066c73f0d76f7340252735b",
+      "afterSha256": "711f273317f9ad0a8df48cf3d6c65e6c2477ca9f2066c73f0d76f7340252735b",
+      "beforeLines": 155,
+      "afterLines": 155,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/ai-feedback/ai-contract.ts",
+      "id": "CP03-F062",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "da067af349075f014bed8d80916f502ac04f568a8999121297dfee12b7e1b661",
+      "afterSha256": "da067af349075f014bed8d80916f502ac04f568a8999121297dfee12b7e1b661",
+      "beforeLines": 242,
+      "afterLines": 242,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/ai-feedback/ai-feedback.controller.ts",
+      "id": "CP03-F063",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "cf7d47d1630fc66d302564cd447388b5d835196fab4c87d4c5cb4ae1c446aec3",
+      "afterSha256": "cf7d47d1630fc66d302564cd447388b5d835196fab4c87d4c5cb4ae1c446aec3",
+      "beforeLines": 51,
+      "afterLines": 51,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/ai-feedback/ai-feedback.module.ts",
+      "id": "CP03-F064",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e8ce7f9e9be2a3b44e8fb31df6a888f49f18722c68accb9b371c7451bdc7174d",
+      "afterSha256": "e8ce7f9e9be2a3b44e8fb31df6a888f49f18722c68accb9b371c7451bdc7174d",
+      "beforeLines": 13,
+      "afterLines": 13,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/ai-feedback/ai-feedback.service.ts",
+      "id": "CP03-F065",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "7e87f333dffe521a6ac608ffaadf58d27245b5285b50347b299c6eca4c939590",
+      "afterSha256": "7e87f333dffe521a6ac608ffaadf58d27245b5285b50347b299c6eca4c939590",
+      "beforeLines": 314,
+      "afterLines": 314,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/ai-feedback/ai-prompt.ts",
+      "id": "CP03-F066",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "037fd8e4dbadec7480acfa6429b5df06d54516bd94b279f3c6ec6ff7751ebf83",
+      "afterSha256": "037fd8e4dbadec7480acfa6429b5df06d54516bd94b279f3c6ec6ff7751ebf83",
+      "beforeLines": 27,
+      "afterLines": 27,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/ai-feedback/groq-feedback.provider.spec.ts",
+      "id": "CP03-F067",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "f14cdcc71a2986f5e9f73ad6d1854536bf296a5a582d2d3b1a57851580ec339b",
+      "afterSha256": "f14cdcc71a2986f5e9f73ad6d1854536bf296a5a582d2d3b1a57851580ec339b",
+      "beforeLines": 182,
+      "afterLines": 182,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/ai-feedback/groq-feedback.provider.ts",
+      "id": "CP03-F068",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "5fda17e5c858c051eb8d7f65510a43b4365a17d8d925f3446fc34612afe8fa26",
+      "afterSha256": "5fda17e5c858c051eb8d7f65510a43b4365a17d8d925f3446fc34612afe8fa26",
+      "beforeLines": 116,
+      "afterLines": 116,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/app.controller.spec.ts",
+      "id": "CP03-F069",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "6477b2e9132aaa48f5c9067272744eef0727d661715066b9feb46b2ae23f3c01",
+      "afterSha256": "6477b2e9132aaa48f5c9067272744eef0727d661715066b9feb46b2ae23f3c01",
+      "beforeLines": 24,
+      "afterLines": 24,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/app.controller.ts",
+      "id": "CP03-F070",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "89e7ae1e3f9e3d47f90b7cb37f03575f895c955cb878298d76aa6d892ff20fcd",
+      "afterSha256": "ce40ec152c677a546ad1c8011c4a15c1e32ea90080cb29c378ee12268c96439c",
+      "beforeLines": 19,
+      "afterLines": 29,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/api/src/app.controller.ts.txt"
+    },
+    {
+      "path": "apps/api/src/app.module.ts",
+      "id": "CP03-F071",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "d6d7d79fe1f21dc4ae38949ebd1bf6f777f00c31e51796b13ed01deb1a565d35",
+      "afterSha256": "71ffeece03ad977ae836d452700e5dac7a92eae17353ad71117f0b092c609055",
+      "beforeLines": 33,
+      "afterLines": 40,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/api/src/app.module.ts.txt"
+    },
+    {
+      "path": "apps/api/src/app.service.ts",
+      "id": "CP03-F072",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "af3eb849b831044b589aad96432f0a5fb0f709dd54940efc0239528c6730dc52",
+      "afterSha256": "a3f64a07fbec26279caa79b9ff0eab6c6a3bbe54f947c957954ab40dd753513b",
+      "beforeLines": 8,
+      "afterLines": 14,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/api/src/app.service.ts.txt"
+    },
+    {
+      "path": "apps/api/src/assignments/assignment.controller.ts",
+      "id": "CP03-F073",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "2e6d15469934dba8dff42e0a516d6707af46ea64325f7c068080c3d6f0dcad60",
+      "afterSha256": "2e6d15469934dba8dff42e0a516d6707af46ea64325f7c068080c3d6f0dcad60",
+      "beforeLines": 62,
+      "afterLines": 62,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/assignments/assignment.module.ts",
+      "id": "CP03-F074",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e2e76235476c5821aac870ae6707dcb2faf2ee583ec5d595f9341540cca229dc",
+      "afterSha256": "e2e76235476c5821aac870ae6707dcb2faf2ee583ec5d595f9341540cca229dc",
+      "beforeLines": 11,
+      "afterLines": 11,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/assignments/assignment.service.ts",
+      "id": "CP03-F075",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "362f0a353ac98f9d96ea20fc68bc198a54054d633de469a9981faf2bacd57576",
+      "afterSha256": "362f0a353ac98f9d96ea20fc68bc198a54054d633de469a9981faf2bacd57576",
+      "beforeLines": 291,
+      "afterLines": 291,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/assignments/assignment.validation.spec.ts",
+      "id": "CP03-F076",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "794a34b59e28a1d9207fbe076233b7d1d75fcaa6f3e8eb5c1f832685c0cd44e8",
+      "afterSha256": "794a34b59e28a1d9207fbe076233b7d1d75fcaa6f3e8eb5c1f832685c0cd44e8",
+      "beforeLines": 36,
+      "afterLines": 36,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/assignments/assignment.validation.ts",
+      "id": "CP03-F077",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "190357620f5a69c133054e3de10790eb7995894d605eddd5c3a1e1656dcd9b74",
+      "afterSha256": "190357620f5a69c133054e3de10790eb7995894d605eddd5c3a1e1656dcd9b74",
+      "beforeLines": 55,
+      "afterLines": 55,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/assignments/job-flow.ts",
+      "id": "CP03-F078",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "f544b374858a534b1fc6887a706470d8fb1d10fad8eb03489de55591ae0f1c70",
+      "afterSha256": "f544b374858a534b1fc6887a706470d8fb1d10fad8eb03489de55591ae0f1c70",
+      "beforeLines": 141,
+      "afterLines": 141,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/auth/access.guard.ts",
+      "id": "CP03-F079",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "d89c9ff88818335573a42954ef6bed02a40b435ff8317d4f0b1996c7d9e5669b",
+      "afterSha256": "d5c819ee69fac7c19a8c284e9f85f1b91aedf1db162a280d1a162f569b1a1d04",
+      "beforeLines": 58,
+      "afterLines": 73,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/api/src/auth/access.guard.ts.txt"
+    },
+    {
+      "path": "apps/api/src/auth/auth.config.ts",
+      "id": "CP03-F080",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "6df853eb207b71cc7752111fe0c3e3f5a5a91037ccb474e91cee6597a4dfcd4c",
+      "afterSha256": "fab6b27951b26ad93781d302ff58874481dfe77be411c0f26f3d53a4d25f97d3",
+      "beforeLines": 28,
+      "afterLines": 42,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/api/src/auth/auth.config.ts.txt"
+    },
+    {
+      "path": "apps/api/src/auth/auth.contracts.ts",
+      "id": "CP03-F081",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "bbac790c861f7788bf0d21ec7c18ca290fb73485f3c497dd2b55c2da2a29f426",
+      "afterSha256": "bbac790c861f7788bf0d21ec7c18ca290fb73485f3c497dd2b55c2da2a29f426",
+      "beforeLines": 113,
+      "afterLines": 113,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/auth/auth.controller.ts",
+      "id": "CP03-F082",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "c8c82c40cd1f429ef2bf850ae160bb518a358a54bd747cf2f3c95e75106fe6b8",
+      "afterSha256": "95d4c2d37c5ff02b4d0ece527ea6bf9dae17710d5a659208fe93b50fcea0ef04",
+      "beforeLines": 110,
+      "afterLines": 117,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/api/src/auth/auth.controller.ts.txt"
+    },
+    {
+      "path": "apps/api/src/auth/auth.module.ts",
+      "id": "CP03-F083",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e9cc7dc97f4cc48a287ac152a38d94cde6e6e240da08d3b39bec73fbc6c80f15",
+      "afterSha256": "e9cc7dc97f4cc48a287ac152a38d94cde6e6e240da08d3b39bec73fbc6c80f15",
+      "beforeLines": 31,
+      "afterLines": 31,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/auth/auth.service.ts",
+      "id": "CP03-F084",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "ca6a011cddbd59dfb6bf77d7a8635da907b0d34a9c3f5824298bf0ef665e3cb3",
+      "afterSha256": "ca6a011cddbd59dfb6bf77d7a8635da907b0d34a9c3f5824298bf0ef665e3cb3",
+      "beforeLines": 142,
+      "afterLines": 142,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/auth/auth.validation.spec.ts",
+      "id": "CP03-F085",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "b4ae50b6406061e943223efc7bdaab6f7163fa923bbf60a802296b6f0a14ee44",
+      "afterSha256": "b4ae50b6406061e943223efc7bdaab6f7163fa923bbf60a802296b6f0a14ee44",
+      "beforeLines": 61,
+      "afterLines": 61,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/auth/auth.validation.ts",
+      "id": "CP03-F086",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "3de96f71e2ec9e61dfab9e55b441c95b5f62a6b8f32c84765ed6dfe045bb2490",
+      "afterSha256": "3de96f71e2ec9e61dfab9e55b441c95b5f62a6b8f32c84765ed6dfe045bb2490",
+      "beforeLines": 203,
+      "afterLines": 203,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/auth/email-verification.service.ts",
+      "id": "CP03-F087",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "6439e17467a8e937e60487cdd6ae5419905f9b0314a506f9df5a0baa6266b896",
+      "afterSha256": "6439e17467a8e937e60487cdd6ae5419905f9b0314a506f9df5a0baa6266b896",
+      "beforeLines": 143,
+      "afterLines": 143,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/auth/legacy-scrypt.ts",
+      "id": "CP03-F088",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "c264228c64e15ed91768e5a0bbc1277f0f6424e7be06482ebd51c5ecf1525655",
+      "afterSha256": "c264228c64e15ed91768e5a0bbc1277f0f6424e7be06482ebd51c5ecf1525655",
+      "beforeLines": 37,
+      "afterLines": 37,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/auth/mail.service.spec.ts",
+      "id": "CP03-F089",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "71ac794074247d80b1460be9b56d08a9adbc14fd5dbae56ca1d3282a46210c55",
+      "afterSha256": "71ac794074247d80b1460be9b56d08a9adbc14fd5dbae56ca1d3282a46210c55",
+      "beforeLines": 61,
+      "afterLines": 61,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/auth/mail.service.ts",
+      "id": "CP03-F090",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "a8f36ab914ab0e743b0521ac21380073a2ec4d783301a845072e941d4e1eac03",
+      "afterSha256": "a8f36ab914ab0e743b0521ac21380073a2ec4d783301a845072e941d4e1eac03",
+      "beforeLines": 63,
+      "afterLines": 63,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/auth/password-hasher.service.spec.ts",
+      "id": "CP03-F091",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "378305820a4d98dc8228a6c26d0f077c85d621d294241efef52dd43bd2dbc55e",
+      "afterSha256": "378305820a4d98dc8228a6c26d0f077c85d621d294241efef52dd43bd2dbc55e",
+      "beforeLines": 45,
+      "afterLines": 45,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/auth/password-hasher.service.ts",
+      "id": "CP03-F092",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "02529a51f2754e8078653bf96c190971b8066c737c0dee5572f348294e143d6f",
+      "afterSha256": "02529a51f2754e8078653bf96c190971b8066c737c0dee5572f348294e143d6f",
+      "beforeLines": 32,
+      "afterLines": 32,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/auth/request.guard.ts",
+      "id": "CP03-F093",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "51301d961c12a1099bf4bff2a6846d2630fffece10411e600525c1c90e4f0f18",
+      "afterSha256": "9ede6f1f424742524b9a29b343e46db60993bb08a335309c3ae3ae5b03b397eb",
+      "beforeLines": 45,
+      "afterLines": 52,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/api/src/auth/request.guard.ts.txt"
+    },
+    {
+      "path": "apps/api/src/auth/session-cookie.spec.ts",
+      "id": "CP03-F094",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "57a054addacf07a9aa8a4947c041585fb545abfc86b44412d43aab8dd1f01dda",
+      "afterSha256": "57a054addacf07a9aa8a4947c041585fb545abfc86b44412d43aab8dd1f01dda",
+      "beforeLines": 26,
+      "afterLines": 26,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/auth/session-cookie.ts",
+      "id": "CP03-F095",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "8fca3f687e54b516482a2e25f67768a20135174370e6f895a64972ad916bb9f3",
+      "afterSha256": "b7e7aa536c32c389f08d5ec5b6d255004796331abbe64f5015368b0028c86e31",
+      "beforeLines": 27,
+      "afterLines": 38,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/api/src/auth/session-cookie.ts.txt"
+    },
+    {
+      "path": "apps/api/src/auth/session.service.ts",
+      "id": "CP03-F096",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "d59203a941f9a0f7853998aab23864bb2b8015f12ee86b58455ae61356c9bb5b",
+      "afterSha256": "6c20ca51135a6f67f6e7e7a1ccebe75ee4a98efd0fb60f4ea0800efed047447a",
+      "beforeLines": 157,
+      "afterLines": 179,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/api/src/auth/session.service.ts.txt"
+    },
+    {
+      "path": "apps/api/src/authoring/authoring.controller.ts",
+      "id": "CP03-F097",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "faa87ca9100d35bf26d6a518624fa141f94c90cbfd7d7466fb12b598b75b1a65",
+      "afterSha256": "faa87ca9100d35bf26d6a518624fa141f94c90cbfd7d7466fb12b598b75b1a65",
+      "beforeLines": 133,
+      "afterLines": 133,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/authoring/authoring.module.ts",
+      "id": "CP03-F098",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "30b278ebd167e2245c42ea4f32c6b684503d8101b4d9dad6a6a5f92dce3fb14c",
+      "afterSha256": "30b278ebd167e2245c42ea4f32c6b684503d8101b4d9dad6a6a5f92dce3fb14c",
+      "beforeLines": 14,
+      "afterLines": 14,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/authoring/authoring.service.ts",
+      "id": "CP03-F099",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "664b489b6c6df6e5c882853df38400b69136f7dd894ccb304b6b091390e29cd0",
+      "afterSha256": "664b489b6c6df6e5c882853df38400b69136f7dd894ccb304b6b091390e29cd0",
+      "beforeLines": 336,
+      "afterLines": 336,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/authoring/authoring.validation.spec.ts",
+      "id": "CP03-F100",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e4e0508e7ce7d20dff03003f850080a8b823186960b09a262885ac1c422c0175",
+      "afterSha256": "e4e0508e7ce7d20dff03003f850080a8b823186960b09a262885ac1c422c0175",
+      "beforeLines": 97,
+      "afterLines": 97,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/authoring/authoring.validation.ts",
+      "id": "CP03-F101",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e542855cd1e02a71be73b401b73a57df7ca3e0ff99d4481c3b60b821ae6338d8",
+      "afterSha256": "e542855cd1e02a71be73b401b73a57df7ca3e0ff99d4481c3b60b821ae6338d8",
+      "beforeLines": 201,
+      "afterLines": 201,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/authoring/publication.ts",
+      "id": "CP03-F102",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "6812f3d0c760491f19b1935341231732a6d21dd74976bf65af08daf418b5ec9c",
+      "afterSha256": "6812f3d0c760491f19b1935341231732a6d21dd74976bf65af08daf418b5ec9c",
+      "beforeLines": 252,
+      "afterLines": 252,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/database/database.module.ts",
+      "id": "CP03-F103",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "38a9cd06f30c8279b776c8631b170d5cbe55e8711ace47015d7f61f83b010c0c",
+      "afterSha256": "38a9cd06f30c8279b776c8631b170d5cbe55e8711ace47015d7f61f83b010c0c",
+      "beforeLines": 10,
+      "afterLines": 10,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/database/database.service.ts",
+      "id": "CP03-F104",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "37e9182934b83075c7410655934c43173ce6aa9733993848c1f3b8cf4c56273e",
+      "afterSha256": "cdf62495c00ffe02b9cb783fca43e3aa6ef61d3efbf81e0183bd09fafdce4491",
+      "beforeLines": 63,
+      "afterLines": 84,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/api/src/database/database.service.ts.txt"
+    },
+    {
+      "path": "apps/api/src/feedback/feedback.controller.ts",
+      "id": "CP03-F105",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "45cacfc5fdcfa70e2ad05d6006be923bee2161ebbdec0ffa442fc4a3c6f7da90",
+      "afterSha256": "45cacfc5fdcfa70e2ad05d6006be923bee2161ebbdec0ffa442fc4a3c6f7da90",
+      "beforeLines": 67,
+      "afterLines": 67,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/feedback/feedback.module.ts",
+      "id": "CP03-F106",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "50dc946655ff56dab02e2845117d01e697e0d9278133812ef121cb0a1edefd98",
+      "afterSha256": "50dc946655ff56dab02e2845117d01e697e0d9278133812ef121cb0a1edefd98",
+      "beforeLines": 11,
+      "afterLines": 11,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/feedback/feedback.service.ts",
+      "id": "CP03-F107",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "81158e531c692ff7260b40e356925b867874798174f5a6707a7fc92b5a25c24e",
+      "afterSha256": "81158e531c692ff7260b40e356925b867874798174f5a6707a7fc92b5a25c24e",
+      "beforeLines": 234,
+      "afterLines": 234,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/feedback/feedback.validation.ts",
+      "id": "CP03-F108",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "888003d4cf9a5348d462f83e11243561e54ac19bb91b44f62049974b1eb7b7d4",
+      "afterSha256": "888003d4cf9a5348d462f83e11243561e54ac19bb91b44f62049974b1eb7b7d4",
+      "beforeLines": 89,
+      "afterLines": 89,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/learning/catalog.service.spec.ts",
+      "id": "CP03-F109",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "3914fd28a72ed9525f0c5ab7d16b2bec41b2b60972b1d5e91d1a888695089557",
+      "afterSha256": "3914fd28a72ed9525f0c5ab7d16b2bec41b2b60972b1d5e91d1a888695089557",
+      "beforeLines": 172,
+      "afterLines": 172,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/learning/catalog.service.ts",
+      "id": "CP03-F110",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "567d07466155fa249bd0d43800c53889b0ee8a654f01a4f4e57ef33c133fb1cd",
+      "afterSha256": "567d07466155fa249bd0d43800c53889b0ee8a654f01a4f4e57ef33c133fb1cd",
+      "beforeLines": 285,
+      "afterLines": 285,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/learning/grading.spec.ts",
+      "id": "CP03-F111",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "453a6da84f140e87025cbe8349dfd3d1a95f973e924cfc81568c3a71268df73e",
+      "afterSha256": "453a6da84f140e87025cbe8349dfd3d1a95f973e924cfc81568c3a71268df73e",
+      "beforeLines": 62,
+      "afterLines": 62,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/learning/grading.ts",
+      "id": "CP03-F112",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "77d433bb2acd82dd4902b92c4f92bb5e1fbf5d2fd6ed8e374a2529fea58af282",
+      "afterSha256": "77d433bb2acd82dd4902b92c4f92bb5e1fbf5d2fd6ed8e374a2529fea58af282",
+      "beforeLines": 61,
+      "afterLines": 61,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/learning/learning-activity.ts",
+      "id": "CP03-F113",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "8023a289e933a6206a58b9f6af308fd3bf5435f7aca7c1fa8b2241df65d70b33",
+      "afterSha256": "8023a289e933a6206a58b9f6af308fd3bf5435f7aca7c1fa8b2241df65d70b33",
+      "beforeLines": 17,
+      "afterLines": 17,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/learning/learning-space.ts",
+      "id": "CP03-F114",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "477359b7fb16ada0cb64222754a22a621529c6898dfe5de4c90e9795f9e3d506",
+      "afterSha256": "477359b7fb16ada0cb64222754a22a621529c6898dfe5de4c90e9795f9e3d506",
+      "beforeLines": 9,
+      "afterLines": 9,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/learning/learning.contracts.ts",
+      "id": "CP03-F115",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "ee7bcee5adc758788a4f8986277fca7cd1a04a98f761ea8c9dbbda439665bc6e",
+      "afterSha256": "ee7bcee5adc758788a4f8986277fca7cd1a04a98f761ea8c9dbbda439665bc6e",
+      "beforeLines": 68,
+      "afterLines": 68,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/learning/learning.controller.ts",
+      "id": "CP03-F116",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "b974a16164b43af14cde96482fb97adfeae4ce87c491f4a0547ee3581e3dcc69",
+      "afterSha256": "b974a16164b43af14cde96482fb97adfeae4ce87c491f4a0547ee3581e3dcc69",
+      "beforeLines": 105,
+      "afterLines": 105,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/learning/learning.module.ts",
+      "id": "CP03-F117",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "7df897440b75b72e9242b358199d6a15161516649c1caadb8406a1ee4ef16f70",
+      "afterSha256": "7df897440b75b72e9242b358199d6a15161516649c1caadb8406a1ee4ef16f70",
+      "beforeLines": 13,
+      "afterLines": 13,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/learning/lesson-flow.spec.ts",
+      "id": "CP03-F118",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "ff0dc1c01cd6cf004612c7e275a7fd6cd502d6deec36f89c71d3f0ce4882ffc4",
+      "afterSha256": "ff0dc1c01cd6cf004612c7e275a7fd6cd502d6deec36f89c71d3f0ce4882ffc4",
+      "beforeLines": 100,
+      "afterLines": 100,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/learning/lesson-flow.ts",
+      "id": "CP03-F119",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "224e96ebb991e025309873bfe06702079ae9873e16c40bd3a6c8f6d26176299f",
+      "afterSha256": "224e96ebb991e025309873bfe06702079ae9873e16c40bd3a6c8f6d26176299f",
+      "beforeLines": 124,
+      "afterLines": 124,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/learning/progress.service.ts",
+      "id": "CP03-F120",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "5077732b52404bb494265d07d544e2371160e5de7c0271cb2f5b105fe9a21880",
+      "afterSha256": "5077732b52404bb494265d07d544e2371160e5de7c0271cb2f5b105fe9a21880",
+      "beforeLines": 285,
+      "afterLines": 285,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/main.ts",
+      "id": "CP03-F121",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "fcfbcf2a4f895a45ec5d2024968edda99209993dfc751c6e9203b2c2e3b7da0e",
+      "afterSha256": "99630fdb3411840066e63f11f72e4e1ee84ed30c98bd80a10aef7a5234cc0522",
+      "beforeLines": 11,
+      "afterLines": 18,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/api/src/main.ts.txt"
+    },
+    {
+      "path": "apps/api/src/reports/reports.controller.ts",
+      "id": "CP03-F122",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "517b10114f88b8c981f2b55642bc193d7ec7c2e1b0aea2dbfe2f01aba623ae3d",
+      "afterSha256": "517b10114f88b8c981f2b55642bc193d7ec7c2e1b0aea2dbfe2f01aba623ae3d",
+      "beforeLines": 66,
+      "afterLines": 66,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/reports/reports.module.ts",
+      "id": "CP03-F123",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "ad2d3f17ea25911c22db1581eb0cee5bd686ad3fa7fe43f7b91d9566977e84b5",
+      "afterSha256": "ad2d3f17ea25911c22db1581eb0cee5bd686ad3fa7fe43f7b91d9566977e84b5",
+      "beforeLines": 10,
+      "afterLines": 10,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/reports/reports.queries.ts",
+      "id": "CP03-F124",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "6ee4160a82fb717a96fa11af1f4b4f1e093346a915c474fd1d0165e952799529",
+      "afterSha256": "6ee4160a82fb717a96fa11af1f4b4f1e093346a915c474fd1d0165e952799529",
+      "beforeLines": 100,
+      "afterLines": 100,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/reports/reports.service.ts",
+      "id": "CP03-F125",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "b09ecc3a45e3f7bb0c7f3573cbb35631f085387bb2e1f21a6a04f89ac89ea679",
+      "afterSha256": "b09ecc3a45e3f7bb0c7f3573cbb35631f085387bb2e1f21a6a04f89ac89ea679",
+      "beforeLines": 205,
+      "afterLines": 205,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/reports/reports.validation.spec.ts",
+      "id": "CP03-F126",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "8314bab0b70985e13c8188f9cb05221f2b93223b5961910ac6001def92231b50",
+      "afterSha256": "8314bab0b70985e13c8188f9cb05221f2b93223b5961910ac6001def92231b50",
+      "beforeLines": 29,
+      "afterLines": 29,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/reports/reports.validation.ts",
+      "id": "CP03-F127",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "0a1c7ee639870228117db2bfe613dd3f80c48d462725fb613a7f38d491aabc48",
+      "afterSha256": "0a1c7ee639870228117db2bfe613dd3f80c48d462725fb613a7f38d491aabc48",
+      "beforeLines": 71,
+      "afterLines": 71,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/writing-authoring/contracts.spec.ts",
+      "id": "CP03-F128",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "db07a2116c44f69bd91f142905b990fc3d6a02b67d33998efdec473c14863194",
+      "afterSha256": "db07a2116c44f69bd91f142905b990fc3d6a02b67d33998efdec473c14863194",
+      "beforeLines": 97,
+      "afterLines": 97,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/writing-authoring/contracts.ts",
+      "id": "CP03-F129",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "ab3129895bd9766d1999a8abc4b1a3708e4dfe54d2f2bbdd808533611f53d97f",
+      "afterSha256": "ab3129895bd9766d1999a8abc4b1a3708e4dfe54d2f2bbdd808533611f53d97f",
+      "beforeLines": 134,
+      "afterLines": 134,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/writing-authoring/task-content.ts",
+      "id": "CP03-F130",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "f4da981b7998cb5274c0c8782289c9d147081b856d7cdc16c33c825c6cfcad4a",
+      "afterSha256": "f4da981b7998cb5274c0c8782289c9d147081b856d7cdc16c33c825c6cfcad4a",
+      "beforeLines": 85,
+      "afterLines": 85,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/writing-authoring/task-publication.ts",
+      "id": "CP03-F131",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "cf4a3277963468f3f24159601593c084b4565ef4fd95c4601f315a3d4489429d",
+      "afterSha256": "cf4a3277963468f3f24159601593c084b4565ef4fd95c4601f315a3d4489429d",
+      "beforeLines": 124,
+      "afterLines": 124,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/writing-authoring/writing-authoring.controller.ts",
+      "id": "CP03-F132",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "5373b3dd4bc8998df42e5e427e074b1b36a542de5a2b323206185b64096285ad",
+      "afterSha256": "5373b3dd4bc8998df42e5e427e074b1b36a542de5a2b323206185b64096285ad",
+      "beforeLines": 151,
+      "afterLines": 151,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/writing-authoring/writing-authoring.module.ts",
+      "id": "CP03-F133",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "2d661583cb85bb10ffd5e4279093829180ac7f4263dd54eb38d2ac07b88ac597",
+      "afterSha256": "2d661583cb85bb10ffd5e4279093829180ac7f4263dd54eb38d2ac07b88ac597",
+      "beforeLines": 14,
+      "afterLines": 14,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/writing-authoring/writing-authoring.service.ts",
+      "id": "CP03-F134",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "990f4cadea6c93b8d5d3c540846aa5c6af13f80114e24091b8d88bc9bf1fbcb6",
+      "afterSha256": "990f4cadea6c93b8d5d3c540846aa5c6af13f80114e24091b8d88bc9bf1fbcb6",
+      "beforeLines": 369,
+      "afterLines": 369,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/writing/writing.controller.ts",
+      "id": "CP03-F135",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "c54b3a5b7fdcf0cc0500e48a8e9ca8c5c2ca484b9c920b041847363d862fffdb",
+      "afterSha256": "c54b3a5b7fdcf0cc0500e48a8e9ca8c5c2ca484b9c920b041847363d862fffdb",
+      "beforeLines": 81,
+      "afterLines": 81,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/writing/writing.module.ts",
+      "id": "CP03-F136",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "fe561384a3b31eb0a4303daf5beecb9d2249714eae4e567a525b3b0b63c2e290",
+      "afterSha256": "fe561384a3b31eb0a4303daf5beecb9d2249714eae4e567a525b3b0b63c2e290",
+      "beforeLines": 12,
+      "afterLines": 12,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/writing/writing.service.ts",
+      "id": "CP03-F137",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e057cc98a27cb1db959bd4d061525f7f81c70818ee6a9295bf3bb6ebb070960d",
+      "afterSha256": "e057cc98a27cb1db959bd4d061525f7f81c70818ee6a9295bf3bb6ebb070960d",
+      "beforeLines": 290,
+      "afterLines": 290,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/src/writing/writing.validation.ts",
+      "id": "CP03-F138",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "bcc3e795b8b4fff019e2714554272daee3beb4be920b38f55db454f0bdeedc87",
+      "afterSha256": "bcc3e795b8b4fff019e2714554272daee3beb4be920b38f55db454f0bdeedc87",
+      "beforeLines": 33,
+      "afterLines": 33,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/test/app.e2e-spec.ts",
+      "id": "CP03-F139",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "4f8550759d7b9c96db18335b40c7d696a3d91940cab83c2ad2da7648130dda32",
+      "afterSha256": "4f8550759d7b9c96db18335b40c7d696a3d91940cab83c2ad2da7648130dda32",
+      "beforeLines": 49,
+      "afterLines": 49,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/tsconfig.build.json",
+      "id": "CP03-F140",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "3519b1e448fa354a5600e24882e4d1c5c6583bff35a875fb001de483ec8e55dd",
+      "afterSha256": "3519b1e448fa354a5600e24882e4d1c5c6583bff35a875fb001de483ec8e55dd",
+      "beforeLines": 8,
+      "afterLines": 8,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/tsconfig.json",
+      "id": "CP03-F141",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "de82d21d7fcafed33ec1b3d9dc81501571168358e718f930f56d824ade5c125f",
+      "afterSha256": "de82d21d7fcafed33ec1b3d9dc81501571168358e718f930f56d824ade5c125f",
+      "beforeLines": 23,
+      "afterLines": 23,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/vitest.config.e2e.ts",
+      "id": "CP03-F142",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "1aa4b32d1c2a0268f5ae642d60d636902a29db541b41becf139c1d8ee1366310",
+      "afterSha256": "1aa4b32d1c2a0268f5ae642d60d636902a29db541b41becf139c1d8ee1366310",
+      "beforeLines": 11,
+      "afterLines": 11,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/api/vitest.config.ts",
+      "id": "CP03-F143",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "21819eb110e9c4a7f351673982aff6d3fa5b43861644943fd96bc2ab6151e389",
+      "afterSha256": "21819eb110e9c4a7f351673982aff6d3fa5b43861644943fd96bc2ab6151e389",
+      "beforeLines": 13,
+      "afterLines": 13,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/.gitignore",
+      "id": "CP03-F144",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8",
+      "afterSha256": "fe718e7babb14f3cbad2d97f08889b9ce5215ed3fe0e43b2b8cfbfb3b9b844e8",
+      "beforeLines": 24,
+      "afterLines": 24,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/.oxlintrc.json",
+      "id": "CP03-F145",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "b4d344818a1e1bf43997e4744a9153c8eef770c98b58229cd86363dabb85ded4",
+      "afterSha256": "b4d344818a1e1bf43997e4744a9153c8eef770c98b58229cd86363dabb85ded4",
+      "beforeLines": 8,
+      "afterLines": 8,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/README.md",
+      "id": "CP03-F146",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "fa8aac78b8be1993010b57f41000a243ecba006f6731513fe4ec91e788bf2517",
+      "afterSha256": "fa8aac78b8be1993010b57f41000a243ecba006f6731513fe4ec91e788bf2517",
+      "beforeLines": 32,
+      "afterLines": 32,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/index.html",
+      "id": "CP03-F147",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "43f7daa3aef0b2365be62aead64b56296655e3b0a4827555efe8a0aaf5feffbc",
+      "afterSha256": "23229cac9fa014b287f70fcb5e35197e73af1baad4f5369568dae40f32f4b1e2",
+      "beforeLines": 24,
+      "afterLines": 27,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/index.html.txt"
+    },
+    {
+      "path": "apps/web/package.json",
+      "id": "CP03-F148",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "b7a33a0350bc83eef61d71b730010a98856ca4ad178748ae23aa7ffcf3ac9b03",
+      "afterSha256": "b7a33a0350bc83eef61d71b730010a98856ca4ad178748ae23aa7ffcf3ac9b03",
+      "beforeLines": 33,
+      "afterLines": 33,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/public/favicon.svg",
+      "id": "CP03-F149",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+      "afterSha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+      "beforeLines": 1,
+      "afterLines": 1,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/public/icons.svg",
+      "id": "CP03-F150",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+      "afterSha256": "b45fa506195cfcdef406ba9f0c77b36ddc1a7c224040926ec70abc2fdea7b93a",
+      "beforeLines": 24,
+      "afterLines": 24,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/App.css",
+      "id": "CP03-F151",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "afterSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "beforeLines": 0,
+      "afterLines": 0,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/App.test.tsx",
+      "id": "CP03-F152",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "dfabb74766c54198e80269f74ae8f311db9bff6f037f6767be7d3899bbf7242a",
+      "afterSha256": "dfabb74766c54198e80269f74ae8f311db9bff6f037f6767be7d3899bbf7242a",
+      "beforeLines": 62,
+      "afterLines": 62,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/App.tsx",
+      "id": "CP03-F153",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "949ae4f85b699f4a67996e5cfaf8be5262549e5ce15eb2de0c8d2ba717725881",
+      "afterSha256": "dc0bf9496753e0482ca1c26e22b2e55dbb48a3a28f89afcd7cb864c963a018f5",
+      "beforeLines": 134,
+      "afterLines": 145,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/App.tsx.txt"
+    },
+    {
+      "path": "apps/web/src/features/account/Account.module.css",
+      "id": "CP03-F154",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "9bed2490c936eb2e6d1961a7e336d406c21f5671f0ed1b8f7bebd6ed8f6e3baf",
+      "afterSha256": "9bed2490c936eb2e6d1961a7e336d406c21f5671f0ed1b8f7bebd6ed8f6e3baf",
+      "beforeLines": 119,
+      "afterLines": 119,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/account/Account.test.tsx",
+      "id": "CP03-F155",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "f666642f257ed4925d960a203d1b07ab2cdc4f0d9bb7cd1cd418740b1cddd66a",
+      "afterSha256": "f666642f257ed4925d960a203d1b07ab2cdc4f0d9bb7cd1cd418740b1cddd66a",
+      "beforeLines": 229,
+      "afterLines": 229,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/account/AccountContext.ts",
+      "id": "CP03-F156",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "ca44653b8daff8ccd6299c07d1ce89b9c4492cc267d2ceb138e01b61e8c6b392",
+      "afterSha256": "a1064d49eaa705ddcac66b9319388625c44ebe9c9483551dadafb0de7f953018",
+      "beforeLines": 17,
+      "afterLines": 24,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/account/AccountContext.ts.txt"
+    },
+    {
+      "path": "apps/web/src/features/account/AccountLayout.tsx",
+      "id": "CP03-F157",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "53a69c6749386d398a994424964f3366eae615c56c89a74a440c7be91a64d00f",
+      "afterSha256": "53a69c6749386d398a994424964f3366eae615c56c89a74a440c7be91a64d00f",
+      "beforeLines": 27,
+      "afterLines": 27,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/account/AccountPage.tsx",
+      "id": "CP03-F158",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "2a5832cbf92ab2f6a9deeb19c392106140b09f6fbfd2eb00319884a387a943d3",
+      "afterSha256": "2a5832cbf92ab2f6a9deeb19c392106140b09f6fbfd2eb00319884a387a943d3",
+      "beforeLines": 110,
+      "afterLines": 110,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/account/AccountProvider.tsx",
+      "id": "CP03-F159",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "c8f6bb2ce38c44c7e558ef3498a4c6f33a7772f6aa986d0a548ee594a2305672",
+      "afterSha256": "fadeed907fea4a13d6739fbf1116c6af20326880e944346c9cef424d96a13434",
+      "beforeLines": 58,
+      "afterLines": 77,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/account/AccountProvider.tsx.txt"
+    },
+    {
+      "path": "apps/web/src/features/account/AuthPage.tsx",
+      "id": "CP03-F160",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "db9e5e3fcad2a89a0f34a615b7afe3586864f58496f0fc8e21c6388bf646c481",
+      "afterSha256": "db9e5e3fcad2a89a0f34a615b7afe3586864f58496f0fc8e21c6388bf646c481",
+      "beforeLines": 225,
+      "afterLines": 225,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/account/SurveyDetails.tsx",
+      "id": "CP03-F161",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "fb787b32d49fe1e600abebf10ba846bd313a843fa1a2e1c6f49fdfebcdb7b2e3",
+      "afterSha256": "fb787b32d49fe1e600abebf10ba846bd313a843fa1a2e1c6f49fdfebcdb7b2e3",
+      "beforeLines": 39,
+      "afterLines": 39,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/account/VerificationPage.tsx",
+      "id": "CP03-F162",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "5737bc685370e0db02ef899c759db1637258a460e032e97e7525a1962b8ec7f2",
+      "afterSha256": "5737bc685370e0db02ef899c759db1637258a460e032e97e7525a1962b8ec7f2",
+      "beforeLines": 144,
+      "afterLines": 144,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/account/WorkspaceHeader.module.css",
+      "id": "CP03-F163",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "41b0c68d7f9739a4218f9c56d3f7cccdeb26dd13f007228fc6ee8edd4def97d2",
+      "afterSha256": "32696685e495f8bb28f35e4fa78a11398bb09c9fea10db9bed9fa02c9c070eea",
+      "beforeLines": 267,
+      "afterLines": 291,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/account/WorkspaceHeader.module.css.txt"
+    },
+    {
+      "path": "apps/web/src/features/account/WorkspaceHeader.tsx",
+      "id": "CP03-F164",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "8c18c31526dbd098ad51588c644d213604b20a97514340d468ef203e4a9611ca",
+      "afterSha256": "c6e2f8aa4346a7a913f9a548b7d0c53960a7e6e198da9f93167828cd4c1eb7da",
+      "beforeLines": 205,
+      "afterLines": 235,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/account/WorkspaceHeader.tsx.txt"
+    },
+    {
+      "path": "apps/web/src/features/account/api.ts",
+      "id": "CP03-F165",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "9be3bfecdb9b8fd1d8d11836a3d5fcc232a1f3bb558318d1b15a424f19c6ccb6",
+      "afterSha256": "f8e701a4d1c72aaa39d16e113b6fd4d8f5ab0d6008eed02832d4366ba7477f68",
+      "beforeLines": 52,
+      "afterLines": 62,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/account/api.ts.txt"
+    },
+    {
+      "path": "apps/web/src/features/account/sign-in-destination.ts",
+      "id": "CP03-F166",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "3810f602e72c263d7eeb7f971a2679fc805d1d8a87460dd1887050146d549f0f",
+      "afterSha256": "2b92e426c010e338511d35ae77082e16f836e9e215de2f1c2082b08bc93c901d",
+      "beforeLines": 31,
+      "afterLines": 38,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/account/sign-in-destination.ts.txt"
+    },
+    {
+      "path": "apps/web/src/features/administration/AccountAccess.tsx",
+      "id": "CP03-F167",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "f1476b2f39b4808a39ccade97835c2fab04ec3ab8bb28008270913d0bcab025c",
+      "afterSha256": "f1476b2f39b4808a39ccade97835c2fab04ec3ab8bb28008270913d0bcab025c",
+      "beforeLines": 133,
+      "afterLines": 133,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/administration/AccountSearch.tsx",
+      "id": "CP03-F168",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "c5f9429b496c15bba516a52d53e6a6c92d8def84951d79005c01cb65ec8fd77b",
+      "afterSha256": "c5f9429b496c15bba516a52d53e6a6c92d8def84951d79005c01cb65ec8fd77b",
+      "beforeLines": 139,
+      "afterLines": 139,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/administration/Administration.module.css",
+      "id": "CP03-F169",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "02470aeb71494f2445257faefb3ce5eee23d0ce7d1150f7f39acfbd6d1da4b54",
+      "afterSha256": "02470aeb71494f2445257faefb3ce5eee23d0ce7d1150f7f39acfbd6d1da4b54",
+      "beforeLines": 251,
+      "afterLines": 251,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/administration/Administration.test.tsx",
+      "id": "CP03-F170",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "cd0d087929a1212d944522cdae2e24bf0f1c5e88c4145e3c81a9fcc34db2920e",
+      "afterSha256": "cd0d087929a1212d944522cdae2e24bf0f1c5e88c4145e3c81a9fcc34db2920e",
+      "beforeLines": 341,
+      "afterLines": 341,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/administration/AdministrationWorkspace.tsx",
+      "id": "CP03-F171",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "09fdcb54812cf108f26fc727e5894596f6e45584acde6eeace40aedb780c3f36",
+      "afterSha256": "09fdcb54812cf108f26fc727e5894596f6e45584acde6eeace40aedb780c3f36",
+      "beforeLines": 49,
+      "afterLines": 49,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/administration/RoleAssignmentForm.tsx",
+      "id": "CP03-F172",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "1876c23e7e0b916172c7c3320612d706d5c59927ccb09e2035e728b2a7664c99",
+      "afterSha256": "1876c23e7e0b916172c7c3320612d706d5c59927ccb09e2035e728b2a7664c99",
+      "beforeLines": 198,
+      "afterLines": 198,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/administration/RoleCatalog.tsx",
+      "id": "CP03-F173",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "78c45286aa6b709acd1d6bfd24e5e989f88508b22c467e5b4310f9919ec40961",
+      "afterSha256": "78c45286aa6b709acd1d6bfd24e5e989f88508b22c467e5b4310f9919ec40961",
+      "beforeLines": 72,
+      "afterLines": 72,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/administration/RoleEndForm.tsx",
+      "id": "CP03-F174",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "b562e4098e3b0e52b9cfa7da942861d67f47580c1eaafd4e060538b715ca0c3b",
+      "afterSha256": "b562e4098e3b0e52b9cfa7da942861d67f47580c1eaafd4e060538b715ca0c3b",
+      "beforeLines": 195,
+      "afterLines": 195,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/administration/RoleEvents.tsx",
+      "id": "CP03-F175",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "c0e7f2d220f66e541fa0884a612dd1ebf7c2806880c4b0cdbaaed6e7b4a3e4f6",
+      "afterSha256": "c0e7f2d220f66e541fa0884a612dd1ebf7c2806880c4b0cdbaaed6e7b4a3e4f6",
+      "beforeLines": 103,
+      "afterLines": 103,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/administration/api.ts",
+      "id": "CP03-F176",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "17b79de1bc77fc6ee89941dc87bc4334276adc7da9225b1971fc4ec131d0a911",
+      "afterSha256": "17b79de1bc77fc6ee89941dc87bc4334276adc7da9225b1971fc4ec131d0a911",
+      "beforeLines": 111,
+      "afterLines": 111,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/administration/labels.ts",
+      "id": "CP03-F177",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "9ec93b6f89e32c8e56bf5b4427866d2e4baa2610471b799f88d37e23a6500ee4",
+      "afterSha256": "9ec93b6f89e32c8e56bf5b4427866d2e4baa2610471b799f88d37e23a6500ee4",
+      "beforeLines": 26,
+      "afterLines": 26,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/assignments/AdministrationHub.tsx",
+      "id": "CP03-F178",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "4338b74c7251651b7e535cacea034270449786dae8f194b324c992670e0d5a8b",
+      "afterSha256": "4338b74c7251651b7e535cacea034270449786dae8f194b324c992670e0d5a8b",
+      "beforeLines": 12,
+      "afterLines": 12,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/assignments/Assignment.test.tsx",
+      "id": "CP03-F179",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "39b6f547a333cdf0264ff9ae09ffa6d775a0b663c1ced5902daa924fb2b43f9b",
+      "afterSha256": "39b6f547a333cdf0264ff9ae09ffa6d775a0b663c1ced5902daa924fb2b43f9b",
+      "beforeLines": 169,
+      "afterLines": 169,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/assignments/AssignmentDetail.tsx",
+      "id": "CP03-F180",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "5e784e9ac0b36b5f9f52f38a387f80f74fe47fb206c8578b310542143946434e",
+      "afterSha256": "5e784e9ac0b36b5f9f52f38a387f80f74fe47fb206c8578b310542143946434e",
+      "beforeLines": 402,
+      "afterLines": 402,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/assignments/AssignmentWorkspace.tsx",
+      "id": "CP03-F181",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "742e2e47fdd137acc6aedf3ba0a9bab6fbe86ba9377e7d6540e1d9a0d2f95967",
+      "afterSha256": "742e2e47fdd137acc6aedf3ba0a9bab6fbe86ba9377e7d6540e1d9a0d2f95967",
+      "beforeLines": 232,
+      "afterLines": 232,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/assignments/api.ts",
+      "id": "CP03-F182",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "5752bcf64a9c6a32f57843a41a56e8cfee539a6968d770f70fc2584b09304c3e",
+      "afterSha256": "5752bcf64a9c6a32f57843a41a56e8cfee539a6968d770f70fc2584b09304c3e",
+      "beforeLines": 116,
+      "afterLines": 116,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/authoring/ActivityEditor.tsx",
+      "id": "CP03-F183",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "94ce7c122b29f85cab2948af5d2dc572b5ecfddc5daecad4a5c2ab911b43c9d8",
+      "afterSha256": "94ce7c122b29f85cab2948af5d2dc572b5ecfddc5daecad4a5c2ab911b43c9d8",
+      "beforeLines": 277,
+      "afterLines": 277,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/authoring/Authoring.module.css",
+      "id": "CP03-F184",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "cf5a83058df0b0452f4377c94c5252cd558891f4e3358a40b05346a9e6d8ab40",
+      "afterSha256": "cf5a83058df0b0452f4377c94c5252cd558891f4e3358a40b05346a9e6d8ab40",
+      "beforeLines": 154,
+      "afterLines": 154,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/authoring/Authoring.test.tsx",
+      "id": "CP03-F185",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "c7603874be614a0542ac6ac229d006a6bc4f698d3e17c7435f5c5762cab94ada",
+      "afterSha256": "c7603874be614a0542ac6ac229d006a6bc4f698d3e17c7435f5c5762cab94ada",
+      "beforeLines": 557,
+      "afterLines": 557,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/authoring/AuthoringWorkspace.tsx",
+      "id": "CP03-F186",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "b132a92c6cdb8fa5dd34481fdf6deea2380f9f01f94458d9f0286103f701785f",
+      "afterSha256": "b132a92c6cdb8fa5dd34481fdf6deea2380f9f01f94458d9f0286103f701785f",
+      "beforeLines": 898,
+      "afterLines": 898,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/authoring/api.ts",
+      "id": "CP03-F187",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "cd83093d90f580e3ca653731378f6c246f0f4fb0e07ba2c447711d6106a8f163",
+      "afterSha256": "cd83093d90f580e3ca653731378f6c246f0f4fb0e07ba2c447711d6106a8f163",
+      "beforeLines": 156,
+      "afterLines": 156,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/feedback/AiFeedback.test.tsx",
+      "id": "CP03-F188",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "401e9591036a50af17519dac9b6ff6c2a7585a2b07dbc6f36b61bc6530d9fd6c",
+      "afterSha256": "401e9591036a50af17519dac9b6ff6c2a7585a2b07dbc6f36b61bc6530d9fd6c",
+      "beforeLines": 544,
+      "afterLines": 544,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/feedback/AiFeedbackPanel.module.css",
+      "id": "CP03-F189",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "b4c5faa2f42ca4ad2a19377e9c2a810077696515a5cbffa98c34f2b1c653d92a",
+      "afterSha256": "b4c5faa2f42ca4ad2a19377e9c2a810077696515a5cbffa98c34f2b1c653d92a",
+      "beforeLines": 113,
+      "afterLines": 113,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/feedback/AiFeedbackPanel.tsx",
+      "id": "CP03-F190",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "2ee2f0f698679901331bfea9f13a1271c5461721622265e5b3ebfc6d8291f408",
+      "afterSha256": "2ee2f0f698679901331bfea9f13a1271c5461721622265e5b3ebfc6d8291f408",
+      "beforeLines": 475,
+      "afterLines": 475,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/feedback/Feedback.test.tsx",
+      "id": "CP03-F191",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "01360c23fac2ea2fc4b3007d98c47a7aa278e4aac37f58d7019a39c5a2c38d80",
+      "afterSha256": "01360c23fac2ea2fc4b3007d98c47a7aa278e4aac37f58d7019a39c5a2c38d80",
+      "beforeLines": 400,
+      "afterLines": 400,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/feedback/PublishedFeedback.tsx",
+      "id": "CP03-F192",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "b26d4afe6c508c886bf12ae28d126388d64d361ac847053b417603319c170167",
+      "afterSha256": "b26d4afe6c508c886bf12ae28d126388d64d361ac847053b417603319c170167",
+      "beforeLines": 47,
+      "afterLines": 47,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/feedback/Teacher.module.css",
+      "id": "CP03-F193",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e3f36115fa35682a8a79b26a4b041668c3ea80ee6d7d6e8fa5c5a007e463ec2a",
+      "afterSha256": "e3f36115fa35682a8a79b26a4b041668c3ea80ee6d7d6e8fa5c5a007e463ec2a",
+      "beforeLines": 74,
+      "afterLines": 74,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/feedback/TeacherWorkspace.tsx",
+      "id": "CP03-F194",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "824a093f3931d6a7cb6ef07483fe7cb436636a0b9419d16c50352f829e5655a0",
+      "afterSha256": "824a093f3931d6a7cb6ef07483fe7cb436636a0b9419d16c50352f829e5655a0",
+      "beforeLines": 724,
+      "afterLines": 724,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/feedback/api.ts",
+      "id": "CP03-F195",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "a92314b82ee0edaab45360f99aedac522b5c85a03bd30d01dd0df78054a6274a",
+      "afterSha256": "a92314b82ee0edaab45360f99aedac522b5c85a03bd30d01dd0df78054a6274a",
+      "beforeLines": 182,
+      "afterLines": 182,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/home/components/BrandMark.module.css",
+      "id": "CP03-F196",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e165999c48a5323cc68ccf9af773f85cc25f8f8ee1d883a715c5669b0cbc5b6c",
+      "afterSha256": "e165999c48a5323cc68ccf9af773f85cc25f8f8ee1d883a715c5669b0cbc5b6c",
+      "beforeLines": 14,
+      "afterLines": 14,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/home/components/BrandMark.tsx",
+      "id": "CP03-F197",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "7c4c9ff985e6fe06806633b03702e6f48716ada341788fc86681d7616e3f78c4",
+      "afterSha256": "79c8e8433ad67defc5e36b285cd1b15ee71c80196c9006f2e3f5c7436dfb53ec",
+      "beforeLines": 13,
+      "afterLines": 19,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/home/components/BrandMark.tsx.txt"
+    },
+    {
+      "path": "apps/web/src/features/home/components/ExplorePrompt.module.css",
+      "id": "CP03-F198",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "1b19d45906ec3a3ab09bf1d536eb95a86cb4643046e5e3e0571c55d9cc8192db",
+      "afterSha256": "1b19d45906ec3a3ab09bf1d536eb95a86cb4643046e5e3e0571c55d9cc8192db",
+      "beforeLines": 52,
+      "afterLines": 52,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/home/components/ExplorePrompt.tsx",
+      "id": "CP03-F199",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "86be07397f8ef4834ceff93eded611061221ba8156821895c8405088fc84f26d",
+      "afterSha256": "1578c48f0b94e95e8b70263d1cb358fd7aa00d29890ee0637c7a9635921b97f0",
+      "beforeLines": 23,
+      "afterLines": 29,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/home/components/ExplorePrompt.tsx.txt"
+    },
+    {
+      "path": "apps/web/src/features/home/components/ExploreSection.module.css",
+      "id": "CP03-F200",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "be59be51a293bed824753a920aeeefd0397b2448cf33063f4b2895aebdd8c78b",
+      "afterSha256": "be59be51a293bed824753a920aeeefd0397b2448cf33063f4b2895aebdd8c78b",
+      "beforeLines": 57,
+      "afterLines": 57,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/home/components/ExploreSection.tsx",
+      "id": "CP03-F201",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "897c3434798667ad71790bf25c7f728c299718975975192d556d58120860565e",
+      "afterSha256": "897c3434798667ad71790bf25c7f728c299718975975192d556d58120860565e",
+      "beforeLines": 31,
+      "afterLines": 31,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/home/components/HomeExploration.module.css",
+      "id": "CP03-F202",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "0566e25cc4a0e3b015fb5a89e89427e6dea80d1be27e9e8d05af76d334f86f5e",
+      "afterSha256": "0566e25cc4a0e3b015fb5a89e89427e6dea80d1be27e9e8d05af76d334f86f5e",
+      "beforeLines": 152,
+      "afterLines": 152,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/home/components/HomeExploration.tsx",
+      "id": "CP03-F203",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "559de1c485bb41fd383b9a6b5d66e354cf43ae404006e9d529534db2e176d46a",
+      "afterSha256": "559de1c485bb41fd383b9a6b5d66e354cf43ae404006e9d529534db2e176d46a",
+      "beforeLines": 70,
+      "afterLines": 70,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/home/components/HomeHero.module.css",
+      "id": "CP03-F204",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "3f4bd0a063eb72aa4ed203c67375a043ed1e2bea35fde2cedf25bc3b58bf4828",
+      "afterSha256": "a21bad561e313d0cad19bcb3db97b760095c2acbb4650e987d570685318675f1",
+      "beforeLines": 21,
+      "afterLines": 24,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/home/components/HomeHero.module.css.txt"
+    },
+    {
+      "path": "apps/web/src/features/home/components/HomeHero.tsx",
+      "id": "CP03-F205",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "8705062caf9af4808a8fdf42625b9bace87ac6fcb0ad68cc8dfb432d5bffad48",
+      "afterSha256": "ea5a46e2aa20082aefe6b60abf840fca521c373a433ba2178b2adf42832cc8f4",
+      "beforeLines": 48,
+      "afterLines": 60,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/home/components/HomeHero.tsx.txt"
+    },
+    {
+      "path": "apps/web/src/features/home/components/StartMenu.module.css",
+      "id": "CP03-F206",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "0e2156cf90807a4e4a6546874897922903fd81494b05cfa9f9b988e4de5cd5d9",
+      "afterSha256": "b35e900b922f2e1aed028ce5e68127427b467a954bd7efd392131804b5440646",
+      "beforeLines": 78,
+      "afterLines": 81,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/home/components/StartMenu.module.css.txt"
+    },
+    {
+      "path": "apps/web/src/features/home/components/StartMenu.tsx",
+      "id": "CP03-F207",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "c6a38c95391c67278c6b97f072bf0fa5ed1b8a2c19f4ae956fd0cf1eff4248dc",
+      "afterSha256": "ce4fbb9a2e6f4458a9481a7094327170c28947764c524ef1d9433a63e3d3e409",
+      "beforeLines": 45,
+      "afterLines": 52,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/home/components/StartMenu.tsx.txt"
+    },
+    {
+      "path": "apps/web/src/features/home/components/StartOrb.module.css",
+      "id": "CP03-F208",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "d59f12fb74892c74b2eabd3cb44684dc64e632a9d970d5b3ce8582238cbaccd4",
+      "afterSha256": "7e2fdf6798ef8e5604f410643118e14c8a664f41649852dc49fd4a133e72ba72",
+      "beforeLines": 72,
+      "afterLines": 75,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/home/components/StartOrb.module.css.txt"
+    },
+    {
+      "path": "apps/web/src/features/home/components/StartOrb.tsx",
+      "id": "CP03-F209",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "efbd57bcfebbfb92e8d6e5aed7748376858e3ef9c3695c4ee7ed324fa499d3dd",
+      "afterSha256": "3392ad404d0926ccd65da4a4d71dd684ef05316e00063dfa56ea7a847dc83d4d",
+      "beforeLines": 32,
+      "afterLines": 39,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/home/components/StartOrb.tsx.txt"
+    },
+    {
+      "path": "apps/web/src/features/home/pages/HomePage.tsx",
+      "id": "CP03-F210",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "977c9880821e290cac2a6f7217c17e8bbb626a28f39309baf20da0b6d5734975",
+      "afterSha256": "a2e81da584b70a21bed406ab89cbbb8b996f71194268d9d760a09ad584f5f4ae",
+      "beforeLines": 37,
+      "afterLines": 50,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/home/pages/HomePage.tsx.txt"
+    },
+    {
+      "path": "apps/web/src/features/learning/ActivityAnswer.tsx",
+      "id": "CP03-F211",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "150fe84074b0bccbe468dc5f120da3828f90b7910b5be33503ced14ac26851c6",
+      "afterSha256": "150fe84074b0bccbe468dc5f120da3828f90b7910b5be33503ced14ac26851c6",
+      "beforeLines": 96,
+      "afterLines": 96,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/learning/CatalogPage.tsx",
+      "id": "CP03-F212",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "3047fb8ae8db140e75d1fa58b697e2a83d547ec213c1e660506a6895f6bd9369",
+      "afterSha256": "3047fb8ae8db140e75d1fa58b697e2a83d547ec213c1e660506a6895f6bd9369",
+      "beforeLines": 194,
+      "afterLines": 194,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/learning/CourseCatalog.module.css",
+      "id": "CP03-F213",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "af1304951165b7a798dd17e7e8fab35ad1e5302e04356090c34a3d8a14f645ff",
+      "afterSha256": "af1304951165b7a798dd17e7e8fab35ad1e5302e04356090c34a3d8a14f645ff",
+      "beforeLines": 154,
+      "afterLines": 154,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/learning/CourseCatalog.test.tsx",
+      "id": "CP03-F214",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "a2c5efaae2ed40d276fbaf8c55498bf6154e73f70b9b4629f54baa727f0978e6",
+      "afterSha256": "a2c5efaae2ed40d276fbaf8c55498bf6154e73f70b9b4629f54baa727f0978e6",
+      "beforeLines": 159,
+      "afterLines": 159,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/learning/Learning.module.css",
+      "id": "CP03-F215",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "2e67ecfa17c2f073bdb1d34257c6f2c0d69a5cbab38f3be34c189b3449d0f411",
+      "afterSha256": "2e67ecfa17c2f073bdb1d34257c6f2c0d69a5cbab38f3be34c189b3449d0f411",
+      "beforeLines": 315,
+      "afterLines": 315,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/learning/Learning.test.tsx",
+      "id": "CP03-F216",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "7c4409ee39c9762e09b42a9db5e43e4dc96ee95cfaf9013856b815ff78e49d2c",
+      "afterSha256": "7c4409ee39c9762e09b42a9db5e43e4dc96ee95cfaf9013856b815ff78e49d2c",
+      "beforeLines": 487,
+      "afterLines": 487,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/learning/LearningLayout.tsx",
+      "id": "CP03-F217",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "2f3da4d66a457424dadec66a7410b4314e767f877b61d1b4aada04ba497cf1c3",
+      "afterSha256": "0b4f59de8de16766ef1d9680746a4c906ff08308f4f4213bed3a842a13c2c65e",
+      "beforeLines": 109,
+      "afterLines": 116,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/learning/LearningLayout.tsx.txt"
+    },
+    {
+      "path": "apps/web/src/features/learning/Lesson.module.css",
+      "id": "CP03-F218",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "727d3f7b547f458e5b5e72535c9d86921f4b1eae04926d60ea2a5ec8d4ccf9c2",
+      "afterSha256": "727d3f7b547f458e5b5e72535c9d86921f4b1eae04926d60ea2a5ec8d4ccf9c2",
+      "beforeLines": 536,
+      "afterLines": 536,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/learning/LessonPage.tsx",
+      "id": "CP03-F219",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "2adf9e1e52a7804aafec3e149efaa3c18f133f73975485639eabb006b37e296c",
+      "afterSha256": "2adf9e1e52a7804aafec3e149efaa3c18f133f73975485639eabb006b37e296c",
+      "beforeLines": 580,
+      "afterLines": 580,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/learning/LessonTrail.module.css",
+      "id": "CP03-F220",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "4f5aeb2e7d86a48e4ccc87523f9d55cf32317ef67f2920a3d2d4c887c0eb60ec",
+      "afterSha256": "4f5aeb2e7d86a48e4ccc87523f9d55cf32317ef67f2920a3d2d4c887c0eb60ec",
+      "beforeLines": 285,
+      "afterLines": 285,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/learning/LessonTrail.test.tsx",
+      "id": "CP03-F221",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "17be5f1528834a251346911967c1688689bc460a567a45d5732e352707a3c039",
+      "afterSha256": "17be5f1528834a251346911967c1688689bc460a567a45d5732e352707a3c039",
+      "beforeLines": 100,
+      "afterLines": 100,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/learning/LessonTrail.tsx",
+      "id": "CP03-F222",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "761bdff9eb79043646b6cf22e678bf221b0170ec19f5ec36c178aa369337f5b2",
+      "afterSha256": "761bdff9eb79043646b6cf22e678bf221b0170ec19f5ec36c178aa369337f5b2",
+      "beforeLines": 209,
+      "afterLines": 209,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/learning/PracticeEntryPage.tsx",
+      "id": "CP03-F223",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "8f58a188c385a72d604a81d97b811bfd9234ecb51cf5465c9d47d1100072d72e",
+      "afterSha256": "8f58a188c385a72d604a81d97b811bfd9234ecb51cf5465c9d47d1100072d72e",
+      "beforeLines": 5,
+      "afterLines": 5,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/learning/WritingTaskPage.tsx",
+      "id": "CP03-F224",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "1851ea830b063d11099434565c20ab41602d224e4d6a30af4767e51d2db8109a",
+      "afterSha256": "1851ea830b063d11099434565c20ab41602d224e4d6a30af4767e51d2db8109a",
+      "beforeLines": 78,
+      "afterLines": 78,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/learning/api.ts",
+      "id": "CP03-F225",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "fe27c2f1e50a8d2f26a32bba2b27207830bb1a9416b149b8a113b5e747ac0301",
+      "afterSha256": "fe27c2f1e50a8d2f26a32bba2b27207830bb1a9416b149b8a113b5e747ac0301",
+      "beforeLines": 169,
+      "afterLines": 169,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/learning/learning-space.ts",
+      "id": "CP03-F226",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "0528cb6b7bd615b78e96c67c51cfeaf87ab8dde88f789018fdad111a2d092a88",
+      "afterSha256": "0528cb6b7bd615b78e96c67c51cfeaf87ab8dde88f789018fdad111a2d092a88",
+      "beforeLines": 14,
+      "afterLines": 14,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/learning/useLessonTransition.ts",
+      "id": "CP03-F227",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "15cfcea721cc5dc8507f2daff5e50511cb8680de597ffb2c0e4bc3c45fcdc7e6",
+      "afterSha256": "15cfcea721cc5dc8507f2daff5e50511cb8680de597ffb2c0e4bc3c45fcdc7e6",
+      "beforeLines": 30,
+      "afterLines": 30,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/onboarding/model/survey-options.ts",
+      "id": "CP03-F228",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "b7cfe2b1ee0317462ae0b05ede693c4c3586b6a73ace08a1daebc291c546f3db",
+      "afterSha256": "b7cfe2b1ee0317462ae0b05ede693c4c3586b6a73ace08a1daebc291c546f3db",
+      "beforeLines": 42,
+      "afterLines": 42,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/onboarding/model/survey.ts",
+      "id": "CP03-F229",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "0e0da316df83ff7c7c79db093d66f8aa7bc208a22a982d61a9b1c0672f43ab45",
+      "afterSha256": "0e0da316df83ff7c7c79db093d66f8aa7bc208a22a982d61a9b1c0672f43ab45",
+      "beforeLines": 88,
+      "afterLines": 88,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/onboarding/pages/SurveyPage.module.css",
+      "id": "CP03-F230",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "fb88450c3c55c0b1e16a571406a164aefa7e1ce4bed8734e4817ffea0afa8776",
+      "afterSha256": "fb88450c3c55c0b1e16a571406a164aefa7e1ce4bed8734e4817ffea0afa8776",
+      "beforeLines": 216,
+      "afterLines": 216,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/onboarding/pages/SurveyPage.tsx",
+      "id": "CP03-F231",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "bdfe7f4f38857b6f1ba1404286ee8b73fdd1c722b8dcd15380e8e99b196aaf4d",
+      "afterSha256": "bdfe7f4f38857b6f1ba1404286ee8b73fdd1c722b8dcd15380e8e99b196aaf4d",
+      "beforeLines": 275,
+      "afterLines": 275,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/onboarding/storage/onboardingDraftStore.ts",
+      "id": "CP03-F232",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "919a168ba324e05f99fc8347af852aa2f6379dfd5fc0ec2ae5a3a5f69ee0a202",
+      "afterSha256": "919a168ba324e05f99fc8347af852aa2f6379dfd5fc0ec2ae5a3a5f69ee0a202",
+      "beforeLines": 42,
+      "afterLines": 42,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/reports/ReportSummary.tsx",
+      "id": "CP03-F233",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "3f30890245892943bd148f8f29e16e47328039167e8d51d66c9416c48a1646c2",
+      "afterSha256": "3f30890245892943bd148f8f29e16e47328039167e8d51d66c9416c48a1646c2",
+      "beforeLines": 174,
+      "afterLines": 174,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/reports/ReportTables.tsx",
+      "id": "CP03-F234",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "55b5fbf6e22347ee387cbc539f92c2a63691d5788fdd37f5979be024a004aab6",
+      "afterSha256": "55b5fbf6e22347ee387cbc539f92c2a63691d5788fdd37f5979be024a004aab6",
+      "beforeLines": 394,
+      "afterLines": 394,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/reports/Reports.module.css",
+      "id": "CP03-F235",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "508085c3e9e2de3ff571b1a26576568c6135d1cb276529cfe5d608c9ed0c6d2e",
+      "afterSha256": "508085c3e9e2de3ff571b1a26576568c6135d1cb276529cfe5d608c9ed0c6d2e",
+      "beforeLines": 383,
+      "afterLines": 383,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/reports/Reports.test.tsx",
+      "id": "CP03-F236",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "8f5cb4864d39bbf1a9963b5faeddee6ba211794af2fc9031721bf25606a0ae27",
+      "afterSha256": "8f5cb4864d39bbf1a9963b5faeddee6ba211794af2fc9031721bf25606a0ae27",
+      "beforeLines": 395,
+      "afterLines": 395,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/reports/ReportsWorkspace.tsx",
+      "id": "CP03-F237",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "ccdb88c8f8638230ff2e4e6af88ee7a588c02dbe9d5bae0c70ece99599a8aa83",
+      "afterSha256": "ccdb88c8f8638230ff2e4e6af88ee7a588c02dbe9d5bae0c70ece99599a8aa83",
+      "beforeLines": 409,
+      "afterLines": 409,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/reports/api.ts",
+      "id": "CP03-F238",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "973fca2bcf29162f7cccb80ecb453f1b72183634a379ed6b840cb16c56660a4f",
+      "afterSha256": "973fca2bcf29162f7cccb80ecb453f1b72183634a379ed6b840cb16c56660a4f",
+      "beforeLines": 161,
+      "afterLines": 161,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/staff/EditorArea.tsx",
+      "id": "CP03-F239",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "3810f9b08aea60a109e383207cde58c6315fc8a2a5f863114fa2cc0f514c7dc1",
+      "afterSha256": "3810f9b08aea60a109e383207cde58c6315fc8a2a5f863114fa2cc0f514c7dc1",
+      "beforeLines": 23,
+      "afterLines": 23,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/staff/Staff.module.css",
+      "id": "CP03-F240",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "4495aa4e956c5181b66dbc44bb60197b0223884958b4f323337a576bb0b2ee59",
+      "afterSha256": "4495aa4e956c5181b66dbc44bb60197b0223884958b4f323337a576bb0b2ee59",
+      "beforeLines": 30,
+      "afterLines": 30,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/staff/Staff.test.tsx",
+      "id": "CP03-F241",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "9662815417bbdb1ecd7d5babe5cd3cf8df97d216eec0b09c12f3df53ac968719",
+      "afterSha256": "9662815417bbdb1ecd7d5babe5cd3cf8df97d216eec0b09c12f3df53ac968719",
+      "beforeLines": 169,
+      "afterLines": 169,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/staff/StaffLayout.module.css",
+      "id": "CP03-F242",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "a6b77b815e27ed668b077dbe1d9dff08d921f4ad82c1c320347a4f8a1199f0f9",
+      "afterSha256": "c3a81a7fdff60b0e7fd793a98df680fe4fce4ce207ee40900d071be221c9992f",
+      "beforeLines": 259,
+      "afterLines": 280,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/staff/StaffLayout.module.css.txt"
+    },
+    {
+      "path": "apps/web/src/features/staff/StaffLayout.test.tsx",
+      "id": "CP03-F243",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "aa839f1e4c1ff3113a696e25a32273e784f44bee7ddce07c39a80dfadc7c05bc",
+      "afterSha256": "aa839f1e4c1ff3113a696e25a32273e784f44bee7ddce07c39a80dfadc7c05bc",
+      "beforeLines": 149,
+      "afterLines": 149,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/staff/StaffLayout.tsx",
+      "id": "CP03-F244",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "2898b78a12b06035bf4763f0488d690091c240ddfc4241142d20cdfa7c4a38a3",
+      "afterSha256": "548e0b1940997f27b7141ad26102b36e985eb2ab625cc5e47358d342f2269167",
+      "beforeLines": 260,
+      "afterLines": 283,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/staff/StaffLayout.tsx.txt"
+    },
+    {
+      "path": "apps/web/src/features/staff/StaffPage.tsx",
+      "id": "CP03-F245",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "e1f77cd578236c5bc6a13f4d57e37bc7047c9ef7708eafe334d6c8dc3c98fe59",
+      "afterSha256": "287f4f10c72f41760aa2ea2647d40c2d5ca76f85946032a6fa46462f4ed5e1f8",
+      "beforeLines": 122,
+      "afterLines": 139,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/staff/StaffPage.tsx.txt"
+    },
+    {
+      "path": "apps/web/src/features/staff/StaffWork.module.css",
+      "id": "CP03-F246",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "d0cfc12dd84f12bcdb55737537445fdcf9a514666934628bb73d8c4cda859c48",
+      "afterSha256": "d0cfc12dd84f12bcdb55737537445fdcf9a514666934628bb73d8c4cda859c48",
+      "beforeLines": 168,
+      "afterLines": 168,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/staff/TeacherArea.tsx",
+      "id": "CP03-F247",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e60935d0c7a49b78f8d12b27aec54774455e5d630261949a1e4659f2e1efd352",
+      "afterSha256": "e60935d0c7a49b78f8d12b27aec54774455e5d630261949a1e4659f2e1efd352",
+      "beforeLines": 38,
+      "afterLines": 38,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/staff/areas.ts",
+      "id": "CP03-F248",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "82a151051399e7e0aa4251ba4f7eed5a9fe32b023a7c7ae68cd0d9320a51f970",
+      "afterSha256": "d4f987f5e2011f1f18a90d19fb6f914ad862f58db40ca8763adb316fda84e550",
+      "beforeLines": 44,
+      "afterLines": 55,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/staff/areas.ts.txt"
+    },
+    {
+      "path": "apps/web/src/features/staff/navigation.test.ts",
+      "id": "CP03-F249",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "9accdaa947e716701424c32c42225b58cf0b4fbd5b64e0a65c790dd1e4844839",
+      "afterSha256": "9accdaa947e716701424c32c42225b58cf0b4fbd5b64e0a65c790dd1e4844839",
+      "beforeLines": 107,
+      "afterLines": 107,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/staff/navigation.ts",
+      "id": "CP03-F250",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "038d5e10fa6d2fbf19c84aa0c7de004dfb6d6f70758e76092d781d785c27098d",
+      "afterSha256": "8aa720a52c6c74d8ffd069c44c72c70a41ed5f757bdb562a5da659496d431199",
+      "beforeLines": 127,
+      "afterLines": 145,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/staff/navigation.ts.txt"
+    },
+    {
+      "path": "apps/web/src/features/writing-authoring/TaskForm.tsx",
+      "id": "CP03-F251",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "988511435d9bec469db551329c869e8504f9525d8d55a092f268173940b94776",
+      "afterSha256": "988511435d9bec469db551329c869e8504f9525d8d55a092f268173940b94776",
+      "beforeLines": 399,
+      "afterLines": 399,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/writing-authoring/WritingAuthoring.test.tsx",
+      "id": "CP03-F252",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e660a963c004c95cf1ae4da64c7e34f24b1f0b1d4dd17b02bddd6c2b106bb45f",
+      "afterSha256": "e660a963c004c95cf1ae4da64c7e34f24b1f0b1d4dd17b02bddd6c2b106bb45f",
+      "beforeLines": 457,
+      "afterLines": 457,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/writing-authoring/WritingAuthoringWorkspace.tsx",
+      "id": "CP03-F253",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "4663be4b99d856ff81f781c771206c7d29f3df7c41d7c909a596992553624527",
+      "afterSha256": "4663be4b99d856ff81f781c771206c7d29f3df7c41d7c909a596992553624527",
+      "beforeLines": 730,
+      "afterLines": 730,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/writing-authoring/api.ts",
+      "id": "CP03-F254",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "d3f443b9e7beb4721a7959514e02388f0caf6c3b1e8fd07c8f67637655201f12",
+      "afterSha256": "d3f443b9e7beb4721a7959514e02388f0caf6c3b1e8fd07c8f67637655201f12",
+      "beforeLines": 165,
+      "afterLines": 165,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/writing/Writing.module.css",
+      "id": "CP03-F255",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "8a8ae565999fd0f3df6ff1d0f0e54ff72540cb144928bb3618e64d99bb253b91",
+      "afterSha256": "8a8ae565999fd0f3df6ff1d0f0e54ff72540cb144928bb3618e64d99bb253b91",
+      "beforeLines": 247,
+      "afterLines": 247,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/writing/Writing.test.tsx",
+      "id": "CP03-F256",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "f8c94d4bd4c8b2c175d65ef3f55707a4a82dbbaee4b7a8d3a1a56f3592041795",
+      "afterSha256": "f8c94d4bd4c8b2c175d65ef3f55707a4a82dbbaee4b7a8d3a1a56f3592041795",
+      "beforeLines": 395,
+      "afterLines": 395,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/writing/WritingBrief.tsx",
+      "id": "CP03-F257",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "53a446936cf7c8c045eb1526b7bb36264a11482ffbaa94e6771f916da86eb0df",
+      "afterSha256": "53a446936cf7c8c045eb1526b7bb36264a11482ffbaa94e6771f916da86eb0df",
+      "beforeLines": 74,
+      "afterLines": 74,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/writing/WritingDialog.test.tsx",
+      "id": "CP03-F258",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "b347034a7178f70cf60c6f9cae383277a67ef1e9d89dbaca9600c2d31ffaf3b5",
+      "afterSha256": "b347034a7178f70cf60c6f9cae383277a67ef1e9d89dbaca9600c2d31ffaf3b5",
+      "beforeLines": 40,
+      "afterLines": 40,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/writing/WritingDialog.tsx",
+      "id": "CP03-F259",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "c89af8c6ac1fb60564155dde62d97271b68a67d4c7505339ec9d7f77264c3ed3",
+      "afterSha256": "801fdd2c5d34f02a06d9a8282d52a14550fac2901598a684447f37ddd72d2b17",
+      "beforeLines": 61,
+      "afterLines": 71,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/features/writing/WritingDialog.tsx.txt"
+    },
+    {
+      "path": "apps/web/src/features/writing/WritingHub.tsx",
+      "id": "CP03-F260",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "b5235cef2113fe55c33b1c72263e7343cf146cb094d3603abb3286890a498ae7",
+      "afterSha256": "b5235cef2113fe55c33b1c72263e7343cf146cb094d3603abb3286890a498ae7",
+      "beforeLines": 83,
+      "afterLines": 83,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/writing/WritingWorkspace.tsx",
+      "id": "CP03-F261",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "15d777392a801c954fb18ef9b786b82bb624685673b306a4a2b21169ebe5a1bd",
+      "afterSha256": "15d777392a801c954fb18ef9b786b82bb624685673b306a4a2b21169ebe5a1bd",
+      "beforeLines": 312,
+      "afterLines": 312,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/writing/api.ts",
+      "id": "CP03-F262",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "9872d9d03776f84a845a5b3212d932ddd2c8c2852c55a5edd20f16cbf48203f1",
+      "afterSha256": "9872d9d03776f84a845a5b3212d932ddd2c8c2852c55a5edd20f16cbf48203f1",
+      "beforeLines": 130,
+      "afterLines": 130,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/writing/draft-storage.ts",
+      "id": "CP03-F263",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "9f9be8216137207b4decf969602d2e2f7b249ea21274dc1ca04dbd78ebb52dd6",
+      "afterSha256": "9f9be8216137207b4decf969602d2e2f7b249ea21274dc1ca04dbd78ebb52dd6",
+      "beforeLines": 50,
+      "afterLines": 50,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/writing/useWritingDraft.ts",
+      "id": "CP03-F264",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "372044d5f81fc580a86de116e98456eeeca8005a32f325faba25b4e11bddcc8c",
+      "afterSha256": "372044d5f81fc580a86de116e98456eeeca8005a32f325faba25b4e11bddcc8c",
+      "beforeLines": 221,
+      "afterLines": 221,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/features/writing/writing-status.ts",
+      "id": "CP03-F265",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "91a8629ec2ac1ce73e61f6d7320897b0c64d16d8b093941fd4d095e76703d283",
+      "afterSha256": "91a8629ec2ac1ce73e61f6d7320897b0c64d16d8b093941fd4d095e76703d283",
+      "beforeLines": 7,
+      "afterLines": 7,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/index.css",
+      "id": "CP03-F266",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "afterSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "beforeLines": 0,
+      "afterLines": 0,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/main.tsx",
+      "id": "CP03-F267",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "5687bf5be452cc9e1ddd6f19664accf8a2d727dbc841dc75cf555e9a9f7a8041",
+      "afterSha256": "f89d88425c5491c3e3012c9840ed77fd0c20f8a37f7843391832753be315ffcf",
+      "beforeLines": 10,
+      "afterLines": 17,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/main.tsx.txt"
+    },
+    {
+      "path": "apps/web/src/shared/api/request.ts",
+      "id": "CP03-F268",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "e8248b5fb7c827b9eeb669c0fec0c7ca18c2c579b2740140e727d5a1a475a598",
+      "afterSha256": "bee7b0a40c80ef1709d29b3ecc41046f4c7dcb5408c2f3e9704cda37ae039267",
+      "beforeLines": 70,
+      "afterLines": 84,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/shared/api/request.ts.txt"
+    },
+    {
+      "path": "apps/web/src/shared/components/Button.module.css",
+      "id": "CP03-F269",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "0373c501d6f729db1ec334a9d8765840c8c00a818153a4dee9f3a9c3d5c56e2a",
+      "afterSha256": "83d36e1ecbb27ababee5e5e4240f65589f54d9d7944f2e8e2fb6eb344c241a79",
+      "beforeLines": 111,
+      "afterLines": 114,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/shared/components/Button.module.css.txt"
+    },
+    {
+      "path": "apps/web/src/shared/components/Button.tsx",
+      "id": "CP03-F270",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "4c70f66968e56869194386be5f5ca6f7f62beb2bb9d24994cc13583e5acfafc1",
+      "afterSha256": "ead78995dca41d9b84e182540ee337e6a1be13ce9ce2e7c04d7a4393469d8514",
+      "beforeLines": 31,
+      "afterLines": 38,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/shared/components/Button.tsx.txt"
+    },
+    {
+      "path": "apps/web/src/shared/components/FormControls.module.css",
+      "id": "CP03-F271",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "196bb04fa46fa503f34a1bb56b961c752e17d6addc7dee0d5a5be7df53dd9272",
+      "afterSha256": "0e12ae049d92dbf86a4374f6b61984047c8307554225f51e3617ea8a39245c11",
+      "beforeLines": 58,
+      "afterLines": 61,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/shared/components/FormControls.module.css.txt"
+    },
+    {
+      "path": "apps/web/src/shared/components/FormControls.tsx",
+      "id": "CP03-F272",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "33362512593a0b09540467cd3a8a372d01b7b0605b0c7b74c755869d966ab099",
+      "afterSha256": "51e72427dd2f3dee72c0ec1a9cd6d9b4ce2d6f4543c89ece37d7e365c917c3ce",
+      "beforeLines": 22,
+      "afterLines": 35,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/shared/components/FormControls.tsx.txt"
+    },
+    {
+      "path": "apps/web/src/shared/components/MetricCard.module.css",
+      "id": "CP03-F273",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "30d1661fa5a481a4c44cd33fb316bdb27ceef155d8c18bd13f65994b1d1c6d46",
+      "afterSha256": "30d1661fa5a481a4c44cd33fb316bdb27ceef155d8c18bd13f65994b1d1c6d46",
+      "beforeLines": 38,
+      "afterLines": 38,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/shared/components/MetricCard.tsx",
+      "id": "CP03-F274",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "b2d4129b681cfd8491de7118644dcb30588a44cd5df74bdb2f6647558c75c862",
+      "afterSha256": "b2d4129b681cfd8491de7118644dcb30588a44cd5df74bdb2f6647558c75c862",
+      "beforeLines": 21,
+      "afterLines": 21,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/shared/components/OrbRings.module.css",
+      "id": "CP03-F275",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "507d76b7380a672f9ab2968d6793903c797cfc9c2eb338cd6489fa4d9f573d07",
+      "afterSha256": "0cfbf0ba7f220535a67e1453c74dfbb9e73a7488f469ebdab3b6e02eecc580be",
+      "beforeLines": 50,
+      "afterLines": 53,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/shared/components/OrbRings.module.css.txt"
+    },
+    {
+      "path": "apps/web/src/shared/components/OrbRings.tsx",
+      "id": "CP03-F276",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "b9a4abf889904714bfc1f0d3b154f137dc4691d8675a9f6d6376c2ce6111dc13",
+      "afterSha256": "7a4ecb783739f70372fa1a12652ea334d3ebac127e84db84aa5bd2eb934a7383",
+      "beforeLines": 15,
+      "afterLines": 22,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/shared/components/OrbRings.tsx.txt"
+    },
+    {
+      "path": "apps/web/src/shared/components/PublicationTarget.tsx",
+      "id": "CP03-F277",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "6f2e33705688ecc1f1bee0baa5388da1325edb2b322c61557fc7e28b14a548e4",
+      "afterSha256": "6f2e33705688ecc1f1bee0baa5388da1325edb2b322c61557fc7e28b14a548e4",
+      "beforeLines": 16,
+      "afterLines": 16,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/shared/components/UiFoundation.test.tsx",
+      "id": "CP03-F278",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "f47deada28e9591c3b0ba71d0988667777f1891a90f594faf91906910aa228c7",
+      "afterSha256": "f47deada28e9591c3b0ba71d0988667777f1891a90f594faf91906910aa228c7",
+      "beforeLines": 84,
+      "afterLines": 84,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/shared/draft-backup.ts",
+      "id": "CP03-F279",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "8a6f66a3d761cf7fbde7b8b2b3e402177fe7942b63e785323c59b97cac877084",
+      "afterSha256": "8a6f66a3d761cf7fbde7b8b2b3e402177fe7942b63e785323c59b97cac877084",
+      "beforeLines": 51,
+      "afterLines": 51,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/shared/pages/NoticePage.module.css",
+      "id": "CP03-F280",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "3c8b575f698c8c69f06bacbc614cf9f33be2d6893a4f2c5c673df3f10d052878",
+      "afterSha256": "3c8b575f698c8c69f06bacbc614cf9f33be2d6893a4f2c5c673df3f10d052878",
+      "beforeLines": 65,
+      "afterLines": 65,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/shared/pages/NoticePage.tsx",
+      "id": "CP03-F281",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "0da4e6272057c1f26c80f5908b22977c4d9e8dad971d53e0c63fdb3ac6376950",
+      "afterSha256": "cf98ba116555160c65478f27293a45441c7d4e829c710f10327cbf7de8fbb589",
+      "beforeLines": 29,
+      "afterLines": 36,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/src/shared/pages/NoticePage.tsx.txt"
+    },
+    {
+      "path": "apps/web/src/styles/global.css",
+      "id": "CP03-F282",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "af71e02f0c435d4aba1968fa2a11728a70f92235960b4cdc4a592df8f9e26b20",
+      "afterSha256": "af71e02f0c435d4aba1968fa2a11728a70f92235960b4cdc4a592df8f9e26b20",
+      "beforeLines": 63,
+      "afterLines": 63,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/src/test/setup.ts",
+      "id": "CP03-F283",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e696e3641a7e5ccf290230e22fd4e174a0e7705877c3bfafc22000c2092dea02",
+      "afterSha256": "e696e3641a7e5ccf290230e22fd4e174a0e7705877c3bfafc22000c2092dea02",
+      "beforeLines": 7,
+      "afterLines": 7,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/tsconfig.app.json",
+      "id": "CP03-F284",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "8e5d12ba330e7d86409edec74b95451e0db22ee09b9426c94b5bf817571eddb0",
+      "afterSha256": "8e5d12ba330e7d86409edec74b95451e0db22ee09b9426c94b5bf817571eddb0",
+      "beforeLines": 26,
+      "afterLines": 26,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/tsconfig.json",
+      "id": "CP03-F285",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+      "afterSha256": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+      "beforeLines": 7,
+      "afterLines": 7,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/tsconfig.node.json",
+      "id": "CP03-F286",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "d366cc0827139db39c61815f22491bbfda56c654354a42ad7795143d314e45e8",
+      "afterSha256": "d366cc0827139db39c61815f22491bbfda56c654354a42ad7795143d314e45e8",
+      "beforeLines": 23,
+      "afterLines": 23,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "apps/web/vite.config.ts",
+      "id": "CP03-F287",
+      "annotationStatus": "commented-in-CP03",
+      "beforeSha256": "645cda944299c49b969e505ef81b76ad111252c1b0b497e36d308f8d913936c6",
+      "afterSha256": "64c58974307f181dd7908356b1e3672fe100676af3a2808f44e90871b240f0be",
+      "beforeLines": 19,
+      "afterLines": 33,
+      "annotatedSnapshot": "snapshots/CP03/annotated/apps/web/vite.config.ts.txt"
+    },
+    {
+      "path": "bun.lock",
+      "id": "CP03-F288",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "1d6efe689218b53c27c4184c5b07c73a350d8567d53d281fc27da002bf8cf683",
+      "afterSha256": "1d6efe689218b53c27c4184c5b07c73a350d8567d53d281fc27da002bf8cf683",
+      "beforeLines": 1064,
+      "afterLines": 1064,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/.gitkeep",
+      "id": "CP03-F289",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "afterSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "beforeLines": 0,
+      "afterLines": 0,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/account-flow.md",
+      "id": "CP03-F290",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "683b126fa11d177322fa1d090ec5182eeea288e302711bba9cc1c8ceda965d30",
+      "afterSha256": "683b126fa11d177322fa1d090ec5182eeea288e302711bba9cc1c8ceda965d30",
+      "beforeLines": 67,
+      "afterLines": 67,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/ai-stage-a.md",
+      "id": "CP03-F291",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "050f49bd99266eb6d904ae2a88c167f796d7b81d6e5d1e67b15d361e6a4a71cb",
+      "afterSha256": "050f49bd99266eb6d904ae2a88c167f796d7b81d6e5d1e67b15d361e6a4a71cb",
+      "beforeLines": 54,
+      "afterLines": 54,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/ai-stage-b.md",
+      "id": "CP03-F292",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "23b2966730c2ccf6abbde20f52ef277e8643a6d7f9eee7fc327fad9e4b7f7233",
+      "afterSha256": "23b2966730c2ccf6abbde20f52ef277e8643a6d7f9eee7fc327fad9e4b7f7233",
+      "beforeLines": 88,
+      "afterLines": 88,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/ai-stage-c.md",
+      "id": "CP03-F293",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "182a4c4b5bb8d041e2a0e365d254813ec1b9e68e63536d92c3470e951324b778",
+      "afterSha256": "182a4c4b5bb8d041e2a0e365d254813ec1b9e68e63536d92c3470e951324b778",
+      "beforeLines": 75,
+      "afterLines": 75,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/ai-stage-d.md",
+      "id": "CP03-F294",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "bf18f4f3716254bcae28000f2b404af85432cbbcde0dcc430b170074d8394c53",
+      "afterSha256": "bf18f4f3716254bcae28000f2b404af85432cbbcde0dcc430b170074d8394c53",
+      "beforeLines": 51,
+      "afterLines": 51,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/ai-stage-e.md",
+      "id": "CP03-F295",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "cf41fba16ee1ba73ed1819795ccafa9dc04bea3657ce006e67926bf60a54cc4e",
+      "afterSha256": "cf41fba16ee1ba73ed1819795ccafa9dc04bea3657ce006e67926bf60a54cc4e",
+      "beforeLines": 85,
+      "afterLines": 85,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/course-selector-and-writing-brief.md",
+      "id": "CP03-F296",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "5313b0c002442bdf265932f2980308a7c1cc97515bbf121b3025ff2c914a80a4",
+      "afterSha256": "5313b0c002442bdf265932f2980308a7c1cc97515bbf121b3025ff2c914a80a4",
+      "beforeLines": 23,
+      "afterLines": 23,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/demo-guide.md",
+      "id": "CP03-F297",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "9536df797114c3845acd5ddd5be6cb6f08cd6806c5541895b94c07bb7547616f",
+      "afterSha256": "9536df797114c3845acd5ddd5be6cb6f08cd6806c5541895b94c07bb7547616f",
+      "beforeLines": 113,
+      "afterLines": 113,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/draft-protection.md",
+      "id": "CP03-F298",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "1b64fd7bb695c1fcd1d9c1cf4a4e838a632b714143fd618bfddba305a7618529",
+      "afterSha256": "1b64fd7bb695c1fcd1d9c1cf4a4e838a632b714143fd618bfddba305a7618529",
+      "beforeLines": 56,
+      "afterLines": 56,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/editorial-publication.md",
+      "id": "CP03-F299",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "746b8d1275c6626cf154c0035632a886144f726c9f96c1136ee4b8275e5e4313",
+      "afterSha256": "746b8d1275c6626cf154c0035632a886144f726c9f96c1136ee4b8275e5e4313",
+      "beforeLines": 46,
+      "afterLines": 46,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/feature-map.md",
+      "id": "CP03-F300",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "ae58b1ff02217a6253cbc6de8259dbbc33c82b34416870b92a128b1122768929",
+      "afterSha256": "ae58b1ff02217a6253cbc6de8259dbbc33c82b34416870b92a128b1122768929",
+      "beforeLines": 174,
+      "afterLines": 174,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/learning-unit-one.md",
+      "id": "CP03-F301",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "eb2b348326321e0f47c200ec1216d1f0763bc28a463d04a63592f6f3d4aa2e2f",
+      "afterSha256": "eb2b348326321e0f47c200ec1216d1f0763bc28a463d04a63592f6f3d4aa2e2f",
+      "beforeLines": 87,
+      "afterLines": 87,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/lesson-authoring.md",
+      "id": "CP03-F302",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "958e3d5f201e8fd95aa88596ef8de1ae96a01d5f1fdaa2cda4ad4efa07e6d499",
+      "afterSha256": "958e3d5f201e8fd95aa88596ef8de1ae96a01d5f1fdaa2cda4ad4efa07e6d499",
+      "beforeLines": 70,
+      "afterLines": 70,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/lesson-screen.md",
+      "id": "CP03-F303",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "a576ca9c613a8d2a67015351e73d2b5db97b0945c54813d7378045de311a005c",
+      "afterSha256": "a576ca9c613a8d2a67015351e73d2b5db97b0945c54813d7378045de311a005c",
+      "beforeLines": 38,
+      "afterLines": 38,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/lesson-trail.md",
+      "id": "CP03-F304",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "49b7453c3b7eecc54a9bebe5b42afb87af32f546eca1373f7135956dbccb3f9e",
+      "afterSha256": "49b7453c3b7eecc54a9bebe5b42afb87af32f546eca1373f7135956dbccb3f9e",
+      "beforeLines": 53,
+      "afterLines": 53,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/operations-reports.md",
+      "id": "CP03-F305",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "4fd3b773709736467f4bb3a1c3063ce003b0efc6a18e182df2badbfc0389db19",
+      "afterSha256": "4fd3b773709736467f4bb3a1c3063ce003b0efc6a18e182df2badbfc0389db19",
+      "beforeLines": 67,
+      "afterLines": 67,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/release-readiness.md",
+      "id": "CP03-F306",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "4ef145128d294c6798266a924574a1336d760ccbddd02c28b94ee2d6fb9407d3",
+      "afterSha256": "4ef145128d294c6798266a924574a1336d760ccbddd02c28b94ee2d6fb9407d3",
+      "beforeLines": 93,
+      "afterLines": 93,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/reports-ui.md",
+      "id": "CP03-F307",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "7402d02df28d68910c10c42e32c4ed909205b2de5504605e6657a505759d4305",
+      "afterSha256": "7402d02df28d68910c10c42e32c4ed909205b2de5504605e6657a505759d4305",
+      "beforeLines": 46,
+      "afterLines": 46,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/roadmap.md",
+      "id": "CP03-F308",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "b2f88d1cc872a038fc3132a539ab1863ee17cc183ea01d8ccde3bfb07790c3e0",
+      "afterSha256": "b2f88d1cc872a038fc3132a539ab1863ee17cc183ea01d8ccde3bfb07790c3e0",
+      "beforeLines": 27,
+      "afterLines": 27,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/role-administration.md",
+      "id": "CP03-F309",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "667c591b59c7cba55bd33bd70f828c55b27516e363644892df7a0aa4e316dd54",
+      "afterSha256": "667c591b59c7cba55bd33bd70f828c55b27516e363644892df7a0aa4e316dd54",
+      "beforeLines": 72,
+      "afterLines": 72,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/role-management.md",
+      "id": "CP03-F310",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "c9f0c80ca450bc7033cdf7240b62e14b90dbab335894386d1c393cb88497b3da",
+      "afterSha256": "c9f0c80ca450bc7033cdf7240b62e14b90dbab335894386d1c393cb88497b3da",
+      "beforeLines": 60,
+      "afterLines": 60,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/smtp-setup.md",
+      "id": "CP03-F311",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "bf61db5886bdfdd55178f7a225dbe25a22e983f6f0d8f9cc31c32b823121be44",
+      "afterSha256": "bf61db5886bdfdd55178f7a225dbe25a22e983f6f0d8f9cc31c32b823121be44",
+      "beforeLines": 55,
+      "afterLines": 55,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/sql-foundation.md",
+      "id": "CP03-F312",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "246a94ff1edb827bab3bf8bb07a7ed2151f3b1081c4ca33b770ddaccc9d55d8e",
+      "afterSha256": "246a94ff1edb827bab3bf8bb07a7ed2151f3b1081c4ca33b770ddaccc9d55d8e",
+      "beforeLines": 62,
+      "afterLines": 62,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/staff-draft-review.md",
+      "id": "CP03-F313",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e35adfb03d7d4349468a14d58413be257c5b73704f3f99b45d0d0511c9092af5",
+      "afterSha256": "e35adfb03d7d4349468a14d58413be257c5b73704f3f99b45d0d0511c9092af5",
+      "beforeLines": 51,
+      "afterLines": 51,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/staff-sidebar.md",
+      "id": "CP03-F314",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "a2948efeddb0a766ed18077ae4455219c5b41f306227d240d3069cf121a2f648",
+      "afterSha256": "a2948efeddb0a766ed18077ae4455219c5b41f306227d240d3069cf121a2f648",
+      "beforeLines": 58,
+      "afterLines": 58,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/staff-work-ui.md",
+      "id": "CP03-F315",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "87a8561f46a9d6f046a5d69863aa4cc4351b124c3b6ba839466e99ac9b2f1ce7",
+      "afterSha256": "87a8561f46a9d6f046a5d69863aa4cc4351b124c3b6ba839466e99ac9b2f1ce7",
+      "beforeLines": 62,
+      "afterLines": 62,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/teacher-feedback.md",
+      "id": "CP03-F316",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "f2e7b0cb7bc76ceaf61c5e145c7dba7b9098cbc3ccab2f985ef64b57f3516b95",
+      "afterSha256": "f2e7b0cb7bc76ceaf61c5e145c7dba7b9098cbc3ccab2f985ef64b57f3516b95",
+      "beforeLines": 49,
+      "afterLines": 49,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/ui-acceptance.md",
+      "id": "CP03-F317",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "511ce8cad794e64a0cfe89147148accd9e06e80d0ad3d3e97d08bf25c9cc766a",
+      "afterSha256": "511ce8cad794e64a0cfe89147148accd9e06e80d0ad3d3e97d08bf25c9cc766a",
+      "beforeLines": 50,
+      "afterLines": 50,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/ui-foundation.md",
+      "id": "CP03-F318",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "5afd7343d9f82adf1a93f2a43e588ffa76e856ebf86cfb66a71fa049e23b2a9b",
+      "afterSha256": "5afd7343d9f82adf1a93f2a43e588ffa76e856ebf86cfb66a71fa049e23b2a9b",
+      "beforeLines": 39,
+      "afterLines": 39,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/work-assignments.md",
+      "id": "CP03-F319",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "ffe8204e465aefb86027cda2db8d96b0deb0dc61b3a6ce8811a44ccd2e3cb9d5",
+      "afterSha256": "ffe8204e465aefb86027cda2db8d96b0deb0dc61b3a6ce8811a44ccd2e3cb9d5",
+      "beforeLines": 49,
+      "afterLines": 49,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/writing-authoring.md",
+      "id": "CP03-F320",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "ca4d2efe1166c1bf77c8c3e01598a6bf7dc090c0305c1dd5cd1a1dc9851c33b4",
+      "afterSha256": "ca4d2efe1166c1bf77c8c3e01598a6bf7dc090c0305c1dd5cd1a1dc9851c33b4",
+      "beforeLines": 62,
+      "afterLines": 62,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "docs/writing-workspace.md",
+      "id": "CP03-F321",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "7fa3818a9b9c6f7de0727b1c5df6647c6b5d8ee1d4c7f43bc2b9a4379a6b7978",
+      "afterSha256": "7fa3818a9b9c6f7de0727b1c5df6647c6b5d8ee1d4c7f43bc2b9a4379a6b7978",
+      "beforeLines": 65,
+      "afterLines": 65,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "package.json",
+      "id": "CP03-F322",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "b616e85efffe9654fcc470a1ac040901914daf7640f1b4039516ac5cf7475f34",
+      "afterSha256": "b616e85efffe9654fcc470a1ac040901914daf7640f1b4039516ac5cf7475f34",
+      "beforeLines": 47,
+      "afterLines": 47,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "packages/.gitkeep",
+      "id": "CP03-F323",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "afterSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "beforeLines": 0,
+      "afterLines": 0,
+      "annotatedSnapshot": null
+    },
+    {
+      "path": "tools/verify-demo.mjs",
+      "id": "CP03-F324",
+      "annotationStatus": "unchanged-in-CP03",
+      "beforeSha256": "524630fabae682980fae35a9f5266187b568b91d5fa4130a9a159417370976db",
+      "afterSha256": "524630fabae682980fae35a9f5266187b568b91d5fa4130a9a159417370976db",
+      "beforeLines": 219,
+      "afterLines": 219,
+      "annotatedSnapshot": null
+    }
+  ],
+  "codeFingerprintBefore": {
+    "value": "f5330ffdb914a4b35a5bfdee4d7dfa3ee325a9b61d30b9399ae70f2e2c2287df",
+    "files": 272
+  },
+  "codeFingerprintAfter": {
+    "value": "07ea54cd088faba8fe7d67484ad4856a217dc23a82a79e3797bf58820f8861cc",
+    "files": 272
+  },
+  "onlyCommentInsertions": true
+}

@@ -1,0 +1,74 @@
+.editor {
+  min-width: 0;
+}
+.panel,
+.brief {
+  min-width: 0;
+}
+.dialog {
+  min-width: 0;
+}
+.actions {
+  min-width: 0;
+}
+.aiSource {
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-primary-soft);
+  border-radius: var(--radius-control);
+  color: var(--color-ink);
+}
+.brief {
+  margin-block: var(--space-4) var(--space-6);
+}
+.brief p,
+.brief li {
+  max-width: 85ch;
+}
+.queue {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: var(--space-4);
+}
+.queue li {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+.queue h3 {
+  margin-top: 0;
+}
+.queue p {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+.reviewGrid {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+.editor blockquote {
+  border-left: 3px solid var(--color-primary-soft);
+  background: var(--color-surface-soft);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  margin: var(--space-4) 0;
+  padding: var(--space-4);
+  white-space: pre-wrap;
+}
+.editor textarea[readonly] {
+  min-height: 20rem;
+}
+@media (min-width: 1280px) {
+  .reviewGrid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .queue li {
+    padding: var(--space-4);
+  }
+}

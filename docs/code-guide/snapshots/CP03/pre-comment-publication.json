@@ -1,0 +1,796 @@
+{
+  "checkpoint": "CP03",
+  "snapshotId": "CP03-S01",
+  "publishedBeforeCommentsAtUtc": "2026-11-06T11:35:25.520Z",
+  "files": [
+    {
+      "path": "checkpoints/CP03.md"
+    },
+    {
+      "path": "CP03-DOI-CHIEU-DONG.md"
+    },
+    {
+      "path": "CP03-LUONG-CHUNG.md"
+    },
+    {
+      "path": "snapshots/CP03/comment-plan.json"
+    },
+    {
+      "path": "snapshots/CP03/embedded.json"
+    },
+    {
+      "path": "snapshots/CP03/manifest.json"
+    },
+    {
+      "path": "snapshots/CP03/pre-comment-validation.json"
+    },
+    {
+      "path": "snapshots/CP03/report-preparation.json"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/database/migrations/001_initial.sql.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/database/migrations/010_staff_learning_access.sql.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/nest-cli.json.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/package.json.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/administration/administration.controller.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/administration/administration.module.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/administration/administration.service.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/administration/administration.validation.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/ai-feedback/ai-contract.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/ai-feedback/ai-feedback.controller.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/ai-feedback/ai-feedback.module.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/ai-feedback/ai-feedback.service.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/ai-feedback/ai-prompt.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/ai-feedback/groq-feedback.provider.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/app.controller.spec.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/app.controller.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/app.module.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/app.service.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/assignments/assignment.controller.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/assignments/assignment.module.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/assignments/assignment.service.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/assignments/assignment.validation.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/assignments/job-flow.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/auth/access.guard.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/auth/auth.config.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/auth/auth.contracts.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/auth/auth.controller.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/auth/auth.module.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/auth/auth.service.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/auth/auth.validation.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/auth/email-verification.service.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/auth/legacy-scrypt.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/auth/mail.service.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/auth/password-hasher.service.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/auth/request.guard.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/auth/session-cookie.spec.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/auth/session-cookie.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/auth/session.service.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/authoring/authoring.controller.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/authoring/authoring.module.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/authoring/authoring.service.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/authoring/authoring.validation.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/authoring/publication.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/database/database.module.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/database/database.service.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/feedback/feedback.controller.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/feedback/feedback.module.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/feedback/feedback.service.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/feedback/feedback.validation.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/learning/catalog.service.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/learning/grading.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/learning/learning-activity.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/learning/learning-space.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/learning/learning.contracts.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/learning/learning.controller.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/learning/learning.module.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/learning/lesson-flow.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/learning/progress.service.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/main.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/reports/reports.controller.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/reports/reports.module.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/reports/reports.queries.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/reports/reports.service.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/reports/reports.validation.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/writing/writing.controller.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/writing/writing.module.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/writing/writing.service.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/writing/writing.validation.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/writing-authoring/contracts.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/writing-authoring/task-content.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/writing-authoring/task-publication.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/writing-authoring/writing-authoring.controller.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/writing-authoring/writing-authoring.module.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/src/writing-authoring/writing-authoring.service.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/api/tsconfig.json.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/index.html.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/package.json.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/public/favicon.svg.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/App.test.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/App.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/account/Account.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/account/Account.test.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/account/AccountContext.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/account/AccountLayout.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/account/AccountPage.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/account/AccountProvider.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/account/api.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/account/AuthPage.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/account/sign-in-destination.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/account/SurveyDetails.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/account/VerificationPage.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/account/WorkspaceHeader.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/account/WorkspaceHeader.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/administration/AccountAccess.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/administration/AccountSearch.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/administration/Administration.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/administration/AdministrationWorkspace.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/administration/api.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/administration/labels.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/administration/RoleAssignmentForm.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/administration/RoleCatalog.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/administration/RoleEndForm.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/administration/RoleEvents.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/assignments/AdministrationHub.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/assignments/api.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/assignments/AssignmentDetail.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/assignments/AssignmentWorkspace.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/authoring/ActivityEditor.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/authoring/api.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/authoring/Authoring.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/authoring/AuthoringWorkspace.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/feedback/AiFeedbackPanel.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/feedback/AiFeedbackPanel.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/feedback/api.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/feedback/PublishedFeedback.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/feedback/Teacher.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/feedback/TeacherWorkspace.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/home/components/BrandMark.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/home/components/BrandMark.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/home/components/ExplorePrompt.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/home/components/ExplorePrompt.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/home/components/ExploreSection.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/home/components/ExploreSection.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/home/components/HomeExploration.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/home/components/HomeExploration.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/home/components/HomeHero.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/home/components/HomeHero.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/home/components/StartMenu.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/home/components/StartMenu.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/home/components/StartOrb.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/home/components/StartOrb.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/home/pages/HomePage.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/learning/ActivityAnswer.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/learning/api.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/learning/CatalogPage.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/learning/CourseCatalog.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/learning/learning-space.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/learning/Learning.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/learning/LearningLayout.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/learning/Lesson.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/learning/LessonPage.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/learning/LessonTrail.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/learning/LessonTrail.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/learning/PracticeEntryPage.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/learning/useLessonTransition.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/learning/WritingTaskPage.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/onboarding/model/survey-options.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/onboarding/model/survey.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/onboarding/pages/SurveyPage.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/onboarding/pages/SurveyPage.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/onboarding/storage/onboardingDraftStore.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/reports/api.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/reports/Reports.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/reports/ReportSummary.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/reports/ReportsWorkspace.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/reports/ReportTables.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/staff/areas.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/staff/EditorArea.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/staff/navigation.test.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/staff/navigation.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/staff/Staff.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/staff/Staff.test.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/staff/StaffLayout.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/staff/StaffLayout.test.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/staff/StaffLayout.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/staff/StaffPage.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/staff/StaffWork.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/staff/TeacherArea.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/writing/api.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/writing/draft-storage.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/writing/useWritingDraft.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/writing/writing-status.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/writing/Writing.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/writing/WritingBrief.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/writing/WritingDialog.test.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/writing/WritingDialog.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/writing/WritingHub.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/writing/WritingWorkspace.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/writing-authoring/api.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/writing-authoring/TaskForm.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/features/writing-authoring/WritingAuthoringWorkspace.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/main.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/shared/api/request.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/shared/components/Button.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/shared/components/Button.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/shared/components/FormControls.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/shared/components/FormControls.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/shared/components/MetricCard.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/shared/components/MetricCard.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/shared/components/OrbRings.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/shared/components/OrbRings.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/shared/components/PublicationTarget.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/shared/components/UiFoundation.test.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/shared/draft-backup.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/shared/pages/NoticePage.module.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/shared/pages/NoticePage.tsx.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/src/styles/global.css.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/tsconfig.app.json.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/apps/web/vite.config.ts.txt"
+    },
+    {
+      "path": "snapshots/CP03/source/package.json.txt"
+    },
+    {
+      "path": "snapshots/CP03/source-parts.json"
+    },
+    {
+      "path": "sources/CP03-01.md"
+    },
+    {
+      "path": "sources/CP03-02.md"
+    },
+    {
+      "path": "sources/CP03-03.md"
+    },
+    {
+      "path": "sources/CP03-04.md"
+    },
+    {
+      "path": "sources/CP03-05.md"
+    },
+    {
+      "path": "sources/CP03-06.md"
+    },
+    {
+      "path": "sources/CP03-07.md"
+    },
+    {
+      "path": "sources/CP03-08.md"
+    },
+    {
+      "path": "sources/CP03-09.md"
+    },
+    {
+      "path": "sources/CP03-10.md"
+    },
+    {
+      "path": "sources/CP03-11.md"
+    },
+    {
+      "path": "sources/CP03-12.md"
+    },
+    {
+      "path": "sources/CP03-13.md"
+    },
+    {
+      "path": "sources/CP03-14.md"
+    },
+    {
+      "path": "sources/CP03-15.md"
+    },
+    {
+      "path": "sources/CP03-16.md"
+    },
+    {
+      "path": "sources/CP03-17.md"
+    },
+    {
+      "path": "sources/CP03-18.md"
+    },
+    {
+      "path": "sources/CP03-19.md"
+    },
+    {
+      "path": "sources/CP03-20.md"
+    },
+    {
+      "path": "sources/CP03-21.md"
+    }
+  ],
+  "reportHashes": [
+    {
+      "path": "checkpoints/CP03.md",
+      "sha256": "091d86561a3ca4e5fb519bc232b72c31cb54046a9e1099cec98ecd233f45dab1"
+    },
+    {
+      "path": "CP03-DOI-CHIEU-DONG.md",
+      "sha256": "1a57a5c79ee1a4c90db6919f64f5c9c34520bd2ae81a37c4e318bc6d1e359f09"
+    },
+    {
+      "path": "CP03-LUONG-CHUNG.md",
+      "sha256": "33ae01c83b6f70c06a38a816bac7274daedba48b546486cc09c28a9386df1d19"
+    },
+    {
+      "path": "sources/CP03-01.md",
+      "sha256": "b6eb33180270e39d5e25a332cbbdf6b098d8cfee50e75885e62d04e7bbe54c29"
+    },
+    {
+      "path": "sources/CP03-02.md",
+      "sha256": "10ab70298f8c3fef2fb8d721b2136a0812b84e7735571a971255eb84a01f47ec"
+    },
+    {
+      "path": "sources/CP03-03.md",
+      "sha256": "f77cfd88d2faabb968d0debd4f3bb5a6cf46f52bbf932b6b0c1537ee33b861bc"
+    },
+    {
+      "path": "sources/CP03-04.md",
+      "sha256": "f72f1b5dc2cd3b33f3c0468b6552d966872281be7d0206e6ffabf0e2023b9c59"
+    },
+    {
+      "path": "sources/CP03-05.md",
+      "sha256": "1bcac1599a4ffbbea9eafa060196a168856258f8c7935d7525adbf0663cae3d8"
+    },
+    {
+      "path": "sources/CP03-06.md",
+      "sha256": "c51228f4d7e6f3e7cf85e756fa8d87b9bd3fb9a1891c71e82ad3140165de112a"
+    },
+    {
+      "path": "sources/CP03-07.md",
+      "sha256": "fb0898df269d2b7dc26128d27579f91c1fc0186284883ff7963a7963057611b4"
+    },
+    {
+      "path": "sources/CP03-08.md",
+      "sha256": "4f6348ad414a7fd41560939959fbcc8a1513d2e7335baad61b6d4bca9e507be4"
+    },
+    {
+      "path": "sources/CP03-09.md",
+      "sha256": "63c416b73f668da34645b2a2359370e587efa3eca78196dcaad9df306a66a59a"
+    },
+    {
+      "path": "sources/CP03-10.md",
+      "sha256": "b3b7abb46ece87288c71e843fcf11a6cfca0c81a24dc57642b0623075daf143c"
+    },
+    {
+      "path": "sources/CP03-11.md",
+      "sha256": "bce8585b501b7d5a83d330c3a54a060d5c442395bd3909fd3f1baba6c4ddd1af"
+    },
+    {
+      "path": "sources/CP03-12.md",
+      "sha256": "b0093501f498624a921c81f414296b54a9606006f820d547a0680757c69f1abd"
+    },
+    {
+      "path": "sources/CP03-13.md",
+      "sha256": "66f693a6d987ac3230993c16dded534c41d026fa1e027f7d8390b6e8116ea07a"
+    },
+    {
+      "path": "sources/CP03-14.md",
+      "sha256": "5055d64d7cd802f663b137b85d15bcd6a32e9c1c25679a3edd4d8fb94ecd77c5"
+    },
+    {
+      "path": "sources/CP03-15.md",
+      "sha256": "a75bc845c48196e003a841e89984395edce670ff9b0eabb609c84f5683060db7"
+    },
+    {
+      "path": "sources/CP03-16.md",
+      "sha256": "1fb4a945273c601abc07f865977a17e0c8faae8bccb7d1d11410c7ffcf0879bc"
+    },
+    {
+      "path": "sources/CP03-17.md",
+      "sha256": "42199c8a850c771a051389371eee64eff882d5af570cbb0e45c45719fc413b23"
+    },
+    {
+      "path": "sources/CP03-18.md",
+      "sha256": "1f80b469f011c49b25545ef781cbd341c61f531a8aa13b61ec45ceb3002c9e65"
+    },
+    {
+      "path": "sources/CP03-19.md",
+      "sha256": "32ef4e655fb849d773e46dd84299930af062ecda264c7f947af081c47f05b06b"
+    },
+    {
+      "path": "sources/CP03-20.md",
+      "sha256": "af29a4f9748421413be762b2206edb0f696e35c0d2bb7e31cc84de4a9d186955"
+    },
+    {
+      "path": "sources/CP03-21.md",
+      "sha256": "407e68b2aedbdfda6e52af872642bfad64bff2abeb81d764ed7565189a77a7df"
+    }
+  ],
+  "sourceCommentsApplied": false
+}

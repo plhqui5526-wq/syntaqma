@@ -1,0 +1,75 @@
+/**
+ * Style orb trang chủ, trạng thái mở/hover/focus và chuyển động trang trí.
+ */
+.orb {
+  --orb-size: clamp(16rem, 25vw, 20rem);
+
+  inline-size: var(--orb-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+
+  position: relative;
+
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+
+  transition: transform 180ms ease;
+  animation: spin 3s linear infinite;
+}
+
+.startPrompt {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 800;
+  color: var(--color-primary);
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: spin-counter 3s linear infinite;
+}
+
+.orb:focus-visible {
+  outline: 3px solid #054fce;
+  outline-offset: 6px;
+}
+
+.orb:active {
+  transform: scale(0.975);
+}
+
+@media (hover: hover) {
+  .orb[data-state='open'] {
+    --orb-outer-turn: 360deg;
+    --orb-inner-turn: -360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb,
+  .startPrompt {
+    transition: none;
+    animation: none;
+  }
+  .orb:active {
+    transform: none;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-counter {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
