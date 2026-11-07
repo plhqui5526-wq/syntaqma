@@ -16,6 +16,7 @@ export interface Activity {
 }
 
 export interface Lesson {
+  space?: 'study' | 'practice';
   id: string;
   unitId: string;
   courseId: string;

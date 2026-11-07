@@ -5,6 +5,7 @@ import {
   Header,
   HttpCode,
   Param,
+  Query,
   Post,
   Req,
   UseGuards,
@@ -18,6 +19,7 @@ import type { AuthenticatedRequest } from '../auth/access.guard.js';
 import { AuthRequestGuard } from '../auth/request.guard.js';
 import { CatalogService } from './catalog.service.js';
 import { ProgressService } from './progress.service.js';
+import { parseSpace } from './learning-space.js';
 import { parseProgressInput } from './grading.js';
 
 @Controller('api/learning')
@@ -31,21 +33,57 @@ export class LearningController {
 
   @Get('catalog')
   @Header('Cache-Control', 'no-store')
-  catalogPage(@Req() request: AuthenticatedRequest) {
-    return this.catalog.catalog(request.authenticatedUser.id);
+  catalogPage(
+    @Req() request: AuthenticatedRequest,
+    @Query('space') space?: string,
+  ) {
+    return this.catalog.catalog(
+      request.authenticatedUser.id,
+      parseSpace(space),
+    );
   }
 
   @Get('lessons/:id')
   @Header('Cache-Control', 'no-store')
-  lesson(@Param('id') id: string) {
-    return this.catalog.lesson(id);
+  lesson(
+    @Req() request: AuthenticatedRequest,
+    @Param('id') id: string,
+    @Query('space') space?: string,
+  ) {
+    return this.catalog.accessibleLesson(
+      request.authenticatedUser.id,
+      id,
+      parseSpace(space),
+    );
+  }
+
+  @Get('writing-tasks/:id')
+  @Header('Cache-Control', 'no-store')
+  writingTask(
+    @Req() request: AuthenticatedRequest,
+    @Param('id') id: string,
+    @Query('space') space?: string,
+  ) {
+    return this.catalog.writingTask(
+      request.authenticatedUser.id,
+      id,
+      parseSpace(space),
+    );
   }
 
   @Post('lessons/:id/open')
   @HttpCode(200)
   @Header('Cache-Control', 'no-store')
-  open(@Req() request: AuthenticatedRequest, @Param('id') id: string) {
-    return this.progress.open(request.authenticatedUser.id, id);
+  open(
+    @Req() request: AuthenticatedRequest,
+    @Param('id') id: string,
+    @Query('space') space?: string,
+  ) {
+    return this.progress.open(
+      request.authenticatedUser.id,
+      id,
+      parseSpace(space),
+    );
   }
 
   @Post('lessons/:id/progress')
@@ -55,11 +93,13 @@ export class LearningController {
     @Req() request: AuthenticatedRequest,
     @Param('id') id: string,
     @Body() body: unknown,
+    @Query('space') space?: string,
   ) {
     return this.progress.save(
       request.authenticatedUser.id,
       id,
       parseProgressInput(body),
+      parseSpace(space),
     );
   }
 }

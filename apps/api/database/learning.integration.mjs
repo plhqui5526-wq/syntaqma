@@ -10,7 +10,7 @@ import {
 } from './connection.mjs';
 import { databaseTables, readMigrations } from './schema.mjs';
 import { runMigrations } from './migrate.mjs';
-import { seedAccess } from './seed.mjs';
+import { seedAccess, seedCourses } from './seed.mjs';
 import { readUnitPackage, importUnit } from './import-unit.mjs';
 
 let connection;
@@ -43,6 +43,12 @@ try {
   owned = true;
   await runMigrations(connection);
   await seedAccess(connection);
+  await seedCourses(connection);
+  await seedCourses(connection);
+  const [[courseCount]] = await connection.query(
+    "SELECT COUNT(*) AS count FROM KhoaHoc WHERE khongGian='study'",
+  );
+  assert.equal(courseCount.count, 3, 'Course seeding must be idempotent');
   const content = await readUnitPackage();
   assert.equal((await importUnit(connection, content)).imported, true);
   assert.equal((await importUnit(connection, content)).imported, false);
@@ -52,7 +58,7 @@ try {
   const [[counts]] =
     await connection.query(`SELECT (SELECT COUNT(*) FROM BaiHoc) AS lessons,
     (SELECT COUNT(*) FROM HoatDongBaiHoc) AS activities, (SELECT COUNT(*) FROM ChinhSachChamDiemHoatDong) AS policies,
-    (SELECT COUNT(*) FROM NguLieuHocPhan) AS texts, (SELECT COUNT(*) FROM DeBaiViet) AS tasks`);
+    (SELECT COUNT(*) FROM NguLieuHocPhan n JOIN HocPhan h ON h.maHocPhan=n.hocPhanId JOIN PhienBanKhoaHoc p ON p.maPhienBanKhoaHoc=h.phienBanKhoaHocId JOIN KhoaHoc k ON k.maKhoaHoc=p.khoaHocId WHERE k.khongGian='study') AS texts, (SELECT COUNT(*) FROM DeBaiViet) AS tasks`);
   assert.deepEqual(
     { ...counts },
     { lessons: 7, activities: 77, policies: 56, texts: 1, tasks: 1 },
@@ -106,7 +112,8 @@ try {
     cookie = learner.cookie,
     customHeader = true,
   ) {
-    const response = await fetch(origin + '/api/learning' + path, {
+    const endpoint = path.startsWith('/api/') ? path : '/api/learning' + path;
+    const response = await fetch(origin + endpoint, {
       method: body === undefined ? 'GET' : 'POST',
       headers: {
         ...(cookie ? { Cookie: cookie } : {}),
@@ -124,14 +131,65 @@ try {
   }
   const path = `/lessons/${content.lessons[0].id}`;
   assert.equal((await call('/catalog', undefined, '')).status, 401);
-  assert.equal((await call('/catalog', undefined, teacher.cookie)).status, 403);
+  assert.equal((await call('/catalog', undefined, teacher.cookie)).status, 200);
   assert.equal(
     (await call(path + '/open', {}, learner.cookie, false)).status,
     403,
   );
   assert.equal((await call('/lessons/missing/open', {})).status, 404);
   const catalog = await call('/catalog');
+  assert.deepEqual(
+    catalog.data.courses.map((course) => [course.title, course.availability]),
+    [
+      ['Writing 1', 'available'],
+      ['Writing 2', 'coming-soon'],
+      ['Writing 3', 'coming-soon'],
+    ],
+  );
+  const writingId = catalog.data.courses[0].units[0].writingTask.id;
+  const writingPath = `/writing-tasks/${writingId}`;
+  assert.equal((await call(writingPath)).status, 403);
+  assert.equal((await call(writingPath, undefined, '')).status, 401);
+  assert.equal((await call('/writing-tasks/missing')).status, 404);
   assert.equal(catalog.data.courses[0].units[0].lessons.length, 7);
+  assert.deepEqual(
+    catalog.data.courses[0].units[0].lessons.map((lesson) => lesson.access),
+    ['available', ...Array(6).fill('locked')],
+  );
+  const nextPath = `/lessons/${content.lessons[1].id}`;
+  assert.equal((await call(nextPath)).status, 403);
+  assert.equal((await call(nextPath + '/open', {})).status, 403);
+  assert.equal(
+    (
+      await call(nextPath + '/progress', {
+        revision: 0,
+        requestId: randomUUID(),
+        action: 'continue',
+        activityId: 'reading-1',
+      })
+    ).status,
+    403,
+  );
+  const [[beforeOpen]] = await connection.query(
+    'SELECT COUNT(*) AS count FROM TienDoBaiHoc',
+  );
+  assert.equal(beforeOpen.count, 0, 'Locked lesson must not create progress');
+  await connection.execute(
+    "UPDATE BaiHoc SET trangThai = 'BiKhoa' WHERE maCongKhai = ?",
+    [content.lessons[0].id],
+  );
+  assert.equal(
+    (await call('/catalog')).data.courses[0].units[0].lessons[0].access,
+    'locked',
+  );
+  assert.equal((await call(path)).status, 403);
+  await connection.execute(
+    "UPDATE BaiHoc SET trangThai = 'SanSang' WHERE maCongKhai = ?",
+    [content.lessons[0].id],
+  );
+  check(
+    'sequential access blocks direct content, open and save requests without creating progress; unpublished lessons stay visible and locked',
+  );
   assert.equal(catalog.data.courses[0].units[0].writingTask.maxSentences, 6);
   const publicLesson = await call(path);
   assert.equal(publicLesson.data.activities.length, 11);
@@ -143,6 +201,155 @@ try {
   );
   check(
     'real HTTP enforces session, current permission and origin; public content contains no answer policy',
+  );
+
+  const lastPath = `/lessons/${content.lessons.at(-1).id}`;
+  const staff = [teacher, await user('BienTapVien'), await user('QuanTriVien')];
+  for (const person of staff) {
+    const staffCatalog = await call('/catalog', undefined, person.cookie);
+    assert.equal(staffCatalog.status, 200);
+    assert.deepEqual(
+      staffCatalog.data.courses[0].units[0].lessons.map((lesson) => [
+        lesson.access,
+        lesson.status,
+      ]),
+      Array.from({ length: 7 }, () => ['available', 'new']),
+    );
+    assert.equal(
+      (await call(writingPath, undefined, person.cookie)).status,
+      200,
+    );
+    assert.equal(
+      staffCatalog.data.courses[0].units[0].writingTask.access,
+      'available',
+    );
+    const workspace = await call(
+      '/api/writing/tasks/' + writingId + '/open',
+      {},
+      person.cookie,
+    );
+    assert.equal(workspace.status, 200);
+    const draftPath = '/api/writing/workspaces/' + workspace.data.id;
+    const draft = await call(
+      draftPath + '/draft',
+      {
+        revision: workspace.data.revision,
+        key: randomUUID(),
+        content: 'My name is Mai. I enjoy learning English.',
+        outline: 'Introduce myself.',
+      },
+      person.cookie,
+    );
+    assert.equal(draft.status, 200);
+    assert.equal(
+      draft.data.content,
+      'My name is Mai. I enjoy learning English.',
+    );
+    assert.equal((await call(draftPath, undefined, other.cookie)).status, 404);
+    const last = await call(lastPath, undefined, person.cookie);
+    assert.equal(last.status, 200);
+    assert.equal(JSON.stringify(last.data).includes('accepted'), false);
+    const opened = await call(lastPath + '/open', {}, person.cookie);
+    assert.equal(opened.status, 200);
+    const action = {
+      revision: opened.data.revision,
+      requestId: randomUUID(),
+      action: 'visit',
+      activityId: opened.data.currentActivityId,
+    };
+    const saved = await call(lastPath + '/progress', action, person.cookie);
+    assert.equal(saved.status, 200);
+    assert.equal(saved.data.completed, false);
+    assert.deepEqual(saved.data.completedActivityIds, []);
+
+    // The same session must return to sequential access when staff access expires.
+    await connection.execute(
+      `INSERT INTO PhanCongVaiTro (maPhanCong,taiKhoanId,vaiTroId,khoaDangHieuLuc)
+       SELECT ?,?,maVaiTro,CONCAT(?,':',maVaiTro) FROM VaiTro WHERE tenVaiTro='NguoiHoc'`,
+      [randomUUID(), person.id, person.id],
+    );
+    const staffWhere = `taiKhoanId = ? AND vaiTroId IN
+      (SELECT maVaiTro FROM VaiTro WHERE tenVaiTro IN ('GiaoVien','BienTapVien','QuanTriVien'))`;
+    await connection.execute(
+      `UPDATE PhanCongVaiTro SET ngayBatDau = DATE_ADD(NOW(3), INTERVAL 1 DAY) WHERE ${staffWhere}`,
+      [person.id],
+    );
+    assert.equal((await call(lastPath, undefined, person.cookie)).status, 403);
+    assert.equal(
+      (await call(writingPath, undefined, person.cookie)).status,
+      403,
+    );
+    await connection.execute(
+      `UPDATE PhanCongVaiTro SET ngayBatDau = DATE_SUB(NOW(3), INTERVAL 1 DAY),
+       ngayKetThuc = DATE_SUB(NOW(3), INTERVAL 1 SECOND) WHERE ${staffWhere}`,
+      [person.id],
+    );
+    assert.equal(
+      (await call(lastPath + '/open', {}, person.cookie)).status,
+      403,
+    );
+    assert.equal(
+      (await call(writingPath, undefined, person.cookie)).status,
+      403,
+    );
+    await connection.execute(
+      `UPDATE PhanCongVaiTro SET ngayKetThuc = NULL, trangThai = 'DaKetThuc' WHERE ${staffWhere}`,
+      [person.id],
+    );
+    assert.equal(
+      (
+        await call(
+          lastPath + '/progress',
+          { ...action, revision: saved.data.revision, requestId: randomUUID() },
+          person.cookie,
+        )
+      ).status,
+      403,
+    );
+    const revokedCatalog = await call('/catalog', undefined, person.cookie);
+    assert.equal(
+      revokedCatalog.data.courses[0].units[0].writingTask.access,
+      'locked',
+    );
+    assert.equal(
+      (await call(writingPath, undefined, person.cookie)).status,
+      403,
+    );
+    // Keep existing private work readable, as when a published task is later hidden.
+    assert.equal(
+      (await call(draftPath, undefined, person.cookie)).data.content,
+      draft.data.content,
+    );
+    assert.equal(
+      revokedCatalog.data.courses[0].units[0].lessons.at(-1).access,
+      'locked',
+    );
+    assert.equal(
+      revokedCatalog.data.courses[0].units[0].lessons.at(-1).status,
+      'started',
+    );
+    await connection.execute(
+      `UPDATE PhanCongVaiTro SET trangThai = 'DangHieuLuc' WHERE ${staffWhere}`,
+      [person.id],
+    );
+    assert.equal(
+      (await call(lastPath + '/open', {}, person.cookie)).data.revision,
+      saved.data.revision,
+    );
+    await connection.execute(
+      "UPDATE BaiHoc SET trangThai='BiKhoa' WHERE maCongKhai=?",
+      [content.lessons.at(-1).id],
+    );
+    assert.equal((await call(lastPath, undefined, person.cookie)).status, 403);
+    await connection.execute(
+      "UPDATE BaiHoc SET trangThai='SanSang' WHERE maCongKhai=?",
+      [content.lessons.at(-1).id],
+    );
+  }
+  assert.deepEqual((await call('/catalog')).data, catalog.data);
+  assert.equal((await call(lastPath, undefined, other.cookie)).status, 403);
+  check(
+    'all three staff roles can open lessons and create/save own writing without prerequisites; ineffective staff assignments restore prerequisite checks and retain private work',
   );
 
   let state = (await call(path + '/open', {})).data;
@@ -329,8 +536,47 @@ try {
     assert.equal(state.completed, true);
     assert.equal(state.completedActivityIds.length, 11);
     assert.deepEqual((await call(lessonPath + '/open', {})).data, state);
+    const access = (await call('/catalog')).data.courses[0].units[0].lessons;
+    const completedCount =
+      content.lessons.findIndex((item) => item.id === lesson.id) + 1;
+    assert.deepEqual(
+      access.map((item) => item.access),
+      access.map((_, index) =>
+        index < completedCount
+          ? 'completed'
+          : index === completedCount
+            ? 'available'
+            : 'locked',
+      ),
+    );
+    assert.equal(
+      (await call(path)).status,
+      200,
+      'Completed lessons remain reviewable',
+    );
+    assert.equal(
+      (await call(nextPath, undefined, other.cookie)).status,
+      403,
+      'One learner cannot unlock lessons for another',
+    );
   }
   const finishedCatalog = await call('/catalog');
+  assert.equal(
+    finishedCatalog.data.courses[0].units[0].writingTask.access,
+    'available',
+  );
+  const writingBrief = await call(writingPath);
+  assert.equal(writingBrief.status, 200);
+  assert.equal(writingBrief.data.prompt, content.unit.writingTask.prompt);
+  assert.deepEqual(
+    writingBrief.data.requirements,
+    content.unit.writingTask.requirements,
+  );
+  assert.equal(writingBrief.data.centralText.sentences.length, 12);
+  assert.equal((await call(writingPath, undefined, other.cookie)).status, 403);
+  check(
+    'three real course entries remain visible; the Unit writing brief unlocks after all lessons and stays isolated by account',
+  );
   assert.equal(
     finishedCatalog.data.courses[0].units[0].lessons.every(
       (lesson) => lesson.status === 'completed',

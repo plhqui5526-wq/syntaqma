@@ -8,5 +8,6 @@ import { LearningController } from './learning.controller.js';
   imports: [AuthModule],
   controllers: [LearningController],
   providers: [CatalogService, ProgressService],
+  exports: [CatalogService],
 })
 export class LearningModule {}

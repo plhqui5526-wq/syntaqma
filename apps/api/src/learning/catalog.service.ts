@@ -1,38 +1,56 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import type { RowDataPacket } from 'mysql2/promise';
 import { DatabaseService } from '../database/database.service.js';
 import { jsonValue } from './learning.contracts.js';
 import type { Activity, Lesson } from './learning.contracts.js';
+import type { LearningSpace } from './learning-space.js';
 import { readingPages } from './lesson-flow.js';
 
 @Injectable()
 export class CatalogService {
   constructor(private readonly database: DatabaseService) {}
 
-  async catalog(accountId: string) {
+  async catalog(accountId: string, space: LearningSpace = 'study') {
+    const [staffAssignments] = await this.database
+      .getPool()
+      .execute<RowDataPacket[]>(
+        `SELECT p.maPhanCong FROM PhanCongVaiTro p
+        JOIN VaiTro v ON v.maVaiTro = p.vaiTroId
+        WHERE p.taiKhoanId = ? AND v.tenVaiTro IN ('QuanTriVien', 'GiaoVien', 'BienTapVien')
+          AND p.trangThai = 'DangHieuLuc' AND p.ngayBatDau <= NOW(3)
+          AND (p.ngayKetThuc IS NULL OR p.ngayKetThuc > NOW(3)) LIMIT 1`,
+        [accountId],
+      );
+    const canLearnOutOfOrder = staffAssignments.length > 0;
     const [rows] = await this.database.getPool().execute<RowDataPacket[]>(
       `SELECT
       k.maCongKhai AS courseId, k.tenKhoaHoc AS courseTitle,
       h.maCongKhai AS unitId, h.tenHocPhan AS unitTitle, h.thuTu AS unitNumber,
       b.maCongKhai AS lessonId, b.soBaiHoc AS lessonNumber, b.tieuDe AS lessonTitle,
-      b.thoiLuongDuKienPhut AS estimatedMinutes, t.trangThai AS progressStatus,
+      b.thoiLuongDuKienPhut AS estimatedMinutes, b.trangThai AS lessonState, t.trangThai AS progressStatus,
       n.tieuDe AS textTitle, n.cacCau AS sentences, n.thongTinBoSung AS textNotes,
-      d.deBai AS writingPrompt, d.yeuCau AS requirements, d.soCauToiThieu AS minSentences, d.soCauToiDa AS maxSentences
+      d.maCongKhai AS writingId, d.tieuDe AS writingTitle, w.trangThai AS writingStatus,
+      d.deBai AS writingPrompt, d.huongDan AS writingInstructions, d.yeuCau AS requirements, d.soCauToiThieu AS minSentences, d.soCauToiDa AS maxSentences
       FROM KhoaHoc k JOIN PhienBanKhoaHoc p ON p.khoaHocId = k.maKhoaHoc
       JOIN HocPhan h ON h.phienBanKhoaHocId = p.maPhienBanKhoaHoc
-      JOIN BaiHoc b ON b.hocPhanId = h.maHocPhan
+      LEFT JOIN BaiHoc b ON b.hocPhanId = h.maHocPhan
       JOIN NguLieuHocPhan n ON n.hocPhanId = h.maHocPhan
       LEFT JOIN DeBaiViet d ON d.hocPhanId = h.maHocPhan AND d.hienThi = true
+      LEFT JOIN HoSoBaiViet w ON w.deBaiId = d.maDeBai AND w.nguoiHocId = ?
       LEFT JOIN HanhTrinhHocTap j ON j.phienBanKhoaHocId = p.maPhienBanKhoaHoc AND j.taiKhoanId = ?
       LEFT JOIN TienDoBaiHoc t ON t.hanhTrinhId = j.maHanhTrinh AND t.baiHocId = b.maBaiHoc
-      WHERE k.hienThi = true AND p.trangThai = 'DaXuatBan' AND b.trangThai = 'SanSang'
+      WHERE k.hienThi = true AND k.khongGian = ? AND p.trangThai = 'DaXuatBan'
         AND p.maPhienBanKhoaHoc = COALESCE(
           (SELECT j2.phienBanKhoaHocId FROM HanhTrinhHocTap j2 JOIN PhienBanKhoaHoc p2 ON p2.maPhienBanKhoaHoc = j2.phienBanKhoaHocId
             WHERE j2.taiKhoanId = ? AND p2.khoaHocId = k.maKhoaHoc AND p2.trangThai = 'DaXuatBan' ORDER BY j2.thoiDiemBatDau DESC, j2.maHanhTrinh DESC LIMIT 1),
           (SELECT p3.maPhienBanKhoaHoc FROM PhienBanKhoaHoc p3 WHERE p3.khoaHocId = k.maKhoaHoc AND p3.trangThai = 'DaXuatBan'
             ORDER BY p3.thoiDiemXuatBan DESC, p3.maPhienBanKhoaHoc DESC LIMIT 1))
       ORDER BY k.thuTu, h.thuTu, b.thuTu`,
-      [accountId, accountId],
+      [accountId, accountId, space, accountId],
     );
     type Unit = {
       id: string;
@@ -40,10 +58,15 @@ export class CatalogService {
       number: number;
       centralText: Lesson['centralText'];
       writingTask: {
+        id: string;
+        title: string;
+        access: 'locked' | 'available';
+        status: string | null;
         prompt: string;
+        instructions: string;
         requirements: string[];
-        minSentences: number;
-        maxSentences: number;
+        minSentences: number | null;
+        maxSentences: number | null;
       } | null;
       lessons: {
         id: string;
@@ -51,13 +74,36 @@ export class CatalogService {
         title: string;
         estimatedMinutes: number;
         status: string;
+        access: 'locked' | 'available' | 'completed';
       }[];
     };
-    const courses: { id: string; title: string; units: Unit[] }[] = [];
+    const [courseRows] = await this.database
+      .getPool()
+      .execute<RowDataPacket[]>(
+        'SELECT maCongKhai AS id, tenKhoaHoc AS title FROM KhoaHoc WHERE hienThi = true AND khongGian = ? ORDER BY thuTu, maCongKhai',
+        [space],
+      );
+    const courses: {
+      id: string;
+      title: string;
+      availability: 'available' | 'coming-soon';
+      units: Unit[];
+    }[] = courseRows.map((course) => ({
+      id: course.id,
+      title: course.title,
+      availability: 'coming-soon',
+      units: [],
+    }));
+    const completedBefore = new Map<string, boolean>();
     for (const row of rows) {
       let course = courses.find((item) => item.id === row.courseId);
       if (!course) {
-        course = { id: row.courseId, title: row.courseTitle, units: [] };
+        course = {
+          id: row.courseId,
+          title: row.courseTitle,
+          availability: 'coming-soon',
+          units: [],
+        };
         courses.push(course);
       }
       let unit = course.units.find((item) => item.id === row.unitId);
@@ -73,7 +119,12 @@ export class CatalogService {
           },
           writingTask: row.writingPrompt
             ? {
+                id: row.writingId,
+                title: row.writingTitle,
+                access: 'locked',
+                status: row.writingStatus,
                 prompt: row.writingPrompt,
+                instructions: row.writingInstructions ?? '',
                 requirements: jsonValue(row.requirements),
                 minSentences: row.minSentences,
                 maxSentences: row.maxSentences,
@@ -83,11 +134,23 @@ export class CatalogService {
         };
         course.units.push(unit);
       }
+      if (!row.lessonId) continue;
+      const ready = row.lessonState === 'SanSang';
+      if (ready) course.availability = 'available';
+      const completed = row.progressStatus === 'DaHoanThanh';
+      const previousComplete = completedBefore.get(course.id) ?? true;
       unit.lessons.push({
         id: row.lessonId,
         number: row.lessonNumber,
         title: row.lessonTitle,
         estimatedMinutes: row.estimatedMinutes,
+        access: !ready
+          ? 'locked'
+          : completed
+            ? 'completed'
+            : canLearnOutOfOrder || previousComplete
+              ? 'available'
+              : 'locked',
         status:
           row.progressStatus === 'DaHoanThanh'
             ? 'completed'
@@ -95,14 +158,76 @@ export class CatalogService {
               ? 'started'
               : 'new',
       });
+      completedBefore.set(course.id, previousComplete && ready && completed);
     }
-    return { courses };
+    for (const course of courses) {
+      for (const unit of course.units) {
+        if (unit.writingTask)
+          unit.writingTask.access =
+            canLearnOutOfOrder ||
+            (unit.lessons.length > 0 &&
+              unit.lessons.every((lesson) => lesson.access === 'completed'))
+              ? 'available'
+              : 'locked';
+      }
+    }
+    return { space, courses };
+  }
+
+  async writingTask(
+    accountId: string,
+    id: string,
+    space: LearningSpace = 'study',
+  ) {
+    const { courses } = await this.catalog(accountId, space);
+    for (const course of courses) {
+      for (const unit of course.units) {
+        if (unit.writingTask?.id !== id) continue;
+        if (unit.writingTask.access === 'locked')
+          throw new ForbiddenException(
+            'Hoàn thành các bài học trong Unit để mở nhiệm vụ viết.',
+          );
+        return {
+          ...unit.writingTask,
+          space,
+          courseId: course.id,
+          courseTitle: course.title,
+          unitTitle: unit.title,
+          unitNumber: unit.number,
+          centralText: unit.centralText,
+        };
+      }
+    }
+    throw new NotFoundException('Không tìm thấy nhiệm vụ viết.');
+  }
+
+  async accessibleLesson(
+    accountId: string,
+    id: string,
+    space: LearningSpace = 'study',
+  ): Promise<Lesson> {
+    const catalog = await this.catalog(accountId, space);
+    const item = catalog.courses
+      .flatMap((course) => course.units)
+      .flatMap((unit) => unit.lessons)
+      .find((lesson) => lesson.id === id);
+    if (!item)
+      throw new NotFoundException(
+        'Không tìm thấy bài học trong khóa học hiện tại.',
+      );
+    if (item.access === 'locked')
+      throw new ForbiddenException({
+        code: 'LESSON_LOCKED',
+        message:
+          'Bài học chưa được mở. Hãy hoàn thành các bài trước trên lộ trình.',
+      });
+    return this.lesson(id);
   }
 
   async lesson(id: string): Promise<Lesson> {
     const [rows] = await this.database.getPool().execute<RowDataPacket[]>(
       `SELECT b.*, h.maCongKhai AS unitPublicId,
-      k.maCongKhai AS coursePublicId, k.tenKhoaHoc AS courseTitle, h.tenHocPhan AS unitTitle, h.thuTu AS unitNumber,
+      k.khongGian AS space, k.maCongKhai AS coursePublicId, k.tenKhoaHoc AS courseTitle, h.tenHocPhan AS unitTitle, h.thuTu AS unitNumber,
       n.tieuDe AS textTitle, n.cacCau AS sentences, n.thongTinBoSung AS textNotes
       FROM BaiHoc b JOIN HocPhan h ON h.maHocPhan = b.hocPhanId
       JOIN PhienBanKhoaHoc p ON p.maPhienBanKhoaHoc = h.phienBanKhoaHocId
@@ -124,6 +249,7 @@ export class CatalogService {
     return {
       id,
       unitId: row.unitPublicId,
+      space: row.space,
       courseId: row.coursePublicId,
       number: row.soBaiHoc,
       courseTitle: row.courseTitle,

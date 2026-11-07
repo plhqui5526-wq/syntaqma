@@ -1,3 +1,4 @@
+import { recordLearningActivity } from './learning-activity.js';
 import {
   BadRequestException,
   ConflictException,
@@ -14,6 +15,7 @@ import type {
   LessonProgress,
   ProgressInput,
 } from './learning.contracts.js';
+import type { LearningSpace } from './learning-space.js';
 import { gradeAnswer } from './grading.js';
 import {
   restoreFlow,
@@ -84,16 +86,34 @@ export class ProgressService {
     };
   }
 
-  async open(accountId: string, lessonId: string) {
-    const lesson = await this.catalog.lesson(lessonId);
-    return this.database.transaction(
-      async (connection) =>
-        (await this.lockProgress(connection, accountId, lesson)).state,
+  async open(
+    accountId: string,
+    lessonId: string,
+    space: LearningSpace = 'study',
+  ) {
+    const lesson = await this.catalog.accessibleLesson(
+      accountId,
+      lessonId,
+      space,
     );
+    return this.database.transaction(async (connection) => {
+      const progress = await this.lockProgress(connection, accountId, lesson);
+      await recordLearningActivity(connection, accountId, space, 'lesson');
+      return progress.state;
+    });
   }
 
-  async save(accountId: string, lessonId: string, input: ProgressInput) {
-    const lesson = await this.catalog.lesson(lessonId);
+  async save(
+    accountId: string,
+    lessonId: string,
+    input: ProgressInput,
+    space: LearningSpace = 'study',
+  ) {
+    const lesson = await this.catalog.accessibleLesson(
+      accountId,
+      lessonId,
+      space,
+    );
     const activity = lesson.activities.find(
       (item) => item.id === input.activityId,
     );
@@ -257,6 +277,7 @@ export class ProgressService {
         `UPDATE HanhTrinhHocTap SET thoiDiemHoatDongGanNhat = NOW(3) WHERE maHanhTrinh = ?`,
         [journeyId],
       );
+      await recordLearningActivity(connection, accountId, space, 'lesson');
       // A completed lesson does not complete the course's separate writing tasks.
       return state;
     });
