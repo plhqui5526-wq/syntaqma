@@ -1,4 +1,14 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
+import { createMemoryRouter, RouterProvider } from 'react-router-dom';
+import { AccountContext } from '../account/AccountContext';
+import { LessonPage } from './LessonPage';
+import { LearningGate } from './LearningLayout';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../../App';
@@ -40,6 +50,47 @@ const initial: Progress = {
   awaitingContinue: false,
 };
 
+const context = {
+  session: {
+    status: 'authenticated' as const,
+    user: {
+      id: 'learner',
+      displayName: 'Learner',
+      email: 'learner@example.test',
+      roles: ['NguoiHoc'],
+      permissions: ['HOC_KHOA_HOC'],
+    },
+  },
+  loading: false,
+  error: '',
+  refresh: vi.fn(),
+  acceptSession: vi.fn(),
+};
+function memoryLesson() {
+  const router = createMemoryRouter(
+    [
+      { path: '/previous', element: <h1>Trang trước</h1> },
+      {
+        path: '/learn/lessons/:id',
+        element: (
+          <LearningGate>
+            <LessonPage />
+          </LearningGate>
+        ),
+      },
+    ],
+    {
+      initialEntries: ['/previous', '/learn/lessons/lesson-one'],
+      initialIndex: 1,
+    },
+  );
+  const view = render(
+    <AccountContext.Provider value={context}>
+      <RouterProvider router={router} />
+    </AccountContext.Provider>,
+  );
+  return { router, view };
+}
 describe('learning journey', () => {
   beforeEach(() => {
     sessionStorage.clear();
@@ -61,6 +112,126 @@ describe('learning journey', () => {
     vi.restoreAllMocks();
   });
 
+  it('protects Back and restores an answer on Forward after a confirmed exit', async () => {
+    const { router } = memoryLesson();
+    fireEvent.change(await screen.findByLabelText('Phần điền vào chỗ trống'), {
+      target: { value: 'from' },
+    });
+    act(() => {
+      void router.navigate(-1);
+    });
+    expect(await screen.findByRole('dialog')).toHaveTextContent(
+      'Thoát bài học',
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Ở lại' }));
+    expect(screen.getByLabelText('Phần điền vào chỗ trống')).toHaveValue(
+      'from',
+    );
+    act(() => {
+      void router.navigate(-1);
+    });
+    fireEvent.click(await screen.findByRole('button', { name: /^Thoát$/ }));
+    expect(
+      await screen.findByRole('heading', { name: 'Trang trước' }),
+    ).toBeInTheDocument();
+    act(() => {
+      void router.navigate(1);
+    });
+    expect(await screen.findByLabelText('Phần điền vào chỗ trống')).toHaveValue(
+      'from',
+    );
+  });
+
+  it('keeps the same tab order and indicator across cancelled and confirmed navigation', async () => {
+    render(<App />);
+    const user = userEvent.setup();
+    const answer = await screen.findByLabelText('Phần điền vào chỗ trống');
+    await user.type(answer, 'from');
+    const nav = screen.getByRole('navigation', {
+      name: 'Điều hướng không gian',
+    });
+    const study = screen.getByRole('link', { name: 'Study' });
+    const practice = screen.getByRole('link', { name: 'Practice' });
+    expect(Array.from(nav.querySelectorAll('a'))).toEqual([study, practice]);
+    await user.click(practice);
+    expect(await screen.findByRole('dialog')).toHaveTextContent(
+      'Thoát bài học',
+    );
+    await user.click(screen.getByRole('button', { name: 'Ở lại' }));
+    expect(study).toHaveAttribute('aria-current', 'page');
+    expect(practice).not.toHaveAttribute('aria-current');
+    expect(answer).toHaveValue('from');
+    expect(window.location.pathname).toBe('/learn/lessons/lesson-one');
+    await user.click(practice);
+    await user.click(await screen.findByRole('button', { name: /^Thoát$/ }));
+    expect(
+      await screen.findByRole('heading', { name: 'Không gian Practice' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('navigation', { name: 'Điều hướng không gian' }),
+    ).toBe(nav);
+    expect(Array.from(nav.querySelectorAll('a'))).toEqual([study, practice]);
+    expect(practice).toHaveAttribute('aria-current', 'page');
+  });
+  it('blocks exit and page unload while a progress write is in flight', async () => {
+    let finish!: (value: Progress) => void;
+    const save = vi.spyOn(learningApi, 'save').mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          finish = resolve;
+        }),
+    );
+    const { router } = memoryLesson();
+    fireEvent.change(await screen.findByLabelText('Phần điền vào chỗ trống'), {
+      target: { value: 'from' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }));
+    act(() => {
+      void router.navigate(-1);
+    });
+    expect(
+      await screen.findByRole('button', { name: /^Thoát$/ }),
+    ).toBeDisabled();
+    const unload = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(unload);
+    expect(unload.defaultPrevented).toBe(true);
+    await act(async () =>
+      finish({
+        ...initial,
+        revision: 1,
+        completed: true,
+        completedActivityIds: ['fill'],
+        awaitingContinue: true,
+        answers: { fill: { value: 'from', correct: true, attempts: 1 } },
+      }),
+    );
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /^Thoát$/ })).toBeEnabled(),
+    );
+    expect(save).toHaveBeenCalledTimes(1);
+  });
+  it('keeps the answer mounted during a session refresh or failed check', async () => {
+    const { router, view } = memoryLesson();
+    const field = await screen.findByLabelText('Phần điền vào chỗ trống');
+    fireEvent.change(field, { target: { value: 'from' } });
+    view.rerender(
+      <AccountContext.Provider value={{ ...context, loading: true }}>
+        <RouterProvider router={router} />
+      </AccountContext.Provider>,
+    );
+    expect(screen.getByLabelText('Phần điền vào chỗ trống')).toBe(field);
+    view.rerender(
+      <AccountContext.Provider
+        value={{ ...context, error: 'Session check failed' }}
+      >
+        <RouterProvider router={router} />
+      </AccountContext.Provider>,
+    );
+    expect(screen.getByLabelText('Phần điền vào chỗ trống')).toHaveValue(
+      'from',
+    );
+    expect(screen.getByRole('alert')).toHaveTextContent('Session check failed');
+  });
   it('preserves input after network failure and retries the same submission ID', async () => {
     const save = vi
       .spyOn(learningApi, 'save')
@@ -290,5 +461,27 @@ describe('learning journey', () => {
     expect(await screen.findByLabelText('Phần điền vào chỗ trống')).toHaveValue(
       'from',
     );
+  });
+  it('supports arrow keys and Home/End between learning modes without losing an answer', async () => {
+    render(<App />);
+    const user = userEvent.setup();
+    const input = await screen.findByLabelText('Phần điền vào chỗ trống');
+    await user.type(input, 'from');
+    const activity = screen.getByRole('tab', { name: 'Hoạt động' });
+    const text = screen.getByRole('tab', { name: 'Ngữ liệu' });
+    activity.focus();
+    await user.keyboard('{ArrowRight}');
+    await screen.findByRole('heading', { name: 'Meet Bao' });
+    expect(text).toHaveFocus();
+    expect(text).toHaveAttribute('tabindex', '0');
+    expect(activity).toHaveAttribute('tabindex', '-1');
+    await user.keyboard('{Home}');
+    expect(await screen.findByLabelText('Phần điền vào chỗ trống')).toHaveValue(
+      'from',
+    );
+    expect(activity).toHaveFocus();
+    await user.keyboard('{End}');
+    await screen.findByRole('heading', { name: 'Meet Bao' });
+    expect(text).toHaveFocus();
   });
 });

@@ -1,3 +1,5 @@
+import { spaceQuery } from '../learning/learning-space';
+import type { LearningSpace } from '../learning/learning-space';
 import { z } from 'zod';
 import { request } from '../../shared/api/request';
 
@@ -19,6 +21,7 @@ const activity = z.object({
   groups: z.array(option).optional(),
 });
 const lesson = z.object({
+  space: z.enum(['study', 'practice']).optional(),
   id: z.string(),
   title: z.string(),
   number: z.string(),
@@ -56,6 +59,7 @@ const catalog = z.object({
     z.object({
       id: z.string(),
       title: z.string(),
+      availability: z.enum(['available', 'coming-soon']),
       units: z.array(
         z.object({
           id: z.string(),
@@ -64,10 +68,17 @@ const catalog = z.object({
           centralText,
           writingTask: z
             .object({
+              id: z.string(),
+              title: z.string(),
+              access: z.enum(['locked', 'available']),
+              status: z
+                .enum(['BanNhap', 'ChoPhanHoi', 'CanChinhSua', 'HoanThanh'])
+                .nullable()
+                .optional(),
               prompt: z.string(),
               requirements: z.array(z.string()),
-              minSentences: z.number(),
-              maxSentences: z.number(),
+              minSentences: z.number().nullable(),
+              maxSentences: z.number().nullable(),
             })
             .nullable(),
           lessons: z.array(
@@ -77,6 +88,7 @@ const catalog = z.object({
               number: z.string(),
               estimatedMinutes: z.number(),
               status: z.enum(['new', 'started', 'completed']),
+              access: z.enum(['locked', 'available', 'completed']),
             }),
           ),
         }),
@@ -89,6 +101,26 @@ export type Activity = z.infer<typeof activity>;
 export type Lesson = z.infer<typeof lesson>;
 export type Progress = z.infer<typeof progress>;
 export type Catalog = z.infer<typeof catalog>;
+export type CatalogLesson =
+  Catalog['courses'][number]['units'][number]['lessons'][number];
+export type CatalogWritingTask = NonNullable<
+  Catalog['courses'][number]['units'][number]['writingTask']
+>;
+const writingTask = z.object({
+  space: z.enum(['study', 'practice']).optional(),
+  id: z.string(),
+  title: z.string(),
+  prompt: z.string(),
+  requirements: z.array(z.string()),
+  minSentences: z.number().nullable(),
+  maxSentences: z.number().nullable(),
+  courseId: z.string(),
+  courseTitle: z.string(),
+  unitTitle: z.string(),
+  unitNumber: z.number(),
+  centralText,
+});
+export type WritingTask = z.infer<typeof writingTask>;
 export interface Mutation {
   revision: number;
   requestId: string;
@@ -99,23 +131,37 @@ export interface Mutation {
 }
 
 export const learningApi = {
-  async catalog() {
-    return catalog.parse(await request('/api/learning/catalog'));
+  async writingTask(id: string, space: LearningSpace = 'study') {
+    return writingTask.parse(
+      await request(
+        `/api/learning/writing-tasks/${encodeURIComponent(id)}${spaceQuery(space)}`,
+      ),
+    );
   },
-  async lesson(id: string) {
+  async catalog(space: LearningSpace = 'study') {
+    return catalog.parse(
+      await request('/api/learning/catalog' + spaceQuery(space)),
+    );
+  },
+  async lesson(id: string, space: LearningSpace = 'study') {
     return lesson.parse(
-      await request(`/api/learning/lessons/${encodeURIComponent(id)}`),
+      await request(
+        `/api/learning/lessons/${encodeURIComponent(id)}${spaceQuery(space)}`,
+      ),
     );
   },
-  async open(id: string) {
-    return progress.parse(
-      await request(`/api/learning/lessons/${encodeURIComponent(id)}/open`, {}),
-    );
-  },
-  async save(id: string, input: Mutation) {
+  async open(id: string, space: LearningSpace = 'study') {
     return progress.parse(
       await request(
-        `/api/learning/lessons/${encodeURIComponent(id)}/progress`,
+        `/api/learning/lessons/${encodeURIComponent(id)}/open${spaceQuery(space)}`,
+        {},
+      ),
+    );
+  },
+  async save(id: string, input: Mutation, space: LearningSpace = 'study') {
+    return progress.parse(
+      await request(
+        `/api/learning/lessons/${encodeURIComponent(id)}/progress${spaceQuery(space)}`,
         input,
       ),
     );

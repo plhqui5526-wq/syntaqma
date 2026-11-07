@@ -1,3 +1,6 @@
+/**
+ * Style orb trang chủ, trạng thái mở/hover/focus và chuyển động trang trí.
+ */
 .orb {
   --orb-size: clamp(16rem, 25vw, 20rem);
 
@@ -13,37 +16,6 @@
 
   transition: transform 180ms ease;
   animation: spin 3s linear infinite;
-}
-
-.outerRing,
-.innerRing {
-  transition: transform 600ms ease;
-}
-
-.outerRing {
-  inset: -3%;
-
-  border: 1px solid rgba(5, 79, 206, 0.36);
-  border-block-start-color: rgba(5, 79, 206, 0.9);
-  border-inline-end-color: rgba(147, 185, 252, 0.15);
-  border-radius: 50%;
-
-  position: absolute;
-
-  pointer-events: none;
-}
-
-.innerRing {
-  inset: 2%;
-
-  border: 1px solid rgba(5, 79, 206, 0.36);
-  border-radius: 50%;
-  border-block-end-color: rgba(5, 79, 206, 0.9);
-  border-inline-start-color: rgba(147, 185, 252, 0.15);
-
-  position: absolute;
-
-  pointer-events: none;
 }
 
 .startPrompt {
@@ -67,39 +39,18 @@
 }
 
 @media (hover: hover) {
-  /* .orb:hover .outerRing {
-    transform: rotate(30deg);
-  }
-
-  .orb:hover .innerRing {
-    transform: rotate(-30deg);
-  } */
-
-  /* .orb:focus-visible .outerRing {
-    transform: rotate(15deg);
-  } */
-
-  .orb[data-state='open'] .outerRing {
-    transform: rotate(360deg);
-  }
-
-  .orb[data-state='open'] .innerRing {
-    transform: rotate(-360deg);
+  .orb[data-state='open'] {
+    --orb-outer-turn: 360deg;
+    --orb-inner-turn: -360deg;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .orb,
-  .startPrompt,
-  .outerRing,
-  .innerRing {
+  .startPrompt {
     transition: none;
     animation: none;
   }
-
-  .orb:hover .outerRing,
-  .orb:hover .innerRing,
-  .orb:focus-visible .outerRing,
   .orb:active {
     transform: none;
   }

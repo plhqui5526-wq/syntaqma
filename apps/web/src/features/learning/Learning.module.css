@@ -1,29 +1,19 @@
 .page {
   min-height: 100vh;
   background: #f5f8fd;
-  color: #243a53;
+  color: var(--color-ink);
 }
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding: 22px max(5vw, 20px);
-  background: white;
-  border-bottom: 1px solid var(--color-border);
+
+.page[data-space='practice'] {
+  background: #fdfaff;
 }
-.brand {
-  color: var(--color-primary);
-  font-size: 1.5rem;
-  font-weight: 800;
-  text-decoration: none;
+
+.unit[data-tone='amber'] h3 {
+  color: #98611b;
 }
-.header nav {
-  display: flex;
-  gap: 20px;
-}
-.header nav a {
-  color: var(--color-primary);
+
+.unit[data-tone='purple'] h3 {
+  color: #7650ad;
 }
 .main {
   max-width: 1180px;
@@ -34,17 +24,17 @@
 .main h1 {
   font-size: clamp(1.6rem, 4vw, 2.3rem);
   line-height: 1.25;
-  color: #183e70;
+  color: var(--color-ink);
 }
 .main h2,
 .main h3 {
-  color: #183e70;
+  color: var(--color-ink);
   line-height: 1.4;
 }
 .main a {
   color: var(--color-primary);
 }
-.main button {
+.main button:where(:not([data-variant])) {
   border: 1px solid #9cb8de;
   border-radius: 10px;
   padding: 10px 16px;
@@ -53,10 +43,10 @@
   cursor: pointer;
   font: inherit;
 }
-.main button:hover:not(:disabled) {
+.main button:where(:not([data-variant])):hover:not(:disabled) {
   background: #e8f0ff;
 }
-.main button:disabled {
+.main button:where(:not([data-variant])):disabled {
   opacity: 0.6;
   cursor: default;
 }
@@ -92,9 +82,27 @@
   border-radius: 18px;
   margin: 22px 0;
 }
-.unit > h3 {
-  font-size: 1.5rem;
+.unitHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.unitHeading .eyebrow {
   margin-top: 0;
+}
+.unitHeading h3 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+.unit[data-tone='pink'] h3 {
+  color: #a52a6c;
+}
+.unitProgress {
+  color: #536b85;
+  font-size: 0.85rem;
+  margin: 0;
+  white-space: nowrap;
 }
 .lessonList {
   padding: 0;
@@ -211,7 +219,7 @@
   border-radius: 10px;
   font: inherit;
   background: white;
-  color: #243a53;
+  color: var(--color-ink);
 }
 .groups {
   display: flex;
@@ -277,6 +285,10 @@
   .activity {
     padding: 18px;
   }
+  .unitHeading {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
   .lessonLink {
     align-items: flex-start;
     flex-direction: column;
@@ -284,5 +296,20 @@
   }
   .activityNavigation {
     flex-wrap: wrap;
+  }
+}
+
+.main summary {
+  min-height: 44px;
+}
+.main button:where(:not([data-variant])) {
+  min-height: 44px;
+  transition:
+    background-color var(--motion-control),
+    border-color var(--motion-control);
+}
+@media (prefers-reduced-motion: reduce) {
+  .main button:where(:not([data-variant])) {
+    transition: none;
   }
 }

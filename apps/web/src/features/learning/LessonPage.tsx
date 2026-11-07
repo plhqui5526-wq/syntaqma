@@ -1,7 +1,11 @@
+import { Button } from '../../shared/components/Button';
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useBlocker, useNavigate, useParams } from 'react-router-dom';
+import { WritingDialog } from '../writing/WritingDialog';
 import { useAccount } from '../account/AccountContext';
 import { ApiError } from '../../shared/api/request';
+import { spacePath } from './learning-space';
+import type { LearningSpace } from './learning-space';
 import { learningApi } from './api';
 import type { Lesson, Mutation, Progress } from './api';
 import { CentralText } from './LearningLayout';
@@ -11,20 +15,29 @@ import styles from './Lesson.module.css';
 
 type Drafts = Record<string, string | string[]>;
 
-export function LessonPage() {
+export function LessonPage({ space = 'study' }: { space?: LearningSpace }) {
   const { id = '' } = useParams();
   const { session } = useAccount();
   const accountId = session.user?.id ?? '';
   return (
     <LessonWorkspace
-      key={`${accountId}:${id}`}
+      key={`${space}:${accountId}:${id}`}
+      space={space}
       id={id}
       accountId={accountId}
     />
   );
 }
 
-function LessonWorkspace({ id, accountId }: { id: string; accountId: string }) {
+function LessonWorkspace({
+  id,
+  accountId,
+  space,
+}: {
+  id: string;
+  accountId: string;
+  space: LearningSpace;
+}) {
   const navigate = useNavigate();
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
@@ -38,12 +51,21 @@ function LessonWorkspace({ id, accountId }: { id: string; accountId: string }) {
   const [reviewing, setReviewing] = useState(false);
   const requestBusy = useRef(false);
   const pending = useRef<{ signature: string; input: Mutation } | null>(null);
-  const exitDialog = useRef<HTMLDialogElement>(null);
+  const [leaving, setLeaving] = useState(false);
+  const leaveConfirmed = useRef(false);
+  const blocker = useBlocker(
+    () =>
+      !leaveConfirmed.current &&
+      (Object.keys(drafts).length > 0 || requestBusy.current),
+  );
   const draftKey = `syntaqma:learning-draft:${accountId}:${id}`;
+  const catalogPath = lesson
+    ? `${spacePath(space)}?course=${encodeURIComponent(lesson.courseId)}`
+    : spacePath(space);
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([learningApi.lesson(id), learningApi.open(id)])
+    Promise.all([learningApi.lesson(id, space), learningApi.open(id, space)])
       .then(([nextLesson, nextProgress]) => {
         if (cancelled) return;
         setLesson(nextLesson);
@@ -94,17 +116,17 @@ function LessonWorkspace({ id, accountId }: { id: string; accountId: string }) {
     return () => {
       cancelled = true;
     };
-  }, [id, draftKey, attempt]);
+  }, [id, draftKey, attempt, space]);
 
   useEffect(() => {
-    if (!Object.keys(drafts).length) return;
+    if (!Object.keys(drafts).length && !busy) return;
     function warn(event: BeforeUnloadEvent) {
       event.preventDefault();
       event.returnValue = '';
     }
     window.addEventListener('beforeunload', warn);
     return () => window.removeEventListener('beforeunload', warn);
-  }, [drafts]);
+  }, [drafts, busy]);
 
   function storeDrafts(next: Drafts) {
     setDrafts(next);
@@ -148,7 +170,7 @@ function LessonWorkspace({ id, accountId }: { id: string; accountId: string }) {
     setBusy(true);
     setError('');
     try {
-      const next = await learningApi.save(id, pending.current.input);
+      const next = await learningApi.save(id, pending.current.input, space);
       if (['continue', 'reading-part', 'back', 'visit'].includes(action)) {
         transition(() => {
           setProgress(next);
@@ -179,7 +201,7 @@ function LessonWorkspace({ id, accountId }: { id: string; accountId: string }) {
     setBusy(true);
     setError('');
     try {
-      const next = await learningApi.open(id);
+      const next = await learningApi.open(id, space);
       setProgress(next);
       pending.current = null;
       storeDrafts(
@@ -199,8 +221,8 @@ function LessonWorkspace({ id, accountId }: { id: string; accountId: string }) {
 
   function leave() {
     if (busy) return;
-    if (Object.keys(drafts).length) exitDialog.current?.showModal();
-    else navigate('/learn');
+    if (Object.keys(drafts).length) setLeaving(true);
+    else navigate(catalogPath);
   }
 
   const activity = lesson?.activities.find(
@@ -283,11 +305,8 @@ function LessonWorkspace({ id, accountId }: { id: string; accountId: string }) {
   const sourceIndex =
     lesson?.activities.findIndex((item) => item.id === activity?.id) ?? 0;
   return (
-    <div
-      className={styles.focus}
-      data-feedback={feedback}
-    >
-      <header className={styles.top}>
+    <div className={styles.focus} data-feedback={feedback} data-space={space}>
+      <div className={styles.top}>
         <button
           className={styles.close}
           aria-label="Thoát bài học"
@@ -312,22 +331,46 @@ function LessonWorkspace({ id, accountId }: { id: string; accountId: string }) {
           {progress?.completedActivityIds.length ?? 0}/
           {lesson?.activities.length ?? '—'}
         </span>
-      </header>
+      </div>
 
       {lesson && progress && !finished && (
         <div
           className={styles.tabs}
           role="tablist"
           aria-label="Chế độ học"
+          onKeyDown={(event) => {
+            if (
+              busy ||
+              fading ||
+              !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)
+            )
+              return;
+            event.preventDefault();
+            const nextMode =
+              event.key === 'Home'
+                ? 'activity'
+                : event.key === 'End'
+                  ? 'text'
+                  : mode === 'activity'
+                    ? 'text'
+                    : 'activity';
+            event.currentTarget
+              .querySelector<HTMLButtonElement>(`#${nextMode}-tab`)
+              ?.focus();
+            if (mode !== nextMode) transition(() => setMode(nextMode));
+          }}
         >
           <button
             role="tab"
             id="activity-tab"
             aria-controls="activity-panel"
             aria-selected={mode === 'activity'}
-            disabled={busy || fading}
+            tabIndex={mode === 'activity' ? 0 : -1}
+            disabled={busy}
+            aria-disabled={fading || undefined}
             onClick={() => {
-              if (mode !== 'activity') transition(() => setMode('activity'));
+              if (!fading && mode !== 'activity')
+                transition(() => setMode('activity'));
             }}
           >
             Hoạt động
@@ -337,9 +380,11 @@ function LessonWorkspace({ id, accountId }: { id: string; accountId: string }) {
             id="text-tab"
             aria-controls="text-panel"
             aria-selected={mode === 'text'}
-            disabled={busy || fading}
+            tabIndex={mode === 'text' ? 0 : -1}
+            disabled={busy}
+            aria-disabled={fading || undefined}
             onClick={() => {
-              if (mode !== 'text') transition(() => setMode('text'));
+              if (!fading && mode !== 'text') transition(() => setMode('text'));
             }}
           >
             Ngữ liệu
@@ -349,12 +394,9 @@ function LessonWorkspace({ id, accountId }: { id: string; accountId: string }) {
 
       <main className={styles.body}>
         {error && (
-          <div
-            className={styles.error}
-            role="alert"
-          >
+          <div className={styles.error} role="alert">
             <p>{error}</p>
-            <button
+            <Button
               disabled={busy}
               onClick={() =>
                 lesson
@@ -363,33 +405,26 @@ function LessonWorkspace({ id, accountId }: { id: string; accountId: string }) {
               }
             >
               Thử lại
-            </button>
+            </Button>
           </div>
         )}
         {!lesson || !progress || !activity ? (
           !error && <p role="status">Đang tải bài và tiến độ…</p>
         ) : (
-          <div
-            className={styles.fadePanel}
-            data-phase={phase}
-            inert={fading}
-          >
+          <div className={styles.fadePanel} data-phase={phase} inert={fading}>
             {finished ? (
               <section className={styles.finish}>
-                <span
-                  className={styles.finishMark}
-                  aria-hidden="true"
-                >
+                <span className={styles.finishMark} aria-hidden="true">
                   ✓
                 </span>
                 <h1>Bạn đã hoàn thành bài học này.</h1>
                 <p>{lesson.title}</p>
-                <button
+                <Button
                   disabled={busy || fading}
                   onClick={() => void mutate('visit', lesson.activities[0].id)}
                 >
                   Xem lại bài
-                </button>
+                </Button>
               </section>
             ) : mode === 'text' ? (
               <section
@@ -453,10 +488,7 @@ function LessonWorkspace({ id, accountId }: { id: string; accountId: string }) {
           <div className={styles.footerInner}>
             <div className={styles.footerLeft}>
               {feedback ? (
-                <span
-                  className={styles.result}
-                  role="status"
-                >
+                <span className={styles.result} role="status">
                   <span aria-hidden="true">
                     {feedback === 'right' ? '✓' : '×'}
                   </span>
@@ -485,10 +517,7 @@ function LessonWorkspace({ id, accountId }: { id: string; accountId: string }) {
               )}
             </div>
             {finished ? (
-              <Link
-                className={styles.primary}
-                to="/learn"
-              >
+              <Link className={styles.primary} to={catalogPath}>
                 Về khóa học
               </Link>
             ) : (
@@ -509,17 +538,43 @@ function LessonWorkspace({ id, accountId }: { id: string; accountId: string }) {
           </div>
         </footer>
       )}
-      <dialog
-        className={styles.exitDialog}
-        ref={exitDialog}
-      >
-        <h2>Thoát bài học?</h2>
-        <p>Câu trả lời chưa gửi được giữ trong tab này.</p>
-        <div>
-          <button onClick={() => exitDialog.current?.close()}>Ở lại</button>
-          <button onClick={() => navigate('/learn')}>Thoát</button>
-        </div>
-      </dialog>
+      {(leaving || blocker.state === 'blocked') && (
+        <WritingDialog
+          titleId="lesson-leave"
+          onClose={() => {
+            setLeaving(false);
+            if (blocker.state === 'blocked') blocker.reset();
+          }}
+        >
+          <h2 id="lesson-leave">Thoát bài học?</h2>
+          <p>
+            {storageAvailable
+              ? 'Câu trả lời chưa gửi được giữ trong tab này.'
+              : 'Trình duyệt không giữ được bản dự phòng. Hãy sao chép câu trả lời cần giữ trước khi thoát.'}
+          </p>
+          <div>
+            <Button
+              onClick={() => {
+                setLeaving(false);
+                if (blocker.state === 'blocked') blocker.reset();
+              }}
+            >
+              Ở lại
+            </Button>
+            <Button
+              disabled={busy}
+              onClick={() => {
+                leaveConfirmed.current = true;
+                setLeaving(false);
+                if (blocker.state === 'blocked') blocker.proceed();
+                else navigate(catalogPath);
+              }}
+            >
+              Thoát
+            </Button>
+          </div>
+        </WritingDialog>
+      )}
     </div>
   );
 }
