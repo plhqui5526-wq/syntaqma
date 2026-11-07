@@ -2,9 +2,9 @@ import { randomUUID } from 'node:crypto';
 
 export const rolePermissions = {
   NguoiHoc: ['HOC_KHOA_HOC'],
-  GiaoVien: ['BIEN_SOAN_NOI_DUNG', 'DANH_GIA_BAI_VIET'],
-  BienTapVien: ['KIEM_DUYET_NOI_DUNG'],
-  QuanTriVien: ['VAN_HANH_HE_THONG'],
+  GiaoVien: ['HOC_KHOA_HOC', 'BIEN_SOAN_NOI_DUNG', 'DANH_GIA_BAI_VIET'],
+  BienTapVien: ['HOC_KHOA_HOC', 'KIEM_DUYET_NOI_DUNG'],
+  QuanTriVien: ['HOC_KHOA_HOC', 'VAN_HANH_HE_THONG'],
 };
 
 const roles = {
@@ -53,6 +53,29 @@ export async function seedAccess(connection) {
       roles: Object.keys(roles).length,
       permissions: Object.keys(permissions).length,
     };
+  } catch (error) {
+    await connection.rollback();
+    throw error;
+  }
+}
+
+export async function seedCourses(connection) {
+  await connection.beginTransaction();
+  try {
+    for (const number of [1, 2, 3]) {
+      await connection.execute(
+        `INSERT INTO KhoaHoc (maKhoaHoc, maCongKhai, tenKhoaHoc, thuTu)
+        VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE maKhoaHoc = maKhoaHoc`,
+        [
+          `content:writing-${number}`,
+          `writing-${number}`,
+          `Writing ${number}`,
+          number,
+        ],
+      );
+    }
+    await connection.commit();
+    return { courses: 3 };
   } catch (error) {
     await connection.rollback();
     throw error;

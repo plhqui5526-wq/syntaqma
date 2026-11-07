@@ -1,6 +1,6 @@
 import { openDatabase } from './connection.mjs';
 import { migrationStatus, runMigrations } from './migrate.mjs';
-import { seedAccess } from './seed.mjs';
+import { seedAccess, seedCourses } from './seed.mjs';
 
 const command = process.argv[2];
 let connection;
@@ -27,7 +27,10 @@ try {
     const state = await migrationStatus(connection);
     if (!state.managed || state.pending.length)
       throw new Error('Cần db:migrate hoặc db:baseline trước db:seed.');
-    console.log('Đã chuẩn bị vai trò và quyền:', await seedAccess(connection));
+    console.log('Đã chuẩn bị dữ liệu nền:', {
+      ...(await seedAccess(connection)),
+      ...(await seedCourses(connection)),
+    });
   } else {
     console.log(
       'SQL:',

@@ -9,6 +9,7 @@ import {
   readMigrations,
   schemaDescription,
   schemaHash,
+  applySql,
 } from './schema.mjs';
 
 // Refuse to touch a database containing even one existing table.
@@ -92,9 +93,29 @@ try {
   assert.deepEqual(afterPermissions, beforePermissions);
   assert.equal(afterRoles.length, 4);
   assert.equal(afterPermissions.length, 5);
-  assert.equal(Number(total), 5);
+  assert.equal(Number(total), 8);
   check(
-    'seed twice preserves IDs and creates exactly four roles, five permissions, five links',
+    'seed twice preserves IDs and creates exactly four roles, five permissions, eight links',
+  );
+
+  // Simulate an existing installation with the original staff permission links.
+  await connection.query(`DELETE vq FROM VaiTroQuyenHan vq
+    JOIN VaiTro v ON v.maVaiTro=vq.vaiTroId JOIN QuyenHan q ON q.maQuyen=vq.quyenHanId
+    WHERE q.tenQuyen='HOC_KHOA_HOC' AND v.tenVaiTro IN ('QuanTriVien','GiaoVien','BienTapVien')`);
+  // Replay this idempotent data upgrade without removing an earlier entry from
+  // the append-only migration history when newer migrations also exist.
+  await applySql(
+    connection,
+    expectedMigrations.find((m) => m.name === '010_staff_learning_access.sql')
+      .sql,
+  );
+  const [[upgraded]] = await connection.query(
+    'SELECT COUNT(*) AS total FROM VaiTroQuyenHan',
+  );
+  assert.equal(Number(upgraded.total), 8);
+  assert.equal((await runMigrations(connection)).applied, 0);
+  check(
+    'migration upgrades existing staff permissions and repeated migration makes no changes',
   );
 
   await assert.rejects(
