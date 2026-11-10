@@ -42,7 +42,11 @@
     "test:authoring:integration": "bun run build && node database/authoring.integration.mjs",
     "test:writing-authoring:integration": "bun run build && node database/writing-authoring.integration.mjs",
     "test:reports:integration": "bun run build && node database/reports.integration.mjs",
-    "test:acceptance:integration": "bun run build && node database/acceptance.integration.mjs"
+    "test:acceptance:integration": "bun run build && node database/acceptance.integration.mjs",
+    "cdm:preflight": "node database/cdm-sync-preflight.mjs",
+    "cdm:backup:verify": "node database/cdm-sync-preflight.mjs --backup --verify-restore",
+    "test:cdm:preparation": "node --test database/cdm-b0/preparation.test.mjs",
+    "test:cdm:integration": "bun run build && node database/cdm-sync.integration.mjs"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

@@ -1,0 +1,652 @@
+{
+  "schemaThrough": "011_ai_feedback.sql",
+  "containsRealUserData": false,
+  "users": {
+    "learner": {
+      "id": "c44bd050-20f7-41a7-aadf-0a7d940171e6",
+      "email": "learner.demo@example.test"
+    },
+    "writer": {
+      "id": "5a1c8d70-2347-4fc0-83c8-bf8d2ac954c8",
+      "email": "writer.demo@example.test"
+    },
+    "draft": {
+      "id": "379c2a8b-752c-46e6-9801-8fff18df407b",
+      "email": "draft.demo@example.test"
+    },
+    "teacher": {
+      "id": "cc348022-5218-41ce-96b9-0bef661bdfa1",
+      "email": "teacher.demo@example.test"
+    },
+    "teacher2": {
+      "id": "d65e6380-d8c8-429e-a91a-d5b7c20a9345",
+      "email": "teacher2.demo@example.test"
+    },
+    "editor": {
+      "id": "cdedc473-87e2-4d4d-aaef-1d40cdf7417a",
+      "email": "editor.demo@example.test"
+    },
+    "editor2": {
+      "id": "33b20383-7765-4016-a01f-58e0dcbedb76",
+      "email": "editor2.demo@example.test"
+    },
+    "admin": {
+      "id": "7e7aa8b3-8703-4239-bab0-9ede523860ae",
+      "email": "admin.demo@example.test"
+    },
+    "admin2": {
+      "id": "e1f81206-f891-4cd8-834b-da2e7cda240a",
+      "email": "admin2.demo@example.test"
+    }
+  },
+  "workspaceId": "57e10976-b138-472a-9f59-b9cc6a8d9fcd",
+  "privateFeedbackSubmissionId": "7024b326-d834-4e75-bba3-42bb8ab03423",
+  "studyLessonId": "writing-1-2-v4",
+  "practiceLessonId": "lesson-45c9462f-1ab4-4997-bd66-1f837e66aad3",
+  "partials": [
+    {
+      "userId": "c44bd050-20f7-41a7-aadf-0a7d940171e6",
+      "lessonId": "writing-1-2-v4",
+      "mode": "wrong-awaiting-continue",
+      "state": {
+        "revision": 8,
+        "contentVersion": "docx-v4",
+        "currentActivityId": "question-1",
+        "completedActivityIds": [
+          "reading-1",
+          "reading-2",
+          "reading-3"
+        ],
+        "answers": {
+          "question-1": {
+            "value": "B",
+            "correct": false,
+            "attempts": 1
+          }
+        },
+        "completed": false,
+        "queueOrder": [
+          "reading-1",
+          "reading-2",
+          "reading-3",
+          "question-2",
+          "question-3",
+          "question-4",
+          "question-5",
+          "question-6",
+          "question-7",
+          "question-8",
+          "question-1"
+        ],
+        "readingPositions": {
+          "reading-1": 0,
+          "reading-2": 3,
+          "reading-3": 1
+        },
+        "navigationHistory": [
+          "reading-1",
+          "reading-2",
+          "reading-3"
+        ],
+        "awaitingContinue": true
+      }
+    },
+    {
+      "userId": "379c2a8b-752c-46e6-9801-8fff18df407b",
+      "lessonId": "writing-1-1-v4",
+      "mode": "reading",
+      "state": {
+        "revision": 0,
+        "contentVersion": "docx-v4",
+        "currentActivityId": "reading-1",
+        "completedActivityIds": [],
+        "answers": {},
+        "completed": false,
+        "queueOrder": [
+          "reading-1",
+          "reading-2",
+          "reading-3",
+          "question-1",
+          "question-2",
+          "question-3",
+          "question-4",
+          "question-5",
+          "question-6",
+          "question-7",
+          "question-8"
+        ],
+        "readingPositions": {
+          "reading-1": 0,
+          "reading-2": 0,
+          "reading-3": 0
+        },
+        "navigationHistory": [],
+        "awaitingContinue": false
+      }
+    },
+    {
+      "userId": "7e7aa8b3-8703-4239-bab0-9ede523860ae",
+      "lessonId": "writing-1-2-v4",
+      "mode": "wrong-retry-queue",
+      "state": {
+        "revision": 9,
+        "contentVersion": "docx-v4",
+        "currentActivityId": "question-2",
+        "completedActivityIds": [
+          "reading-1",
+          "reading-2",
+          "reading-3"
+        ],
+        "answers": {
+          "question-1": {
+            "value": "B",
+            "correct": false,
+            "attempts": 1
+          }
+        },
+        "completed": false,
+        "queueOrder": [
+          "reading-1",
+          "reading-2",
+          "reading-3",
+          "question-2",
+          "question-3",
+          "question-4",
+          "question-5",
+          "question-6",
+          "question-7",
+          "question-8",
+          "question-1"
+        ],
+        "readingPositions": {
+          "reading-1": 0,
+          "reading-2": 3,
+          "reading-3": 1
+        },
+        "navigationHistory": [
+          "reading-1",
+          "reading-2",
+          "reading-3",
+          "question-1"
+        ],
+        "awaitingContinue": false
+      }
+    }
+  ],
+  "identifierPairs": [
+    {
+      "lessonPk": "cedea0b4-7c9b-45e5-a54c-242ae1566e4d",
+      "lessonPublicId": "lesson-45c9462f-1ab4-4997-bd66-1f837e66aad3",
+      "activityPk": "fa64acf6-d5da-430a-8359-5abc7c127abe",
+      "activityPublicId": "d4e48ea5-dff4-4f30-b731-2f1631757948"
+    },
+    {
+      "lessonPk": "cedea0b4-7c9b-45e5-a54c-242ae1566e4d",
+      "lessonPublicId": "lesson-45c9462f-1ab4-4997-bd66-1f837e66aad3",
+      "activityPk": "10804fe9-6812-4e86-a378-7cb17215a5b6",
+      "activityPublicId": "bebe2319-2c95-41b6-90a4-a1fe1bedc3e6"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4",
+      "lessonPublicId": "writing-1-1-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4:reading-1",
+      "activityPublicId": "reading-1"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4",
+      "lessonPublicId": "writing-1-1-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4:reading-2",
+      "activityPublicId": "reading-2"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4",
+      "lessonPublicId": "writing-1-1-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4:reading-3",
+      "activityPublicId": "reading-3"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4",
+      "lessonPublicId": "writing-1-1-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4:question-1",
+      "activityPublicId": "question-1"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4",
+      "lessonPublicId": "writing-1-1-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4:question-2",
+      "activityPublicId": "question-2"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4",
+      "lessonPublicId": "writing-1-1-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4:question-3",
+      "activityPublicId": "question-3"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4",
+      "lessonPublicId": "writing-1-1-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4:question-4",
+      "activityPublicId": "question-4"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4",
+      "lessonPublicId": "writing-1-1-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4:question-5",
+      "activityPublicId": "question-5"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4",
+      "lessonPublicId": "writing-1-1-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4:question-6",
+      "activityPublicId": "question-6"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4",
+      "lessonPublicId": "writing-1-1-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4:question-7",
+      "activityPublicId": "question-7"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4",
+      "lessonPublicId": "writing-1-1-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-1-v4:question-8",
+      "activityPublicId": "question-8"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4",
+      "lessonPublicId": "writing-1-2-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4:reading-1",
+      "activityPublicId": "reading-1"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4",
+      "lessonPublicId": "writing-1-2-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4:reading-2",
+      "activityPublicId": "reading-2"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4",
+      "lessonPublicId": "writing-1-2-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4:reading-3",
+      "activityPublicId": "reading-3"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4",
+      "lessonPublicId": "writing-1-2-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4:question-1",
+      "activityPublicId": "question-1"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4",
+      "lessonPublicId": "writing-1-2-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4:question-2",
+      "activityPublicId": "question-2"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4",
+      "lessonPublicId": "writing-1-2-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4:question-3",
+      "activityPublicId": "question-3"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4",
+      "lessonPublicId": "writing-1-2-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4:question-4",
+      "activityPublicId": "question-4"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4",
+      "lessonPublicId": "writing-1-2-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4:question-5",
+      "activityPublicId": "question-5"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4",
+      "lessonPublicId": "writing-1-2-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4:question-6",
+      "activityPublicId": "question-6"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4",
+      "lessonPublicId": "writing-1-2-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4:question-7",
+      "activityPublicId": "question-7"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4",
+      "lessonPublicId": "writing-1-2-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-2-v4:question-8",
+      "activityPublicId": "question-8"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4",
+      "lessonPublicId": "writing-1-3-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4:reading-1",
+      "activityPublicId": "reading-1"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4",
+      "lessonPublicId": "writing-1-3-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4:reading-2",
+      "activityPublicId": "reading-2"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4",
+      "lessonPublicId": "writing-1-3-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4:reading-3",
+      "activityPublicId": "reading-3"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4",
+      "lessonPublicId": "writing-1-3-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4:question-1",
+      "activityPublicId": "question-1"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4",
+      "lessonPublicId": "writing-1-3-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4:question-2",
+      "activityPublicId": "question-2"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4",
+      "lessonPublicId": "writing-1-3-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4:question-3",
+      "activityPublicId": "question-3"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4",
+      "lessonPublicId": "writing-1-3-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4:question-4",
+      "activityPublicId": "question-4"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4",
+      "lessonPublicId": "writing-1-3-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4:question-5",
+      "activityPublicId": "question-5"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4",
+      "lessonPublicId": "writing-1-3-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4:question-6",
+      "activityPublicId": "question-6"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4",
+      "lessonPublicId": "writing-1-3-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4:question-7",
+      "activityPublicId": "question-7"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4",
+      "lessonPublicId": "writing-1-3-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-3-v4:question-8",
+      "activityPublicId": "question-8"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4",
+      "lessonPublicId": "writing-1-4-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4:reading-1",
+      "activityPublicId": "reading-1"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4",
+      "lessonPublicId": "writing-1-4-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4:reading-2",
+      "activityPublicId": "reading-2"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4",
+      "lessonPublicId": "writing-1-4-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4:reading-3",
+      "activityPublicId": "reading-3"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4",
+      "lessonPublicId": "writing-1-4-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4:question-1",
+      "activityPublicId": "question-1"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4",
+      "lessonPublicId": "writing-1-4-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4:question-2",
+      "activityPublicId": "question-2"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4",
+      "lessonPublicId": "writing-1-4-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4:question-3",
+      "activityPublicId": "question-3"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4",
+      "lessonPublicId": "writing-1-4-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4:question-4",
+      "activityPublicId": "question-4"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4",
+      "lessonPublicId": "writing-1-4-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4:question-5",
+      "activityPublicId": "question-5"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4",
+      "lessonPublicId": "writing-1-4-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4:question-6",
+      "activityPublicId": "question-6"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4",
+      "lessonPublicId": "writing-1-4-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4:question-7",
+      "activityPublicId": "question-7"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4",
+      "lessonPublicId": "writing-1-4-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-4-v4:question-8",
+      "activityPublicId": "question-8"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4",
+      "lessonPublicId": "writing-1-5-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4:reading-1",
+      "activityPublicId": "reading-1"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4",
+      "lessonPublicId": "writing-1-5-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4:reading-2",
+      "activityPublicId": "reading-2"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4",
+      "lessonPublicId": "writing-1-5-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4:reading-3",
+      "activityPublicId": "reading-3"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4",
+      "lessonPublicId": "writing-1-5-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4:question-1",
+      "activityPublicId": "question-1"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4",
+      "lessonPublicId": "writing-1-5-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4:question-2",
+      "activityPublicId": "question-2"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4",
+      "lessonPublicId": "writing-1-5-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4:question-3",
+      "activityPublicId": "question-3"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4",
+      "lessonPublicId": "writing-1-5-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4:question-4",
+      "activityPublicId": "question-4"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4",
+      "lessonPublicId": "writing-1-5-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4:question-5",
+      "activityPublicId": "question-5"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4",
+      "lessonPublicId": "writing-1-5-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4:question-6",
+      "activityPublicId": "question-6"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4",
+      "lessonPublicId": "writing-1-5-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4:question-7",
+      "activityPublicId": "question-7"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4",
+      "lessonPublicId": "writing-1-5-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-5-v4:question-8",
+      "activityPublicId": "question-8"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4",
+      "lessonPublicId": "writing-1-6-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4:reading-1",
+      "activityPublicId": "reading-1"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4",
+      "lessonPublicId": "writing-1-6-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4:reading-2",
+      "activityPublicId": "reading-2"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4",
+      "lessonPublicId": "writing-1-6-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4:reading-3",
+      "activityPublicId": "reading-3"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4",
+      "lessonPublicId": "writing-1-6-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4:question-1",
+      "activityPublicId": "question-1"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4",
+      "lessonPublicId": "writing-1-6-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4:question-2",
+      "activityPublicId": "question-2"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4",
+      "lessonPublicId": "writing-1-6-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4:question-3",
+      "activityPublicId": "question-3"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4",
+      "lessonPublicId": "writing-1-6-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4:question-4",
+      "activityPublicId": "question-4"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4",
+      "lessonPublicId": "writing-1-6-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4:question-5",
+      "activityPublicId": "question-5"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4",
+      "lessonPublicId": "writing-1-6-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4:question-6",
+      "activityPublicId": "question-6"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4",
+      "lessonPublicId": "writing-1-6-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4:question-7",
+      "activityPublicId": "question-7"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4",
+      "lessonPublicId": "writing-1-6-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-6-v4:question-8",
+      "activityPublicId": "question-8"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4",
+      "lessonPublicId": "writing-1-7-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4:reading-1",
+      "activityPublicId": "reading-1"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4",
+      "lessonPublicId": "writing-1-7-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4:reading-2",
+      "activityPublicId": "reading-2"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4",
+      "lessonPublicId": "writing-1-7-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4:reading-3",
+      "activityPublicId": "reading-3"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4",
+      "lessonPublicId": "writing-1-7-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4:question-1",
+      "activityPublicId": "question-1"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4",
+      "lessonPublicId": "writing-1-7-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4:question-2",
+      "activityPublicId": "question-2"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4",
+      "lessonPublicId": "writing-1-7-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4:question-3",
+      "activityPublicId": "question-3"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4",
+      "lessonPublicId": "writing-1-7-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4:question-4",
+      "activityPublicId": "question-4"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4",
+      "lessonPublicId": "writing-1-7-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4:question-5",
+      "activityPublicId": "question-5"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4",
+      "lessonPublicId": "writing-1-7-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4:question-6",
+      "activityPublicId": "question-6"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4",
+      "lessonPublicId": "writing-1-7-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4:question-7",
+      "activityPublicId": "question-7"
+    },
+    {
+      "lessonPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4",
+      "lessonPublicId": "writing-1-7-v4",
+      "activityPk": "content:writing-1:docx-v4:unit-1:writing-1-7-v4:question-8",
+      "activityPublicId": "question-8"
+    }
+  ]
+}

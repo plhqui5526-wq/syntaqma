@@ -1,0 +1,526 @@
+{
+  "authority": "User authorized B0 preparation only",
+  "allB1toB8GatesPassed": false,
+  "gates": [
+    {
+      "id": "B1-topics",
+      "step": "B1",
+      "title": "Danh mục và lựa chọn",
+      "requiredAssertions": "Seed đúng 8 mã/tên hiện có; giữ mọi cặp hồ sơ/chủ đề trước chuyển đổi; FK không mồ côi; chạy lại không sinh lựa chọn hoặc chủ đề trùng.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B1-account-api",
+      "step": "B1",
+      "title": "API tài khoản",
+      "requiredAssertions": "Request đăng ký cũ và response session/survey vẫn qua Zod client; chủ đề sai/trùng/quá 3 bị từ chối; token/hash không xuất hiện trong response.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B1-role-history",
+      "step": "B1",
+      "title": "Lịch sử quyền",
+      "requiredAssertions": "Tài khoản đích/vai trò đọc qua phân công cho từng nhật ký bằng dữ liệu cũ; actor và lý do không đổi; vai trò đã kết thúc vẫn đọc được lịch sử.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B1-security",
+      "step": "B1",
+      "title": "Bảo mật phiên",
+      "requiredAssertions": "Đăng nhập/đăng xuất/TTL/token dùng lại vẫn đúng; chỉ dừng trường đã bỏ; thu hồi phiên và hash không bị bỏ; quản trị viên cuối vẫn được bảo vệ.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B2-identity",
+      "step": "B2",
+      "title": "Định danh",
+      "requiredAssertions": "Mapping theo loại + bài + phiên bản là duy nhất và đảo được; giữ mọi PK/FK hiện có, kể cả chuỗi content:; không tái sinh UUID; HocPhan.maCongKhai giữ nguyên.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B2-json",
+      "step": "B2",
+      "title": "Toàn bộ JSON tiến độ",
+      "requiredAssertions": "Đối chiếu tất cả currentActivityId, completedActivityIds, queueOrder, answers keys, readingPositions keys, navigationHistory; mọi giá trị, revision, attempts, đúng/sai và completed giữ nguyên.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B2-unfinished",
+      "step": "B2",
+      "title": "Đang học dở",
+      "requiredAssertions": "Chạy ca đang đọc đoạn 2, sai đang chờ Tiếp tục, câu sai đã xuống cuối hàng đợi, câu đúng chưa tiếp tục và bài đã hoàn tất; tiếp tục đúng chỗ sau chuyển đổi/reload.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B2-pending",
+      "step": "B2",
+      "title": "Request đang bay",
+      "requiredAssertions": "Mất phản hồi sau commit rồi gửi lại mã cũ/mới cùng requestId không tăng lượt/ghi lịch sử hai lần; revision cũ vẫn báo conflict thích hợp; backend chuẩn hóa ID trước đối chiếu idempotency.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B2-urls",
+      "step": "B2",
+      "title": "URL cũ/mới",
+      "requiredAssertions": "URL Learn/Practice mã cũ trỏ đúng PK/cùng phiên bản; query/hash được giữ và course query được ánh xạ riêng; unknown/ambiguous không được chọn đại bài; endpoint cũ không trả dữ liệu sai không gian.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B2-storage",
+      "step": "B2",
+      "title": "sessionStorage",
+      "requiredAssertions": "Chuyển key theo account + lesson, map drafts keys trước khi lọc; giữ option/group IDs và câu chưa gửi; ghi/đọc lại thành công mới xem xét bỏ key cũ. Khác version, quota exceeded, JSON lỗi, key mới khác nội dung phải giữ backup cũ và báo đối chiếu.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B2-multiple-tabs",
+      "step": "B2",
+      "title": "Đổi tab/tài khoản/thiết bị",
+      "requiredAssertions": "Hai tab mở trước chuyển đổi không ghi đè nhau; cache của account A không nạp cho B; đã lưu server khôi phục ở thiết bị khác; câu chưa gửi không bị tuyên bố đã đồng bộ thiết bị.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B2-access",
+      "step": "B2",
+      "title": "Quyền và xuất bản",
+      "requiredAssertions": "Người học tuần tự, staff vào bài và nhiệm vụ viết theo quyền; khóa cũ giữ phiên bản; 4 phiên bản nháp không làm khóa sắp ra mắt thành sẵn sàng; không lộ đáp án.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B2-id-domain",
+      "step": "B2",
+      "title": "Miền dữ liệu ID",
+      "requiredAssertions": "Validation chấp nhận toàn miền PK varchar(191), gồm dấu hai chấm, URL encoding và clone IDs; thiếu/không tồn tại vẫn bị từ chối; số câu hỏi/hoạt động không giảm.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B3-drafts",
+      "step": "B3",
+      "title": "Nguồn lưu nháp",
+      "requiredAssertions": "Mọi activity JSON cũ chuyển đúng chủ sở hữu/thứ tự/đáp án; cột riêng khớp form; không còn hai nguồn cùng chỉnh sửa cho một trường; timestamp chưa biết không được bịa lịch sử.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B3-editing",
+      "step": "B3",
+      "title": "Chỉnh sửa nguyên tử",
+      "requiredAssertions": "Thêm/sửa/xóa/reorder hoạt động không đụng bản đã gửi; lỗi ở một hàng rollback toàn save; retry không nhân hàng; ID thuộc nháp khác bị chặn.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B3-submission",
+      "step": "B3",
+      "title": "Nội dung đã gửi",
+      "requiredAssertions": "Đổi tên banChup không đổi từng byte/giá trị nội dung bất biến; giáo viên sửa sau yêu cầu sửa không làm thay đổi lần gửi trước; quyết định gắn đúng lần gửi.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B3-publication",
+      "step": "B3",
+      "title": "Duyệt và xuất bản",
+      "requiredAssertions": "Phân công/no-self-review/lock/revision giữ đúng; xuất bản clone nội dung, không đổi tiến độ phiên bản cũ; public API không chứa đáp án.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B4-task-fields",
+      "step": "B4",
+      "title": "Nội dung đề và rubric",
+      "requiredAssertions": "Đối chiếu từng đề/hướng dẫn/yêu cầu/giới hạn/rubric/order trước-sau; JSON nháp chỉ nghỉ sau đọc lại bằng nguồn chính có cùng dữ liệu.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B4-lineage",
+      "step": "B4",
+      "title": "Nguồn và kế thừa",
+      "requiredAssertions": "Giữ đủ ba FK tự tham chiếu và nguồn bản nháp; noiDungNguonLucTao/noiDungDaGui không lẫn nhau; xung đột nguồn bị chặn khi xuất bản.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B4-immutable-source",
+      "step": "B4",
+      "title": "Nguồn đã được dùng",
+      "requiredAssertions": "Import và publication không sửa đề/rubric/ngữ liệu mà hồ sơ hoặc bài nộp cũ đang dùng; chạy import cùng gói không nhân bản; chưa có rubric không tự tạo rubric.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B4-rubric-api",
+      "step": "B4",
+      "title": "Mức đánh giá",
+      "requiredAssertions": "Response rubric có ID mức nhất quán với PK; điểm/nhãn/mô tả/thứ tự không đổi; mức trùng điểm không được tự ánh xạ sang hàng đầu; bỏ số version nghiệp vụ không làm mất lịch sử nguồn.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B5-frozen-task",
+      "step": "B5",
+      "title": "Đề cố định",
+      "requiredAssertions": "So từng trường anhChupDeBai với nguồn qua FK, bao gồm rubric/criteria IDs và centralText; mọi lệch phải có phương án giữ lịch sử được duyệt trước, không chọn bản mới nhất.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B5-submissions",
+      "step": "B5",
+      "title": "Nhiều lần nộp",
+      "requiredAssertions": "Nội dung/dàn ý/timestamp mỗi PhienBanBaiViet và soLanNop không đổi; version thuộc cùng workspace; lần nộp trỏ đúng rubric; retry không sinh bản thứ hai.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B5-draft-save",
+      "step": "B5",
+      "title": "Lưu và khôi phục",
+      "requiredAssertions": "Nháp đã được xác nhận lưu đọc lại đúng sau reload/login/thiết bị khác; xung đột không làm mất chữ; bản chưa gửi chỉ được coi là backup cục bộ.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B5-api-history",
+      "step": "B5",
+      "title": "API lịch sử",
+      "requiredAssertions": "Learner/teacher/AI đọc cùng nội dung đã nộp; bản nháp học viên sửa sau đó không thay thế bản nộp; response lịch sử/feedback giữ tương thích hoặc có adapter/types/tests được duyệt.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B6-feedback-map",
+      "step": "B6",
+      "title": "Ánh xạ JSON",
+      "requiredAssertions": "strengths/priorities/overall giữ nguyên; mỗi item criteria tương ứng đúng cặp đánh giá/tiêu chí và mức; số lượng/text/quote/offset inline khớp; không bỏ item không ánh xạ được.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B6-criterion-integrity",
+      "step": "B6",
+      "title": "Toàn vẹn tiêu chí",
+      "requiredAssertions": "MucDanhGia thuộc TieuChiDanhGia; tiêu chí thuộc rubric bài nộp; FK/unique chặn sai mức/sai tiêu chí/trùng kết quả. Không lưu điểm/nhãn độc lập nếu dẫn xuất được.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B6-private-published",
+      "step": "B6",
+      "title": "Riêng tư và lịch sử",
+      "requiredAssertions": "Nháp phản hồi chỉ giáo viên đúng phân công thấy; công bố mới học viên thấy; công bố retry chỉ tính KPI một lần; bản đã công bố không bị sửa bởi lần nộp mới.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B6-inline",
+      "step": "B6",
+      "title": "Nhận xét đoạn",
+      "requiredAssertions": "ID ổn định khi sửa; xóa đúng hàng của đánh giá; quote và offset khớp nội dung nộp kể cả Unicode; không bịa ngày tạo quá khứ; nội dung chưa bấm Thêm không bị nhận là đã lưu.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B6-atomic-ai",
+      "step": "B6",
+      "title": "Nguyên tử và nguồn AI",
+      "requiredAssertions": "Lỗi ghi một bảng con rollback cha/con; hai tab phát hiện conflict; AI không tự ghi/đăng phản hồi; thông tin nguồn hỗ trợ được giữ khi giáo viên chủ động áp dụng.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B7-source",
+      "step": "B7",
+      "title": "Nguồn công việc",
+      "requiredAssertions": "Đúng một nguồn theo loai; title/space/course/unit/attempt/submittedAt đọc qua nguồn cố định cho cả ba loại; list/detail/filter/search/pagination khớp dữ liệu cũ.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B7-deadlines",
+      "step": "B7",
+      "title": "Lịch sử thời hạn",
+      "requiredAssertions": "Reassign/extend không thay người/hạn tại sự kiện hoàn tất cũ; KPI hai tháng và biên ngày Việt Nam đúng; thời gian chờ từ nộp tách thời gian xử lý từ giao; NULL không đổi thành 0.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B7-role-times",
+      "step": "B7",
+      "title": "Mốc theo vai trò",
+      "requiredAssertions": "Chấm viết hoàn tất khi công bố đánh giá; duyệt hoàn tất khi quyết định; publishedAt chỉ cho nội dung thực sự xuất bản; không áp mốc editor cho giáo viên chấm.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B7-quota-ai",
+      "step": "B7",
+      "title": "Quota/AI",
+      "requiredAssertions": "FK con trỏ AI không mồ côi, nullable; tạo run trước giữ lượt; timeout/restart giải phóng hợp lệ; không xóa request key/hash/lease/provenance; đổi phân công trong khi chờ ngăn áp kết quả sai.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B7-permissions",
+      "step": "B7",
+      "title": "Phân công và báo cáo",
+      "requiredAssertions": "Chỉ admin phân công; người sai vai trò/tự duyệt/tự chấm bị chặn; quyền đã hết không sửa công việc; báo cáo giữ tác giả lịch sử; login không được tính là học.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B8-approval",
+      "step": "B8",
+      "title": "Duyệt thao tác phá hủy",
+      "requiredAssertions": "Có danh sách chính xác cột/bảng/index/FK và tác động + đồng ý riêng của Quí; duyệt roadmap hoặc B0 không thay thế phê duyệt DROP.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B8-dependencies",
+      "step": "B8",
+      "title": "Hết phụ thuộc cũ",
+      "requiredAssertions": "Đối chiếu cả service, API, FE, CLI, import, fixture và test; không còn reader/writer nguồn nghỉ; adapter URL/cache xử lý xong trước khi bỏ mã cũ.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B8-backup",
+      "step": "B8",
+      "title": "Phục hồi và bảo toàn",
+      "requiredAssertions": "Backup mới được tạo và phục hồi kiểm chứng trước áp dụng; snapshot trước/sau khớp theo mapping được duyệt; danh sách chưa ánh xạ phải rỗng; không xóa để làm cho kiểm tra xanh.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B8-install-upgrade",
+      "step": "B8",
+      "title": "Hai đường cài đặt",
+      "requiredAssertions": "Cài mới và nâng cấp từ fixture 001-011 có dữ liệu đến đích cho schema tương đương; history migration đúng/checksum bất biến; DDL lỗi không được đánh dấu hoàn tất giả.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    },
+    {
+      "id": "B8-regression",
+      "step": "B8",
+      "title": "Toàn luồng",
+      "requiredAssertions": "API contract/type/Zod cùng phiên bản; lịch sử và quyền bốn vai trò còn đúng; build/test bị ảnh hưởng và acceptance có bằng chứng; baseline schema sinh từ test chứ không sửa hash bằng tay.",
+      "status": "NOT_RUN_TARGET_STEP",
+      "reason": "B0 only: target implementation/migration not approved.",
+      "evidenceRequired": [
+        "test command and result",
+        "before/after data or mapping comparison",
+        "API/history assertions where applicable"
+      ]
+    }
+  ]
+}

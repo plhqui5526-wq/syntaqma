@@ -1,0 +1,1360 @@
+[
+  {
+    "label": "learner-catalog",
+    "user": "learner",
+    "path": "/api/learning/catalog",
+    "data": {
+      "space": "study",
+      "courses": [
+        {
+          "id": "writing-1",
+          "title": "Writing 1",
+          "availability": "available",
+          "units": [
+            {
+              "id": "unit-1",
+              "title": "Giới thiệu bản thân",
+              "number": 1,
+              "centralText": {
+                "title": "Meet Bao",
+                "sentences": [
+                  {
+                    "text": "My name is Bao Le.",
+                    "number": 1
+                  },
+                  {
+                    "text": "My family name is Le.",
+                    "number": 2
+                  },
+                  {
+                    "text": "Bao is my first name, but my nickname is Ben.",
+                    "number": 3
+                  },
+                  {
+                    "text": "I am from Hue.",
+                    "number": 4
+                  },
+                  {
+                    "text": "I am a first-year student at a college in Da Nang.",
+                    "number": 5
+                  },
+                  {
+                    "text": "My English class is online this term.",
+                    "number": 6
+                  },
+                  {
+                    "text": "My classmates are friendly.",
+                    "number": 7
+                  },
+                  {
+                    "text": "Lan is my classmate.",
+                    "number": 8
+                  },
+                  {
+                    "text": "She is from Hue too.",
+                    "number": 9
+                  },
+                  {
+                    "text": "We are in the same study group.",
+                    "number": 10
+                  },
+                  {
+                    "text": "I am not a confident writer yet.",
+                    "number": 11
+                  },
+                  {
+                    "text": "My goal is to write clear sentences in English.",
+                    "number": 12
+                  }
+                ],
+                "notes": [
+                  "Số trong ngoặc vuông là số câu để đối chiếu khi học. Khi đọc lần đầu, xem toàn đoạn để hiểu chủ đề và quan hệ thông tin; ở các bài sau, quay lại đúng câu được trích.",
+                  "Từ và cụm từ hỗ trợ đọc",
+                  "first-year student: sinh viên năm nhất.",
+                  "online: trực tuyến.",
+                  "be interested in: quan tâm hoặc yêu thích.",
+                  "goal: mục tiêu.",
+                  "clear: rõ ràng.",
+                  "confidence: sự tự tin.",
+                  "Phạm vi kiến thức của Unit",
+                  "Câu hoàn chỉnh, động từ be, đại từ chủ ngữ, chữ hoa và dấu kết thúc.",
+                  "Những cấu trúc chưa phân tích ở bài đầu chỉ cần được hiểu theo bối cảnh. Chúng sẽ được giải thích ở bài tương ứng; không yêu cầu thuộc cả đoạn hoặc thay tên để tạo bài viết."
+                ]
+              },
+              "writingTask": {
+                "id": "writing-1-unit-1-docx-v4-writing",
+                "title": "Nhiệm vụ viết Unit 1",
+                "access": "locked",
+                "status": null,
+                "prompt": "Write a paragraph of 5–6 sentences to introduce yourself to a new study group. Tell the group your name and where you are from or live. Say if you are a student, a worker, or something else. Add one or two interests and one learning goal.",
+                "instructions": "Một đoạn giới thiệu có 5–6 câu cung cấp thông tin liên quan; lời chào đứng riêng không tính là một câu thông tin.\nCó tên gọi, nơi ở hoặc quê quán, vai trò hiện tại, sở thích và một mục tiêu học tập.\nCâu có chủ ngữ và động từ phù hợp; dùng chữ hoa và dấu kết thúc rõ.\nCó thể dùng dữ kiện khái quát hoặc bối cảnh hư cấu. Không yêu cầu tên pháp lý, địa chỉ cụ thể hoặc thông tin nhạy cảm. Đây là nhiệm vụ viết duy nhất của Unit, được tách khỏi các bài học kiến thức.",
+                "requirements": [
+                  "Một đoạn giới thiệu có 5–6 câu cung cấp thông tin liên quan; lời chào đứng riêng không tính là một câu thông tin.",
+                  "Có tên gọi, nơi ở hoặc quê quán, vai trò hiện tại, sở thích và một mục tiêu học tập.",
+                  "Câu có chủ ngữ và động từ phù hợp; dùng chữ hoa và dấu kết thúc rõ.",
+                  "Có thể dùng dữ kiện khái quát hoặc bối cảnh hư cấu. Không yêu cầu tên pháp lý, địa chỉ cụ thể hoặc thông tin nhạy cảm. Đây là nhiệm vụ viết duy nhất của Unit, được tách khỏi các bài học kiến thức."
+                ],
+                "minSentences": 5,
+                "maxSentences": 6
+              },
+              "lessons": [
+                {
+                  "id": "writing-1-1-v4",
+                  "number": "1.1",
+                  "title": "Hiểu đoạn giới thiệu và từ chỉ thông tin cá nhân",
+                  "estimatedMinutes": 15,
+                  "access": "completed",
+                  "status": "completed"
+                },
+                {
+                  "id": "writing-1-2-v4",
+                  "number": "1.2",
+                  "title": "Từ cụm từ và cấu tạo câu",
+                  "estimatedMinutes": 15,
+                  "access": "available",
+                  "status": "started"
+                },
+                {
+                  "id": "writing-1-3-v4",
+                  "number": "1.3",
+                  "title": "Am is are và ba mẫu câu với be",
+                  "estimatedMinutes": 15,
+                  "access": "locked",
+                  "status": "new"
+                },
+                {
+                  "id": "writing-1-4-v4",
+                  "number": "1.4",
+                  "title": "Đại từ và sự liên kết giữa các câu",
+                  "estimatedMinutes": 15,
+                  "access": "locked",
+                  "status": "new"
+                },
+                {
+                  "id": "writing-1-5-v4",
+                  "number": "1.5",
+                  "title": "Phủ định và dạng rút gọn của be",
+                  "estimatedMinutes": 15,
+                  "access": "locked",
+                  "status": "new"
+                },
+                {
+                  "id": "writing-1-6-v4",
+                  "number": "1.6",
+                  "title": "Chữ hoa dấu kết thúc và ranh giới câu",
+                  "estimatedMinutes": 15,
+                  "access": "locked",
+                  "status": "new"
+                },
+                {
+                  "id": "writing-1-7-v4",
+                  "number": "1.7",
+                  "title": "Các câu liên quan tạo thành một đoạn",
+                  "estimatedMinutes": 15,
+                  "access": "locked",
+                  "status": "new"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "writing-2",
+          "title": "Writing 2",
+          "availability": "coming-soon",
+          "units": []
+        },
+        {
+          "id": "writing-3",
+          "title": "Writing 3",
+          "availability": "coming-soon",
+          "units": []
+        }
+      ]
+    }
+  },
+  {
+    "label": "practice-catalog",
+    "user": "learner",
+    "path": "/api/learning/catalog?space=practice",
+    "data": {
+      "space": "practice",
+      "courses": [
+        {
+          "id": "practice-writing-1",
+          "title": "Writing 1",
+          "availability": "available",
+          "units": [
+            {
+              "id": "practice-writing-1-unit-1",
+              "title": "Unit 1",
+              "number": 1,
+              "centralText": {
+                "title": "DEMO · Meet Minh",
+                "sentences": [
+                  {
+                    "text": "Minh is a student.",
+                    "number": 1
+                  },
+                  {
+                    "text": "He likes drawing.",
+                    "number": 2
+                  }
+                ],
+                "notes": [
+                  "Nội dung minh họa riêng của bản demo."
+                ]
+              },
+              "writingTask": null,
+              "lessons": [
+                {
+                  "id": "lesson-45c9462f-1ab4-4997-bd66-1f837e66aad3",
+                  "number": "1.1",
+                  "title": "DEMO · Practice: meet Minh",
+                  "estimatedMinutes": 3,
+                  "access": "completed",
+                  "status": "completed"
+                }
+              ]
+            },
+            {
+              "id": "practice-writing-1-unit-2",
+              "title": "Unit 2",
+              "number": 2,
+              "centralText": {
+                "title": "",
+                "sentences": [],
+                "notes": []
+              },
+              "writingTask": null,
+              "lessons": []
+            },
+            {
+              "id": "practice-writing-1-unit-3",
+              "title": "Unit 3",
+              "number": 3,
+              "centralText": {
+                "title": "",
+                "sentences": [],
+                "notes": []
+              },
+              "writingTask": null,
+              "lessons": []
+            },
+            {
+              "id": "practice-writing-1-unit-4",
+              "title": "Unit 4",
+              "number": 4,
+              "centralText": {
+                "title": "",
+                "sentences": [],
+                "notes": []
+              },
+              "writingTask": null,
+              "lessons": []
+            },
+            {
+              "id": "practice-writing-1-unit-5",
+              "title": "Unit 5",
+              "number": 5,
+              "centralText": {
+                "title": "",
+                "sentences": [],
+                "notes": []
+              },
+              "writingTask": null,
+              "lessons": []
+            },
+            {
+              "id": "practice-writing-1-unit-6",
+              "title": "Unit 6",
+              "number": 6,
+              "centralText": {
+                "title": "",
+                "sentences": [],
+                "notes": []
+              },
+              "writingTask": null,
+              "lessons": []
+            },
+            {
+              "id": "practice-writing-1-unit-7",
+              "title": "Unit 7",
+              "number": 7,
+              "centralText": {
+                "title": "",
+                "sentences": [],
+                "notes": []
+              },
+              "writingTask": null,
+              "lessons": []
+            },
+            {
+              "id": "practice-writing-1-unit-8",
+              "title": "Unit 8",
+              "number": 8,
+              "centralText": {
+                "title": "",
+                "sentences": [],
+                "notes": []
+              },
+              "writingTask": null,
+              "lessons": []
+            },
+            {
+              "id": "practice-writing-1-unit-9",
+              "title": "Unit 9",
+              "number": 9,
+              "centralText": {
+                "title": "",
+                "sentences": [],
+                "notes": []
+              },
+              "writingTask": null,
+              "lessons": []
+            }
+          ]
+        },
+        {
+          "id": "practice-writing-2",
+          "title": "Writing 2",
+          "availability": "coming-soon",
+          "units": []
+        },
+        {
+          "id": "practice-writing-3",
+          "title": "Writing 3",
+          "availability": "coming-soon",
+          "units": []
+        }
+      ]
+    }
+  },
+  {
+    "label": "partial-lesson",
+    "user": "learner",
+    "path": "/api/learning/lessons/writing-1-2-v4",
+    "data": {
+      "id": "writing-1-2-v4",
+      "unitId": "unit-1",
+      "space": "study",
+      "courseId": "writing-1",
+      "number": "1.2",
+      "courseTitle": "Writing 1",
+      "unitTitle": "Giới thiệu bản thân",
+      "unitNumber": 1,
+      "title": "Từ cụm từ và cấu tạo câu",
+      "contentVersion": "docx-v4",
+      "notes": "Nhận diện chỉ chọn phần được yêu cầu. Điền chỗ trống chỉ nhập phần còn thiếu. Trắc nghiệm chỉ chọn một phương án. Sửa lỗi giữ nguyên các từ không liên quan đến lỗi được chỉ định.",
+      "centralText": {
+        "title": "Meet Bao",
+        "sentences": [
+          {
+            "text": "My name is Bao Le.",
+            "number": 1
+          },
+          {
+            "text": "My family name is Le.",
+            "number": 2
+          },
+          {
+            "text": "Bao is my first name, but my nickname is Ben.",
+            "number": 3
+          },
+          {
+            "text": "I am from Hue.",
+            "number": 4
+          },
+          {
+            "text": "I am a first-year student at a college in Da Nang.",
+            "number": 5
+          },
+          {
+            "text": "My English class is online this term.",
+            "number": 6
+          },
+          {
+            "text": "My classmates are friendly.",
+            "number": 7
+          },
+          {
+            "text": "Lan is my classmate.",
+            "number": 8
+          },
+          {
+            "text": "She is from Hue too.",
+            "number": 9
+          },
+          {
+            "text": "We are in the same study group.",
+            "number": 10
+          },
+          {
+            "text": "I am not a confident writer yet.",
+            "number": 11
+          },
+          {
+            "text": "My goal is to write clear sentences in English.",
+            "number": 12
+          }
+        ],
+        "notes": [
+          "Số trong ngoặc vuông là số câu để đối chiếu khi học. Khi đọc lần đầu, xem toàn đoạn để hiểu chủ đề và quan hệ thông tin; ở các bài sau, quay lại đúng câu được trích.",
+          "Từ và cụm từ hỗ trợ đọc",
+          "first-year student: sinh viên năm nhất.",
+          "online: trực tuyến.",
+          "be interested in: quan tâm hoặc yêu thích.",
+          "goal: mục tiêu.",
+          "clear: rõ ràng.",
+          "confidence: sự tự tin.",
+          "Phạm vi kiến thức của Unit",
+          "Câu hoàn chỉnh, động từ be, đại từ chủ ngữ, chữ hoa và dấu kết thúc.",
+          "Những cấu trúc chưa phân tích ở bài đầu chỉ cần được hiểu theo bối cảnh. Chúng sẽ được giải thích ở bài tương ứng; không yêu cầu thuộc cả đoạn hoặc thay tên để tạo bài viết."
+        ]
+      },
+      "activities": [
+        {
+          "id": "reading-1",
+          "title": "Quan sát các câu trong ngữ liệu trung tâm",
+          "kind": "reading",
+          "paragraphs": [
+            "Từ student xuất hiện trong câu 5; a first-year student là một cụm danh từ; I am a first-year student là một câu có lõi chủ ngữ và động từ. Trong câu 6, My English class là toàn bộ chủ ngữ, không chỉ riêng từ class."
+          ],
+          "pages": [
+            "Từ student xuất hiện trong câu 5; a first-year student là một cụm danh từ; I am a first-year student là một câu có lõi chủ ngữ và động từ. Trong câu 6, My English class là toàn bộ chủ ngữ, không chỉ riêng từ class."
+          ],
+          "references": [
+            1,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "id": "reading-2",
+          "title": "Ý nghĩa cấu trúc và cách dùng",
+          "kind": "reading",
+          "paragraphs": [
+            "Một từ là đơn vị nhỏ như student. Một cụm từ gồm các từ liên quan như a new student nhưng có thể chưa diễn đạt một ý trọn vẹn.",
+            "Trong mẫu câu cơ bản, câu hoàn chỉnh có chủ ngữ và động từ đã chia. Chữ hoa hoặc dấu chấm riêng lẻ không biến một cụm thiếu thành phần thành câu hoàn chỉnh.",
+            "Chủ ngữ cho biết câu nói về ai hoặc điều gì. Động từ diễn đạt hành động hoặc trạng thái của chủ ngữ.",
+            "Chủ ngữ có thể có nhiều từ: my new teacher. Trong My new teacher is friendly, toàn bộ my new teacher là chủ ngữ, is là động từ. Cụm nơi chốn không thay cho chủ ngữ."
+          ],
+          "pages": [
+            "Một từ là đơn vị nhỏ như student. Một cụm từ gồm các từ liên quan như a new student nhưng có thể chưa diễn đạt một ý trọn vẹn.",
+            "Trong mẫu câu cơ bản, câu hoàn chỉnh có chủ ngữ và động từ đã chia. Chữ hoa hoặc dấu chấm riêng lẻ không biến một cụm thiếu thành phần thành câu hoàn chỉnh.",
+            "Chủ ngữ cho biết câu nói về ai hoặc điều gì. Động từ diễn đạt hành động hoặc trạng thái của chủ ngữ.",
+            "Chủ ngữ có thể có nhiều từ: my new teacher. Trong My new teacher is friendly, toàn bộ my new teacher là chủ ngữ, is là động từ. Cụm nơi chốn không thay cho chủ ngữ."
+          ],
+          "references": []
+        },
+        {
+          "id": "reading-3",
+          "title": "Phân biệt những trường hợp dễ nhầm",
+          "kind": "reading",
+          "paragraphs": [
+            "Một cụm danh từ có thể dài hơn một câu ngắn nhưng vẫn chưa phải câu: my friendly classmates thiếu điều được khẳng định về nhóm người đó. Câu My classmates are friendly có chủ ngữ My classmates và động từ are. Độ dài, chữ hoa hoặc dấu chấm không thay cho thành phần ngữ pháp còn thiếu.",
+            "Trong các mẫu của Unit, cần tìm người/vật được nói tới rồi tìm dạng be mang thông tin về họ. Cụm nơi chốn at a college in Da Nang trong câu 5 bổ sung thông tin; nó không phải chủ ngữ mới. Có thể thay chủ ngữ dài bằng đại từ thích hợp, nhưng không được bỏ chủ ngữ chỉ vì tiếng Việt đôi khi cho phép lược bỏ."
+          ],
+          "pages": [
+            "Một cụm danh từ có thể dài hơn một câu ngắn nhưng vẫn chưa phải câu: my friendly classmates thiếu điều được khẳng định về nhóm người đó. Câu My classmates are friendly có chủ ngữ My classmates và động từ are. Độ dài, chữ hoa hoặc dấu chấm không thay cho thành phần ngữ pháp còn thiếu.",
+            "Trong các mẫu của Unit, cần tìm người/vật được nói tới rồi tìm dạng be mang thông tin về họ. Cụm nơi chốn at a college in Da Nang trong câu 5 bổ sung thông tin; nó không phải chủ ngữ mới. Có thể thay chủ ngữ dài bằng đại từ thích hợp, nhưng không được bỏ chủ ngữ chỉ vì tiếng Việt đôi khi cho phép lược bỏ."
+          ],
+          "references": []
+        },
+        {
+          "id": "question-1",
+          "title": "Câu 1 · Khai thác ngữ liệu",
+          "kind": "choice",
+          "prompt": "Classify “student” in sentence 5.",
+          "options": [
+            {
+              "id": "A",
+              "text": "word"
+            },
+            {
+              "id": "B",
+              "text": "complete sentence"
+            }
+          ]
+        },
+        {
+          "id": "question-2",
+          "title": "Câu 2 · Khai thác ngữ liệu",
+          "kind": "choice",
+          "prompt": "Classify “a first-year student” in sentence 5.",
+          "options": [
+            {
+              "id": "A",
+              "text": "complete sentence"
+            },
+            {
+              "id": "B",
+              "text": "noun phrase"
+            }
+          ]
+        },
+        {
+          "id": "question-3",
+          "title": "Câu 3 · Khai thác ngữ liệu",
+          "kind": "identify",
+          "prompt": "Select the full subject of sentence 6."
+        },
+        {
+          "id": "question-4",
+          "title": "Câu 4 · Khai thác ngữ liệu",
+          "kind": "identify",
+          "prompt": "Select only the verb in sentence 7."
+        },
+        {
+          "id": "question-5",
+          "title": "Câu 5 · Vận dụng",
+          "kind": "choice",
+          "prompt": "Which is a complete sentence?",
+          "options": [
+            {
+              "id": "A",
+              "text": "My class is small."
+            },
+            {
+              "id": "B",
+              "text": "My small class."
+            }
+          ]
+        },
+        {
+          "id": "question-6",
+          "title": "Câu 6 · Vận dụng",
+          "kind": "correct",
+          "prompt": "Find and correct one error (missing be). Keep the other words unchanged: My classmates friendly."
+        },
+        {
+          "id": "question-7",
+          "title": "Câu 7 · Vận dụng",
+          "kind": "order",
+          "prompt": "Use every group once to make a statement starting with “Bao”",
+          "groups": [
+            {
+              "id": "1",
+              "text": "a student"
+            },
+            {
+              "id": "2",
+              "text": "is"
+            },
+            {
+              "id": "3",
+              "text": "Bao"
+            }
+          ]
+        },
+        {
+          "id": "question-8",
+          "title": "Câu 8 · Vận dụng",
+          "kind": "identify",
+          "prompt": "Select the full subject: My new teacher is friendly."
+        }
+      ]
+    }
+  },
+  {
+    "label": "writing-history",
+    "user": "writer",
+    "path": "/api/writing/workspaces/57e10976-b138-472a-9f59-b9cc6a8d9fcd",
+    "data": {
+      "id": "57e10976-b138-472a-9f59-b9cc6a8d9fcd",
+      "revision": 6,
+      "status": "ChoPhanHoi",
+      "content": "My name is An. I am a student. I live in Can Tho. I study English. I like reading. I practise writing every week.",
+      "outline": "Name, home, study and interests.",
+      "updatedAt": "2026-11-09T12:35:50.205Z",
+      "task": {
+        "id": "writing-1-unit-1-docx-v4-writing",
+        "space": "study",
+        "title": "Nhiệm vụ viết Unit 1",
+        "access": "available",
+        "prompt": "Write a paragraph of 5–6 sentences to introduce yourself to a new study group. Tell the group your name and where you are from or live. Say if you are a student, a worker, or something else. Add one or two interests and one learning goal.",
+        "rubric": {
+          "id": "bee3858c-b3dd-4afd-bff2-0bf13c697cbc",
+          "title": "Đoạn văn tiếng Anh cơ bản",
+          "version": 1,
+          "criteria": [
+            {
+              "id": "53fdd6d5-6b7d-4439-bca2-88204a35c400",
+              "title": "Đáp ứng yêu cầu",
+              "levels": [
+                {
+                  "label": "Đang hình thành",
+                  "score": 1,
+                  "description": "Cần hướng dẫn rõ ràng ở tiêu chí này."
+                },
+                {
+                  "label": "Đang phát triển",
+                  "score": 2,
+                  "description": "Đã có nền tảng nhưng còn thiếu ổn định."
+                },
+                {
+                  "label": "Đạt yêu cầu",
+                  "score": 3,
+                  "description": "Đáp ứng yêu cầu chính của tiêu chí."
+                },
+                {
+                  "label": "Vững vàng",
+                  "score": 4,
+                  "description": "Thể hiện tiêu chí rõ ràng và nhất quán."
+                }
+              ],
+              "description": "Bài viết trả lời đúng đề và cung cấp đủ thông tin cần thiết."
+            },
+            {
+              "id": "5dd92c0c-50b1-4ea2-8ff3-51707fd3d63c",
+              "title": "Tổ chức ý",
+              "levels": [
+                {
+                  "label": "Đang hình thành",
+                  "score": 1,
+                  "description": "Cần hướng dẫn rõ ràng ở tiêu chí này."
+                },
+                {
+                  "label": "Đang phát triển",
+                  "score": 2,
+                  "description": "Đã có nền tảng nhưng còn thiếu ổn định."
+                },
+                {
+                  "label": "Đạt yêu cầu",
+                  "score": 3,
+                  "description": "Đáp ứng yêu cầu chính của tiêu chí."
+                },
+                {
+                  "label": "Vững vàng",
+                  "score": 4,
+                  "description": "Thể hiện tiêu chí rõ ràng và nhất quán."
+                }
+              ],
+              "description": "Các ý được sắp xếp rõ ràng và nối với nhau hợp lý."
+            },
+            {
+              "id": "79ce584b-7591-4cfe-b2cb-ab97e44a6726",
+              "title": "Ngôn ngữ",
+              "levels": [
+                {
+                  "label": "Đang hình thành",
+                  "score": 1,
+                  "description": "Cần hướng dẫn rõ ràng ở tiêu chí này."
+                },
+                {
+                  "label": "Đang phát triển",
+                  "score": 2,
+                  "description": "Đã có nền tảng nhưng còn thiếu ổn định."
+                },
+                {
+                  "label": "Đạt yêu cầu",
+                  "score": 3,
+                  "description": "Đáp ứng yêu cầu chính của tiêu chí."
+                },
+                {
+                  "label": "Vững vàng",
+                  "score": 4,
+                  "description": "Thể hiện tiêu chí rõ ràng và nhất quán."
+                }
+              ],
+              "description": "Từ vựng và cấu trúc câu phù hợp với thông điệp."
+            },
+            {
+              "id": "6ed01f6a-344d-4210-95e3-e916c4581133",
+              "title": "Độ chính xác",
+              "levels": [
+                {
+                  "label": "Đang hình thành",
+                  "score": 1,
+                  "description": "Cần hướng dẫn rõ ràng ở tiêu chí này."
+                },
+                {
+                  "label": "Đang phát triển",
+                  "score": 2,
+                  "description": "Đã có nền tảng nhưng còn thiếu ổn định."
+                },
+                {
+                  "label": "Đạt yêu cầu",
+                  "score": 3,
+                  "description": "Đáp ứng yêu cầu chính của tiêu chí."
+                },
+                {
+                  "label": "Vững vàng",
+                  "score": 4,
+                  "description": "Thể hiện tiêu chí rõ ràng và nhất quán."
+                }
+              ],
+              "description": "Ngữ pháp, chính tả và dấu câu giúp người đọc hiểu dễ dàng."
+            }
+          ],
+          "description": "Bốn tiêu chí dùng cho phản hồi có định hướng, phiên bản 1."
+        },
+        "status": null,
+        "version": 1,
+        "courseId": "writing-1",
+        "maxWords": null,
+        "minWords": null,
+        "unitTitle": "Giới thiệu bản thân",
+        "unitNumber": 1,
+        "centralText": {
+          "notes": [
+            "Số trong ngoặc vuông là số câu để đối chiếu khi học. Khi đọc lần đầu, xem toàn đoạn để hiểu chủ đề và quan hệ thông tin; ở các bài sau, quay lại đúng câu được trích.",
+            "Từ và cụm từ hỗ trợ đọc",
+            "first-year student: sinh viên năm nhất.",
+            "online: trực tuyến.",
+            "be interested in: quan tâm hoặc yêu thích.",
+            "goal: mục tiêu.",
+            "clear: rõ ràng.",
+            "confidence: sự tự tin.",
+            "Phạm vi kiến thức của Unit",
+            "Câu hoàn chỉnh, động từ be, đại từ chủ ngữ, chữ hoa và dấu kết thúc.",
+            "Những cấu trúc chưa phân tích ở bài đầu chỉ cần được hiểu theo bối cảnh. Chúng sẽ được giải thích ở bài tương ứng; không yêu cầu thuộc cả đoạn hoặc thay tên để tạo bài viết."
+          ],
+          "title": "Meet Bao",
+          "sentences": [
+            {
+              "text": "My name is Bao Le.",
+              "number": 1
+            },
+            {
+              "text": "My family name is Le.",
+              "number": 2
+            },
+            {
+              "text": "Bao is my first name, but my nickname is Ben.",
+              "number": 3
+            },
+            {
+              "text": "I am from Hue.",
+              "number": 4
+            },
+            {
+              "text": "I am a first-year student at a college in Da Nang.",
+              "number": 5
+            },
+            {
+              "text": "My English class is online this term.",
+              "number": 6
+            },
+            {
+              "text": "My classmates are friendly.",
+              "number": 7
+            },
+            {
+              "text": "Lan is my classmate.",
+              "number": 8
+            },
+            {
+              "text": "She is from Hue too.",
+              "number": 9
+            },
+            {
+              "text": "We are in the same study group.",
+              "number": 10
+            },
+            {
+              "text": "I am not a confident writer yet.",
+              "number": 11
+            },
+            {
+              "text": "My goal is to write clear sentences in English.",
+              "number": 12
+            }
+          ]
+        },
+        "courseTitle": "Writing 1",
+        "instructions": "Một đoạn giới thiệu có 5–6 câu cung cấp thông tin liên quan; lời chào đứng riêng không tính là một câu thông tin.\nCó tên gọi, nơi ở hoặc quê quán, vai trò hiện tại, sở thích và một mục tiêu học tập.\nCâu có chủ ngữ và động từ phù hợp; dùng chữ hoa và dấu kết thúc rõ.\nCó thể dùng dữ kiện khái quát hoặc bối cảnh hư cấu. Không yêu cầu tên pháp lý, địa chỉ cụ thể hoặc thông tin nhạy cảm. Đây là nhiệm vụ viết duy nhất của Unit, được tách khỏi các bài học kiến thức.",
+        "maxSentences": 6,
+        "minSentences": 5,
+        "requirements": [
+          "Một đoạn giới thiệu có 5–6 câu cung cấp thông tin liên quan; lời chào đứng riêng không tính là một câu thông tin.",
+          "Có tên gọi, nơi ở hoặc quê quán, vai trò hiện tại, sở thích và một mục tiêu học tập.",
+          "Câu có chủ ngữ và động từ phù hợp; dùng chữ hoa và dấu kết thúc rõ.",
+          "Có thể dùng dữ kiện khái quát hoặc bối cảnh hư cấu. Không yêu cầu tên pháp lý, địa chỉ cụ thể hoặc thông tin nhạy cảm. Đây là nhiệm vụ viết duy nhất của Unit, được tách khỏi các bài học kiến thức."
+        ]
+      },
+      "history": [
+        {
+          "id": "94d65fb5-e981-4e87-acdc-616e785179b8",
+          "version": 2,
+          "content": "My name is An. I am a student. I live in Can Tho. I study English. I like reading. I practise writing every week.",
+          "outline": "Name, home, study and interests.",
+          "words": 24,
+          "status": "DangDanhGia",
+          "submittedAt": "2026-11-09T12:35:50.203Z",
+          "feedback": null,
+          "conclusion": null,
+          "publishedAt": null,
+          "assistedByAi": false,
+          "assignmentStatus": "assigned"
+        },
+        {
+          "id": "98aca5ff-4acc-488e-aa41-4d662ebe6376",
+          "version": 1,
+          "content": "My name is An. I am a student. I live in Can Tho. I study English. I like reading. I want to write clearly.",
+          "outline": "Name, home, study and interests.",
+          "words": 24,
+          "status": "DaDanhGia",
+          "submittedAt": "2026-11-09T12:35:49.913Z",
+          "feedback": {
+            "inline": [],
+            "overall": "Good first draft. Please revise once more.",
+            "criteria": [
+              {
+                "score": 1,
+                "comment": "A first draft to improve.",
+                "criterionId": "53fdd6d5-6b7d-4439-bca2-88204a35c400"
+              },
+              {
+                "score": 1,
+                "comment": "A first draft to improve.",
+                "criterionId": "5dd92c0c-50b1-4ea2-8ff3-51707fd3d63c"
+              },
+              {
+                "score": 1,
+                "comment": "A first draft to improve.",
+                "criterionId": "79ce584b-7591-4cfe-b2cb-ab97e44a6726"
+              },
+              {
+                "score": 1,
+                "comment": "A first draft to improve.",
+                "criterionId": "6ed01f6a-344d-4210-95e3-e916c4581133"
+              }
+            ],
+            "strengths": "You introduced yourself clearly.",
+            "priorities": "Check sentence capitals before submitting again."
+          },
+          "conclusion": "revise",
+          "publishedAt": "2026-11-09T12:35:50.111Z",
+          "assistedByAi": false,
+          "assignmentStatus": "completed"
+        }
+      ]
+    }
+  },
+  {
+    "label": "private-teacher-feedback",
+    "user": "teacher2",
+    "path": "/api/feedback/submissions/7024b326-d834-4e75-bba3-42bb8ab03423",
+    "data": {
+      "id": "7024b326-d834-4e75-bba3-42bb8ab03423",
+      "content": "My name is An. I am a student. I live in Can Tho. I study English. I like reading. I practise writing every week.",
+      "outline": "Name, home, study and interests.",
+      "task": {
+        "id": "writing-1-unit-1-docx-v4-writing",
+        "space": "study",
+        "title": "Nhiệm vụ viết Unit 1",
+        "access": "available",
+        "prompt": "Write a paragraph of 5–6 sentences to introduce yourself to a new study group. Tell the group your name and where you are from or live. Say if you are a student, a worker, or something else. Add one or two interests and one learning goal.",
+        "rubric": {
+          "id": "bee3858c-b3dd-4afd-bff2-0bf13c697cbc",
+          "title": "Đoạn văn tiếng Anh cơ bản",
+          "version": 1,
+          "criteria": [
+            {
+              "id": "53fdd6d5-6b7d-4439-bca2-88204a35c400",
+              "title": "Đáp ứng yêu cầu",
+              "levels": [
+                {
+                  "label": "Đang hình thành",
+                  "score": 1,
+                  "description": "Cần hướng dẫn rõ ràng ở tiêu chí này."
+                },
+                {
+                  "label": "Đang phát triển",
+                  "score": 2,
+                  "description": "Đã có nền tảng nhưng còn thiếu ổn định."
+                },
+                {
+                  "label": "Đạt yêu cầu",
+                  "score": 3,
+                  "description": "Đáp ứng yêu cầu chính của tiêu chí."
+                },
+                {
+                  "label": "Vững vàng",
+                  "score": 4,
+                  "description": "Thể hiện tiêu chí rõ ràng và nhất quán."
+                }
+              ],
+              "description": "Bài viết trả lời đúng đề và cung cấp đủ thông tin cần thiết."
+            },
+            {
+              "id": "5dd92c0c-50b1-4ea2-8ff3-51707fd3d63c",
+              "title": "Tổ chức ý",
+              "levels": [
+                {
+                  "label": "Đang hình thành",
+                  "score": 1,
+                  "description": "Cần hướng dẫn rõ ràng ở tiêu chí này."
+                },
+                {
+                  "label": "Đang phát triển",
+                  "score": 2,
+                  "description": "Đã có nền tảng nhưng còn thiếu ổn định."
+                },
+                {
+                  "label": "Đạt yêu cầu",
+                  "score": 3,
+                  "description": "Đáp ứng yêu cầu chính của tiêu chí."
+                },
+                {
+                  "label": "Vững vàng",
+                  "score": 4,
+                  "description": "Thể hiện tiêu chí rõ ràng và nhất quán."
+                }
+              ],
+              "description": "Các ý được sắp xếp rõ ràng và nối với nhau hợp lý."
+            },
+            {
+              "id": "79ce584b-7591-4cfe-b2cb-ab97e44a6726",
+              "title": "Ngôn ngữ",
+              "levels": [
+                {
+                  "label": "Đang hình thành",
+                  "score": 1,
+                  "description": "Cần hướng dẫn rõ ràng ở tiêu chí này."
+                },
+                {
+                  "label": "Đang phát triển",
+                  "score": 2,
+                  "description": "Đã có nền tảng nhưng còn thiếu ổn định."
+                },
+                {
+                  "label": "Đạt yêu cầu",
+                  "score": 3,
+                  "description": "Đáp ứng yêu cầu chính của tiêu chí."
+                },
+                {
+                  "label": "Vững vàng",
+                  "score": 4,
+                  "description": "Thể hiện tiêu chí rõ ràng và nhất quán."
+                }
+              ],
+              "description": "Từ vựng và cấu trúc câu phù hợp với thông điệp."
+            },
+            {
+              "id": "6ed01f6a-344d-4210-95e3-e916c4581133",
+              "title": "Độ chính xác",
+              "levels": [
+                {
+                  "label": "Đang hình thành",
+                  "score": 1,
+                  "description": "Cần hướng dẫn rõ ràng ở tiêu chí này."
+                },
+                {
+                  "label": "Đang phát triển",
+                  "score": 2,
+                  "description": "Đã có nền tảng nhưng còn thiếu ổn định."
+                },
+                {
+                  "label": "Đạt yêu cầu",
+                  "score": 3,
+                  "description": "Đáp ứng yêu cầu chính của tiêu chí."
+                },
+                {
+                  "label": "Vững vàng",
+                  "score": 4,
+                  "description": "Thể hiện tiêu chí rõ ràng và nhất quán."
+                }
+              ],
+              "description": "Ngữ pháp, chính tả và dấu câu giúp người đọc hiểu dễ dàng."
+            }
+          ],
+          "description": "Bốn tiêu chí dùng cho phản hồi có định hướng, phiên bản 1."
+        },
+        "status": null,
+        "version": 1,
+        "courseId": "writing-1",
+        "maxWords": null,
+        "minWords": null,
+        "unitTitle": "Giới thiệu bản thân",
+        "unitNumber": 1,
+        "centralText": {
+          "notes": [
+            "Số trong ngoặc vuông là số câu để đối chiếu khi học. Khi đọc lần đầu, xem toàn đoạn để hiểu chủ đề và quan hệ thông tin; ở các bài sau, quay lại đúng câu được trích.",
+            "Từ và cụm từ hỗ trợ đọc",
+            "first-year student: sinh viên năm nhất.",
+            "online: trực tuyến.",
+            "be interested in: quan tâm hoặc yêu thích.",
+            "goal: mục tiêu.",
+            "clear: rõ ràng.",
+            "confidence: sự tự tin.",
+            "Phạm vi kiến thức của Unit",
+            "Câu hoàn chỉnh, động từ be, đại từ chủ ngữ, chữ hoa và dấu kết thúc.",
+            "Những cấu trúc chưa phân tích ở bài đầu chỉ cần được hiểu theo bối cảnh. Chúng sẽ được giải thích ở bài tương ứng; không yêu cầu thuộc cả đoạn hoặc thay tên để tạo bài viết."
+          ],
+          "title": "Meet Bao",
+          "sentences": [
+            {
+              "text": "My name is Bao Le.",
+              "number": 1
+            },
+            {
+              "text": "My family name is Le.",
+              "number": 2
+            },
+            {
+              "text": "Bao is my first name, but my nickname is Ben.",
+              "number": 3
+            },
+            {
+              "text": "I am from Hue.",
+              "number": 4
+            },
+            {
+              "text": "I am a first-year student at a college in Da Nang.",
+              "number": 5
+            },
+            {
+              "text": "My English class is online this term.",
+              "number": 6
+            },
+            {
+              "text": "My classmates are friendly.",
+              "number": 7
+            },
+            {
+              "text": "Lan is my classmate.",
+              "number": 8
+            },
+            {
+              "text": "She is from Hue too.",
+              "number": 9
+            },
+            {
+              "text": "We are in the same study group.",
+              "number": 10
+            },
+            {
+              "text": "I am not a confident writer yet.",
+              "number": 11
+            },
+            {
+              "text": "My goal is to write clear sentences in English.",
+              "number": 12
+            }
+          ]
+        },
+        "courseTitle": "Writing 1",
+        "instructions": "Một đoạn giới thiệu có 5–6 câu cung cấp thông tin liên quan; lời chào đứng riêng không tính là một câu thông tin.\nCó tên gọi, nơi ở hoặc quê quán, vai trò hiện tại, sở thích và một mục tiêu học tập.\nCâu có chủ ngữ và động từ phù hợp; dùng chữ hoa và dấu kết thúc rõ.\nCó thể dùng dữ kiện khái quát hoặc bối cảnh hư cấu. Không yêu cầu tên pháp lý, địa chỉ cụ thể hoặc thông tin nhạy cảm. Đây là nhiệm vụ viết duy nhất của Unit, được tách khỏi các bài học kiến thức.",
+        "maxSentences": 6,
+        "minSentences": 5,
+        "requirements": [
+          "Một đoạn giới thiệu có 5–6 câu cung cấp thông tin liên quan; lời chào đứng riêng không tính là một câu thông tin.",
+          "Có tên gọi, nơi ở hoặc quê quán, vai trò hiện tại, sở thích và một mục tiêu học tập.",
+          "Câu có chủ ngữ và động từ phù hợp; dùng chữ hoa và dấu kết thúc rõ.",
+          "Có thể dùng dữ kiện khái quát hoặc bối cảnh hư cấu. Không yêu cầu tên pháp lý, địa chỉ cụ thể hoặc thông tin nhạy cảm. Đây là nhiệm vụ viết duy nhất của Unit, được tách khỏi các bài học kiến thức."
+        ]
+      },
+      "attempt": 2,
+      "review": {
+        "revision": 1,
+        "status": "BanNhap",
+        "conclusion": null,
+        "feedback": {
+          "inline": [
+            {
+              "end": 2,
+              "quote": "My",
+              "start": 0,
+              "comment": "Synthetic inline comment"
+            }
+          ],
+          "overall": "Private feedback for restore testing.",
+          "criteria": [
+            {
+              "score": 1,
+              "comment": "Synthetic criterion feedback",
+              "criterionId": "53fdd6d5-6b7d-4439-bca2-88204a35c400"
+            },
+            {
+              "score": 1,
+              "comment": "Synthetic criterion feedback",
+              "criterionId": "5dd92c0c-50b1-4ea2-8ff3-51707fd3d63c"
+            },
+            {
+              "score": 1,
+              "comment": "Synthetic criterion feedback",
+              "criterionId": "79ce584b-7591-4cfe-b2cb-ab97e44a6726"
+            },
+            {
+              "score": 1,
+              "comment": "Synthetic criterion feedback",
+              "criterionId": "6ed01f6a-344d-4210-95e3-e916c4581133"
+            }
+          ],
+          "strengths": "B0 synthetic private strengths",
+          "priorities": "Review the opening."
+        },
+        "aiRunId": null
+      }
+    }
+  },
+  {
+    "label": "assignment-queue",
+    "user": "admin",
+    "path": "/api/assignments?queue=writing",
+    "data": {
+      "jobs": [
+        {
+          "id": "30809e03-c674-43ea-ab17-f962ae3a6761",
+          "type": "writing",
+          "title": "Nhiệm vụ viết Unit 1",
+          "space": "study",
+          "course": "Writing 1",
+          "unitNumber": 1,
+          "attempt": 2,
+          "senderId": "5a1c8d70-2347-4fc0-83c8-bf8d2ac954c8",
+          "sender": "An · nộp bài",
+          "submittedAt": "2026-11-09T12:35:50.203Z",
+          "ownerId": "d65e6380-d8c8-429e-a91a-d5b7c20a9345",
+          "owner": "Thầy Nam · giáo viên",
+          "assignedAt": "2026-11-09T12:35:50.890Z",
+          "dueAt": "2026-11-12T12:35:50.898Z",
+          "status": "assigned",
+          "completedAt": null,
+          "publishedAt": null,
+          "revision": 3,
+          "legacy": 0,
+          "overdue": 0,
+          "needsAttention": 0
+        },
+        {
+          "id": "344462ee-3beb-4d01-9e00-0f4e83cd5156",
+          "type": "writing",
+          "title": "Nhiệm vụ viết Unit 1",
+          "space": "study",
+          "course": "Writing 1",
+          "unitNumber": 1,
+          "attempt": 1,
+          "senderId": "5a1c8d70-2347-4fc0-83c8-bf8d2ac954c8",
+          "sender": "An · nộp bài",
+          "submittedAt": "2026-11-09T12:35:49.913Z",
+          "ownerId": "cc348022-5218-41ce-96b9-0bef661bdfa1",
+          "owner": "Cô Mai · giáo viên",
+          "assignedAt": "2026-11-09T12:35:49.997Z",
+          "dueAt": "2026-11-11T12:35:49.980Z",
+          "status": "completed",
+          "completedAt": "2026-11-09T12:35:50.117Z",
+          "publishedAt": null,
+          "revision": 2,
+          "legacy": 0,
+          "overdue": 0,
+          "needsAttention": 0
+        }
+      ],
+      "total": 2,
+      "page": 1,
+      "pageSize": 20
+    }
+  },
+  {
+    "label": "teacher-report",
+    "user": "teacher",
+    "path": "/api/reports/mine?role=teacher&month=2026-11",
+    "data": {
+      "period": {
+        "month": "2026-11",
+        "start": "2026-10-31T17:00:00.000Z",
+        "end": "2026-11-30T17:00:00.000Z",
+        "timeZone": "Asia/Ho_Chi_Minh"
+      },
+      "asOf": "2026-11-09T12:35:51.564Z",
+      "person": {
+        "id": "cc348022-5218-41ce-96b9-0bef661bdfa1",
+        "name": "Cô Mai · giáo viên",
+        "activeRole": true
+      },
+      "summary": {
+        "actions": 3,
+        "graded": 1,
+        "submitted": 2,
+        "approved": 0,
+        "revision": 0,
+        "published": 0,
+        "assignments": 0,
+        "reassignments": 0,
+        "extensions": 0,
+        "roleChanges": 0,
+        "completed": 1,
+        "late": 0,
+        "onTime": 1,
+        "unknownDeadline": 0,
+        "handlingHours": 0,
+        "waitingHours": 0
+      },
+      "load": {
+        "waiting": 0,
+        "open": 0,
+        "overdue": 0,
+        "awaitingPublication": 0,
+        "needsAttention": 0,
+        "longestWaitHours": null
+      },
+      "events": [
+        {
+          "eventId": "c94f465a-1a98-4b62-b27b-9708b5685c8a",
+          "jobId": "c94f465a-1a98-4b62-b27b-9708b5685c8a",
+          "type": "lesson",
+          "action": "submitted",
+          "at": "2026-11-09T12:35:50.420Z",
+          "title": "DEMO · Practice: meet Minh",
+          "space": "practice",
+          "course": "Writing 1",
+          "unitNumber": 1,
+          "attempt": 2,
+          "subject": "Cô Mai · giáo viên",
+          "assignedAt": null,
+          "dueAt": null,
+          "late": null,
+          "handlingHours": null,
+          "waitingHours": null
+        },
+        {
+          "eventId": "4c24b0b8-804d-465f-bba0-8ce2e83a46b2",
+          "jobId": "4c24b0b8-804d-465f-bba0-8ce2e83a46b2",
+          "type": "lesson",
+          "action": "submitted",
+          "at": "2026-11-09T12:35:50.280Z",
+          "title": "DEMO · Practice: meet Minh",
+          "space": "practice",
+          "course": "Writing 1",
+          "unitNumber": 1,
+          "attempt": 1,
+          "subject": "Cô Mai · giáo viên",
+          "assignedAt": null,
+          "dueAt": null,
+          "late": null,
+          "handlingHours": null,
+          "waitingHours": null
+        },
+        {
+          "eventId": "76a8a60c-8177-47ab-8eff-049a541231f4",
+          "jobId": "344462ee-3beb-4d01-9e00-0f4e83cd5156",
+          "type": "writing",
+          "action": "graded",
+          "at": "2026-11-09T12:35:50.111Z",
+          "title": "Nhiệm vụ viết Unit 1",
+          "space": "study",
+          "course": "Writing 1",
+          "unitNumber": 1,
+          "attempt": 1,
+          "subject": "An · nộp bài",
+          "assignedAt": "2026-11-09T12:35:49.997Z",
+          "dueAt": "2026-11-11T12:35:49.980Z",
+          "late": 0,
+          "handlingHours": "0.0000",
+          "waitingHours": "0.0000"
+        }
+      ],
+      "total": 3,
+      "page": 1,
+      "pageSize": 20
+    }
+  },
+  {
+    "label": "editor-report",
+    "user": "editor",
+    "path": "/api/reports/mine?role=editor&month=2026-11",
+    "data": {
+      "period": {
+        "month": "2026-11",
+        "start": "2026-10-31T17:00:00.000Z",
+        "end": "2026-11-30T17:00:00.000Z",
+        "timeZone": "Asia/Ho_Chi_Minh"
+      },
+      "asOf": "2026-11-09T12:35:51.576Z",
+      "person": {
+        "id": "cdedc473-87e2-4d4d-aaef-1d40cdf7417a",
+        "name": "Lan · biên tập viên",
+        "activeRole": true
+      },
+      "summary": {
+        "actions": 3,
+        "graded": 0,
+        "submitted": 0,
+        "approved": 1,
+        "revision": 1,
+        "published": 1,
+        "assignments": 0,
+        "reassignments": 0,
+        "extensions": 0,
+        "roleChanges": 0,
+        "completed": 2,
+        "late": 0,
+        "onTime": 2,
+        "unknownDeadline": 0,
+        "handlingHours": 0,
+        "waitingHours": null
+      },
+      "load": {
+        "waiting": 0,
+        "open": 0,
+        "overdue": 0,
+        "awaitingPublication": 0,
+        "needsAttention": 0,
+        "longestWaitHours": null
+      },
+      "events": [
+        {
+          "eventId": "1ed47eb7-724a-4bcf-8db0-eb68101312cd",
+          "jobId": "c94f465a-1a98-4b62-b27b-9708b5685c8a",
+          "type": "lesson",
+          "action": "published",
+          "at": "2026-11-09T12:35:50.562Z",
+          "title": "DEMO · Practice: meet Minh",
+          "space": "practice",
+          "course": "Writing 1",
+          "unitNumber": 1,
+          "attempt": 2,
+          "subject": "Cô Mai · giáo viên",
+          "assignedAt": null,
+          "dueAt": null,
+          "late": null,
+          "handlingHours": null,
+          "waitingHours": null
+        },
+        {
+          "eventId": "f2183acc-2b53-4ca2-a004-d6c4d01b3ace",
+          "jobId": "c94f465a-1a98-4b62-b27b-9708b5685c8a",
+          "type": "lesson",
+          "action": "approved",
+          "at": "2026-11-09T12:35:50.499Z",
+          "title": "DEMO · Practice: meet Minh",
+          "space": "practice",
+          "course": "Writing 1",
+          "unitNumber": 1,
+          "attempt": 2,
+          "subject": "Cô Mai · giáo viên",
+          "assignedAt": "2026-11-09T12:35:50.471Z",
+          "dueAt": "2026-11-11T12:35:49.980Z",
+          "late": 0,
+          "handlingHours": "0.0000",
+          "waitingHours": null
+        },
+        {
+          "eventId": "c798850f-543c-4193-b0b5-8e5958ce6bf3",
+          "jobId": "4c24b0b8-804d-465f-bba0-8ce2e83a46b2",
+          "type": "lesson",
+          "action": "revision",
+          "at": "2026-11-09T12:35:50.370Z",
+          "title": "DEMO · Practice: meet Minh",
+          "space": "practice",
+          "course": "Writing 1",
+          "unitNumber": 1,
+          "attempt": 1,
+          "subject": "Cô Mai · giáo viên",
+          "assignedAt": "2026-11-09T12:35:50.340Z",
+          "dueAt": "2026-11-11T12:35:49.980Z",
+          "late": 0,
+          "handlingHours": "0.0000",
+          "waitingHours": null
+        }
+      ],
+      "total": 3,
+      "page": 1,
+      "pageSize": 20
+    }
+  }
+]

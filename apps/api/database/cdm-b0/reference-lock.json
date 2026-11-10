@@ -1,0 +1,69 @@
+{
+  "scope": "B0 only; B1-B8 not authorized",
+  "cdmFile": "Syntaqma-CDM-chot.cdm",
+  "sha256": "b12c484aaf4261433bc5c40fbbee94886940105915eba236c2a11eef271dd862",
+  "bytes": 763216,
+  "sourcePath": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-cdm-chot-2026-11-09\\Syntaqma-CDM-chot.cdm",
+  "structureFile": "business-structure.json",
+  "structureSha256": "69e702d6a92e1ff1d15c6c9778b323c004d2d4a9923f8c4500b11c2ac4bfcb5e",
+  "entities": 42,
+  "attributes": 225,
+  "relationships": 73,
+  "diagrams": 8,
+  "previousChecksumEvidence": {
+    "backupPath": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-cdm-chot-2026-11-09\\Syntaqma-CDM-chot.cdb",
+    "backupSha256": "bac55212b8954ffb950d8a6ab16cc988171b65a3b494e6a48dcc0cd0b198ce35",
+    "backupBytes": 764449,
+    "exactOldHashRecovered": true,
+    "entireXmlOutsideConceptualDiagramsEqual": true,
+    "outsideDiagramCanonicalSha256": "a67845aa4fcf5294ac5f3b440c66a7829e21d0911395763f6ca258e842d9d9c7",
+    "conclusion": "Differences are confined to ConceptualDiagrams (display preferences, relationship-symbol geometry/style, diagram modification metadata). Business XML outside this collection is identical. No CDM edit made by B0."
+  },
+  "legacyMigrations": [
+    {
+      "name": "001_initial.sql",
+      "checksum": "889da20697c1f1a20f55fcbbdad93c15414a6cc548b4d647e15e81b7f59fd1d5"
+    },
+    {
+      "name": "002_unit_content.sql",
+      "checksum": "6b6386ac55180f23f5bdc96622e95d4f783af56984507119b4d1ceb0eb4e0221"
+    },
+    {
+      "name": "003_writing_workspace.sql",
+      "checksum": "797dca527c8f0b8a75c1afa1de5712d36ececf44311d47ee3fe4334b3d789ed7"
+    },
+    {
+      "name": "004_teacher_feedback.sql",
+      "checksum": "14db56db64b9c70026ff8623ca7ac1e22b7ba8886bfcf1854235acfb7c388a21"
+    },
+    {
+      "name": "005_lesson_authoring.sql",
+      "checksum": "d0a493a7fe7a0077ad39cfddeec91cac529c3f152fa03130d43179720f185b86"
+    },
+    {
+      "name": "006_writing_authoring.sql",
+      "checksum": "be9a116a83bd8c0b88284b06d42d0056e49739c484c509746c6b8c8a448b86fd"
+    },
+    {
+      "name": "007_practice_space.sql",
+      "checksum": "1706a92d4c95a324b059a6c971e01d82578b20f7e95ecb33d5d4b6958770f796"
+    },
+    {
+      "name": "008_work_assignments.sql",
+      "checksum": "f0f528ff036c8031631f32c9be44453752387930ac0ef3a5a5055856dba40f44"
+    },
+    {
+      "name": "009_learning_activity.sql",
+      "checksum": "bde0e062ca8f7e25b69f75eecc2c0e4f0855625bbc8a4a0ea20fba05c94fd04d"
+    },
+    {
+      "name": "010_staff_learning_access.sql",
+      "checksum": "1fa061d32879c25b4124a7766b74bee827842d0f24f401b53f0f30ad16cb06de"
+    },
+    {
+      "name": "011_ai_feedback.sql",
+      "checksum": "e3ed0c7d96380f24625010f398372c9db19fc7df031052664aa803dcc4e21bcf"
+    }
+  ],
+  "legacySchemaHash": "5fd4c76bb760d934287f47bb6cfcbe2a1179865316769f80e21206214f6cea7c"
+}

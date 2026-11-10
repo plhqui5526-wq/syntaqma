@@ -60,3 +60,9 @@ Bước này sửa kiểm tra email nhưng giữ tài khoản ở trạng thái 
 Công cụ migration/kiểm tra nằm riêng trong database để luồng nghiệp vụ đăng ký không phải gánh thêm việc quản lý cấu trúc.
 
 Cập nhật 02/11/2026: migration 003_writing_workspace.sql bổ sung bản chụp đề, mã lưu, phiên bản khi nộp; cho phép bài nộp không có tiêu chí và mở rộng nội dung sang MEDIUMTEXT. Giữ 39 bảng ứng dụng. Chỉ áp dụng bằng db:migrate; không sửa migration đã áp dụng. Bộ tiêu chí cũ nhập riêng bằng content:rubric sau khi có Unit 1.
+
+## Cập nhật 09/11/2026 — chỉ chuẩn bị B0
+
+Roadmap đồng bộ CDM B0–B8 đã được giữ làm cơ sở, nhưng hiện chỉ B0 được phép thực hiện. Chưa có migration mới sau 011. Công cụ `cdm:preflight` chỉ đọc; `cdm:backup:verify` phục hồi thử vào vùng test trống được sở hữu, không có tùy chọn restore vào CSDL ứng dụng. Kiểm thử nâng cấp có fixture cũ **có dữ liệu**, không chỉ cài mới.
+
+Tài liệu chi tiết: [B0: khóa CDM, backup/phục hồi, fixture và giới hạn kiểm chứng](C:/Users/lenovo/syntaqma/docs/cdm-b0-preparation.md), [điều kiện B1–B8](C:/Users/lenovo/syntaqma/docs/cdm-sync-gates.md). Các nhận định lịch sử ở phần trên không phải trạng thái triển khai cập nhật của toàn bộ ứng dụng.
