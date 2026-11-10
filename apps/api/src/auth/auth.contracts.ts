@@ -1,3 +1,6 @@
+import { surveyTopics } from './topics.js';
+export { surveyTopics } from './topics.js';
+
 export const surveyPurposes = [
   'NenTang',
   'HocTap',
@@ -21,17 +24,6 @@ export const surveyStudyTimes = [
   'Tu1Den2Gio',
   'Tren2Gio',
   'ChuaCoLich',
-] as const;
-
-export const surveyTopics = [
-  'CuocSongHangNgay',
-  'HocTap',
-  'CongViec',
-  'MoiQuanHe',
-  'DuLich',
-  'CongNghe',
-  'CongDong',
-  'ChuaXacDinh',
 ] as const;
 
 export const roleNames = [
@@ -108,6 +100,7 @@ export const anonymousSessionResponse: AnonymousSessionResponse = {
 };
 
 export interface SessionMetadata {
+  // Kept for internal caller compatibility; session creation no longer stores these.
   ipAddress?: string;
   userAgent?: string;
 }

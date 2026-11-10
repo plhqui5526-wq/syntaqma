@@ -18,8 +18,8 @@ import type {
   SessionMetadata,
   SessionResponse,
   SurveyInput,
-  SurveyTopic,
 } from './auth.contracts.js';
+import { selectedTopics } from './topic-catalog.js';
 
 interface UserRow extends RowDataPacket {
   id: string;
@@ -38,7 +38,7 @@ interface SessionRow extends RowDataPacket {
   taiKhoanId: string;
 }
 /**
- * Dùng SHA-256 để tra token phiên/IP đã băm; đây không phải thuật toán băm mật khẩu người dùng.
+ * Dùng SHA-256 để tra token phiên; đây không phải thuật toán băm mật khẩu người dùng.
  */
 const tokenHash = (token: string) =>
   createHash('sha256').update(token).digest('hex');
@@ -74,10 +74,7 @@ export class SessionService {
       AND (p.ngayKetThuc IS NULL OR p.ngayKetThuc > NOW(3))`,
       [accountId],
     );
-    const [topics] = await pool.execute<RowDataPacket[]>(
-      'SELECT chuDe FROM LuaChonChuDeNguoiDung WHERE hoSoNguoiDungId = ? ORDER BY chuDe',
-      [profile.profileId],
-    );
+    const topics = await selectedTopics(pool, profile.profileId);
     return {
       id: profile.id,
       email: profile.email,
@@ -104,16 +101,16 @@ export class SessionService {
         purpose: profile.purpose,
         confidence: profile.confidence,
         studyTime: profile.studyTime,
-        topics: topics.map((row) => row.chuDe as SurveyTopic),
+        topics,
       },
     };
   }
 
   /**
    * Tạo token ngẫu nhiên và thời hạn sau khi loadUser xác nhận tài khoản hợp lệ.
-   * Ghi hash token/metadata vào phiên; token gốc chỉ trả cho controller để đặt cookie.
+   * Ghi hash token và hạn vào phiên; token gốc chỉ trả cho controller để đặt cookie.
    */
-  async create(accountId: string, metadata: SessionMetadata) {
+  async create(accountId: string, _metadata?: SessionMetadata) {
     const user = await this.loadUser(accountId);
     if (!user)
       throw new UnauthorizedException('Tài khoản hiện chưa thể đăng nhập.');
@@ -121,17 +118,10 @@ export class SessionService {
     const expiresAt = new Date(Date.now() + sessionTtlMs());
     const [result] = await this.database.getPool().execute<ResultSetHeader>(
       `INSERT INTO PhienDangNhap
-      (maPhienDangNhap, taiKhoanId, giaTriBam, thoiDiemHetHan, userAgent, diaChiIpBam)
-      SELECT ?, maTaiKhoan, ?, ?, ?, ? FROM TaiKhoan WHERE maTaiKhoan = ?
+      (maPhienDangNhap, taiKhoanId, giaTriBam, thoiDiemHetHan)
+      SELECT ?, maTaiKhoan, ?, ? FROM TaiKhoan WHERE maTaiKhoan = ?
         AND trangThai = 'DangHoatDong' AND thoiDiemXacMinhEmail IS NOT NULL`,
-      [
-        randomUUID(),
-        tokenHash(token),
-        expiresAt,
-        metadata.userAgent?.slice(0, 512) ?? null,
-        metadata.ipAddress ? tokenHash(metadata.ipAddress) : null,
-        accountId,
-      ],
+      [randomUUID(), tokenHash(token), expiresAt, accountId],
     );
     if (result.affectedRows !== 1)
       throw new UnauthorizedException('Tài khoản hiện chưa thể đăng nhập.');
@@ -144,7 +134,7 @@ export class SessionService {
 
   /**
    * Thiếu/sai định dạng/hết hạn/thu hồi thì trả anonymous, không biến thành lỗi mạng.
-   * Phiên còn hợp lệ phải nạp lại tài khoản/quyền; có user mới cập nhật lanCuoiSuDung.
+   * Phiên còn hợp lệ phải nạp lại tài khoản/quyền; không dùng mốc sử dụng cuối để tính hạn phiên.
    */
   async get(token?: string): Promise<SessionResponse> {
     if (!token || !/^[A-Za-z0-9_-]{43}$/.test(token))
@@ -157,13 +147,6 @@ export class SessionService {
     if (!rows[0]) return anonymousSessionResponse;
     // Reload assignments on every request, including an already-existing session.
     const user = await this.loadUser(rows[0].taiKhoanId);
-    if (user)
-      await this.database
-        .getPool()
-        .execute(
-          'UPDATE PhienDangNhap SET lanCuoiSuDung = NOW(3) WHERE giaTriBam = ?',
-          [tokenHash(token)],
-        );
     // Phiên còn hạn vẫn phải có tài khoản hợp lệ; object này là dữ liệu được accountApi.session kiểm tra bằng Zod ở giao diện.
     return user ? { status: 'authenticated', user } : anonymousSessionResponse;
   }

@@ -1,5 +1,5 @@
 {
-  "authority": "User authorized B0 preparation only",
+  "authority": "B1 implementation and test databases approved; application migration and B2-B8 not approved",
   "allB1toB8GatesPassed": false,
   "gates": [
     {
@@ -7,52 +7,104 @@
       "step": "B1",
       "title": "Danh mục và lựa chọn",
       "requiredAssertions": "Seed đúng 8 mã/tên hiện có; giữ mọi cặp hồ sơ/chủ đề trước chuyển đổi; FK không mồ côi; chạy lại không sinh lựa chọn hoặc chủ đề trùng.",
-      "status": "NOT_RUN_TARGET_STEP",
-      "reason": "B0 only: target implementation/migration not approved.",
+      "status": "VERIFIED_IN_TEST_DATABASES",
+      "reason": "Passed fresh install, populated 011 upgrade and related API/security/frontend checks. Application migration remains unapproved.",
       "evidenceRequired": [
         "test command and result",
         "before/after data or mapping comparison",
         "API/history assertions where applicable"
-      ]
+      ],
+      "evidence": {
+        "integration": "artifacts/verification/cdm-b1/1794232288689/result.json",
+        "backendUnit": "artifacts/verification/cdm-b1/final-evidence/backend-unit.json",
+        "frontend": "artifacts/verification/cdm-b1/final-evidence/frontend.json",
+        "matchingIntegrationChecks": [
+          "B1-topics: populated 011→012 preserves all rows and timestamps, creates exactly eight catalogue entries, adds FK and reruns without duplicates",
+          "B1-topics: database rejects an unknown topic and a duplicate profile/topic pair",
+          "B1-topics: catalogue is authoritative; a known API code absent from the database is rejected atomically",
+          "B1-topics: fresh install and populated upgrade have identical schema; baseline generated from the successful fresh test",
+          "B1-topics: the actual read-only post-apply preflight validates the migrated schema and all catalogue labels on the test target"
+        ]
+      }
     },
     {
       "id": "B1-account-api",
       "step": "B1",
       "title": "API tài khoản",
       "requiredAssertions": "Request đăng ký cũ và response session/survey vẫn qua Zod client; chủ đề sai/trùng/quá 3 bị từ chối; token/hash không xuất hiện trong response.",
-      "status": "NOT_RUN_TARGET_STEP",
-      "reason": "B0 only: target implementation/migration not approved.",
+      "status": "VERIFIED_IN_TEST_DATABASES",
+      "reason": "Passed fresh install, populated 011 upgrade and related API/security/frontend checks. Application migration remains unapproved.",
       "evidenceRequired": [
         "test command and result",
         "before/after data or mapping comparison",
         "API/history assertions where applicable"
-      ]
+      ],
+      "evidence": {
+        "integration": "artifacts/verification/cdm-b1/1794232288689/result.json",
+        "backendUnit": "artifacts/verification/cdm-b1/final-evidence/backend-unit.json",
+        "frontend": "artifacts/verification/cdm-b1/final-evidence/frontend.json",
+        "matchingIntegrationChecks": [
+          "B1-account-api: the pre-approval 011 schema remains readable without silently applying a migration",
+          "B1-account-api: eight frozen legacy responses and three unfinished lesson resumes remain compatible after B1",
+          "B1-account-api: invalid, duplicated, excessive and malformed topics are rejected without partial registration",
+          "B1-account-api: registration, verification, login and exact legacy topic ordering work without leaking credentials",
+          "B1-account-api: a real test SQL connection lost during the second topic insert rolls back account/profile/topics/role",
+          "B1-account-api: HTTP abort after commit and retry keep one pending account, recoverable by resend",
+          "B1-account-api: optional survey remains optional and automatic learner assignment creates no administrative role event",
+          "B1-account-api: invalid, duplicated, excessive and malformed topics are rejected without partial registration",
+          "B1-account-api: registration, verification, login and exact legacy topic ordering work without leaking credentials",
+          "B1-account-api: a real test SQL connection lost during the second topic insert rolls back account/profile/topics/role",
+          "B1-account-api: HTTP abort after commit and retry keep one pending account, recoverable by resend",
+          "B1-account-api: optional survey remains optional and automatic learner assignment creates no administrative role event"
+        ]
+      }
     },
     {
       "id": "B1-role-history",
       "step": "B1",
       "title": "Lịch sử quyền",
       "requiredAssertions": "Tài khoản đích/vai trò đọc qua phân công cho từng nhật ký bằng dữ liệu cũ; actor và lý do không đổi; vai trò đã kết thúc vẫn đọc được lịch sử.",
-      "status": "NOT_RUN_TARGET_STEP",
-      "reason": "B0 only: target implementation/migration not approved.",
+      "status": "VERIFIED_IN_TEST_DATABASES",
+      "reason": "Passed fresh install, populated 011 upgrade and related API/security/frontend checks. Application migration remains unapproved.",
       "evidenceRequired": [
         "test command and result",
         "before/after data or mapping comparison",
         "API/history assertions where applicable"
-      ]
+      ],
+      "evidence": {
+        "integration": "artifacts/verification/cdm-b1/1794232288689/result.json",
+        "backendUnit": "artifacts/verification/cdm-b1/final-evidence/backend-unit.json",
+        "frontend": "artifacts/verification/cdm-b1/final-evidence/frontend.json",
+        "matchingIntegrationChecks": [
+          "B1-role-history: ended assignments, null actors, target filters and administrator reports read assignment relations, not stale legacy copies",
+          "B1-role-history: registration and session changes do not alter submitted writing history"
+        ]
+      }
     },
     {
       "id": "B1-security",
       "step": "B1",
       "title": "Bảo mật phiên",
       "requiredAssertions": "Đăng nhập/đăng xuất/TTL/token dùng lại vẫn đúng; chỉ dừng trường đã bỏ; thu hồi phiên và hash không bị bỏ; quản trị viên cuối vẫn được bảo vệ.",
-      "status": "NOT_RUN_TARGET_STEP",
-      "reason": "B0 only: target implementation/migration not approved.",
+      "status": "VERIFIED_IN_TEST_DATABASES",
+      "reason": "Passed fresh install, populated 011 upgrade and related API/security/frontend checks. Application migration remains unapproved.",
       "evidenceRequired": [
         "test command and result",
         "before/after data or mapping comparison",
         "API/history assertions where applicable"
-      ]
+      ],
+      "evidence": {
+        "integration": "artifacts/verification/cdm-b1/1794232288689/result.json",
+        "backendUnit": "artifacts/verification/cdm-b1/final-evidence/backend-unit.json",
+        "frontend": "artifacts/verification/cdm-b1/final-evidence/frontend.json",
+        "matchingIntegrationChecks": [
+          "B1-security: session hash/TTL/revocation remain; reads retain historical metadata and no longer update last-used time",
+          "B1-security: session hash/TTL/revocation remain; reads retain historical metadata and no longer update last-used time",
+          "B1-security: existing auth.integration.mjs passes on a safe fresh test database",
+          "B1-security: existing administration.integration.mjs passes on a safe fresh test database",
+          "B1-security: existing reports.integration.mjs passes on a safe fresh test database"
+        ]
+      }
     },
     {
       "id": "B2-identity",

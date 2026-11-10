@@ -58,11 +58,12 @@ export class AdministrationService {
       `SELECT n.maNhatKy AS id, n.hanhDong AS action, n.lyDo AS reason, n.thoiDiem AS occurredAt,
       COALESCE(ah.tenHienThi, a.email, 'Khởi tạo cục bộ') AS actorName,
       n.phanCongVaiTroId AS assignmentId,t.maTaiKhoan AS targetId,t.email AS targetEmail, COALESCE(th.tenHienThi, t.email) AS targetName, v.tenVaiTro AS roleName
-      FROM NhatKyQuanTriVaiTro n JOIN TaiKhoan t ON t.maTaiKhoan = n.taiKhoanDoiTuongId
+      FROM NhatKyQuanTriVaiTro n JOIN PhanCongVaiTro p ON p.maPhanCong=n.phanCongVaiTroId
+      JOIN TaiKhoan t ON t.maTaiKhoan = p.taiKhoanId
       LEFT JOIN HoSoNguoiDung th ON th.taiKhoanId = t.maTaiKhoan
       LEFT JOIN TaiKhoan a ON a.maTaiKhoan = n.nguoiThucHienId
       LEFT JOIN HoSoNguoiDung ah ON ah.taiKhoanId = a.maTaiKhoan
-      JOIN VaiTro v ON v.maVaiTro = n.vaiTroId ${accountId ? 'WHERE n.taiKhoanDoiTuongId=?' : ''} ORDER BY n.thoiDiem DESC, n.maNhatKy DESC LIMIT ${accountId ? 50 : 20}`,
+      JOIN VaiTro v ON v.maVaiTro = p.vaiTroId ${accountId ? 'WHERE p.taiKhoanId=?' : ''} ORDER BY n.thoiDiem DESC, n.maNhatKy DESC LIMIT ${accountId ? 50 : 20}`,
       accountId ? [accountId] : [],
     );
     return {
@@ -183,17 +184,12 @@ export class AdministrationService {
         "UPDATE PhanCongVaiTro SET trangThai='DaKetThuc',ngayKetThuc=NOW(3),khoaDangHieuLuc=NULL WHERE maPhanCong=?",
         [assignmentId],
       );
-      await connection.execute(
-        `INSERT INTO NhatKyQuanTriVaiTro (maNhatKy,nguoiThucHienId,taiKhoanDoiTuongId,vaiTroId,phanCongVaiTroId,hanhDong,lyDo)
-         VALUES (?,?,?,?,?,'KetThucVaiTro',?)`,
-        [
-          randomUUID(),
-          actorId,
-          targetId,
-          assignment.vaiTroId,
-          assignmentId,
-          reason,
-        ],
+      await this.recordEvent(
+        connection,
+        actorId,
+        assignmentId,
+        'KetThucVaiTro',
+        reason,
       );
       const [[saved]] = await connection.execute<RowDataPacket[]>(
         'SELECT ngayKetThuc FROM PhanCongVaiTro WHERE maPhanCong=?',
@@ -263,17 +259,12 @@ export class AdministrationService {
         'INSERT INTO PhanCongVaiTro (maPhanCong, taiKhoanId, vaiTroId, khoaDangHieuLuc) VALUES (?, ?, ?, ?)',
         [assignmentId, targetId, role.maVaiTro, key],
       );
-      await connection.execute(
-        `INSERT INTO NhatKyQuanTriVaiTro (maNhatKy, nguoiThucHienId, taiKhoanDoiTuongId, vaiTroId, phanCongVaiTroId, hanhDong, lyDo)
-        VALUES (?, ?, ?, ?, ?, 'GanVaiTro', ?)`,
-        [
-          randomUUID(),
-          actorId,
-          targetId,
-          role.maVaiTro,
-          assignmentId,
-          input.reason,
-        ],
+      await this.recordEvent(
+        connection,
+        actorId,
+        assignmentId,
+        'GanVaiTro',
+        input.reason,
       );
       const [[saved]] = await connection.execute<RowDataPacket[]>(
         'SELECT ngayBatDau FROM PhanCongVaiTro WHERE maPhanCong = ?',
@@ -285,5 +276,21 @@ export class AdministrationService {
         assignedAt: new Date(saved.ngayBatDau).toISOString(),
       };
     });
+  }
+
+  private async recordEvent(
+    connection: PoolConnection,
+    actorId: string,
+    assignmentId: string,
+    action: 'GanVaiTro' | 'KetThucVaiTro',
+    reason: string,
+  ) {
+    // Legacy NOT NULL columns remain for compatibility. Derive both from the
+    // assignment in the same transaction; readers use the assignment relation.
+    await connection.execute(
+      `INSERT INTO NhatKyQuanTriVaiTro (maNhatKy,nguoiThucHienId,taiKhoanDoiTuongId,vaiTroId,phanCongVaiTroId,hanhDong,lyDo)
+       SELECT ?,?,p.taiKhoanId,p.vaiTroId,p.maPhanCong,?,? FROM PhanCongVaiTro p WHERE p.maPhanCong=?`,
+      [randomUUID(), actorId, action, reason, assignmentId],
+    );
   }
 }

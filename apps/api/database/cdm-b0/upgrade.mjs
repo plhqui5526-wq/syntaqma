@@ -1,7 +1,7 @@
 import { validateHistory } from '../migrate.mjs';
 import { applySql } from '../schema.mjs';
 import { capture, restore, assertForeignKeys } from './snapshot.mjs';
-import { requireOwned } from './safety.mjs';
+import { requireOwned, allowCreatedTables } from './safety.mjs';
 
 // Future B1-B8 integration tests can import this after approval. No application
 // connection is accepted. Nonempty upgrades must supply a step-specific oracle;
@@ -25,6 +25,12 @@ export async function rehearseUpgrade(
   validateHistory(chain, history);
   if (history.length !== baselineMigrations.length)
     throw new Error('Legacy fixture migration boundary mismatch.');
+  await allowCreatedTables(
+    target,
+    pending.flatMap((m) =>
+      [...m.sql.matchAll(/CREATE TABLE `([^`]+)`/g)].map((match) => match[1]),
+    ),
+  );
   for (let i = 0; i < pending.length; i++) {
     const migration = pending[i];
     if (

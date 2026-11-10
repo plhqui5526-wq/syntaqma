@@ -2,8 +2,8 @@ import {
   surveyPurposes,
   surveyConfidences,
   surveyStudyTimes,
-  surveyTopics,
 } from './auth.contracts.js';
+import { surveyTopics } from './topics.js';
 import type {
   RegisterInput,
   LoginInput,
@@ -118,7 +118,11 @@ function parseSurvey(value: unknown): SurveyInput | undefined {
   return {
     purpose: nullableChoice(value.purpose, surveyPurposes, 'purpose'),
 
-    confidence: nullableChoice( value.confidence, surveyConfidences, 'confidence',),
+    confidence: nullableChoice(
+      value.confidence,
+      surveyConfidences,
+      'confidence',
+    ),
 
     studyTime: nullableChoice(value.studyTime, surveyStudyTimes, 'studyTime'),
 

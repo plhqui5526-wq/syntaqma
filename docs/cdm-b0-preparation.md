@@ -1,5 +1,7 @@
 # B0 — Chuẩn bị đồng bộ CDM, chưa triển khai B1–B8
 
+Ghi chú cập nhật sau B1: tài liệu này lưu kết quả/phạm vi tại thời điểm chốt B0. B1 sau đó đã được cho phép triển khai và kiểm chứng trên CSDL thử, chưa được áp dụng vào CSDL ứng dụng; xem [B1](C:/Users/lenovo/syntaqma/docs/cdm-b1.md). Fixture 011 và CDM khóa vẫn giữ nguyên. Dùng runner B1 để kiểm chứng phiên bản có 012, thay vì yêu cầu runner B0 cố định 011 chạy migration ngoài phạm vi lịch sử của nó.
+
 Phạm vi được Quí phê duyệt ngày 09/11/2026: chỉ B0. Roadmap B0–B8 được giữ, nhưng B1–B8 chưa được phép triển khai. Không sửa CDM gốc, không tạo migration nghiệp vụ mới, không đổi API hoặc giao diện ứng dụng, không ghi dữ liệu nghiệp vụ vào CSDL hiện tại.
 
 ## 1. CDM tham chiếu đã được cố định

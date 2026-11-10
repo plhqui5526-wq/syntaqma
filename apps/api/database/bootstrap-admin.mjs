@@ -72,8 +72,9 @@ export async function bootstrapAdministrator(
     );
     await connection.execute(
       `INSERT INTO NhatKyQuanTriVaiTro (maNhatKy, nguoiThucHienId, taiKhoanDoiTuongId, vaiTroId, phanCongVaiTroId, hanhDong, lyDo)
-      VALUES (?, NULL, ?, ?, ?, 'KhoiTaoQuanTriVien', ?)`,
-      [randomUUID(), account.id, role.maVaiTro, assignmentId, reason],
+      SELECT ?,NULL,p.taiKhoanId,p.vaiTroId,p.maPhanCong,'KhoiTaoQuanTriVien',?
+      FROM PhanCongVaiTro p WHERE p.maPhanCong=?`,
+      [randomUUID(), reason, assignmentId],
     );
     await connection.commit();
     return {

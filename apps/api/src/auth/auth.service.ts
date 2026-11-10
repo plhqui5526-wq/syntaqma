@@ -8,15 +8,12 @@ import {
 import { randomUUID } from 'node:crypto';
 import type { RowDataPacket } from 'mysql2/promise';
 import { DatabaseService } from '../database/database.service.js';
-import type {
-  LoginInput,
-  RegisterInput,
-  SessionMetadata,
-} from './auth.contracts.js';
+import type { LoginInput, RegisterInput } from './auth.contracts.js';
 import { PasswordHasherService } from './password-hasher.service.js';
 import { EmailVerificationService } from './email-verification.service.js';
 import { MailService } from './mail.service.js';
 import { SessionService } from './session.service.js';
+import { validateTopicCatalogue } from './topic-catalog.js';
 
 interface LoginRow extends RowDataPacket {
   maTaiKhoan: string;
@@ -41,6 +38,7 @@ export class AuthService {
     const accountId = randomUUID();
     const profileId = randomUUID();
     const verification = await this.database.transaction(async (connection) => {
+      await validateTopicCatalogue(connection, input.survey?.topics ?? []);
       const [roles] = await connection.execute<RowDataPacket[]>(
         'SELECT maVaiTro FROM VaiTro WHERE tenVaiTro = ?',
         ['NguoiHoc'],
@@ -106,7 +104,7 @@ export class AuthService {
     };
   }
 
-  async login(input: LoginInput, metadata: SessionMetadata) {
+  async login(input: LoginInput) {
     const pool = this.database.getPool();
     const [rows] = await pool.execute<LoginRow[]>(
       `SELECT maTaiKhoan, matKhauBam, trangThai, thoiDiemXacMinhEmail
@@ -137,6 +135,6 @@ export class AuthService {
         ],
       );
     }
-    return this.sessions.create(account.maTaiKhoan, metadata);
+    return this.sessions.create(account.maTaiKhoan);
   }
 }

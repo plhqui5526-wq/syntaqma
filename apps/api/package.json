@@ -46,7 +46,9 @@
     "cdm:preflight": "node database/cdm-sync-preflight.mjs",
     "cdm:backup:verify": "node database/cdm-sync-preflight.mjs --backup --verify-restore",
     "test:cdm:preparation": "node --test database/cdm-b0/preparation.test.mjs",
-    "test:cdm:integration": "bun run build && node database/cdm-sync.integration.mjs"
+    "test:cdm:integration": "bun run build && node database/cdm-sync.integration.mjs",
+    "cdm:b1:preflight": "node database/cdm-b1-preflight.mjs",
+    "test:cdm:b1": "bun run build && node database/cdm-b1.integration.mjs"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

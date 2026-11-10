@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
 import { databaseUrl, openDatabase } from './connection.mjs';
@@ -27,7 +27,7 @@ if (
   );
 let c, scratch;
 const report = {
-  scope: 'B0 preparation only',
+  scope: 'CDM preflight/backup; application connection remains read-only',
   applicationDdlOrDmlExecuted: false,
 };
 try {
@@ -35,9 +35,20 @@ try {
   const applicationUrl = databaseUrl();
   c = await openDatabase(applicationUrl);
   const status = await migrationStatus(c);
-  if (!status.managed || status.pending.length)
+  const baseline = JSON.parse(
+    await readFile(new URL('./schema-baseline.json', import.meta.url), 'utf8'),
+  );
+  const history = status.history.map(({ name, checksum }) => ({
+    name,
+    checksum,
+  }));
+  const legacyHistory =
+    JSON.stringify(history) === JSON.stringify(lock.legacyMigrations);
+  const currentHistory =
+    JSON.stringify(history) === JSON.stringify(baseline.migrations);
+  if (!status.managed || (!legacyHistory && !currentHistory))
     throw new Error(
-      'Expected a managed legacy database with no pending migration. No migration will be applied.',
+      'Expected the pinned legacy or verified current migration history. No migration will be applied.',
     );
   const before = await capture(c);
   report.cdmSha256 = lock.sha256;
@@ -47,9 +58,15 @@ try {
   }));
   report.schemaMatchesPinnedLegacy =
     before.schemaHash === lock.legacySchemaHash;
-  if (!report.schemaMatchesPinnedLegacy)
+  report.schemaMatchesVerifiedCurrent =
+    before.schemaHash === baseline.schemaHash;
+  report.pending = status.pending.map((m) => m.name);
+  if (
+    !(legacyHistory && report.schemaMatchesPinnedLegacy) &&
+    !(currentHistory && report.schemaMatchesVerifiedCurrent)
+  )
     throw new Error(
-      'Live schema differs from pinned 001-011; stop for review.',
+      'Live schema differs from its pinned/verified migration boundary; stop for review.',
     );
   report.before = dataSummary(before);
   report.foreignKeysValidated = await assertForeignKeys(c);

@@ -1,0 +1,68 @@
+{
+  "registration": {
+    "status": "verification-required",
+    "emailSent": true
+  },
+  "authenticated": {
+    "status": "authenticated",
+    "user": {
+      "id": "0b897ed0-77b3-4ccf-be46-602ae6e7ad70",
+      "email": "b1-new@example.test",
+      "displayName": "B1 synthetic learner",
+      "roles": [
+        "NguoiHoc"
+      ],
+      "permissions": [
+        "HOC_KHOA_HOC"
+      ],
+      "survey": {
+        "purpose": "HocTap",
+        "confidence": "HoiTuTin",
+        "studyTime": "Tu1Den2Gio",
+        "topics": [
+          "HocTap",
+          "CongNghe"
+        ]
+      }
+    }
+  },
+  "loggedOut": {
+    "status": "anonymous",
+    "user": null
+  },
+  "catalogue": [
+    {
+      "maChuDe": "ChuaXacDinh",
+      "tenChuDe": "Chưa xác định"
+    },
+    {
+      "maChuDe": "CongDong",
+      "tenChuDe": "Môi trường và cộng đồng"
+    },
+    {
+      "maChuDe": "CongNghe",
+      "tenChuDe": "Công nghệ"
+    },
+    {
+      "maChuDe": "CongViec",
+      "tenChuDe": "Công việc"
+    },
+    {
+      "maChuDe": "CuocSongHangNgay",
+      "tenChuDe": "Bản thân và cuộc sống hằng ngày"
+    },
+    {
+      "maChuDe": "DuLich",
+      "tenChuDe": "Du lịch và địa điểm"
+    },
+    {
+      "maChuDe": "HocTap",
+      "tenChuDe": "Học tập"
+    },
+    {
+      "maChuDe": "MoiQuanHe",
+      "tenChuDe": "Con người và các mối quan hệ"
+    }
+  ],
+  "syntheticOnly": true
+}

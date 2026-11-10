@@ -43,7 +43,11 @@
     {
       "name": "011_ai_feedback.sql",
       "checksum": "e3ed0c7d96380f24625010f398372c9db19fc7df031052664aa803dcc4e21bcf"
+    },
+    {
+      "name": "012_cdm_topics.sql",
+      "checksum": "87b0ce9daa0f438e7e4f21e72da34f99d90059124aadb497367f9f7c8eb03474"
     }
   ],
-  "schemaHash": "5fd4c76bb760d934287f47bb6cfcbe2a1179865316769f80e21206214f6cea7c"
+  "schemaHash": "d3a7d17937be65c60704823a736b38d92775093c3e3bf4b71b83e6c59825fb0f"
 }

@@ -1,6 +1,6 @@
 # Điều kiện thông qua B1–B8 (chuẩn bị ở B0)
 
-Tất cả điều kiện dưới đây đang ở trạng thái **CHƯA KIỂM CHỨNG CHO PHIÊN BẢN ĐÍCH**. Kiểm tra hiện trạng/backup ở B0 không đổi chúng thành đạt. B1–B8 chưa được phê duyệt triển khai.
+Bốn điều kiện B1 đã **ĐẠT TRÊN CSDL THỬ**, với cài mới, nâng cấp có dữ liệu và kiểm chứng API/security/frontend thực tế. B1 chưa áp dụng lên CSDL ứng dụng. 36 điều kiện B2–B8 vẫn **CHƯA KIỂM CHỨNG CHO PHIÊN BẢN ĐÍCH** và chưa được phê duyệt triển khai. Bằng chứng từng gate ở acceptance-gates.json; kết quả và giới hạn ở [tài liệu B1](C:/Users/lenovo/syntaqma/docs/cdm-b1.md).
 
 Trước mỗi nhóm: khóa đúng CDM, kiểm kê lại dữ liệu sống, có backup vừa phục hồi thử, dữ liệu chưa ánh xạ = 0, không thay checksum migration cũ. Với nhóm có đổi API: kiểm tra cả request/response/types/Zod và URL/bản dự phòng cũ. Chỉ so tổng số hàng là không đủ.
 

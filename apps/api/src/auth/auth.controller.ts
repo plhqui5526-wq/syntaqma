@@ -45,7 +45,7 @@ export class AuthController {
   register(@Body() body: unknown) {
     return this.auth.register(parseRegisterInput(body));
   }
-  
+
   @Post('login')
   @HttpCode(200)
   @Header('Cache-Control', 'no-store')
@@ -54,10 +54,7 @@ export class AuthController {
     @Req() request: Request,
     @Res({ passthrough: true }) response: Response,
   ) {
-    const result = await this.auth.login(parseLoginInput(body), {
-      ipAddress: request.ip,
-      userAgent: request.get('user-agent'),
-    });
+    const result = await this.auth.login(parseLoginInput(body));
     await this.sessions.revoke(readSessionCookie(request.headers.cookie));
     response.cookie(
       SESSION_COOKIE,
@@ -71,7 +68,7 @@ export class AuthController {
    * @Get ghép với tiền tố @Controller thành GET /api/auth/session; @Req lấy request hiện tại.
    * no-store yêu cầu không lưu phản hồi phiên vào bộ nhớ đệm; hàm trả Promise để Nest chờ kết quả rồi phản hồi JSON.
    * Đọc cookie của request và nhờ SessionService xác định phiên/quyền hiện hành.
-   * GET này không tạo phiên mới nhưng session hợp lệ có cập nhật mốc sử dụng cuối.
+   * GET này không tạo phiên hoặc ghi mốc sử dụng; quyền vẫn được nạp lại từ phân công hiện hành.
    */
   @Get('session')
   @Header('Cache-Control', 'no-store')

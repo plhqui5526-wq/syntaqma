@@ -56,8 +56,9 @@ export function reportFacts(role: ReportRole) {
  FROM NhatKyPhanCongCongViec n JOIN CongViec j ON j.maCongViec=n.congViecId
  WHERE n.hanhDong IN ('assign','reassign','unassign','extend')
  UNION ALL SELECT r.maNhatKy,NULL,r.nguoiThucHienId,'role',
- IF(r.hanhDong='KetThucVaiTro','end','grant'),r.thoiDiem,CONCAT('Vai trò ',CASE v.tenVaiTro WHEN 'GiaoVien' THEN 'Giáo viên' WHEN 'BienTapVien' THEN 'Biên tập viên' WHEN 'QuanTriVien' THEN 'Quản trị viên' ELSE 'Người học' END),NULL,NULL,NULL,NULL,r.taiKhoanDoiTuongId,NULL,NULL,NULL
- FROM NhatKyQuanTriVaiTro r JOIN VaiTro v ON v.maVaiTro=r.vaiTroId WHERE r.nguoiThucHienId IS NOT NULL`;
+ IF(r.hanhDong='KetThucVaiTro','end','grant'),r.thoiDiem,CONCAT('Vai trò ',CASE v.tenVaiTro WHEN 'GiaoVien' THEN 'Giáo viên' WHEN 'BienTapVien' THEN 'Biên tập viên' WHEN 'QuanTriVien' THEN 'Quản trị viên' ELSE 'Người học' END),NULL,NULL,NULL,NULL,p.taiKhoanId,NULL,NULL,NULL
+ FROM NhatKyQuanTriVaiTro r JOIN PhanCongVaiTro p ON p.maPhanCong=r.phanCongVaiTroId
+ JOIN VaiTro v ON v.maVaiTro=p.vaiTroId WHERE r.nguoiThucHienId IS NOT NULL`;
 }
 export const measures = `COUNT(*) AS actions,
  SUM(f.action='graded') AS graded,SUM(f.action='submitted') AS submitted,
