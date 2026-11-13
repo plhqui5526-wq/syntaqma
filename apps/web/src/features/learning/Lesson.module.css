@@ -1,11 +1,11 @@
 .focus {
-  --feedback-ink: #26558b;
+  --feedback-ink: var(--color-ink);
   position: relative;
   isolation: isolate;
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: #fcfdff;
+  background: var(--color-page);
   color: var(--color-ink);
   line-height: 1.7;
 }
@@ -99,31 +99,31 @@
   appearance: none;
   display: block;
   border: 0;
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   background: #e8eef6;
 }
 .progressArea progress::-webkit-progress-bar {
   background: #e8eef6;
-  border-radius: 20px;
+  border-radius: var(--radius-card);
 }
 .progressArea progress::-webkit-progress-value {
-  background: #5c97ef;
-  border-radius: 20px;
+  background: var(--brand-blue);
+  border-radius: var(--radius-card);
   transition: width 300ms ease;
 }
 .progressArea progress::-moz-progress-bar {
-  background: #5c97ef;
-  border-radius: 20px;
+  background: var(--brand-blue);
+  border-radius: var(--radius-card);
 }
 .progressArea p {
   font-size: 0.83rem;
-  color: #657991;
+  color: var(--color-muted);
   margin: 10px 0 0;
 }
 .count {
   font-size: 0.85rem;
-  color: #657991;
+  color: var(--color-muted);
   padding-top: 6px;
   white-space: nowrap;
 }
@@ -131,21 +131,21 @@
   display: flex;
   align-self: center;
   gap: 6px;
-  border-radius: 13px;
+  border-radius: var(--radius-control);
   padding: 5px;
   background: #eaf0f8;
   margin: 12px 20px 0;
 }
 .tabs button {
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   padding: 8px 22px;
-  color: #63758d;
+  color: var(--color-muted);
   background: transparent;
 }
 .tabs button[aria-selected='true'] {
   background: white;
-  color: #054fce;
+  color: var(--color-primary);
   box-shadow: 0 1px 4px #16396012;
 }
 .body {
@@ -162,7 +162,7 @@
 }
 .context {
   font-size: 0.84rem;
-  color: #687b92;
+  color: var(--color-muted);
   margin: 0 0 14px;
 }
 .reading {
@@ -214,9 +214,9 @@
   min-height: 50px;
   padding: 10px 24px;
   border: 0;
-  border-bottom: 4px solid #003eab;
-  border-radius: 12px;
-  background: #054fce;
+  border-bottom: 1px solid var(--color-primary-pressed);
+  border-radius: var(--radius-control);
+  background: var(--color-primary);
   color: white;
   font-weight: 700;
   text-decoration: none;
@@ -230,7 +230,7 @@
   padding: 10px 0;
   border: 0;
   background: transparent;
-  color: #63758d;
+  color: var(--color-muted);
 }
 .back:disabled {
   color: #a5b1c2;
@@ -250,7 +250,7 @@
   background: #fff0f3;
   color: #8f3046;
   padding: 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   margin-bottom: 24px;
 }
 .error p {
@@ -260,9 +260,9 @@
 .finish button:not([data-variant]),
 .exitDialog button:not([data-variant]) {
   border: 1px solid #b7c9df;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   background: white;
-  color: #26558b;
+  color: var(--color-ink);
   padding: 9px 18px;
 }
 .storageWarning {
@@ -288,7 +288,7 @@
   gap: 14px;
   border: 2px solid #dce5f0;
   background: #ffffffb3;
-  border-radius: 13px;
+  border-radius: var(--radius-control);
   padding: 14px 18px;
   margin: 12px 0;
   cursor: pointer;
@@ -298,7 +298,7 @@
   background: #eef4ff;
 }
 .choices input {
-  accent-color: #054fce;
+  accent-color: var(--color-primary);
 }
 .answerField {
   display: flex;
@@ -311,7 +311,7 @@
   width: 100%;
   padding: 16px;
   border: 2px solid #d5e0ef;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   font-size: 1rem;
   color: var(--color-ink);
   background: #ffffffbd;
@@ -323,31 +323,43 @@
 }
 .groups {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 10px;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 4px;
 }
 .groups button,
 .order li button {
   padding: 10px 16px;
   border: 1px solid #b7c9df;
   border-bottom-width: 3px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: white;
-  color: #26558b;
+  color: var(--color-ink);
   min-height: 46px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 .groups button:disabled {
   opacity: 0.35;
 }
 .order ol {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  overflow-x: auto;
+  list-style: none;
   min-height: 65px;
-  padding-left: 22px;
+  padding: 14px 4px 4px;
   border-top: 1px solid #dce5f0;
   margin-top: 24px;
-  padding-top: 14px;
 }
 .order li {
-  margin: 8px 0;
+  flex: 0 0 auto;
+  margin: 0;
 }
 .order p {
   color: #60758f;
@@ -385,12 +397,12 @@
 }
 .finish p {
   margin: 0 0 22px;
-  color: #63758d;
+  color: var(--color-muted);
 }
 .exitDialog {
   max-width: min(440px, calc(100% - 40px));
   border: 1px solid #dce5f0;
-  border-radius: 18px;
+  border-radius: var(--radius-card);
   padding: 28px;
   color: var(--color-ink);
   background: white;
@@ -443,15 +455,15 @@
 }
 
 .close {
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   color: var(--color-primary);
 }
 .tabs {
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
 }
 .tabs button {
   min-height: 44px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
 }
 .tabs button[aria-disabled='true'] {
   opacity: 0.65;
@@ -460,7 +472,7 @@
 .back {
   min-height: 44px;
   padding-inline: var(--space-2);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
 }
 .answerField input,
 .answerField textarea {

@@ -7,7 +7,7 @@ import { OrbRings } from '../../shared/components/OrbRings';
 import type { CatalogLesson, CatalogWritingTask } from './api';
 import styles from './LessonTrail.module.css';
 
-const positions = [50, 70, 50, 30];
+const positions = [6.25, 18.75, 31.25, 43.75, 56.25, 68.75, 81.25, 93.75, 106.25];
 
 function statusLabel(lesson: CatalogLesson) {
   if (lesson.access === 'completed') return 'Đã hoàn thành';
@@ -103,13 +103,13 @@ export function LessonTrail({
           ? `Nhiệm vụ viết Unit ${unitNumber}`
           : `Bài ${lesson.number}`;
         return (
-          <li
+          <div
             className={styles.step}
             style={{ '--node-x': `${x}%` } as CSSProperties}
             data-state={lesson.access}
             key={lesson.id}
           >
-            {index > 0 && (
+            {/* {index > 0 && (
               <svg
                 className={styles.connector}
                 data-completed={
@@ -124,7 +124,7 @@ export function LessonTrail({
                   d={`M ${previousX} 0 C ${previousX} 50, ${x} 50, ${x} 100`}
                 />
               </svg>
-            )}
+            )} */}
             <div className={styles.node}>
               <button
                 type="button"
@@ -159,8 +159,8 @@ export function LessonTrail({
                   </span>
                 )}
               </button>
-              <strong className={styles.title}>{lesson.title}</strong>
-              <small className={styles.status}>{label}</small>
+              {/* <strong className={styles.title}>{lesson.title}</strong>
+              <small className={styles.status}>{label}</small> */}
             </div>
             {selected && (
               <section
@@ -201,7 +201,7 @@ export function LessonTrail({
                 </Link>
               </section>
             )}
-          </li>
+          </div>
         );
       })}
     </ol>
