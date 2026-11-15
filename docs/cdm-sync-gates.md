@@ -1,6 +1,6 @@
 # Điều kiện thông qua B1–B8 (chuẩn bị ở B0)
 
-Bốn điều kiện B1 đã **ĐẠT TRÊN CSDL THỬ**, với cài mới, nâng cấp có dữ liệu và kiểm chứng API/security/frontend thực tế. B1 chưa áp dụng lên CSDL ứng dụng. 36 điều kiện B2–B8 vẫn **CHƯA KIỂM CHỨNG CHO PHIÊN BẢN ĐÍCH** và chưa được phê duyệt triển khai. Bằng chứng từng gate ở acceptance-gates.json; kết quả và giới hạn ở [tài liệu B1](C:/Users/lenovo/syntaqma/docs/cdm-b1.md).
+B1 đã chạy trên CSDL ứng dụng từ ngày 10/11/2026. Ngày 14/11/2026 đã kiểm thử bản gộp B2–B7 trên CSDL thử cài mới 001–014 và trên fixture có dữ liệu từ 012. Kết quả theo luồng và giới hạn còn lại nằm trong [ghi chú phát hành](./cdm-release-2026-11-14.md). CSDL ứng dụng vẫn ở 012. Các báo cáo [B1](./cdm-b1-deployment-2026-11-10.md) và [B2](./cdm-b2.md) ghi lại kết quả tại các mốc trước đó.
 
 Trước mỗi nhóm: khóa đúng CDM, kiểm kê lại dữ liệu sống, có backup vừa phục hồi thử, dữ liệu chưa ánh xạ = 0, không thay checksum migration cũ. Với nhóm có đổi API: kiểm tra cả request/response/types/Zod và URL/bản dự phòng cũ. Chỉ so tổng số hàng là không đủ.
 
@@ -86,7 +86,6 @@ Trước mỗi nhóm: khóa đúng CDM, kiểm kê lại dữ liệu sống, có
 
 ## Quyết định còn mở trước bước tương ứng
 
-- B3: Quí chốt ranh giới nội dung riêng của BanNhapBaiHoc.noiDungBienSoan khi hoạt động lưu riêng.
 - Hoàn tất toàn khóa: chưa có quy tắc được xác nhận; không tự đặt điều kiện cho HanhTrinhHocTap.
 - Gợi ý/phản hồi hoạt động: giữ CDM và nơi lưu, chưa tự bổ sung UI khi chưa chốt thao tác.
 - B8: phải duyệt riêng các thao tác có thể mất dữ liệu.

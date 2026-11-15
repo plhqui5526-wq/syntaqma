@@ -1,6 +1,6 @@
 # B1 — Chủ đề khảo sát, tài khoản, phiên và nhật ký vai trò
 
-Trạng thái ngày 09/11/2026: **đã triển khai và kiểm chứng trên CSDL thử; chưa áp dụng migration 012 lên CSDL ứng dụng**. B2 chưa được bắt đầu. CDM đã khóa và migration 001–011 giữ nguyên.
+Trạng thái ngày 10/11/2026: **B1 đã áp dụng và kiểm chứng thành công trên CSDL ứng dụng; migration 001–012 hoàn tất, không còn pending**. Backend B1 và frontend hiện tại đã hoạt động trở lại. B2 chưa bắt đầu và cần phê duyệt riêng. CDM đã khóa và migration 001–011 giữ nguyên. Xem [báo cáo triển khai B1](./cdm-b1-deployment-2026-11-10.md). Các kết quả thử ở phần dưới là bằng chứng trước triển khai ngày 09/11.
 
 ## Thay đổi dữ liệu và mã nguồn
 
@@ -69,7 +69,7 @@ bun run build
 
 Runner B0 đầy đủ vẫn cố ý khóa ở mốc 011; sau khi thêm 012, dùng runner B1 để kiểm chứng đường nâng cấp đã được phép. Fixture B0 và các checksum gốc không được cập nhật cho khớp một cách giả tạo.
 
-## Kế hoạch áp dụng lên CSDL thật — chưa được thực hiện
+## Quy trình áp dụng lên CSDL thật — đã hoàn thành ngày 10/11/2026
 
 1. Quí phê duyệt riêng việc áp dụng **012_cdm_topics.sql**, không bao gồm DROP cột/bảng hoặc B2. Xác định thời điểm ngừng thao tác ghi ngắn để backup và đối chiếu không bị trộn với hoạt động người dùng.
 2. Chạy check CDM/migration, `cdm:b1:preflight`: schema phải khớp 011, pending chỉ có 012, mã chủ đề lạ = 0, nhật ký lệch phân công = 0. Nếu không đạt thì dừng, không tự sửa lịch sử.
@@ -79,4 +79,4 @@ Runner B0 đầy đủ vẫn cố ý khóa ở mốc 011; sau khi thêm 012, dù
 6. Đối chiếu trước/sau bằng backup: số lượng, mã và timestamp lựa chọn giữ nguyên; các bảng cũ/tài khoản/quyền/nhật ký/bài nộp không được sửa bởi migration. Chỉ có ChuDe mới, metadata cột/FK thay đổi và marker 012 được thêm. Kiểm tra API khảo sát/session/nhật ký bằng tài khoản hợp lệ theo quy trình đã duyệt.
 7. Nếu DDL bị ngắt hoặc có chênh lệch: dừng ghi, giữ marker và bằng chứng, không giả rollback, không tự xóa bảng/cột/marker. Quyết định sửa hoặc phục hồi CSDL hiện tại cần Quí duyệt riêng; không dùng phép restore phá hủy tự động.
 
-Bốn gate B1 đã được xác minh trong `database/cdm-b0/acceptance-gates.json`; 36 gate B2–B8 vẫn chưa được xác minh. Việc CSDL thật áp dụng 012 và smoke test sau đó vẫn chưa được kiểm chứng vì chưa được phê duyệt. Build/hồi quy ở đây không thay thế bước duyệt đó.
+Bốn gate B1 đã được đánh dấu VERIFIED_IN_APPLICATION_DATABASE trong `database/cdm-b0/acceptance-gates.json` sau phê duyệt và hậu kiểm thực tế ngày 10/11/2026. 36 gate B2–B8 giữ nguyên trạng thái chưa kiểm chứng. Bản rollback tương thích đã được chuẩn bị riêng; hậu kiểm có ghi trên ứng dụng dùng transaction thử luôn rollback và mail giả, không để lại dữ liệu thử. Chi tiết, giới hạn và bằng chứng nằm trong báo cáo triển khai.
