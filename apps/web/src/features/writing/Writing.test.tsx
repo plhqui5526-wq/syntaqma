@@ -137,6 +137,32 @@ describe('writing safety and submission', () => {
     expect(result.current.text.content).toBe('Server copy');
     expect(result.current.resolving).toBe(false);
   });
+  it('clears an obsolete save key when reconciling a restored draft', async () => {
+    const key = draftKey('learner', initial.id);
+    sessionStorage.setItem(key, JSON.stringify({
+      content: 'Keep this local text',
+      outline: '',
+      revision: 1,
+      pending: { content: 'Older text', outline: '', revision: 1, key: 'obsolete-key' },
+    }));
+    vi.spyOn(writingApi, 'save').mockRejectedValue(new ApiError('Conflict', 409));
+    vi.spyOn(writingApi, 'get').mockResolvedValue({
+      ...initial,
+      content: 'Server copy',
+      revision: 3,
+    });
+
+    const { result } = renderHook(() => useWritingDraft(initial, 'learner'));
+    await act(async () => { await result.current.save(); });
+    expect(result.current.conflict).toBe(true);
+    await act(async () => { await result.current.resolveConflict(true); });
+
+    expect(readDraft(key)).toEqual({
+      revision: 3,
+      content: 'Keep this local text',
+      outline: '',
+    });
+  });
   it('opens the same task afresh for a different account without showing the first account draft', async () => {
     const open = vi.spyOn(writingApi, 'open').mockResolvedValue(initial);
     const router = createMemoryRouter([

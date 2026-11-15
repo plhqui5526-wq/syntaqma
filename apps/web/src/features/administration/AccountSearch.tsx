@@ -1,7 +1,7 @@
 import workStyles from '../staff/StaffWork.module.css';
 import { Button } from '../../shared/components/Button';
 import { Input } from '../../shared/components/FormControls';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { administrationApi } from './api';
 import type { ManagedAccount } from './api';
 import { ApiError } from '../../shared/api/request';
@@ -25,49 +25,33 @@ export function AccountSearch({
   const [error, setError] = useState('');
   const generation = useRef(0);
   const lastSearch = useRef('');
-  useEffect(() => {
-    let cancelled = false;
-    const current = ++generation.current;
-    administrationApi
-      .accounts(lastSearch.current)
-      .then((next) => {
-        if (!cancelled && current === generation.current) setAccounts(next);
-      })
-      .catch((failure) => {
-        if (!cancelled && current === generation.current)
-          setError(
-            failure instanceof ApiError
-              ? failure.message
-              : 'Chưa tải được tài khoản.',
-          );
-      })
-      .finally(() => {
-        if (!cancelled && current === generation.current) setLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [refreshVersion]);
-
-  async function search() {
+  const loadAccounts = useCallback(async (term: string, fallback: string) => {
     const current = ++generation.current;
     setLoading(true);
     setError('');
-    onSelect(null);
-    lastSearch.current = query.trim();
     try {
-      const next = await administrationApi.accounts(query.trim());
+      const next = await administrationApi.accounts(term);
       if (current === generation.current) setAccounts(next);
     } catch (failure) {
-      if (current === generation.current)
-        setError(
-          failure instanceof ApiError
-            ? failure.message
-            : 'Chưa tìm được tài khoản.',
-        );
+      if (current === generation.current) {
+        setError(failure instanceof ApiError ? failure.message : fallback);
+      }
     } finally {
       if (current === generation.current) setLoading(false);
     }
+  }, []);
+
+  useEffect(() => {
+    void loadAccounts(lastSearch.current, 'Chưa tải được tài khoản.');
+    return () => {
+      generation.current++;
+    };
+  }, [loadAccounts, refreshVersion]);
+
+  function search() {
+    onSelect(null);
+    lastSearch.current = query.trim();
+    void loadAccounts(lastSearch.current, 'Chưa tìm được tài khoản.');
   }
   return (
     <section
@@ -79,7 +63,7 @@ export function AccountSearch({
         className={styles.search}
         onSubmit={(event) => {
           event.preventDefault();
-          if (!loading && !disabled) void search();
+          if (!loading && !disabled) search();
         }}
       >
         <label>

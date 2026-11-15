@@ -4,10 +4,15 @@ import { writingApi } from './api';
 import type { DraftInput, Workspace } from './api';
 import { draftKey, readDraft, writeDraft } from './draft-storage';
 
-const same = (
-  a: { content: string; outline: string },
-  b: { content: string; outline: string },
-) => a.content === b.content && a.outline === b.outline;
+type DraftText = { content: string; outline: string };
+
+function sameText(a: DraftText, b: DraftText) {
+  return a.content === b.content && a.outline === b.outline;
+}
+
+function canEdit(status: Workspace['status']) {
+  return status === 'BanNhap' || status === 'CanChinhSua';
+}
 export function useWritingDraft(initial: Workspace, accountId: string) {
   const key = draftKey(accountId, initial.id);
   const [recovery] = useState(() => {
@@ -20,12 +25,13 @@ export function useWritingDraft(initial: Workspace, accountId: string) {
   const local = recovery.local;
   const [server, setServer] = useState(initial);
   const base = useRef(initial);
-  const [text, setText] = useState(
-    local ?? { content: initial.content, outline: initial.outline },
-  );
+  const [text, setText] = useState<DraftText>(() => {
+    const source = local ?? initial;
+    return { content: source.content, outline: source.outline };
+  });
   const current = useRef(text);
   const pending = useRef<DraftInput | undefined>(
-    local && !same(local, initial) ? local.pending : undefined,
+    local && !sameText(local, initial) ? local.pending : undefined,
   );
   const [busy, setBusy] = useState(false);
   const running = useRef(false);
@@ -36,18 +42,19 @@ export function useWritingDraft(initial: Workspace, accountId: string) {
   const [conflict, setConflict] = useState(
     Boolean(
       local &&
-      !same(local, initial) &&
+      !sameText(local, initial) &&
       local.revision !== initial.revision &&
       !local.pending,
     ),
   );
-  const editable = ['BanNhap', 'CanChinhSua'].includes(server.status);
-  const dirty = !same(text, server);
+  const editable = canEdit(server.status);
+  const dirty = !sameText(text, server);
   const persist = useCallback(() => {
     const value =
-      !same(current.current, base.current) || pending.current
+      !sameText(current.current, base.current) || pending.current
         ? {
-            ...current.current,
+            content: current.current.content,
+            outline: current.current.outline,
             revision: base.current.revision,
             ...(pending.current ? { pending: pending.current } : {}),
           }
@@ -69,7 +76,7 @@ export function useWritingDraft(initial: Workspace, accountId: string) {
     if (
       running.current ||
       conflict ||
-      !['BanNhap', 'CanChinhSua'].includes(base.current.status)
+      !canEdit(base.current.status)
     )
       return false;
     running.current = true;
@@ -82,7 +89,7 @@ export function useWritingDraft(initial: Workspace, accountId: string) {
         pending.current = undefined;
         persist();
       }
-      if (!same(current.current, base.current)) {
+      if (!sameText(current.current, base.current)) {
         pending.current = {
           content: current.current.content,
           outline: current.current.outline,
@@ -94,7 +101,7 @@ export function useWritingDraft(initial: Workspace, accountId: string) {
         pending.current = undefined;
       }
       persist();
-      return same(current.current, base.current);
+      return sameText(current.current, base.current);
     } catch (failure) {
       if (failure instanceof ApiError && failure.status === 409) {
         setConflict(true);
@@ -182,8 +189,8 @@ export function useWritingDraft(initial: Workspace, accountId: string) {
       let confirmed = false;
       try {
         const next = await writingApi.get(initial.id);
-        confirmed = next.status === 'ChoPhanHoi' && same(current.current, next);
-        if (!same(current.current, next)) setConflict(true);
+        confirmed = next.status === 'ChoPhanHoi' && sameText(current.current, next);
+        if (!sameText(current.current, next)) setConflict(true);
         accept(next);
         persist();
       } catch {
@@ -213,7 +220,7 @@ export function useWritingDraft(initial: Workspace, accountId: string) {
     error,
     conflict,
     storageError,
-    recovered: Boolean(local && !same(local, initial)),
+    recovered: Boolean(local && !sameText(local, initial)),
     save,
     submit,
     resolveConflict,
