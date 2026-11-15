@@ -29,7 +29,10 @@ export class WritingController {
   @Get('workspaces')
   @Header('Cache-Control', 'no-store')
   list(@Req() request: AuthenticatedRequest) {
-    return this.writing.list(request.authenticatedUser.id);
+    return this.writing.responseList(
+      request.authenticatedUser.id,
+      request.headers['x-syntaqma-content-ids'] === 'pk',
+    );
   }
   @Post('tasks/:id/open')
   @HttpCode(200)
@@ -39,16 +42,26 @@ export class WritingController {
     @Param('id') id: string,
     @Query('space') space?: string,
   ) {
-    return this.writing.open(
-      request.authenticatedUser.id,
-      id,
-      parseSpace(space),
-    );
+    return this.writing
+      .open(request.authenticatedUser.id, id, parseSpace(space))
+      .then((value) =>
+        this.writing.responseWorkspace(
+          value,
+          request.headers['x-syntaqma-content-ids'] === 'pk',
+        ),
+      );
   }
   @Get('workspaces/:id')
   @Header('Cache-Control', 'no-store')
   get(@Req() request: AuthenticatedRequest, @Param('id') id: string) {
-    return this.writing.get(request.authenticatedUser.id, id);
+    return this.writing
+      .get(request.authenticatedUser.id, id)
+      .then((value) =>
+        this.writing.responseWorkspace(
+          value,
+          request.headers['x-syntaqma-content-ids'] === 'pk',
+        ),
+      );
   }
   @Post('workspaces/:id/draft')
   @HttpCode(200)
@@ -58,11 +71,14 @@ export class WritingController {
     @Param('id') id: string,
     @Body() body: unknown,
   ) {
-    return this.writing.save(
-      request.authenticatedUser.id,
-      id,
-      draftInput(body),
-    );
+    return this.writing
+      .save(request.authenticatedUser.id, id, draftInput(body))
+      .then((value) =>
+        this.writing.responseWorkspace(
+          value,
+          request.headers['x-syntaqma-content-ids'] === 'pk',
+        ),
+      );
   }
   @Post('workspaces/:id/submissions')
   @HttpCode(200)
@@ -72,10 +88,13 @@ export class WritingController {
     @Param('id') id: string,
     @Body() body: unknown,
   ) {
-    return this.writing.submit(
-      request.authenticatedUser.id,
-      id,
-      writingInput(body),
-    );
+    return this.writing
+      .submit(request.authenticatedUser.id, id, writingInput(body))
+      .then((value) =>
+        this.writing.responseWorkspace(
+          value,
+          request.headers['x-syntaqma-content-ids'] === 'pk',
+        ),
+      );
   }
 }

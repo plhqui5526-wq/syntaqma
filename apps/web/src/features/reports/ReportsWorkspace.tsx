@@ -60,29 +60,23 @@ export function ReportsWorkspace({
   }).toString();
   const [attempt, setAttempt] = useState(0);
   const key = [mode, person, query, attempt].join('|');
-  const [result, setResult] = useState<{
+  const [response, setResponse] = useState<{
     key: string;
-    data: ReportResult;
-  } | null>(null);
-  const [failure, setFailure] = useState<{
-    key: string;
-    message: string;
+    result: ReportResult | string;
   } | null>(null);
   useEffect(() => {
     let active = true;
+    setResponse(null);
     reportsApi
       .load(mode, query, person)
       .then((data) => {
-        if (active) {
-          setResult({ key, data });
-          setFailure(null);
-        }
+        if (active) setResponse({ key, result: data });
       })
       .catch((error) => {
         if (active)
-          setFailure({
+          setResponse({
             key,
-            message:
+            result:
               error instanceof Error ? error.message : 'Chưa tải được báo cáo.',
           });
       });
@@ -90,8 +84,9 @@ export function ReportsWorkspace({
       active = false;
     };
   }, [mode, query, person, key]);
-  const data = result?.key === key ? result.data : null;
-  const error = failure?.key === key ? failure.message : '';
+  const result = response?.key === key ? response.result : null;
+  const data = typeof result === 'string' ? null : result;
+  const error = typeof result === 'string' ? result : '';
   function change(field: string, value: string) {
     const next = new URLSearchParams(params);
     next.set('view', 'overview');
@@ -201,11 +196,6 @@ export function ReportsWorkspace({
         <div className={styles.sectionHead}>
           <div>
             <h2>Bộ lọc báo cáo</h2>
-            <p>
-              {mode === 'learners'
-                ? 'Theo dõi hoạt động học hiện tại ở cả Study và Practice.'
-                : 'Chọn tháng, vai trò và không gian cần đối chiếu.'}
-            </p>
           </div>
           <Button
             loading={!data && !error}
@@ -279,28 +269,9 @@ export function ReportsWorkspace({
             </label>
           )}
         </div>
-        {mode === 'learners' ? (
-          <>
-            {searchForm}
-            <p className={styles.note}>
-              Tìm kiếm áp dụng cho tổng số và danh sách học viên. Ngưỡng ngày
-              chỉ lọc danh sách; các nhóm 7/14/30 ngày có thể trùng nhau.
-            </p>
-          </>
-        ) : (
-          <p className={styles.note}>
-            <strong>
-              Tháng {month} · {roleLabels[selectedRole]} ·{' '}
-              {space === 'study'
-                ? 'Study'
-                : space === 'practice'
-                  ? 'Practice'
-                  : 'Study và Practice'}
-            </strong>
-            {' · Mốc tháng tính theo giờ Việt Nam.'}
-            {space &&
-              ' Thay đổi vai trò toàn hệ thống không nằm trong số liệu khi lọc Study/Practice.'}
-          </p>
+        {mode === 'learners' && searchForm}
+        {space && mode !== 'learners' && (
+          <p className={styles.note}>Không gồm thay đổi vai trò toàn hệ thống.</p>
         )}
       </section>
       {data &&
@@ -355,13 +326,6 @@ export function ReportsWorkspace({
                   ? 'Chi tiết hoạt động trong tháng'
                   : 'Nhân sự và kết quả trong tháng'}
             </h2>
-            <p>
-              {mode === 'learners'
-                ? 'Danh sách theo ngưỡng ngày và tìm kiếm đã chọn.'
-                : mode === 'mine' || person
-                  ? 'Bộ lọc hoạt động chỉ đổi bảng chi tiết; tổng kết tháng và công việc hiện tại giữ nguyên phạm vi.'
-                  : 'Tìm kiếm chỉ lọc bảng nhân sự; tổng số liệu phía trên vẫn là toàn đội ngũ theo vai trò và không gian đã chọn.'}
-            </p>
           </div>
         </div>
         <div className={styles.detailTools}>

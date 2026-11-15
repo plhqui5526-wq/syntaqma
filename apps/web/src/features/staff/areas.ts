@@ -11,7 +11,7 @@ export const staffAreas = [
     title: 'Biên tập viên',
     path: '/studio/editor',
     permissions: ['KIEM_DUYET_NOI_DUNG'],
-    tone: 'pink',
+    tone: 'purple',
     mark: 'B',
   },
   {
@@ -20,7 +20,7 @@ export const staffAreas = [
     title: 'Giáo viên',
     path: '/studio/teacher',
     permissions: ['BIEN_SOAN_NOI_DUNG', 'DANH_GIA_BAI_VIET'],
-    tone: 'blue',
+    tone: 'pink',
     mark: 'G',
   },
   {
@@ -29,7 +29,7 @@ export const staffAreas = [
     title: 'Quản trị viên',
     path: '/studio/admin',
     permissions: ['VAN_HANH_HE_THONG'],
-    tone: 'green',
+    tone: 'blue',
     mark: 'Q',
   },
 ] as const;

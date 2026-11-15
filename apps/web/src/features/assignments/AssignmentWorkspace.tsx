@@ -23,12 +23,13 @@ export function AssignmentWorkspace({
   navigationInSidebar?: boolean;
 }) {
   const [params, setParams] = useSearchParams();
-  const [data, setData] = useState<Awaited<
-    ReturnType<typeof assignmentApi.list>
-  > | null>(null);
-  const [error, setError] = useState('');
+  const [result, setResult] = useState<{
+    key: string;
+    data?: Awaited<ReturnType<typeof assignmentApi.list>>;
+    error?: string;
+  } | null>(null);
   const [attempt, setAttempt] = useState(0);
-  const [search, setSearch] = useState(params.get('q') ?? '');
+  const search = params.get('q') ?? '';
   const queue = params.get('queue') ?? 'writing';
   const status = params.get('status') ?? 'waiting';
   const space = params.get('space') ?? '';
@@ -39,31 +40,33 @@ export function AssignmentWorkspace({
     status,
     space,
     page,
-    q: params.get('q') ?? '',
+    q: search,
   }).toString();
+  const key = `${query}&attempt=${attempt}`;
+  const current = result?.key === key ? result : null;
+  const { data, error } = current ?? {};
   useEffect(() => {
     if (selected) return;
     let active = true;
+    setResult(null);
     assignmentApi
       .list(query)
       .then((next) => {
-        if (active) {
-          setData(next);
-          setError('');
-        }
+        if (active) setResult({ key, data: next });
       })
       .catch((failure) => {
         if (active)
-          setError(
-            failure instanceof Error
+          setResult({
+            key,
+            error: failure instanceof Error
               ? failure.message
               : 'Chưa tải được công việc.',
-          );
+          });
       });
     return () => {
       active = false;
     };
-  }, [query, attempt, selected]);
+  }, [query, key, selected]);
   function filter(key: string, value: string) {
     const next = new URLSearchParams(params);
     next.set(key, value);
@@ -118,18 +121,20 @@ export function AssignmentWorkspace({
         </label>
       </div>
       <form
+        key={search}
         className={styles.workSearch}
         onSubmit={(event) => {
           event.preventDefault();
-          filter('q', search);
+          const value = new FormData(event.currentTarget).get('q');
+          filter('q', String(value ?? ''));
         }}
       >
         <label>
           Mã việc, tiêu đề hoặc người gửi
           <Input
-            value={search}
+            name="q"
+            defaultValue={search}
             maxLength={100}
-            onChange={(event) => setSearch(event.target.value)}
           />
         </label>
         <Button variant="primary" type="submit">
@@ -144,9 +149,9 @@ export function AssignmentWorkspace({
           {error}
         </p>
       )}
-      {!data ? (
+      {!data && !error ? (
         <p role="status">Đang tải công việc…</p>
-      ) : (
+      ) : data ? (
         <>
           <p>
             {data.total} công việc · Trang {data.page}
@@ -226,7 +231,7 @@ export function AssignmentWorkspace({
             </Button>
           </div>
         </>
-      )}
+      ) : null}
     </section>
   );
 }

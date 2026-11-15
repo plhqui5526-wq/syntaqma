@@ -3,7 +3,6 @@ import {
   surveyConfidences,
   surveyStudyTimes,
 } from './auth.contracts.js';
-import { surveyTopics } from './topics.js';
 import type {
   RegisterInput,
   LoginInput,
@@ -56,17 +55,7 @@ function isAllowedChoice<T extends string>(
   value: unknown,
   choices: readonly T[],
 ): value is T {
-  if (typeof value !== 'string') {
-    return false;
-  }
-
-  for (const choice of choices) {
-    if (value === choice) {
-      return true;
-    }
-  }
-
-  return false;
+  return choices.some((choice) => choice === value);
 }
 
 function nullableChoice<T extends string>(
@@ -107,7 +96,12 @@ function parseSurvey(value: unknown): SurveyInput | undefined {
   const topics: SurveyTopic[] = [];
 
   for (const topic of value.topics) {
-    if (!isAllowedChoice(topic, surveyTopics) || topics.includes(topic)) {
+    if (
+      typeof topic !== 'string' ||
+      !topic.trim() ||
+      topic.length > 100 ||
+      topics.includes(topic)
+    ) {
       throw validationError('Câu trả lời khảo sát chưa hợp lệ.', {
         topics: 'Danh sách chủ đề chứa giá trị không hợp lệ hoặc bị trùng.',
       });
@@ -130,7 +124,7 @@ function parseSurvey(value: unknown): SurveyInput | undefined {
   };
 }
 
-export function parseEmail(source: Record<string, unknown>): string {
+function parseEmail(source: Record<string, unknown>): string {
   const email = requiredString(source, 'email', 'email', 3, 254).toLowerCase();
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {

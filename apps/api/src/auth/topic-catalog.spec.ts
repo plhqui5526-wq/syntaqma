@@ -7,27 +7,30 @@ const missing = () =>
     code: 'ER_NO_SUCH_TABLE',
   });
 describe('B1 catalogue and staged-schema safety', () => {
-  it('does not silently omit a stored topic outside the approved API catalogue', async () => {
+  it('returns stored topics and their database names, including newly added codes', async () => {
     const db = {
       query: vi.fn().mockResolvedValue([[], []]),
       execute: vi
         .fn()
-        .mockResolvedValue([[{ chuDe: 'unapproved-stored-code' }], []]),
+        .mockResolvedValue([[{ code: 'NewTopic', name: 'Tên từ MySQL' }], []]),
     };
     await expect(
       selectedTopics(db as unknown as Pool, 'profile'),
-    ).rejects.toThrow('đối chiếu');
+    ).resolves.toEqual({
+      topics: ['NewTopic'],
+      topicDetails: [{ code: 'NewTopic', name: 'Tên từ MySQL' }],
+    });
   });
   it('uses the catalogue and preserves the legacy ENUM response order', async () => {
     const db = {
       query: vi.fn().mockResolvedValue([[], []]),
       execute: vi
         .fn()
-        .mockResolvedValue([[{ chuDe: 'CongNghe' }, { chuDe: 'HocTap' }], []]),
+        .mockResolvedValue([[{ code: 'CongNghe' }, { code: 'HocTap' }], []]),
     };
     await expect(
       selectedTopics(db as unknown as Pool, 'profile'),
-    ).resolves.toEqual(['HocTap', 'CongNghe']);
+    ).resolves.toMatchObject({ topics: ['HocTap', 'CongNghe'] });
     expect(db.execute.mock.calls[0][0]).toContain('JOIN ChuDe');
   });
   it('only accepts legacy fallback while migration 012 has never started', async () => {
@@ -40,7 +43,7 @@ describe('B1 catalogue and staged-schema safety', () => {
     };
     await expect(
       selectedTopics(db as unknown as Pool, 'profile'),
-    ).resolves.toEqual(['HocTap']);
+    ).resolves.toEqual({ topics: ['HocTap'], topicDetails: [] });
     expect(db.execute.mock.calls[0][0]).toContain('_SyntaqmaMigration');
     expect(db.execute.mock.calls[1][0]).not.toContain('JOIN ChuDe');
   });

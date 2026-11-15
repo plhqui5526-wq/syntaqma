@@ -152,7 +152,7 @@ export class WritingAuthoringService {
       throw new NotFoundException('Đề chưa gửi duyệt.');
     const data = editor
       ? jsonValue<{ data: TaskDraft }>(history[0].banChup).data
-      : jsonValue<TaskDraft>(row.noiDungBienSoan);
+      : this.draftData(row);
     if (!data) throw new ConflictException('Bản nháp cũ cần chuyển đổi.');
     const [units] = await c.execute<RowDataPacket[]>(
       `SELECT h.tenHocPhan AS title,h.thuTu AS number,k.khongGian AS space,k.tenKhoaHoc AS course
@@ -162,7 +162,7 @@ export class WritingAuthoringService {
     );
     const [published] = row.deBaiDaCongBoId
       ? await c.execute<RowDataPacket[]>(
-          'SELECT maCongKhai AS publicId,soPhienBan AS version FROM DeBaiViet WHERE maDeBai=?',
+          'SELECT maDeBai AS publicId,soPhienBan AS version FROM DeBaiViet WHERE maDeBai=?',
           [row.deBaiDaCongBoId],
         )
       : [[]];
@@ -189,7 +189,7 @@ export class WritingAuthoringService {
         title: String(e.tieuDe),
       })),
       published: published[0]
-        ? { ...published[0], at: row.thoiDiemCongBo }
+        ? { ...published[0], at: row.thoiDiemCongBo, submissionId: row.lanGuiCanCuId ?? null }
         : null,
       history: history.map((s) => ({
         id: String(s.maLanGuiDuyet),
@@ -206,6 +206,26 @@ export class WritingAuthoringService {
       this.view(c, await this.row(c, actor, id, editor), editor),
     );
   }
+  private draftData(row: RowDataPacket): TaskDraft | null {
+    const stored = jsonValue<TaskDraft | null>(row.noiDungBienSoan);
+    // Older snapshots and revisions keep the exact form that was saved.
+    if (!stored || row.phienBanCotDe !== row.phienBanChinhSua) return stored;
+    return {
+      title: row.tieuDe,
+      prompt: row.deBai,
+      instructions: row.huongDan ?? '',
+      requirements: jsonValue<string[] | null>(row.yeuCau) ?? [],
+      minWords: row.soTuToiThieu,
+      maxWords: row.soTuToiDa,
+      minSentences: row.soCauToiThieu,
+      maxSentences: row.soCauToiDa,
+      rubric: stored.rubric === null ? null : {
+        title: row.tieuDeBoTieuChi,
+        description: row.moTaBoTieuChi ?? '',
+        criteria: jsonValue(row.cauTrucBoTieuChi),
+      },
+    };
+  }
   async save(
     actor: string,
     id: string,
@@ -216,7 +236,7 @@ export class WritingAuthoringService {
       if (row.khoaLanLuu === input.key) {
         if (
           row.phienBanChinhSua === input.revision + 1 &&
-          isDeepStrictEqual(jsonValue(row.noiDungBienSoan), input.data)
+          isDeepStrictEqual(this.draftData(row), input.data)
         )
           return this.view(c, row);
         throw new ConflictException('Mã lưu đã dùng cho nội dung khác.');
@@ -230,7 +250,7 @@ export class WritingAuthoringService {
         );
       const d = input.data;
       await c.execute(
-        'UPDATE BanNhapDeBaiViet SET tieuDe=?,deBai=?,huongDan=?,soTuToiThieu=?,soTuToiDa=?,soCauToiThieu=?,soCauToiDa=?,yeuCau=?,tieuDeBoTieuChi=?,moTaBoTieuChi=?,cauTrucBoTieuChi=?,noiDungBienSoan=?,khoaLanLuu=?,phienBanChinhSua=phienBanChinhSua+1,thoiDiemCapNhat=NOW(3) WHERE maBanNhapDeBai=?',
+        'UPDATE BanNhapDeBaiViet SET tieuDe=?,deBai=?,huongDan=?,soTuToiThieu=?,soTuToiDa=?,soCauToiThieu=?,soCauToiDa=?,yeuCau=?,tieuDeBoTieuChi=?,moTaBoTieuChi=?,cauTrucBoTieuChi=?,noiDungBienSoan=?,khoaLanLuu=?,phienBanChinhSua=phienBanChinhSua+1,phienBanCotDe=phienBanChinhSua,thoiDiemCapNhat=NOW(3) WHERE maBanNhapDeBai=?',
         [
           d.title,
           d.prompt,
@@ -346,8 +366,8 @@ export class WritingAuthoringService {
         jsonValue<TaskSource | null>(row.anhChupNguon),
       );
       await c.execute(
-        "UPDATE BanNhapDeBaiViet SET deBaiDaCongBoId=?,soPhienBanDuKien=?,nguoiXuatBanId=?,trangThai='DaCongBo',thoiDiemCongBo=NOW(3),thoiDiemCapNhat=NOW(3),phienBanChinhSua=phienBanChinhSua+1 WHERE maBanNhapDeBai=?",
-        [result.id, result.version, actor, id],
+        "UPDATE BanNhapDeBaiViet SET deBaiDaCongBoId=?,lanGuiCanCuId=?,soPhienBanDuKien=?,nguoiXuatBanId=?,trangThai='DaCongBo',thoiDiemCongBo=NOW(3),thoiDiemCapNhat=NOW(3),phienBanChinhSua=phienBanChinhSua+1 WHERE maBanNhapDeBai=?",
+        [result.id, state.history[0].id, result.version, actor, id],
       );
       await finishJob(c, 'task', state.history[0].id, actor, 'published');
       return this.view(c, await this.row(c, actor, id, true), true);

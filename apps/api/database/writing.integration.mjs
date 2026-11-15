@@ -47,8 +47,8 @@ try {
   await runMigrations(connection);
   await seedAccess(connection);
   await seedCourses(connection);
-  await importUnit(connection, await readUnitPackage());
-  await importWritingRubric(connection);
+  const { rubricId } = await importWritingRubric(connection);
+  await importUnit(connection, await readUnitPackage(), { rubricId });
   await importWritingRubric(connection);
   const changed = await readWritingRubric();
   changed.criteria[0].title = 'Changed';
@@ -129,7 +129,10 @@ try {
         (activity) => activity.id === state.currentActivityId,
       );
       const sourceActivity = sourceLesson.activities.find(
-        (activity) => activity.id === current.id,
+        (activity) =>
+          activity.id ===
+          (lesson.identity?.activities.find((a) => a.id === current.id)
+            ?.legacyId ?? current.id),
       );
       const part = state.readingPositions[current.id] ?? 0;
       const action = state.awaitingContinue

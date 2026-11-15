@@ -13,7 +13,7 @@ import { PasswordHasherService } from './password-hasher.service.js';
 import { EmailVerificationService } from './email-verification.service.js';
 import { MailService } from './mail.service.js';
 import { SessionService } from './session.service.js';
-import { validateTopicCatalogue } from './topic-catalog.js';
+import { readTopicCatalogue, validateTopicCatalogue } from './topic-catalog.js';
 
 interface LoginRow extends RowDataPacket {
   maTaiKhoan: string;
@@ -32,21 +32,30 @@ export class AuthService {
     private readonly sessions: SessionService,
   ) {}
 
+  async topics() {
+    return { topics: await readTopicCatalogue(this.database.getPool()) };
+  }
+
   async register(input: RegisterInput) {
     this.mail.assertConfigured();
     const passwordHash = await this.passwords.hash(input.password);
+    const survey = input.survey;
+    const topics = survey?.topics ?? [];
     const accountId = randomUUID();
     const profileId = randomUUID();
     const verification = await this.database.transaction(async (connection) => {
-      await validateTopicCatalogue(connection, input.survey?.topics ?? []);
+      await validateTopicCatalogue(connection, topics);
       const [roles] = await connection.execute<RowDataPacket[]>(
         'SELECT maVaiTro FROM VaiTro WHERE tenVaiTro = ?',
         ['NguoiHoc'],
       );
-      if (!roles[0])
+      const learnerRole = roles[0];
+      if (!learnerRole) {
         throw new InternalServerErrorException(
           'Dữ liệu vai trò nền chưa được chuẩn bị.',
         );
+      }
+      const learnerRoleId = learnerRole.maVaiTro;
       try {
         await connection.execute(
           `INSERT INTO TaiKhoan
@@ -74,12 +83,12 @@ export class AuthService {
           profileId,
           accountId,
           input.displayName,
-          input.survey?.purpose ?? null,
-          input.survey?.confidence ?? null,
-          input.survey?.studyTime ?? null,
+          survey?.purpose ?? null,
+          survey?.confidence ?? null,
+          survey?.studyTime ?? null,
         ],
       );
-      for (const topic of input.survey?.topics ?? []) {
+      for (const topic of topics) {
         await connection.execute(
           'INSERT INTO LuaChonChuDeNguoiDung (hoSoNguoiDungId, chuDe) VALUES (?, ?)',
           [profileId, topic],
@@ -91,8 +100,8 @@ export class AuthService {
         [
           randomUUID(),
           accountId,
-          roles[0].maVaiTro,
-          `${accountId}:${roles[0].maVaiTro}`,
+          learnerRoleId,
+          `${accountId}:${learnerRoleId}`,
         ],
       );
       return this.verification.issue(connection, accountId);

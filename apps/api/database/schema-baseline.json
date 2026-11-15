@@ -47,7 +47,15 @@
     {
       "name": "012_cdm_topics.sql",
       "checksum": "87b0ce9daa0f438e7e4f21e72da34f99d90059124aadb497367f9f7c8eb03474"
+    },
+    {
+      "name": "013_cdm_content_context.sql",
+      "checksum": "e3c4f3f0405faf90cbb1bd5aafa233a9a9f1ab359f96f67ad0d3967cd84d9da5"
+    },
+    {
+      "name": "014_cdm_publication_and_integrity.sql",
+      "checksum": "4cb0970cc74516b4eccca58b6bc0917633a764324021a6a011a8c1cb75c92220"
     }
   ],
-  "schemaHash": "d3a7d17937be65c60704823a736b38d92775093c3e3bf4b71b83e6c59825fb0f"
+  "schemaHash": "15ded043a3df705466a17a017542501f49a80538956bca11263d4ed46b9290f0"
 }

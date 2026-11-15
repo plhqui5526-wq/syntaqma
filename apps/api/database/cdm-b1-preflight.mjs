@@ -4,7 +4,9 @@ import { openDatabase } from './connection.mjs';
 import { migrationStatus } from './migrate.mjs';
 import { schemaDescription, schemaHash } from './schema.mjs';
 import { checkReference } from './cdm-b0/reference.mjs';
-import { topicCatalogue } from '../dist/auth/topics.js';
+const { catalogue: expectedCatalogue } = JSON.parse(
+  await readFile(new URL('./cdm-b1/browser-contracts.json', import.meta.url), 'utf8'),
+);
 
 // Read-only deployment preflight. There is intentionally no --apply option.
 let c;
@@ -18,7 +20,7 @@ try {
   const [codes] = await c.query(
     'SELECT DISTINCT chuDe AS code FROM LuaChonChuDeNguoiDung',
   );
-  const allowed = new Set(topicCatalogue.map((t) => t.code));
+  const allowed = new Set(expectedCatalogue.map((topic) => topic.maChuDe));
   const unknown = codes.filter((r) => !allowed.has(r.code));
   const [[mismatch]] =
     await c.query(`SELECT COUNT(*) AS total FROM NhatKyQuanTriVaiTro n
@@ -28,7 +30,10 @@ try {
     'SELECT COUNT(*) AS choices FROM LuaChonChuDeNguoiDung',
   );
   const baseline = JSON.parse(
-    await readFile(new URL('./schema-baseline.json', import.meta.url), 'utf8'),
+    await readFile(
+      new URL('./cdm-b2/reference-012.json', import.meta.url),
+      'utf8',
+    ),
   );
   const legacy =
     status.history.length === 11 && liveHash === lock.legacySchemaHash;
@@ -41,10 +46,7 @@ try {
     const [rows] = await c.query(
       'SELECT maChuDe,tenChuDe FROM ChuDe ORDER BY maChuDe',
     );
-    const expected = topicCatalogue
-      .map((t) => ({ maChuDe: t.code, tenChuDe: t.name }))
-      .sort((a, b) => a.maChuDe.localeCompare(b.maChuDe));
-    catalogueMatches = JSON.stringify(rows) === JSON.stringify(expected);
+    catalogueMatches = JSON.stringify(rows) === JSON.stringify(expectedCatalogue);
   }
   const report = {
     readOnly: true,
@@ -64,7 +66,10 @@ try {
       pending[0] === '012_cdm_topics.sql' &&
       clean,
     postApplyChecksPass:
-      current && pending.length === 0 && clean && catalogueMatches === true,
+      current &&
+      pending.every((name) => name > '012_cdm_topics.sql') &&
+      clean &&
+      catalogueMatches === true,
   };
   await c.rollback();
   const dir = new URL(

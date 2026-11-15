@@ -30,7 +30,7 @@
 }
 
 .orb:focus-visible {
-  outline: 3px solid #054fce;
+  outline: 3px solid var(--color-primary);
   outline-offset: 6px;
 }
 

@@ -1,6 +1,7 @@
 import { ForbiddenException } from '@nestjs/common';
 import { DatabaseService } from '../database/database.service.js';
 import { CatalogService } from './catalog.service.js';
+import type { ContentIdentifiers } from './content-identifiers.js';
 
 function row(
   id: string,
@@ -22,9 +23,9 @@ function row(
     lessonState,
     progressStatus,
     textTitle: 'Meet Bao',
-    sentences: [],
+    sentences: [{ number: 1, text: 'Bao introduces himself.' }],
     textNotes: [],
-    writingPrompt: null as string | null,
+    writingPrompt: 'Write about yourself.' as string | null,
     writingId: `writing-${unitNumber}`,
     writingTitle: 'Introduce yourself',
     requirements: ['Use full sentences.'],
@@ -52,7 +53,10 @@ function service(rows: ReturnType<typeof row>[], staff = false) {
   const database = {
     getPool: () => ({ execute }),
   } as unknown as DatabaseService;
-  return new CatalogService(database);
+  const identifiers = {
+    resolve: async (_kind: string, id: string) => ({ id, legacyId: id }),
+  } as ContentIdentifiers;
+  return new CatalogService(database, identifiers);
 }
 
 describe('sequential lesson access', () => {
@@ -104,6 +108,15 @@ describe('sequential lesson access', () => {
       'coming-soon',
     ]);
     expect(catalog.courses[2].units).toEqual([]);
+  });
+
+  it('requires a writing task in Study while a ready Practice lesson can open without one', async () => {
+    const withoutTask = [{ ...row('1.1', 1), writingPrompt: null }];
+    const study = await service(withoutTask, true).catalog('staff', 'study');
+    const practice = await service(withoutTask).catalog('learner', 'practice');
+    expect(study.courses[0].units[0].lessons[0].access).toBe('locked');
+    expect(practice.courses[0].units[0].lessons[0].access).toBe('available');
+    expect(practice.courses[0].units[0].writingTask).toBeNull();
   });
 
   it('opens the writing brief only after all Unit lessons are complete', async () => {

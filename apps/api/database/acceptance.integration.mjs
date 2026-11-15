@@ -4,7 +4,7 @@ let context;
 try {
   context = await acceptanceContext();
   await acceptanceScenario(context);
-  console.log('Finished: 3 cross-role acceptance scenarios.');
+  console.log('Finished: 4 cross-role acceptance scenarios.');
 } catch (error) {
   console.error(error.sqlMessage ? `MySQL: ${error.code}` : error.stack);
   process.exitCode = 1;

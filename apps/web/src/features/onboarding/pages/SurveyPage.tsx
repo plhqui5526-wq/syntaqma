@@ -2,7 +2,8 @@ import { Button } from '../../../shared/components/Button';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { type OnboardingDraft, type SurveyTopic } from '../model/survey';
+import { type OnboardingDraft, type SurveyTopic, type SurveyTopicOption } from '../model/survey';
+import { accountApi } from '../../account/api';
 
 import {
   readOnboardingDraft,
@@ -18,14 +19,13 @@ import {
   confidenceOptions,
   purposeOptions,
   studyTimeOptions,
-  topicOptions,
 } from '../model/survey-options';
 
 const stepTitles = [
   'Bạn muốn việc viết tiếng Anh giúp mình điều gì?',
   'Hiện tại, bạn cảm thấy thế nào khi viết?',
-  'Một tuần yên ổn sẽ có bao nhiêu thời gian cho việc học?',
-  'Bạn muốn bắt đầu viết về những điều gì?',
+  'Thông thường, một tuần bạn sẽ có bao nhiêu thời gian cho việc học tiếng Anh?',
+  'Bạn muốn bắt đầu viết về những chủ đề gì?',
 ];
 
 export function SurveyPage() {
@@ -39,12 +39,34 @@ export function SurveyPage() {
 
   const [saveStatus, setSaveStatus] = useState('');
   const [topicMessage, setTopicMessage] = useState('');
+  const [topicCatalog, setTopicCatalog] = useState<SurveyTopicOption[] | 'error' | null>(null);
+  const [topicAttempt, setTopicAttempt] = useState(0);
 
   const currentStep = draft.currentStep;
 
   useEffect(() => {
     questionRef.current?.focus();
   }, [currentStep]);
+  useEffect(() => {
+    if (currentStep !== 3) return;
+    let active = true;
+    accountApi.topics().then(
+      (result) => {
+        if (active) setTopicCatalog(result);
+      },
+      () => {
+        if (active) setTopicCatalog('error');
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [currentStep, topicAttempt]);
+
+  const topics = Array.isArray(topicCatalog) ? topicCatalog : null;
+  const unavailableTopics = topics
+    ? draft.topics.filter((code) => !topics.some((topic) => topic.code === code))
+    : [];
 
   function commitDraft(nextDraft: OnboardingDraft) {
     setDraft(nextDraft);
@@ -69,7 +91,7 @@ export function SurveyPage() {
     }
 
     if (draft.topics.length >= 3) {
-      setTopicMessage('Bạn đã chọn đủ 3 chủ đề. Hãy bỏ một lựa chọn trước.');
+      setTopicMessage('Bạn đã chọn đủ 3 chủ đề rồi á.');
       return;
     }
 
@@ -87,6 +109,7 @@ export function SurveyPage() {
       return;
     }
 
+    if (currentStep === 3) setTopicCatalog(null);
     commitDraft({
       ...draft,
       currentStep: currentStep - 1,
@@ -108,12 +131,12 @@ export function SurveyPage() {
       // Không chặn điều hướng nếu browser từ chối storage.
     }
 
-    navigate('/register');
+    navigate('/register', { state: { surveyDraft: draft } });
   }
 
   function skipSurvey() {
     clearOnboardingDraft();
-    navigate('/register');
+    navigate('/register', { state: { skipSurvey: true } });
   }
 
   return (
@@ -214,21 +237,39 @@ export function SurveyPage() {
             {currentStep === 3 && (
               <>
                 <p className={styles.hint}>
-                  Không bắt buộc · chọn tối đa 3 chủ đề
+                  Chọn tối đa 3 chủ đề nha
                 </p>
 
                 <div className={styles.choiceGrid}>
-                  {topicOptions.map((option) => (
-                    <label key={option.value} className={styles.choice}>
+                  {topics?.map(({ code, name }) => (
+                    <label key={code} className={styles.choice}>
                       <input
                         type="checkbox"
-                        checked={draft.topics.includes(option.value)}
-                        onChange={() => toggleTopic(option.value)}
+                        checked={draft.topics.includes(code)}
+                        onChange={() => toggleTopic(code)}
                       />
-                      <span>{option.label}</span>
+                      <span>{name}</span>
                     </label>
                   ))}
                 </div>
+                {topicCatalog === 'error' ? (
+                  <div role="alert">
+                    <p>Chưa tải được danh mục chủ đề.</p>
+                    <Button type="button" onClick={() => {
+                      setTopicCatalog(null);
+                      setTopicAttempt((attempt) => attempt + 1);
+                    }}>Thử tải lại</Button>
+                  </div>
+                ) : topics === null ? (
+                  <p role="status">Đang tải chủ đề…</p>
+                ) : topics.length === 0 ? (
+                  <p>Chưa có chủ đề trong danh mục.</p>
+                ) : null}
+                {unavailableTopics.map((code) => (
+                  <Button type="button" key={code} onClick={() => toggleTopic(code)}>
+                    Bỏ chủ đề đã ngừng dùng ({code})
+                  </Button>
+                ))}
 
                 <p className={styles.status} aria-live="polite">
                   {topicMessage || `Đã chọn ${draft.topics.length}/3 chủ đề.`}
@@ -254,6 +295,8 @@ export function SurveyPage() {
               variant="primary"
               type="button"
               className={styles.primaryButton}
+              disabled={currentStep === 3 && draft.topics.length > 0 &&
+                (topics === null || unavailableTopics.length > 0)}
               onClick={goForward}
             >
               {currentStep === 3 ? 'Tiếp tục tạo tài khoản' : 'Câu tiếp theo'}

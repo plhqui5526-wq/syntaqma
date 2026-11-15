@@ -83,34 +83,14 @@ export async function importWritingRubric(connection, source) {
           );
       }
     }
-    // Link only the imported Unit 1 self-introduction task, before anyone starts writing.
-    const [tasks] = await connection.query(
-      "SELECT * FROM DeBaiViet WHERE maCongKhai = 'writing-1-unit-1-docx-v4-writing' FOR UPDATE",
-    );
-    const task = tasks[0];
-    if (!task) throw new Error('Cần nhập Writing 1 Unit 1 trước.');
-    if (task.boTieuChiDanhGiaId && task.boTieuChiDanhGiaId !== id)
-      throw new Error('Đề đã dùng một bộ tiêu chí khác.');
-    if (!task.boTieuChiDanhGiaId) {
-      const [[{ count }]] = await connection.execute(
-        'SELECT COUNT(*) AS count FROM HoSoBaiViet WHERE deBaiId = ?',
-        [task.maDeBai],
-      );
-      if (count)
-        throw new Error(
-          'Đã có người mở bài viết. Cần tạo phiên bản đề mới để gắn tiêu chí.',
-        );
-      await connection.execute(
-        'UPDATE DeBaiViet SET boTieuChiDanhGiaId = ? WHERE maDeBai = ?',
-        [id, task.maDeBai],
-      );
-    }
+    // A published task keeps its original rubric, including no rubric.
+    // The caller can link this ID while preparing a new content version.
     await connection.commit();
     return {
       rubric: source.publicId,
       criteria: source.criteria.length,
       levels: source.criteria.length * source.levels.length,
-      taskLinked: true,
+      rubricId: id,
     };
   } catch (error) {
     await connection.rollback();

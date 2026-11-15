@@ -45,7 +45,7 @@ describe('account input validation', () => {
   it.each([
     ['HocTap', 'HocTap'],
     ['HocTap', 'CongViec', 'DuLich', 'CongNghe'],
-    ['invalid'],
+    [' '],
   ])('rejects invalid or repeated topics %j', (...topics) => {
     expect(() =>
       parseRegisterInput({
@@ -53,6 +53,13 @@ describe('account input validation', () => {
         survey: { purpose: null, confidence: null, studyTime: null, topics },
       }),
     ).toThrow(BadRequestException);
+  });
+
+  it('leaves membership of a new topic code to the database', () => {
+    expect(parseRegisterInput({
+      ...account,
+      survey: { purpose: null, confidence: null, studyTime: null, topics: ['NewTopic'] },
+    }).survey?.topics).toEqual(['NewTopic']);
   });
 
   it.each([null, [], 'account'])('rejects an invalid request body', (body) => {

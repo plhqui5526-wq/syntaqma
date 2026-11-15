@@ -248,7 +248,7 @@ it('does not render results from a previous month while loading a new month', as
   resolveLater({ kind: 'person', ...person, total: 0, events: [] });
   expect(
     await screen.findByText(
-      'Chưa có hoạt động phù hợp trong tháng và bộ lọc này.',
+      'Chưa có hoạt động',
     ),
   ).toBeInTheDocument();
 });
@@ -296,7 +296,7 @@ it('keeps detail filters mounted during loading and errors without showing stale
   expect(screen.getByLabelText('Hoạt động')).toBe(filter);
   await userEvent.setup().selectOptions(filter, 'graded');
   await screen.findByText(
-    'Chưa có hoạt động phù hợp trong tháng và bộ lọc này.',
+    'Chưa có hoạt động',
   );
   const monthly = screen.getByRole('region', {
     name: 'Kết quả trong tháng đã chọn',

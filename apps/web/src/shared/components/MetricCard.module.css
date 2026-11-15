@@ -1,38 +1,28 @@
 .card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: 2.8em auto;
   gap: var(--space-2);
   min-width: 0;
-  padding: var(--space-4);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-surface-soft);
+  padding: var(--space-3) var(--space-4);
+  border-inline-start: 1px solid var(--color-border);
   color: var(--color-ink);
   overflow-wrap: anywhere;
 }
 .label {
-  flex: 1;
-  min-height: 3em;
-  font-size: 1rem;
-  line-height: 1.5;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
 }
 .value {
   display: block;
-  font-size: 1.75rem;
+  font-size: clamp(1.5rem, 1.7vw, 1.9rem);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1.25;
 }
 .detail {
-  min-height: 1.5em;
   color: var(--color-muted);
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: 0.75rem;
+  line-height: 1.4;
 }
-.card[data-alert='true'] {
-  background: var(--color-danger-soft);
-  border-color: var(--color-danger-border);
-}
-.card[data-alert='true'] .value {
-  color: var(--color-danger);
-}
+.card[data-alert='true'] .value { color: var(--color-danger); }

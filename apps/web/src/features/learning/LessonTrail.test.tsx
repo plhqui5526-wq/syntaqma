@@ -92,9 +92,9 @@ describe('lesson trail', () => {
     rings.forEach((ring) => expect(ring.children).toHaveLength(3));
     expect(
       screen.getByRole('list', { name: 'Lộ trình bài học Unit 1' }),
-    ).toHaveAttribute('data-tone', 'blue');
+    ).toHaveAttribute('data-tone', 'purple');
     expect(
       screen.getByRole('list', { name: 'Lộ trình bài học Unit 2' }),
-    ).toHaveAttribute('data-tone', 'pink');
+    ).toHaveAttribute('data-tone', 'blue');
   });
 });

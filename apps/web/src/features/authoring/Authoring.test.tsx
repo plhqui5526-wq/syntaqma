@@ -267,6 +267,7 @@ it('warns about blocked browser backup but still saves a lesson on the server', 
   });
   fireEvent.click(screen.getByRole('button', { name: 'Lưu nháp bài học' }));
   await screen.findByText('Đã lưu bản nháp.');
+  fireEvent.click(screen.getByRole('button', { name: 'Lưu nháp bài học' }));
   expect(save).toHaveBeenCalledTimes(1);
   expect(screen.getByRole('alert')).toHaveTextContent(
     'Không truy cập được bản dự phòng',

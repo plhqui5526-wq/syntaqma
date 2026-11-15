@@ -142,37 +142,35 @@ describe('learning journey', () => {
     );
   });
 
-  it('keeps the same tab order and indicator across cancelled and confirmed navigation', async () => {
-    render(<App />);
-    const user = userEvent.setup();
-    const answer = await screen.findByLabelText('Phần điền vào chỗ trống');
-    await user.type(answer, 'from');
-    const nav = screen.getByRole('navigation', {
-      name: 'Điều hướng không gian',
-    });
-    const study = screen.getByRole('link', { name: 'Study' });
-    const practice = screen.getByRole('link', { name: 'Practice' });
-    expect(Array.from(nav.querySelectorAll('a'))).toEqual([study, practice]);
-    await user.click(practice);
-    expect(await screen.findByRole('dialog')).toHaveTextContent(
-      'Thoát bài học',
-    );
-    await user.click(screen.getByRole('button', { name: 'Ở lại' }));
-    expect(study).toHaveAttribute('aria-current', 'page');
-    expect(practice).not.toHaveAttribute('aria-current');
-    expect(answer).toHaveValue('from');
-    expect(window.location.pathname).toBe('/learn/lessons/lesson-one');
-    await user.click(practice);
-    await user.click(await screen.findByRole('button', { name: /^Thoát$/ }));
-    expect(
-      await screen.findByRole('heading', { name: 'Không gian Practice' }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('navigation', { name: 'Điều hướng không gian' }),
-    ).toBe(nav);
-    expect(Array.from(nav.querySelectorAll('a'))).toEqual([study, practice]);
-    expect(practice).toHaveAttribute('aria-current', 'page');
-  });
+  it.each(['study', 'practice'] as const)(
+    'keeps the %s lesson focused and restores navigation after a confirmed exit',
+    async (space) => {
+      const catalogPath = space === 'study' ? '/learn' : '/practice';
+      window.history.replaceState({}, '', `${catalogPath}/lessons/lesson-one`);
+      vi.spyOn(learningApi, 'catalog').mockResolvedValue({ courses: [] });
+      render(<App />);
+      const user = userEvent.setup();
+      const answer = await screen.findByLabelText('Phần điền vào chỗ trống');
+      expect(screen.getByRole('progressbar', { name: 'Tiến độ bài học' })).toBeVisible();
+      expect(screen.queryByRole('navigation', { name: 'Điều hướng không gian' })).not.toBeInTheDocument();
+      await user.type(answer, 'from');
+      await user.click(screen.getByRole('button', { name: 'Thoát bài học' }));
+      expect(await screen.findByRole('dialog')).toHaveTextContent('Thoát bài học');
+      await user.click(screen.getByRole('button', { name: 'Ở lại' }));
+      expect(answer).toHaveValue('from');
+      expect(window.location.pathname).toBe(`${catalogPath}/lessons/lesson-one`);
+      await user.click(screen.getByRole('button', { name: 'Thoát bài học' }));
+      await user.click(await screen.findByRole('button', { name: /^Thoát$/ }));
+      await screen.findByRole('heading', {
+        name: space === 'study' ? 'Khóa học của bạn' : 'Không gian Practice',
+      });
+      const nav = screen.getByRole('navigation', { name: 'Điều hướng không gian' });
+      const study = screen.getByRole('link', { name: 'Study' });
+      const practice = screen.getByRole('link', { name: 'Practice' });
+      expect(Array.from(nav.querySelectorAll('a'))).toEqual([study, practice]);
+      expect(space === 'study' ? study : practice).toHaveAttribute('aria-current', 'page');
+    },
+  );
   it('blocks exit and page unload while a progress write is in flight', async () => {
     let finish!: (value: Progress) => void;
     const save = vi.spyOn(learningApi, 'save').mockImplementation(

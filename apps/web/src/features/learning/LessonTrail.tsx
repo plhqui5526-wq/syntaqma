@@ -82,8 +82,6 @@ export function LessonTrail({
     >
       {items.map((lesson, index) => {
         const x = positions[index % positions.length];
-        const previousX =
-          positions[(index - 1 + positions.length) % positions.length];
         const selected = lesson.id === selectedId;
         const label = lesson.writing
           ? lesson.access === 'locked'
@@ -98,7 +96,6 @@ export function LessonTrail({
                     ? 'Đang viết'
                     : 'Có thể viết'
           : statusLabel(lesson);
-        const previous = items[index - 1];
         const heading = lesson.writing
           ? `Nhiệm vụ viết Unit ${unitNumber}`
           : `Bài ${lesson.number}`;

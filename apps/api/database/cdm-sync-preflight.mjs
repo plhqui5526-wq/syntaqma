@@ -38,15 +38,23 @@ try {
   const baseline = JSON.parse(
     await readFile(new URL('./schema-baseline.json', import.meta.url), 'utf8'),
   );
+  const pinnedB1 = JSON.parse(
+    await readFile(
+      new URL('./cdm-b2/reference-012.json', import.meta.url),
+      'utf8',
+    ),
+  );
   const history = status.history.map(({ name, checksum }) => ({
     name,
     checksum,
   }));
   const legacyHistory =
     JSON.stringify(history) === JSON.stringify(lock.legacyMigrations);
+  const b1History =
+    JSON.stringify(history) === JSON.stringify(pinnedB1.migrations);
   const currentHistory =
     JSON.stringify(history) === JSON.stringify(baseline.migrations);
-  if (!status.managed || (!legacyHistory && !currentHistory))
+  if (!status.managed || (!legacyHistory && !currentHistory && !b1History))
     throw new Error(
       'Expected the pinned legacy or verified current migration history. No migration will be applied.',
     );
@@ -58,12 +66,14 @@ try {
   }));
   report.schemaMatchesPinnedLegacy =
     before.schemaHash === lock.legacySchemaHash;
+  report.schemaMatchesPinnedB1 = before.schemaHash === pinnedB1.schemaHash;
   report.schemaMatchesVerifiedCurrent =
     before.schemaHash === baseline.schemaHash;
   report.pending = status.pending.map((m) => m.name);
   if (
     !(legacyHistory && report.schemaMatchesPinnedLegacy) &&
-    !(currentHistory && report.schemaMatchesVerifiedCurrent)
+    !(currentHistory && report.schemaMatchesVerifiedCurrent) &&
+    !(b1History && report.schemaMatchesPinnedB1)
   )
     throw new Error(
       'Live schema differs from its pinned/verified migration boundary; stop for review.',

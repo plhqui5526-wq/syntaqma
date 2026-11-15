@@ -18,7 +18,7 @@
   padding: clamp(1.5rem, 4vw, 2.75rem);
   background: #ffffff;
   border: 1px solid var(--color-primary-soft);
-  border-radius: 2rem;
+  border-radius: var(--radius-card);
 }
 
 .cardHeader {
@@ -38,7 +38,7 @@
 
 .progress span {
   height: 0.35rem;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: #e1ebff;
 }
 
@@ -56,7 +56,7 @@
 .fieldset legend {
   margin-bottom: 1.5rem;
   font-family: var(--font-heading);
-  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-size: clamp(1.4rem, 1.85vw, 2rem);
   line-height: 1.25;
 }
 
@@ -81,20 +81,20 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  min-height: 3.75rem;
+  min-height: 1.75rem;
   padding: 0.9rem;
-  border: 1px solid #c8dbfb;
-  border-radius: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
   cursor: pointer;
 }
 
 .choice:hover {
-  background: #f4f8ff;
+  background: var(--color-control-hover);
 }
 
 .choice:has(input:checked) {
   border-color: var(--color-primary);
-  background: #eaf2ff;
+  background: var(--color-control-pressed);
 }
 
 .choice:has(input:focus-visible) {
@@ -124,7 +124,7 @@
 .secondaryButton {
   min-height: 3rem;
   padding: 0.75rem 1.25rem;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   font: inherit;
   font-weight: 700;
   cursor: pointer;

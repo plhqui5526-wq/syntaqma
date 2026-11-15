@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 import { requireOwned } from '../cdm-b0/safety.mjs';
 
-export async function testContext(target) {
+export async function testContext(target, options = {}) {
   await requireOwned(target);
   const original = Object.fromEntries(
     ['DATABASE_URL', 'WEB_ORIGIN', 'AI_FEEDBACK_ENABLED'].map((k) => [
@@ -14,13 +14,15 @@ export async function testContext(target) {
   process.env.AI_FEEDBACK_ENABLED = 'false';
   const require = createRequire(new URL('../../package.json', import.meta.url));
   const { Test } = require('@nestjs/testing');
-  const { AppModule } = await import('../../dist/app.module.js');
-  const { MailService } = await import('../../dist/auth/mail.service.js');
-  const { GroqFeedbackProvider } =
-    await import('../../dist/ai-feedback/groq-feedback.provider.js');
-  const { SessionService } = await import('../../dist/auth/session.service.js');
-  const { DatabaseService } =
-    await import('../../dist/database/database.service.js');
+  const dist = options.dist ?? new URL('../../dist/', import.meta.url);
+  const fromDist = (path) => import(new URL(path, dist));
+  const { AppModule } = await fromDist('app.module.js');
+  const { MailService } = await fromDist('auth/mail.service.js');
+  const { GroqFeedbackProvider } = await fromDist(
+    'ai-feedback/groq-feedback.provider.js',
+  );
+  const { SessionService } = await fromDist('auth/session.service.js');
+  const { DatabaseService } = await fromDist('database/database.service.js');
   let hold = null;
   const mail = {
     sent: [],
@@ -65,6 +67,9 @@ export async function testContext(target) {
   app.getHttpAdapter().getInstance().set('trust proxy', 'loopback');
   await app.listen(0, '127.0.0.1');
   const origin = await app.getUrl();
+  const defaultHeaders = options.canonical
+    ? { 'X-Syntaqma-Content-Ids': 'pk' }
+    : {};
   async function call(path, body, cookie, options = {}) {
     const response = await fetch(origin + path, {
       method: body === undefined ? 'GET' : 'POST',
@@ -79,6 +84,7 @@ export async function testContext(target) {
             }),
         ...(cookie ? { Cookie: cookie } : {}),
         'X-Forwarded-For': options.client ?? '192.0.2.1',
+        ...(options.canonical === false ? {} : defaultHeaders),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
     });

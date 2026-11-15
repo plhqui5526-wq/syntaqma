@@ -122,12 +122,17 @@
   width: 100%;
   text-align: left;
   display: grid;
-  justify-items: start;
-  gap: var(--space-2);
+  justify-items: stretch;
+  gap: var(--space-1);
   padding: var(--space-4);
   margin: 0;
   border-radius: var(--radius-control);
   overflow-wrap: anywhere;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  align-content: start;
+  color: var(--color-ink);
+  font-weight: 400;
 }
 .accounts small,
 .panel small {
@@ -171,8 +176,8 @@
   border-radius: var(--radius-control);
 }
 .success {
-  color: #237b50;
-  background: #e6f5eb;
+  color: var(--color-success);
+  background: var(--color-success-soft);
   padding: var(--space-4);
   border-radius: var(--radius-control);
   overflow-wrap: anywhere;
@@ -185,16 +190,17 @@
 }
 .jobMeta p {
   margin: 0;
-  padding: var(--space-4);
-  background: var(--color-surface-soft);
-  border-radius: var(--radius-control);
+  padding: var(--space-2) 0;
+  background: transparent;
+  border-radius: 0;
   font-size: 0.9rem;
 }
 .history {
-  padding: var(--space-4);
-  background: var(--color-surface-soft);
-  border-radius: var(--radius-control);
+  padding: var(--space-4) 0;
+  background: transparent;
+  border-radius: 0;
   min-width: 0;
+  border-top: 1px solid var(--color-border);
 }
 .history h3 {
   margin-top: 0;
@@ -241,11 +247,15 @@
   margin: 0;
 }
 .workspace .success {
-  color: #237b50;
-  background: #e6f5eb;
+  color: var(--color-success);
+  background: var(--color-success-soft);
 }
 @media (max-width: 600px) {
   .jobMeta {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.accounts button > * { min-width: 0; width: 100%; text-align: start; overflow-wrap: anywhere; }
+.accounts button > strong { font-weight: 750; }
+.accounts button > span { color: var(--color-muted); font-size: 0.875rem; }

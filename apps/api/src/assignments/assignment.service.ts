@@ -20,15 +20,20 @@ export const eligibleOwner = `EXISTS (
  AND a.thoiDiemXacMinhEmail IS NOT NULL AND p.trangThai='DangHieuLuc'
  AND p.ngayBatDau<=NOW(3) AND (p.ngayKetThuc IS NULL OR p.ngayKetThuc>NOW(3))
  AND q.tenQuyen=IF(j.loai='writing','DANH_GIA_BAI_VIET','KIEM_DUYET_NOI_DUNG'))`;
+const senderId = 'COALESCE(w.nguoiHocId, sl.nguoiGuiId, st.nguoiGuiId)';
+const sourceJoins = `LEFT JOIN BaiNopViet n ON n.maBaiNop=j.baiNopId
+ LEFT JOIN HoSoBaiViet w ON w.maHoSoBaiViet=n.hoSoBaiVietId
+ LEFT JOIN LanGuiDuyetBaiHoc sl ON sl.maLanGuiDuyet=j.lanGuiBaiHocId
+ LEFT JOIN LanGuiDuyetDeBaiViet st ON st.maLanGuiDuyet=j.lanGuiDeBaiId`;
 const fields = `j.maCongViec AS id,j.loai AS type,j.tieuDe AS title,
  j.khongGian AS space,j.khoaHoc AS course,j.soUnit AS unitNumber,j.lanGui AS attempt,
- j.nguoiGuiId AS senderId,s.tenHienThi AS sender,j.thoiDiemGui AS submittedAt,
+ ${senderId} AS senderId,s.tenHienThi AS sender,j.thoiDiemGui AS submittedAt,
  j.nguoiPhuTrachId AS ownerId,o.tenHienThi AS owner,j.thoiDiemGiao AS assignedAt,
  j.hanXuLy AS dueAt,j.trangThai AS status,j.thoiDiemHoanThanh AS completedAt,
  j.thoiDiemXuatBan AS publishedAt,j.phienBan AS revision,j.duLieuCu AS legacy,
  (j.trangThai='assigned' AND j.hanXuLy<NOW(3)) AS overdue,
  (j.trangThai IN ('assigned','reviewed') AND NOT ${eligibleOwner}) AS needsAttention`;
-const peopleJoin = `LEFT JOIN HoSoNguoiDung s ON s.taiKhoanId=j.nguoiGuiId
+const peopleJoin = `${sourceJoins} LEFT JOIN HoSoNguoiDung s ON s.taiKhoanId=${senderId}
  LEFT JOIN HoSoNguoiDung o ON o.taiKhoanId=j.nguoiPhuTrachId`;
 
 @Injectable()
@@ -167,7 +172,8 @@ export class AssignmentService {
     await this.db.transaction(async (c) => {
       await requireWorkPermission(c, actor, 'VAN_HANH_HE_THONG');
       const [[row]] = await c.execute<RowDataPacket[]>(
-        'SELECT * FROM CongViec WHERE maCongViec=? FOR UPDATE',
+        `SELECT j.*, ${senderId} AS nguoiGuiNguonId FROM CongViec j
+         ${sourceJoins} WHERE j.maCongViec=? FOR UPDATE`,
         [id],
       );
       if (!row) throw new NotFoundException('Không tìm thấy công việc.');
@@ -197,7 +203,9 @@ export class AssignmentService {
         );
       if (row.trangThai === 'completed')
         throw new ConflictException('Công việc đã hoàn tất.');
-      if (input.action === 'assign' && input.assigneeId === row.nguoiGuiId)
+      if (!row.nguoiGuiNguonId)
+        throw new ConflictException('Không xác định được người gửi từ công việc gốc.');
+      if (input.action === 'assign' && input.assigneeId === row.nguoiGuiNguonId)
         throw new ForbiddenException(
           'Người gửi không thể tự chấm hoặc duyệt công việc của mình.',
         );

@@ -23,7 +23,6 @@ import {
 import { NoticePage } from './shared/pages/NoticePage';
 import { LearningGate } from './features/learning/LearningLayout';
 import { CatalogPage } from './features/learning/CatalogPage';
-import { PracticeEntryPage } from './features/learning/PracticeEntryPage';
 import { LessonPage } from './features/learning/LessonPage';
 import { WritingTaskPage } from './features/learning/WritingTaskPage';
 import { StaffPage } from './features/staff/StaffPage';
@@ -38,105 +37,32 @@ import { staffAreas } from './features/staff/areas';
 const createAppRouter = () =>
   createBrowserRouter(
     createRoutesFromElements(
-      <Route
-        element={
-          <AccountProvider>
-            {/* Outlet là chỗ React Router chèn trang con khớp URL; Provider bao ngoài để các trang cùng đọc được tài khoản. */}
-            <Outlet />
-          </AccountProvider>
-        }
-      >
+      <Route element={<AccountProvider> <Outlet /> </AccountProvider>} >
         <Route path="/studio" element={<StaffPage />} />
-        {/* map tạo Route cho từng vùng; key giúp React nhận diện từng phần tử khi xử lý danh sách. */}
         {staffAreas.map((area) => (
-          <Route
-            key={area.id}
-            path={area.path}
-            element={<StaffPage area={area} />}
-          />
+          <Route key={area.id} path={area.path} element={<StaffPage area={area} />} />
         ))}
 
+        <Route path="/learn/lessons/:id" element={<LearningGate> <LessonPage /> </LearningGate>} />
+        <Route path="/practice/lessons/:id" element={<LearningGate> <LessonPage space="practice" /> </LearningGate>} />
+
         <Route element={<WorkspaceLayout />}>
-          <Route
-            path="/learn/writing"
-            element={
-              <LearningGate>
-                <WritingHub />
-              </LearningGate>
-            }
-          />
-          {/* :id là phần thay đổi của URL, chẳng hạn mã đề viết; trang con đọc nó qua useParams. */}
-          <Route
-            path="/learn/writing/:id"
-            element={
-              <LearningGate>
-                <WritingTaskPage />
-              </LearningGate>
-            }
-          />
-          <Route
-            path="/learn"
-            element={
-              <LearningGate>
-                <CatalogPage />
-              </LearningGate>
-            }
-          />
-          <Route
-            path="/practice/lessons/:id"
-            element={
-              <LearningGate>
-                <LessonPage space="practice" />
-              </LearningGate>
-            }
-          />
-          <Route
-            path="/practice/writing/:id"
-            element={
-              <LearningGate>
-                <WritingTaskPage space="practice" />
-              </LearningGate>
-            }
-          />
-          <Route
-            path="/practice"
-            element={
-              <LearningGate>
-                <PracticeEntryPage />
-              </LearningGate>
-            }
-          />
-          <Route
-            path="/learn/lessons/:id"
-            element={
-              <LearningGate>
-                <LessonPage />
-              </LearningGate>
-            }
-          />
+          <Route path="/learn/writing" element={<LearningGate> <WritingHub /> </LearningGate>} />
+          <Route path="/learn/writing/:id" element={<LearningGate> <WritingTaskPage /> </LearningGate>} />
+          <Route path="/learn" element={<LearningGate> <CatalogPage /> </LearningGate>} />
+          <Route path="/practice/writing/:id" element={<LearningGate> <WritingTaskPage space="practice" /> </LearningGate>} />
+          <Route path="/practice" element={<LearningGate><CatalogPage space="practice" /></LearningGate>} />
           <Route path="/account" element={<AccountPage />} />
         </Route>
         <Route path="/" element={<HomePage />} />
         <Route path="/survey" element={<SurveyPage />} />
-        <Route
-          path="/register"
-          element={<AuthPage key="register" mode="register" />}
-        />
+        <Route path="/register" element={<AuthPage key="register" mode="register" />} />
         <Route path="/login" element={<AuthPage key="login" mode="login" />} />
         <Route path="/verify-email" element={<VerificationPage />} />
-        <Route
-          path="/resend-verification"
-          element={<ResendVerificationPage />}
-        />
-        <Route
-          path="*"
-          element={
-            <NoticePage
+        <Route path="/resend-verification" element={<ResendVerificationPage />} />
+        <Route path="*" element={<NoticePage
               title="Không tìm thấy trang"
-              description="Địa chỉ này không có trên Syntaqma. Bạn có thể trở về trang chủ để tiếp tục."
-            />
-          }
-        />
+              description="Địa chỉ này không có trên Syntaqma. Bạn có thể trở về trang chủ để tiếp tục." />} />
       </Route>,
     ),
   );

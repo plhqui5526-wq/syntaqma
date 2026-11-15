@@ -273,6 +273,7 @@ it('can save on the server when browser backup reads, writes and removal are blo
   });
   fireEvent.click(screen.getByRole('button', { name: 'Lưu nháp phản hồi' }));
   await screen.findByText('Đã lưu nháp phản hồi.');
+  fireEvent.click(screen.getByRole('button', { name: 'Lưu nháp phản hồi' }));
   expect(save).toHaveBeenCalledTimes(1);
   expect(screen.getByRole('alert')).toHaveTextContent(
     'Không truy cập được bản dự phòng',

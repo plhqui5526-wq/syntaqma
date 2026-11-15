@@ -1,12 +1,15 @@
-import type { SurveyResponses } from '../onboarding/model/survey';
+import type { SurveyResponses, SurveyTopicOption } from '../onboarding/model/survey';
 import {
   confidenceOptions,
   purposeOptions,
   studyTimeOptions,
-  topicOptions,
 } from '../onboarding/model/survey-options';
 
-export function SurveyDetails({ survey }: { survey?: SurveyResponses }) {
+export function SurveyDetails({
+  survey,
+}: {
+  survey?: SurveyResponses & { topicDetails?: SurveyTopicOption[] };
+}) {
   const fields = [
     [
       'Mục đích học',
@@ -23,9 +26,8 @@ export function SurveyDetails({ survey }: { survey?: SurveyResponses }) {
     ],
     [
       'Chủ đề quan tâm',
-      topicOptions
-        .filter(({ value }) => survey?.topics.includes(value))
-        .map(({ label }) => label)
+      survey?.topics
+        .map((code) => survey.topicDetails?.find((topic) => topic.code === code)?.name ?? code)
         .join(', '),
     ],
   ];

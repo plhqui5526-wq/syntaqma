@@ -13,6 +13,7 @@ import { DatabaseService } from '../database/database.service.js';
 import { jsonValue } from '../learning/learning.contracts.js';
 import type { Feedback } from './feedback.validation.js';
 import { aiInputHash, type AiTask } from '../ai-feedback/ai-contract.js';
+import { readFeedback } from './feedback-content.js';
 
 @Injectable()
 export class FeedbackService {
@@ -57,10 +58,10 @@ export class FeedbackService {
   async get(teacher: string, id: string) {
     return this.database.transaction(async (c) => {
       const { row, review } = await this.load(c, teacher, id);
-      return this.present(row, review);
+      return this.present(c, row, review);
     });
   }
-  private present(row: RowDataPacket, review?: RowDataPacket) {
+  private async present(c: PoolConnection, row: RowDataPacket, review?: RowDataPacket) {
     return {
       id: row.maBaiNop,
       content: row.content,
@@ -72,7 +73,7 @@ export class FeedbackService {
             revision: review.phienBanChinhSua,
             status: review.trangThai,
             conclusion: review.ketLuan,
-            feedback: jsonValue(review.noiDungPhanHoi),
+            feedback: await readFeedback(c, review, row.content),
             aiRunId: review.goiYAIId ?? null,
           }
         : null,
@@ -101,7 +102,7 @@ export class FeedbackService {
           isDeepStrictEqual(jsonValue(review.noiDungPhanHoi), input.feedback) &&
           (review.goiYAIId ?? null) === aiRunId
         )
-          return this.present(row, review);
+          return this.present(c, row, review);
         throw new ConflictException('Mã lưu đã được dùng cho nội dung khác.');
       }
       if (row.trangThai === 'DaDanhGia')
@@ -114,7 +115,7 @@ export class FeedbackService {
       // provenance without requiring an old AI run to match a changed assignment.
       if (input.aiRunId) {
         const [[source]] = await c.execute<RowDataPacket[]>(
-          "SELECT * FROM LanGoiYAI WHERE maLanGoi=? AND baiNopId=? AND nguoiYeuCauId=? AND trangThai='succeeded'",
+          "SELECT r.* FROM LanGoiYAI r JOIN CongViec j ON j.maCongViec=r.congViecId WHERE r.maLanGoi=? AND j.baiNopId=? AND r.nguoiYeuCauId=? AND r.trangThai='succeeded'",
           [input.aiRunId, id, teacher],
         );
         if (
@@ -132,10 +133,12 @@ export class FeedbackService {
       }
       const task = jsonValue<{
         rubric: null | {
+          id: string;
           criteria: { id: string; levels: { score: number }[] }[];
         };
       }>(row.anhChupDeBai);
       const ids = new Set<string>();
+      const results: { criterionId: string; levelId: string; comment: string }[] = [];
       for (const item of input.feedback.criteria) {
         const criterion = task.rubric?.criteria.find(
           (x) => x.id === item.criterionId,
@@ -148,6 +151,15 @@ export class FeedbackService {
             'Mức đánh giá không thuộc bộ tiêu chí của bài nộp.',
           );
         ids.add(item.criterionId);
+        const [levels] = await c.execute<RowDataPacket[]>(
+          `SELECT m.maMucDanhGia AS id FROM MucDanhGia m
+           JOIN TieuChiDanhGia t ON t.maTieuChi=m.tieuChiId
+           WHERE m.tieuChiId=? AND t.boTieuChiId=? AND m.diem=?`,
+          [item.criterionId, task.rubric!.id, item.score],
+        );
+        if (levels.length !== 1)
+          throw new ConflictException('Không xác định được duy nhất mức đánh giá của bộ tiêu chí đã lưu.');
+        results.push({ criterionId: item.criterionId, levelId: levels[0].id, comment: item.comment });
       }
       for (const item of input.feedback.inline)
         if (
@@ -155,6 +167,7 @@ export class FeedbackService {
           item.end > row.content.length
         )
           throw new BadRequestException('Đoạn nhận xét không khớp bài đã nộp.');
+      const reviewId = review?.maDanhGia ?? randomUUID();
       if (review)
         await c.execute(
           `UPDATE DanhGiaBaiViet SET noiDungPhanHoi=?,khoaLanLuu=?,goiYAIId=?,phienBanChinhSua=phienBanChinhSua+1,thoiDiemCapNhat=NOW(3) WHERE maDanhGia=?`,
@@ -163,14 +176,53 @@ export class FeedbackService {
       else
         await c.execute(
           `INSERT INTO DanhGiaBaiViet (maDanhGia,baiNopVietId,nguoiDanhGiaId,noiDungPhanHoi,khoaLanLuu,goiYAIId,thoiDiemCapNhat) VALUES (?,?,?,?,?,?,NOW(3))`,
-          [randomUUID(), id, teacher, serialized, input.key, aiRunId],
+          [reviewId, id, teacher, serialized, input.key, aiRunId],
         );
+      await c.execute(
+        'UPDATE DanhGiaBaiViet SET diemManh=?,uuTienChinhSua=?,nhanXetTongQuan=?,phienBanChiTiet=phienBanChinhSua WHERE maDanhGia=?',
+        [input.feedback.strengths, input.feedback.priorities, input.feedback.overall, reviewId],
+      );
+      const [priorCriteria] = await c.execute<RowDataPacket[]>(
+        'SELECT tieuChiId FROM KetQuaTieuChi WHERE danhGiaId=?',
+        [reviewId],
+      );
+      for (const prior of priorCriteria)
+        if (!ids.has(prior.tieuChiId))
+          await c.execute('DELETE FROM KetQuaTieuChi WHERE danhGiaId=? AND tieuChiId=?', [reviewId, prior.tieuChiId]);
+      for (const result of results)
+        await c.execute(
+          `INSERT INTO KetQuaTieuChi (danhGiaId,tieuChiId,mucDanhGiaId,nhanXet) VALUES (?,?,?,?)
+           ON DUPLICATE KEY UPDATE mucDanhGiaId=?,nhanXet=?`,
+          [reviewId, result.criterionId, result.levelId, result.comment, result.levelId, result.comment],
+        );
+      const [priorNotes] = await c.execute<RowDataPacket[]>(
+        'SELECT maNhanXet,viTriBatDau,viTriKetThuc,noiDung FROM NhanXetNoiTuyenBaiViet WHERE danhGiaId=? ORDER BY thuTu,maNhanXet',
+        [reviewId],
+      );
+      const usedNotes = new Set<string>();
+      for (const [index, note] of input.feedback.inline.entries()) {
+        const prior = priorNotes.find((item) =>
+          !usedNotes.has(item.maNhanXet) && item.viTriBatDau === note.start &&
+          item.viTriKetThuc === note.end && item.noiDung === note.comment);
+        if (prior) {
+          usedNotes.add(prior.maNhanXet);
+          await c.execute('UPDATE NhanXetNoiTuyenBaiViet SET thuTu=? WHERE maNhanXet=?', [index, prior.maNhanXet]);
+        }
+        else
+          await c.execute(
+            'INSERT INTO NhanXetNoiTuyenBaiViet (maNhanXet,danhGiaId,viTriBatDau,viTriKetThuc,doanDuocChon,noiDung,thuTu) VALUES (?,?,?,?,?,?,?)',
+            [randomUUID(), reviewId, note.start, note.end, row.content.slice(note.start, note.end), note.comment, index],
+          );
+      }
+      for (const prior of priorNotes)
+        if (!usedNotes.has(prior.maNhanXet))
+          await c.execute('DELETE FROM NhanXetNoiTuyenBaiViet WHERE maNhanXet=? AND danhGiaId=?', [prior.maNhanXet, reviewId]);
       await c.execute(
         "UPDATE BaiNopViet SET trangThai='DangDanhGia' WHERE maBaiNop=?",
         [id],
       );
       const next = await this.load(c, teacher, id);
-      return this.present(next.row, next.review);
+      return this.present(c, next.row, next.review);
     });
   }
   async publish(
@@ -193,7 +245,7 @@ export class FeedbackService {
       }
       if (review.phienBanChinhSua !== revision)
         throw new ConflictException('Phản hồi đã thay đổi, hãy mở lại.');
-      const feedback = jsonValue<Feedback>(review.noiDungPhanHoi);
+      const feedback = await readFeedback(c, review, row.content);
       const task = jsonValue<{ rubric: null | { criteria: { id: string }[] } }>(
         row.anhChupDeBai,
       );
@@ -213,7 +265,7 @@ export class FeedbackService {
           'Hãy đánh giá đủ các tiêu chí trước khi công bố.',
         );
       await c.execute(
-        "UPDATE DanhGiaBaiViet SET trangThai='DaCongBo',ketLuan=?,phienBanChinhSua=phienBanChinhSua+1,thoiDiemCongBo=NOW(3),thoiDiemCapNhat=NOW(3) WHERE maDanhGia=?",
+        "UPDATE DanhGiaBaiViet SET trangThai='DaCongBo',ketLuan=?,phienBanChiTiet=IF(phienBanChiTiet=phienBanChinhSua,phienBanChiTiet+1,phienBanChiTiet),phienBanChinhSua=phienBanChinhSua+1,thoiDiemCongBo=NOW(3),thoiDiemCapNhat=NOW(3) WHERE maDanhGia=?",
         [conclusion, review.maDanhGia],
       );
       await c.execute(

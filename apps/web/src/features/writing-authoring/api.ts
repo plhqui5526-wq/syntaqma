@@ -53,7 +53,12 @@ const detail = z.object({
   data: taskDraftSchema,
   issues: z.array(z.string()),
   published: z
-    .object({ publicId: z.string(), version: z.number(), at: z.string() })
+    .object({
+      publicId: z.string(),
+      version: z.number(),
+      at: z.string(),
+      submissionId: z.string().nullable().optional(),
+    })
     .nullable(),
   history: z.array(
     z.object({

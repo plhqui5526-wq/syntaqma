@@ -83,20 +83,36 @@ export function VerificationPage() {
 export function ResendVerificationPage() {
   const [email, setEmail] = useState('');
   const [busy, setBusy] = useState(false);
-  const [message, setMessage] = useState('');
+  const [sentTo, setSentTo] = useState('');
+  const [retryAt, setRetryAt] = useState(0);
+  const [remaining, setRemaining] = useState(0);
+  const sent = sentTo !== '' && sentTo === email.trim().toLowerCase();
+  useEffect(() => {
+    if (!retryAt) return;
+    const timer = window.setInterval(() => {
+      const seconds = Math.max(0, Math.ceil((retryAt - Date.now()) / 1000));
+      setRemaining(seconds);
+      if (seconds === 0) window.clearInterval(timer);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [retryAt]);
   const [error, setError] = useState('');
   async function resend(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy) return;
+    if (busy || (sent && remaining > 0)) return;
     setBusy(true);
-    setMessage('');
+    setSentTo('');
     setError('');
     try {
       await accountApi.resend(email);
-      setMessage(
-        'Nếu tài khoản còn chờ xác minh, thư sẽ được gửi đến email này. Hãy kiểm tra thư rác và chờ ít nhất một phút trước khi yêu cầu lại.',
-      );
+      setSentTo(email.trim().toLowerCase());
+      // Cùng khoảng chờ 60 giây của server; đếm theo thời điểm để tab nền không làm sai đồng hồ.
+      setRetryAt(Date.now() + 60_000);
+      setRemaining(60);
     } catch (failure) {
+      setSentTo('');
+      setRetryAt(0);
+      setRemaining(0);
       setError(
         failure instanceof ApiError
           ? failure.message
@@ -131,9 +147,24 @@ export function ResendVerificationPage() {
             {error}
           </p>
         )}
-        {message && <p role="status">{message}</p>}
-        <Button type="submit" loading={busy} variant="primary" disabled={busy}>
-          {busy ? 'Đang gửi…' : 'Gửi thư xác minh'}
+        {sent && !error && (
+          <p className={styles.success} role="status">
+            Yêu cầu đã được tiếp nhận. Nếu email còn chờ xác minh, hãy kiểm tra hộp thư và thư rác.
+          </p>
+        )}
+        <Button
+          type="submit"
+          loading={busy}
+          variant="primary"
+          disabled={busy || (sent && remaining > 0)}
+        >
+          {busy
+            ? 'Đang gửi…'
+            : sent && remaining > 0
+              ? `Đã gửi thư xác minh · ${remaining}s`
+              : sent
+                ? 'Gửi lại thư xác minh'
+                : 'Gửi thư xác minh'}
         </Button>
       </form>
       <p>

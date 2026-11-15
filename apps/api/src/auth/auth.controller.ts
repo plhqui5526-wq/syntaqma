@@ -40,6 +40,12 @@ export class AuthController {
     private readonly verification: EmailVerificationService,
   ) {}
 
+  @Get('topics')
+  @Header('Cache-Control', 'no-store')
+  topics() {
+    return this.auth.topics();
+  }
+
   @Post('register')
   @Header('Cache-Control', 'no-store')
   register(@Body() body: unknown) {

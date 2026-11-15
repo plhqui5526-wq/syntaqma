@@ -1,3 +1,4 @@
+import { validContentId } from './content-identity.js';
 import { BadRequestException } from '@nestjs/common';
 import type { Activity, ProgressInput } from './learning.contracts.js';
 
@@ -52,8 +53,7 @@ export function parseProgressInput(body: unknown): ProgressInput {
     ) ||
     (input.readingPart !== undefined &&
       (!Number.isSafeInteger(input.readingPart) || input.readingPart < 0)) ||
-    typeof input.activityId !== 'string' ||
-    input.activityId.length > 100
+    !validContentId(input.activityId)
   ) {
     throw new BadRequestException('Yêu cầu lưu chưa hợp lệ.');
   }

@@ -1,5 +1,5 @@
 {
-  "authority": "B1 implementation and test databases approved; application migration and B2-B8 not approved",
+  "authority": "B1 verified on application database. The grouped B2–B7 release was tested on isolated databases on 2026-11-14. See docs/cdm-release-2026-11-14.md for current evidence and limits. Application schema remains 012 pending approval; B8 deferred.",
   "allB1toB8GatesPassed": false,
   "gates": [
     {
@@ -7,8 +7,8 @@
       "step": "B1",
       "title": "Danh mục và lựa chọn",
       "requiredAssertions": "Seed đúng 8 mã/tên hiện có; giữ mọi cặp hồ sơ/chủ đề trước chuyển đổi; FK không mồ côi; chạy lại không sinh lựa chọn hoặc chủ đề trùng.",
-      "status": "VERIFIED_IN_TEST_DATABASES",
-      "reason": "Passed fresh install, populated 011 upgrade and related API/security/frontend checks. Application migration remains unapproved.",
+      "status": "VERIFIED_IN_APPLICATION_DATABASE",
+      "reason": "Application migration 012 completed; fresh backup restored exactly; all legacy stored values preserved; safe rolled-back HTTP checks and frontend contracts passed; normal B1/frontend running. Fixture evidence remains the source for independent commits/concurrency.",
       "evidenceRequired": [
         "test command and result",
         "before/after data or mapping comparison",
@@ -24,7 +24,15 @@
           "B1-topics: catalogue is authoritative; a known API code absent from the database is rejected atomically",
           "B1-topics: fresh install and populated upgrade have identical schema; baseline generated from the successful fresh test",
           "B1-topics: the actual read-only post-apply preflight validates the migrated schema and all catalogue labels on the test target"
-        ]
+        ],
+        "applicationDeployment": {
+          "report": "docs/cdm-b1-deployment-2026-11-10.md",
+          "results": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b1-deployment-2026-11-10\\deployment-result.json",
+          "runtime": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b1-deployment-2026-11-10\\runtime-check.json",
+          "migration": "012_cdm_topics.sql",
+          "pending": [],
+          "testWrites": "outer transaction always rolled back; fake mail; no real account mutations committed"
+        }
       }
     },
     {
@@ -32,8 +40,8 @@
       "step": "B1",
       "title": "API tài khoản",
       "requiredAssertions": "Request đăng ký cũ và response session/survey vẫn qua Zod client; chủ đề sai/trùng/quá 3 bị từ chối; token/hash không xuất hiện trong response.",
-      "status": "VERIFIED_IN_TEST_DATABASES",
-      "reason": "Passed fresh install, populated 011 upgrade and related API/security/frontend checks. Application migration remains unapproved.",
+      "status": "VERIFIED_IN_APPLICATION_DATABASE",
+      "reason": "Application migration 012 completed; fresh backup restored exactly; all legacy stored values preserved; safe rolled-back HTTP checks and frontend contracts passed; normal B1/frontend running. Fixture evidence remains the source for independent commits/concurrency.",
       "evidenceRequired": [
         "test command and result",
         "before/after data or mapping comparison",
@@ -56,7 +64,15 @@
           "B1-account-api: a real test SQL connection lost during the second topic insert rolls back account/profile/topics/role",
           "B1-account-api: HTTP abort after commit and retry keep one pending account, recoverable by resend",
           "B1-account-api: optional survey remains optional and automatic learner assignment creates no administrative role event"
-        ]
+        ],
+        "applicationDeployment": {
+          "report": "docs/cdm-b1-deployment-2026-11-10.md",
+          "results": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b1-deployment-2026-11-10\\deployment-result.json",
+          "runtime": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b1-deployment-2026-11-10\\runtime-check.json",
+          "migration": "012_cdm_topics.sql",
+          "pending": [],
+          "testWrites": "outer transaction always rolled back; fake mail; no real account mutations committed"
+        }
       }
     },
     {
@@ -64,8 +80,8 @@
       "step": "B1",
       "title": "Lịch sử quyền",
       "requiredAssertions": "Tài khoản đích/vai trò đọc qua phân công cho từng nhật ký bằng dữ liệu cũ; actor và lý do không đổi; vai trò đã kết thúc vẫn đọc được lịch sử.",
-      "status": "VERIFIED_IN_TEST_DATABASES",
-      "reason": "Passed fresh install, populated 011 upgrade and related API/security/frontend checks. Application migration remains unapproved.",
+      "status": "VERIFIED_IN_APPLICATION_DATABASE",
+      "reason": "Application migration 012 completed; fresh backup restored exactly; all legacy stored values preserved; safe rolled-back HTTP checks and frontend contracts passed; normal B1/frontend running. Fixture evidence remains the source for independent commits/concurrency.",
       "evidenceRequired": [
         "test command and result",
         "before/after data or mapping comparison",
@@ -78,7 +94,15 @@
         "matchingIntegrationChecks": [
           "B1-role-history: ended assignments, null actors, target filters and administrator reports read assignment relations, not stale legacy copies",
           "B1-role-history: registration and session changes do not alter submitted writing history"
-        ]
+        ],
+        "applicationDeployment": {
+          "report": "docs/cdm-b1-deployment-2026-11-10.md",
+          "results": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b1-deployment-2026-11-10\\deployment-result.json",
+          "runtime": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b1-deployment-2026-11-10\\runtime-check.json",
+          "migration": "012_cdm_topics.sql",
+          "pending": [],
+          "testWrites": "outer transaction always rolled back; fake mail; no real account mutations committed"
+        }
       }
     },
     {
@@ -86,8 +110,8 @@
       "step": "B1",
       "title": "Bảo mật phiên",
       "requiredAssertions": "Đăng nhập/đăng xuất/TTL/token dùng lại vẫn đúng; chỉ dừng trường đã bỏ; thu hồi phiên và hash không bị bỏ; quản trị viên cuối vẫn được bảo vệ.",
-      "status": "VERIFIED_IN_TEST_DATABASES",
-      "reason": "Passed fresh install, populated 011 upgrade and related API/security/frontend checks. Application migration remains unapproved.",
+      "status": "VERIFIED_IN_APPLICATION_DATABASE",
+      "reason": "Application migration 012 completed; fresh backup restored exactly; all legacy stored values preserved; safe rolled-back HTTP checks and frontend contracts passed; normal B1/frontend running. Fixture evidence remains the source for independent commits/concurrency.",
       "evidenceRequired": [
         "test command and result",
         "before/after data or mapping comparison",
@@ -103,7 +127,15 @@
           "B1-security: existing auth.integration.mjs passes on a safe fresh test database",
           "B1-security: existing administration.integration.mjs passes on a safe fresh test database",
           "B1-security: existing reports.integration.mjs passes on a safe fresh test database"
-        ]
+        ],
+        "applicationDeployment": {
+          "report": "docs/cdm-b1-deployment-2026-11-10.md",
+          "results": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b1-deployment-2026-11-10\\deployment-result.json",
+          "runtime": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b1-deployment-2026-11-10\\runtime-check.json",
+          "migration": "012_cdm_topics.sql",
+          "pending": [],
+          "testWrites": "outer transaction always rolled back; fake mail; no real account mutations committed"
+        }
       }
     },
     {
@@ -111,117 +143,238 @@
       "step": "B2",
       "title": "Định danh",
       "requiredAssertions": "Mapping theo loại + bài + phiên bản là duy nhất và đảo được; giữ mọi PK/FK hiện có, kể cả chuỗi content:; không tái sinh UUID; HocPhan.maCongKhai giữ nguyên.",
-      "status": "NOT_RUN_TARGET_STEP",
-      "reason": "B0 only: target implementation/migration not approved.",
+      "status": "VERIFIED_IN_TEST_DATABASES",
+      "reason": "Fresh 001-013 and populated synthetic 012 upgrade passed. Actual application remains at 012; no application migration/backfill performed.",
       "evidenceRequired": [
         "test command and result",
         "before/after data or mapping comparison",
         "API/history assertions where applicable"
-      ]
+      ],
+      "evidence": {
+        "report": "docs/cdm-b2.md",
+        "integration": "artifacts/verification/cdm-b2/1794282949523/result.json",
+        "regressions": "artifacts/verification/cdm-b2/regressions-1794282650912/result.json",
+        "backendUnit": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b2-2026-11-10\\backend-unit.json",
+        "frontendUnit": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b2-2026-11-10\\frontend-unit.json",
+        "matchingIntegrationChecks": [
+          "013 preserves every existing PK/FK; scoped aliases are unique/reversible, including original content: PKs",
+          "A PK colliding with another lesson alias is rejected as ambiguous rather than selecting content"
+        ],
+        "storageAndRoutes": "apps/web/src/features/learning/content-storage.test.ts; B2Routes.test.tsx (10 + 5 tests)",
+        "applicationPreflightReadOnly": "artifacts/verification/cdm-b2/preflight-1794283147676/result.json",
+        "applicationApplied": false
+      }
     },
     {
       "id": "B2-json",
       "step": "B2",
       "title": "Toàn bộ JSON tiến độ",
       "requiredAssertions": "Đối chiếu tất cả currentActivityId, completedActivityIds, queueOrder, answers keys, readingPositions keys, navigationHistory; mọi giá trị, revision, attempts, đúng/sai và completed giữ nguyên.",
-      "status": "NOT_RUN_TARGET_STEP",
-      "reason": "B0 only: target implementation/migration not approved.",
+      "status": "VERIFIED_IN_TEST_DATABASES",
+      "reason": "Fresh 001-013 and populated synthetic 012 upgrade passed. Actual application remains at 012; no application migration/backfill performed.",
       "evidenceRequired": [
         "test command and result",
         "before/after data or mapping comparison",
         "API/history assertions where applicable"
-      ]
+      ],
+      "evidence": {
+        "report": "docs/cdm-b2.md",
+        "integration": "artifacts/verification/cdm-b2/1794282949523/result.json",
+        "regressions": "artifacts/verification/cdm-b2/regressions-1794282650912/result.json",
+        "backendUnit": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b2-2026-11-10\\backend-unit.json",
+        "frontendUnit": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b2-2026-11-10\\frontend-unit.json",
+        "matchingIntegrationChecks": [
+          "Every progress identity field maps reversibly; answers, attempts, queue, flags, revision and all non-progress tables/history remain unchanged; repeat backfill is a no-op",
+          "Unmapped progress fails the entire conversion before writes; original bad record and other records remain untouched"
+        ],
+        "storageAndRoutes": "apps/web/src/features/learning/content-storage.test.ts; B2Routes.test.tsx (10 + 5 tests)",
+        "applicationPreflightReadOnly": "artifacts/verification/cdm-b2/preflight-1794283147676/result.json",
+        "applicationApplied": false
+      }
     },
     {
       "id": "B2-unfinished",
       "step": "B2",
       "title": "Đang học dở",
       "requiredAssertions": "Chạy ca đang đọc đoạn 2, sai đang chờ Tiếp tục, câu sai đã xuống cuối hàng đợi, câu đúng chưa tiếp tục và bài đã hoàn tất; tiếp tục đúng chỗ sau chuyển đổi/reload.",
-      "status": "NOT_RUN_TARGET_STEP",
-      "reason": "B0 only: target implementation/migration not approved.",
+      "status": "VERIFIED_IN_TEST_DATABASES",
+      "reason": "Fresh 001-013 and populated synthetic 012 upgrade passed. Actual application remains at 012; no application migration/backfill performed.",
       "evidenceRequired": [
         "test command and result",
         "before/after data or mapping comparison",
         "API/history assertions where applicable"
-      ]
+      ],
+      "evidence": {
+        "report": "docs/cdm-b2.md",
+        "integration": "artifacts/verification/cdm-b2/1794282949523/result.json",
+        "regressions": "artifacts/verification/cdm-b2/regressions-1794282650912/result.json",
+        "backendUnit": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b2-2026-11-10\\backend-unit.json",
+        "frontendUnit": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b2-2026-11-10\\frontend-unit.json",
+        "matchingIntegrationChecks": [
+          "Reading, wrong-awaiting-continue, deferred retry, correct-before-continue and completed states resume identically after reload and another session"
+        ],
+        "storageAndRoutes": "apps/web/src/features/learning/content-storage.test.ts; B2Routes.test.tsx (10 + 5 tests)",
+        "applicationPreflightReadOnly": "artifacts/verification/cdm-b2/preflight-1794283147676/result.json",
+        "applicationApplied": false
+      }
     },
     {
       "id": "B2-pending",
       "step": "B2",
       "title": "Request đang bay",
       "requiredAssertions": "Mất phản hồi sau commit rồi gửi lại mã cũ/mới cùng requestId không tăng lượt/ghi lịch sử hai lần; revision cũ vẫn báo conflict thích hợp; backend chuẩn hóa ID trước đối chiếu idempotency.",
-      "status": "NOT_RUN_TARGET_STEP",
-      "reason": "B0 only: target implementation/migration not approved.",
+      "status": "VERIFIED_IN_TEST_DATABASES",
+      "reason": "Fresh 001-013 and populated synthetic 012 upgrade passed. Actual application remains at 012; no application migration/backfill performed.",
       "evidenceRequired": [
         "test command and result",
         "before/after data or mapping comparison",
         "API/history assertions where applicable"
-      ]
+      ],
+      "evidence": {
+        "report": "docs/cdm-b2.md",
+        "integration": "artifacts/verification/cdm-b2/1794282949523/result.json",
+        "regressions": "artifacts/verification/cdm-b2/regressions-1794282650912/result.json",
+        "backendUnit": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b2-2026-11-10\\backend-unit.json",
+        "frontendUnit": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b2-2026-11-10\\frontend-unit.json",
+        "matchingIntegrationChecks": [
+          "Old/new activity IDs with the same requestId replay once, including actual aborted HTTP after commit; concurrent stale revision returns 409",
+          "Verified independent B1 compatibility patch: canonical progress read/write, PK/legacy URL handling, pending request replay, writing task and return to B2 all preserve the same state"
+        ],
+        "storageAndRoutes": "apps/web/src/features/learning/content-storage.test.ts; B2Routes.test.tsx (10 + 5 tests)",
+        "applicationPreflightReadOnly": "artifacts/verification/cdm-b2/preflight-1794283147676/result.json",
+        "applicationApplied": false
+      }
     },
     {
       "id": "B2-urls",
       "step": "B2",
       "title": "URL cũ/mới",
       "requiredAssertions": "URL Learn/Practice mã cũ trỏ đúng PK/cùng phiên bản; query/hash được giữ và course query được ánh xạ riêng; unknown/ambiguous không được chọn đại bài; endpoint cũ không trả dữ liệu sai không gian.",
-      "status": "NOT_RUN_TARGET_STEP",
-      "reason": "B0 only: target implementation/migration not approved.",
+      "status": "VERIFIED_IN_TEST_DATABASES",
+      "reason": "Fresh 001-013 and populated synthetic 012 upgrade passed. Actual application remains at 012; no application migration/backfill performed.",
       "evidenceRequired": [
         "test command and result",
         "before/after data or mapping comparison",
         "API/history assertions where applicable"
-      ]
+      ],
+      "evidence": {
+        "report": "docs/cdm-b2.md",
+        "integration": "artifacts/verification/cdm-b2/1794282949523/result.json",
+        "regressions": "artifacts/verification/cdm-b2/regressions-1794282650912/result.json",
+        "backendUnit": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b2-2026-11-10\\backend-unit.json",
+        "frontendUnit": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b2-2026-11-10\\frontend-unit.json",
+        "matchingIntegrationChecks": [
+          "Old lesson URLs and PK URLs resolve the same version; legacy clients keep the old response domain, wrong-space and unknown IDs do not select another lesson"
+        ],
+        "storageAndRoutes": "apps/web/src/features/learning/content-storage.test.ts; B2Routes.test.tsx (10 + 5 tests)",
+        "applicationPreflightReadOnly": "artifacts/verification/cdm-b2/preflight-1794283147676/result.json",
+        "applicationApplied": false
+      }
     },
     {
       "id": "B2-storage",
       "step": "B2",
       "title": "sessionStorage",
       "requiredAssertions": "Chuyển key theo account + lesson, map drafts keys trước khi lọc; giữ option/group IDs và câu chưa gửi; ghi/đọc lại thành công mới xem xét bỏ key cũ. Khác version, quota exceeded, JSON lỗi, key mới khác nội dung phải giữ backup cũ và báo đối chiếu.",
-      "status": "NOT_RUN_TARGET_STEP",
-      "reason": "B0 only: target implementation/migration not approved.",
+      "status": "VERIFIED_IN_TEST_DATABASES",
+      "reason": "Fresh 001-013 and populated synthetic 012 upgrade passed. Actual application remains at 012; no application migration/backfill performed.",
       "evidenceRequired": [
         "test command and result",
         "before/after data or mapping comparison",
         "API/history assertions where applicable"
-      ]
+      ],
+      "evidence": {
+        "report": "docs/cdm-b2.md",
+        "integration": "artifacts/verification/cdm-b2/1794282949523/result.json",
+        "regressions": "artifacts/verification/cdm-b2/regressions-1794282650912/result.json",
+        "backendUnit": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b2-2026-11-10\\backend-unit.json",
+        "frontendUnit": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b2-2026-11-10\\frontend-unit.json",
+        "matchingIntegrationChecks": [],
+        "storageAndRoutes": "apps/web/src/features/learning/content-storage.test.ts; B2Routes.test.tsx (10 + 5 tests)",
+        "applicationPreflightReadOnly": "artifacts/verification/cdm-b2/preflight-1794283147676/result.json",
+        "applicationApplied": false
+      }
     },
     {
       "id": "B2-multiple-tabs",
       "step": "B2",
       "title": "Đổi tab/tài khoản/thiết bị",
       "requiredAssertions": "Hai tab mở trước chuyển đổi không ghi đè nhau; cache của account A không nạp cho B; đã lưu server khôi phục ở thiết bị khác; câu chưa gửi không bị tuyên bố đã đồng bộ thiết bị.",
-      "status": "NOT_RUN_TARGET_STEP",
-      "reason": "B0 only: target implementation/migration not approved.",
+      "status": "VERIFIED_IN_TEST_DATABASES",
+      "reason": "Fresh 001-013 and populated synthetic 012 upgrade passed. Actual application remains at 012; no application migration/backfill performed.",
       "evidenceRequired": [
         "test command and result",
         "before/after data or mapping comparison",
         "API/history assertions where applicable"
-      ]
+      ],
+      "evidence": {
+        "report": "docs/cdm-b2.md",
+        "integration": "artifacts/verification/cdm-b2/1794282949523/result.json",
+        "regressions": "artifacts/verification/cdm-b2/regressions-1794282650912/result.json",
+        "backendUnit": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b2-2026-11-10\\backend-unit.json",
+        "frontendUnit": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b2-2026-11-10\\frontend-unit.json",
+        "matchingIntegrationChecks": [
+          "Independent sessions resume the same server state; competing tab writes cannot overwrite a newer revision"
+        ],
+        "storageAndRoutes": "apps/web/src/features/learning/content-storage.test.ts; B2Routes.test.tsx (10 + 5 tests)",
+        "applicationPreflightReadOnly": "artifacts/verification/cdm-b2/preflight-1794283147676/result.json",
+        "applicationApplied": false
+      }
     },
     {
       "id": "B2-access",
       "step": "B2",
       "title": "Quyền và xuất bản",
       "requiredAssertions": "Người học tuần tự, staff vào bài và nhiệm vụ viết theo quyền; khóa cũ giữ phiên bản; 4 phiên bản nháp không làm khóa sắp ra mắt thành sẵn sàng; không lộ đáp án.",
-      "status": "NOT_RUN_TARGET_STEP",
-      "reason": "B0 only: target implementation/migration not approved.",
+      "status": "VERIFIED_IN_TEST_DATABASES",
+      "reason": "Fresh 001-013 and populated synthetic 012 upgrade passed. Actual application remains at 012; no application migration/backfill performed.",
       "evidenceRequired": [
         "test command and result",
         "before/after data or mapping comparison",
         "API/history assertions where applicable"
-      ]
+      ],
+      "evidence": {
+        "report": "docs/cdm-b2.md",
+        "integration": "artifacts/verification/cdm-b2/1794282949523/result.json",
+        "regressions": "artifacts/verification/cdm-b2/regressions-1794282650912/result.json",
+        "backendUnit": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b2-2026-11-10\\backend-unit.json",
+        "frontendUnit": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b2-2026-11-10\\frontend-unit.json",
+        "matchingIntegrationChecks": [
+          "Exactly four missing versions become drafts with no publication; old versions/journeys/content stay intact",
+          "Learner sequential gates and staff lesson/writing access are unchanged; coming-soon courses remain unavailable and answers stay private",
+          "Actual course publication clones immutable content and leaves every existing journey/progress on its original version",
+          "Fresh 001-013 install matches upgraded schema; seeding/import preserve draft/publication rules and B1 registration/verification/login/logout"
+        ],
+        "storageAndRoutes": "apps/web/src/features/learning/content-storage.test.ts; B2Routes.test.tsx (10 + 5 tests)",
+        "applicationPreflightReadOnly": "artifacts/verification/cdm-b2/preflight-1794283147676/result.json",
+        "applicationApplied": false
+      }
     },
     {
       "id": "B2-id-domain",
       "step": "B2",
       "title": "Miền dữ liệu ID",
       "requiredAssertions": "Validation chấp nhận toàn miền PK varchar(191), gồm dấu hai chấm, URL encoding và clone IDs; thiếu/không tồn tại vẫn bị từ chối; số câu hỏi/hoạt động không giảm.",
-      "status": "NOT_RUN_TARGET_STEP",
-      "reason": "B0 only: target implementation/migration not approved.",
+      "status": "VERIFIED_IN_TEST_DATABASES",
+      "reason": "Fresh 001-013 and populated synthetic 012 upgrade passed. Actual application remains at 012; no application migration/backfill performed.",
       "evidenceRequired": [
         "test command and result",
         "before/after data or mapping comparison",
         "API/history assertions where applicable"
-      ]
+      ],
+      "evidence": {
+        "report": "docs/cdm-b2.md",
+        "integration": "artifacts/verification/cdm-b2/1794282949523/result.json",
+        "regressions": "artifacts/verification/cdm-b2/regressions-1794282650912/result.json",
+        "backendUnit": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b2-2026-11-10\\backend-unit.json",
+        "frontendUnit": "C:\\Users\\lenovo\\Documents\\Codex\\2026-10-30\\min\\outputs\\syntaqma-b2-2026-11-10\\frontend-unit.json",
+        "matchingIntegrationChecks": [
+          "Encoded 191-character lesson/activity PKs containing colon/slash/percent/question mark round-trip HTTP, validation, SQL and grading; stale JSON id is never exposed"
+        ],
+        "storageAndRoutes": "apps/web/src/features/learning/content-storage.test.ts; B2Routes.test.tsx (10 + 5 tests)",
+        "applicationPreflightReadOnly": "artifacts/verification/cdm-b2/preflight-1794283147676/result.json",
+        "applicationApplied": false
+      }
     },
     {
       "id": "B3-drafts",
@@ -574,5 +727,8 @@
         "API/history assertions where applicable"
       ]
     }
-  ]
+  ],
+  "b1CompleteOnApplication": true,
+  "b2CompleteOnTestDatabases": true,
+  "b2CompleteOnApplication": false
 }

@@ -21,7 +21,6 @@ export function EventTable({
       {!data.events.length ? (
         <div className={styles.emptyState}>
           <strong>Chưa có hoạt động</strong>
-          <p>Chưa có hoạt động phù hợp trong tháng và bộ lọc này.</p>
         </div>
       ) : (
         <div
@@ -32,7 +31,7 @@ export function EventTable({
         >
           <table>
             <caption>
-              Mỗi hàng là một hoạt động đã ghi nhận, theo người thực hiện.
+              Hoạt động đã ghi nhận
             </caption>
             <thead>
               <tr>
@@ -153,7 +152,6 @@ export function TeamTable({
       {!data.people.length ? (
         <div className={styles.emptyState}>
           <strong>Chưa có nhân sự phù hợp</strong>
-          <p>Thử đổi tên, email hoặc vai trò cần xem.</p>
         </div>
       ) : (
         <div
@@ -290,10 +288,8 @@ export function LearnerSummary({ data }: { data: LearnerReport }) {
     <section className={styles.panel} aria-label="Theo dõi học viên hiện tại">
       <div className={styles.sectionHead}>
         <div>
-          <p className={styles.eyebrow}>Hoạt động học</p>
           <h2>Theo dõi học viên hiện tại</h2>
         </div>
-        <span className={styles.scopeBadge}>Hiện tại</span>
       </div>
       <p className={styles.note}>
         Tại <time dateTime={data.asOf}>{reportTime(data.asOf)}</time> · Tài
@@ -317,8 +313,7 @@ export function LearnerSummary({ data }: { data: LearnerReport }) {
         <p>
           Mốc không hoạt động lấy từ học/viết ở cả Study và Practice; đăng nhập
           được hiển thị riêng. Nếu chưa ghi nhận học, số ngày tính từ lúc tạo
-          tài khoản. Mốc trước Chặng E chỉ khôi phục từ thời điểm học/mở hoặc
-          nộp bài đã có, có thể thiếu lần lưu nháp cũ.
+          tài khoản. Dữ liệu cũ có thể thiếu một số lần lưu nháp.
         </p>
       </details>
     </section>
@@ -329,8 +324,7 @@ export function LearnerTable({ data }: { data: LearnerReport }) {
     <>
       {!data.learners.length ? (
         <div className={styles.emptyState}>
-          <strong>Chưa có học viên phù hợp bộ lọc.</strong>
-          <p>Thử đổi ngưỡng ngày hoặc nội dung tìm kiếm.</p>
+          <strong>Chưa có học viên phù hợp</strong>
         </div>
       ) : (
         <div

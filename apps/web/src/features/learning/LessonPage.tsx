@@ -1,24 +1,70 @@
-import { Button } from '../../shared/components/Button';
-import { useEffect, useRef, useState } from 'react';
-import { Link, useBlocker, useNavigate, useParams } from 'react-router-dom';
-import { WritingDialog } from '../writing/WritingDialog';
-import { useAccount } from '../account/AccountContext';
-import { ApiError } from '../../shared/api/request';
-import { spacePath } from './learning-space';
-import type { LearningSpace } from './learning-space';
-import { learningApi } from './api';
-import type { Lesson, Mutation, Progress } from './api';
-import { CentralText } from './LearningLayout';
-import { ActivityAnswer } from './ActivityAnswer';
-import { useLessonTransition } from './useLessonTransition';
-import styles from './Lesson.module.css';
+import { loadDraftBackup, saveDraftBackup } from "./content-storage";
+import type { DraftBackup } from "./content-storage";
+import { Button } from "../../shared/components/Button";
+import { useEffect, useRef, useState } from "react";
+import {
+  createPath,
+  Link,
+  useBlocker,
+  useNavigate,
+  useParams,
+  useLocation,
+} from "react-router-dom";
+import type { Location } from "react-router-dom";
+import { WritingDialog } from "../writing/WritingDialog";
+import { useAccount } from "../account/AccountContext";
+import { ApiError } from "../../shared/api/request";
+import { spacePath } from "./learning-space";
+import type { LearningSpace } from "./learning-space";
+import { learningApi } from "./api";
+import type { Lesson, Mutation, Progress } from "./api";
+import { CentralText } from "./LearningLayout";
+import { ActivityAnswer } from "./ActivityAnswer";
+import { useLessonTransition } from "./useLessonTransition";
+import styles from "./Lesson.module.css";
 
 type Drafts = Record<string, string | string[]>;
 
-export function LessonPage({ space = 'study' }: { space?: LearningSpace }) {
-  const { id = '' } = useParams();
+function requestSignature({
+  action,
+  activityId,
+  value,
+  readingPart,
+  revision,
+}: Omit<Mutation, "requestId">) {
+  return JSON.stringify({ action, activityId, value, readingPart, revision });
+}
+
+function unansweredDrafts(drafts: Drafts, progress: Progress): Drafts {
+  return Object.fromEntries(
+    Object.entries(drafts).filter(([id]) => !progress.answers[id]?.correct),
+  );
+}
+
+function canonicalLessonPath(
+  lesson: Lesson | null,
+  space: LearningSpace,
+  location: Location,
+) {
+  if (!lesson?.identity) return null;
+  const params = new URLSearchParams(location.search);
+  let search = location.search;
+  if (params.get("course") === lesson.identity.course.legacyId) {
+    params.set("course", lesson.courseId);
+    search = `?${params.toString()}`;
+  }
+  const path = createPath({
+    pathname: `${spacePath(space)}/lessons/${encodeURIComponent(lesson.id)}`,
+    search,
+    hash: location.hash,
+  });
+  return path === createPath(location) ? null : path;
+}
+
+export function LessonPage({ space = "study" }: { space?: LearningSpace }) {
+  const { id = "" } = useParams();
   const { session } = useAccount();
-  const accountId = session.user?.id ?? '';
+  const accountId = session.user?.id ?? "";
   return (
     <LessonWorkspace
       key={`${space}:${accountId}:${id}`}
@@ -39,25 +85,37 @@ function LessonWorkspace({
   space: LearningSpace;
 }) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const draftStore = useRef<{
+    key: string;
+    backup: DraftBackup;
+    allowed: boolean;
+  } | null>(null);
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
   const [drafts, setDrafts] = useState<Drafts>({});
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const { transition, phase, fading } = useLessonTransition();
   const [attempt, setAttempt] = useState(0);
   const [storageAvailable, setStorageAvailable] = useState(true);
-  const [mode, setMode] = useState<'activity' | 'text'>('activity');
+  const [mode, setMode] = useState<"activity" | "text">("activity");
   const [reviewing, setReviewing] = useState(false);
   const requestBusy = useRef(false);
-  const pending = useRef<{ signature: string; input: Mutation } | null>(null);
+  const pending = useRef<Mutation | null>(null);
   const [leaving, setLeaving] = useState(false);
   const leaveConfirmed = useRef(false);
-  const blocker = useBlocker(
-    () =>
-      !leaveConfirmed.current &&
-      (Object.keys(drafts).length > 0 || requestBusy.current),
-  );
+  const canonicalPath = canonicalLessonPath(lesson, space, location);
+  const blocker = useBlocker(({ historyAction, nextLocation }) => {
+    // Bản nháp đã ánh xạ an toàn có thể đi theo URL mới của cùng bài.
+    if (
+      historyAction === "REPLACE" &&
+      draftStore.current?.allowed &&
+      canonicalPath === createPath(nextLocation)
+    ) return false;
+    return !leaveConfirmed.current &&
+      (Object.keys(drafts).length > 0 || requestBusy.current);
+  });
   const draftKey = `syntaqma:learning-draft:${accountId}:${id}`;
   const catalogPath = lesson
     ? `${spacePath(space)}?course=${encodeURIComponent(lesson.courseId)}`
@@ -71,38 +129,28 @@ function LessonWorkspace({
         setLesson(nextLesson);
         setProgress(nextProgress);
         try {
-          const stored: unknown = JSON.parse(
-            sessionStorage.getItem(draftKey) ?? 'null',
+          const loaded = loadDraftBackup(
+            sessionStorage,
+            accountId,
+            space,
+            id,
+            nextLesson,
           );
-          if (
-            stored &&
-            typeof stored === 'object' &&
-            'version' in stored &&
-            stored.version === nextLesson.contentVersion &&
-            'drafts' in stored &&
-            stored.drafts &&
-            typeof stored.drafts === 'object'
-          ) {
-            const valid: Drafts = {};
-            for (const [key, value] of Object.entries(stored.drafts)) {
-              if (
-                !nextLesson.activities.some(
-                  (activity) => activity.id === key,
-                ) ||
-                nextProgress.answers[key]?.correct
-              )
-                continue;
-              if (
-                typeof value === 'string' ||
-                (Array.isArray(value) &&
-                  value.every((item) => typeof item === 'string'))
-              )
-                valid[key] = value;
-            }
-            setDrafts(valid);
-          }
-        } catch {
+          draftStore.current = { ...loaded, allowed: true };
+          setDrafts(unansweredDrafts(loaded.backup.drafts, nextProgress));
+          pending.current = loaded.backup.pending ?? null;
+        } catch (failure) {
+          draftStore.current = {
+            key: draftKey,
+            backup: { version: nextLesson.contentVersion, drafts: {} },
+            allowed: false,
+          };
           setStorageAvailable(false);
+          setError(
+            failure instanceof Error
+              ? failure.message
+              : "Bản dự phòng được giữ nguyên.",
+          );
         }
       })
       .catch((failure) => {
@@ -110,84 +158,85 @@ function LessonWorkspace({
           setError(
             failure instanceof ApiError
               ? failure.message
-              : 'Chưa tải được bài học.',
+              : "Chưa tải được bài học.",
           );
       });
     return () => {
       cancelled = true;
     };
-  }, [id, draftKey, attempt, space]);
+  }, [id, draftKey, attempt, space, accountId]);
+
+  useEffect(() => {
+    if (canonicalPath && draftStore.current?.allowed) {
+      navigate(canonicalPath, { replace: true });
+    }
+  }, [canonicalPath, navigate]);
 
   useEffect(() => {
     if (!Object.keys(drafts).length && !busy) return;
     function warn(event: BeforeUnloadEvent) {
       event.preventDefault();
-      event.returnValue = '';
+      event.returnValue = "";
     }
-    window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
   }, [drafts, busy]);
 
   function storeDrafts(next: Drafts) {
     setDrafts(next);
     try {
-      sessionStorage.setItem(
-        draftKey,
-        JSON.stringify({ version: lesson?.contentVersion, drafts: next }),
-      );
+      const store = draftStore.current;
+      if (store && !store.allowed) return;
+      const key = store?.key ?? draftKey;
+      const backup: DraftBackup = {
+        ...store?.backup,
+        version: lesson?.contentVersion ?? "",
+        drafts: next,
+        pending: pending.current ?? undefined,
+      };
+      saveDraftBackup(sessionStorage, key, backup);
+      draftStore.current = { key, backup, allowed: true };
     } catch {
       setStorageAvailable(false);
     }
   }
 
   async function mutate(
-    action: Mutation['action'],
+    action: Mutation["action"],
     activityId: string,
     value?: string | string[],
     readingPart?: number,
   ) {
     if (!progress || requestBusy.current || fading) return;
-    const signature = JSON.stringify({
-      action,
-      activityId,
-      value,
-      readingPart,
-      revision: progress.revision,
-    });
-    if (pending.current?.signature !== signature)
-      pending.current = {
-        signature,
-        input: {
-          action,
-          activityId,
-          value,
-          readingPart,
-          revision: progress.revision,
-          requestId: crypto.randomUUID(),
-        },
-      };
+    const fields = { action, activityId, value, readingPart, revision: progress.revision };
+    let request = pending.current;
+    if (!request || requestSignature(request) !== requestSignature(fields)) {
+      request = { ...fields, requestId: crypto.randomUUID() };
+      pending.current = request;
+    }
+    storeDrafts(drafts);
     requestBusy.current = true;
     setBusy(true);
-    setError('');
+    setError("");
     try {
-      const next = await learningApi.save(id, pending.current.input, space);
-      if (['continue', 'reading-part', 'back', 'visit'].includes(action)) {
+      const next = await learningApi.save(id, request, space);
+      if (["continue", "reading-part", "back", "visit"].includes(action)) {
         transition(() => {
           setProgress(next);
-          if (action === 'visit' && next.completed) setReviewing(true);
+          if (action === "visit" && next.completed) setReviewing(true);
         });
       } else setProgress(next);
       pending.current = null;
-      if (action === 'answer') {
+      if (action === "answer") {
         const remaining = { ...drafts };
         delete remaining[activityId];
         storeDrafts(remaining);
-      }
+      } else storeDrafts(drafts);
     } catch (failure) {
       setError(
         failure instanceof ApiError
           ? failure.message
-          : 'Chưa lưu được. Câu trả lời đang nhập vẫn được giữ.',
+          : "Chưa lưu được. Câu trả lời đang nhập vẫn được giữ.",
       );
     } finally {
       requestBusy.current = false;
@@ -199,19 +248,15 @@ function LessonWorkspace({
     if (requestBusy.current) return;
     requestBusy.current = true;
     setBusy(true);
-    setError('');
+    setError("");
     try {
       const next = await learningApi.open(id, space);
       setProgress(next);
       pending.current = null;
-      storeDrafts(
-        Object.fromEntries(
-          Object.entries(drafts).filter(([key]) => !next.answers[key]?.correct),
-        ),
-      );
+      storeDrafts(unansweredDrafts(drafts, next));
     } catch {
       setError(
-        'Chưa tải lại được tiến độ. Câu trả lời đang nhập vẫn được giữ.',
+        "Chưa tải lại được tiến độ. Câu trả lời đang nhập vẫn được giữ.",
       );
     } finally {
       requestBusy.current = false;
@@ -233,15 +278,15 @@ function LessonWorkspace({
     (item) => !progress.completedActivityIds.includes(item),
   );
   const isCurrentTurn = Boolean(activity && firstPending === activity.id);
-  const isReading = activity?.kind === 'reading';
+  const isReading = activity?.kind === "reading";
   const pages = activity?.pages ?? activity?.paragraphs ?? [];
   const part = activity ? (progress?.readingPositions[activity.id] ?? 0) : 0;
   const feedback =
     progress?.awaitingContinue && answer
       ? answer.correct
-        ? 'right'
-        : 'wrong'
-      : '';
+        ? "right"
+        : "wrong"
+      : "";
   const finished =
     progress?.completed && !progress.awaitingContinue && !reviewing;
   const locked =
@@ -249,14 +294,14 @@ function LessonWorkspace({
   const value = activity
     ? ((answer?.correct || progress?.awaitingContinue
         ? answer?.value
-        : drafts[activity.id]) ?? (activity.kind === 'order' ? [] : ''))
-    : '';
+        : drafts[activity.id]) ?? (activity.kind === "order" ? [] : ""))
+    : "";
   const empty =
-    activity?.kind === 'order'
+    activity?.kind === "order"
       ? !Array.isArray(value) || value.length !== activity.groups?.length
-      : typeof value !== 'string' || !value.trim();
+      : typeof value !== "string" || !value.trim();
   const canCheck =
-    mode === 'activity' &&
+    mode === "activity" &&
     !finished &&
     !isReading &&
     isCurrentTurn &&
@@ -264,12 +309,12 @@ function LessonWorkspace({
 
   function next() {
     if (!activity || !lesson || !progress) return;
-    if (mode === 'text') {
-      transition(() => setMode('activity'));
+    if (mode === "text") {
+      transition(() => setMode("activity"));
       return;
     }
     if (isReading && part < pages.length - 1 && !progress.awaitingContinue) {
-      void mutate('reading-part', activity.id, undefined, part + 1);
+      void mutate("reading-part", activity.id, undefined, part + 1);
       return;
     }
     if (reviewing && progress.completed) {
@@ -277,12 +322,12 @@ function LessonWorkspace({
         (item) => item.id === activity.id,
       );
       if (index < lesson.activities.length - 1)
-        void mutate('visit', lesson.activities[index + 1].id);
+        void mutate("visit", lesson.activities[index + 1].id);
       else transition(() => setReviewing(false));
       return;
     }
     void mutate(
-      canCheck ? 'answer' : 'continue',
+      canCheck ? "answer" : "continue",
       activity.id,
       canCheck ? value : undefined,
     );
@@ -291,15 +336,15 @@ function LessonWorkspace({
   function back() {
     if (!activity || !progress || !lesson) return;
     if (isReading && part > 0) {
-      void mutate('reading-part', activity.id, undefined, part - 1);
+      void mutate("reading-part", activity.id, undefined, part - 1);
       return;
     }
     if (reviewing && progress.completed) {
       const index = lesson.activities.findIndex(
         (item) => item.id === activity.id,
       );
-      if (index > 0) void mutate('visit', lesson.activities[index - 1].id);
-    } else void mutate('back', activity.id);
+      if (index > 0) void mutate("visit", lesson.activities[index - 1].id);
+    } else void mutate("back", activity.id);
   }
 
   const sourceIndex =
@@ -324,12 +369,12 @@ function LessonWorkspace({
           <p>
             {lesson
               ? `${lesson.courseTitle} · Unit ${lesson.unitNumber} · Bài ${lesson.number}`
-              : 'Syntaqma'}
+              : "Syntaqma"}
           </p>
         </div>
         <span className={styles.count}>
           {progress?.completedActivityIds.length ?? 0}/
-          {lesson?.activities.length ?? '—'}
+          {lesson?.activities.length ?? "—"}
         </span>
       </div>
 
@@ -342,18 +387,18 @@ function LessonWorkspace({
             if (
               busy ||
               fading ||
-              !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)
+              !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)
             )
               return;
             event.preventDefault();
             const nextMode =
-              event.key === 'Home'
-                ? 'activity'
-                : event.key === 'End'
-                  ? 'text'
-                  : mode === 'activity'
-                    ? 'text'
-                    : 'activity';
+              event.key === "Home"
+                ? "activity"
+                : event.key === "End"
+                  ? "text"
+                  : mode === "activity"
+                    ? "text"
+                    : "activity";
             event.currentTarget
               .querySelector<HTMLButtonElement>(`#${nextMode}-tab`)
               ?.focus();
@@ -364,13 +409,13 @@ function LessonWorkspace({
             role="tab"
             id="activity-tab"
             aria-controls="activity-panel"
-            aria-selected={mode === 'activity'}
-            tabIndex={mode === 'activity' ? 0 : -1}
+            aria-selected={mode === "activity"}
+            tabIndex={mode === "activity" ? 0 : -1}
             disabled={busy}
             aria-disabled={fading || undefined}
             onClick={() => {
-              if (!fading && mode !== 'activity')
-                transition(() => setMode('activity'));
+              if (!fading && mode !== "activity")
+                transition(() => setMode("activity"));
             }}
           >
             Hoạt động
@@ -379,12 +424,12 @@ function LessonWorkspace({
             role="tab"
             id="text-tab"
             aria-controls="text-panel"
-            aria-selected={mode === 'text'}
-            tabIndex={mode === 'text' ? 0 : -1}
+            aria-selected={mode === "text"}
+            tabIndex={mode === "text" ? 0 : -1}
             disabled={busy}
             aria-disabled={fading || undefined}
             onClick={() => {
-              if (!fading && mode !== 'text') transition(() => setMode('text'));
+              if (!fading && mode !== "text") transition(() => setMode("text"));
             }}
           >
             Ngữ liệu
@@ -401,7 +446,7 @@ function LessonWorkspace({
               onClick={() =>
                 lesson
                   ? void reloadProgress()
-                  : (setError(''), setAttempt(attempt + 1))
+                  : (setError(""), setAttempt(attempt + 1))
               }
             >
               Thử lại
@@ -421,12 +466,12 @@ function LessonWorkspace({
                 <p>{lesson.title}</p>
                 <Button
                   disabled={busy || fading}
-                  onClick={() => void mutate('visit', lesson.activities[0].id)}
+                  onClick={() => void mutate("visit", lesson.activities[0].id)}
                 >
                   Xem lại bài
                 </Button>
               </section>
-            ) : mode === 'text' ? (
+            ) : mode === "text" ? (
               <section
                 role="tabpanel"
                 id="text-panel"
@@ -490,13 +535,13 @@ function LessonWorkspace({
               {feedback ? (
                 <span className={styles.result} role="status">
                   <span aria-hidden="true">
-                    {feedback === 'right' ? '✓' : '×'}
+                    {feedback === "right" ? "✓" : "×"}
                   </span>
-                  {feedback === 'right' ? 'Chính xác' : 'Chưa đúng'}
+                  {feedback === "right" ? "Chính xác" : "Chưa đúng"}
                 </span>
               ) : (
                 !finished &&
-                mode === 'activity' && (
+                mode === "activity" && (
                   <button
                     className={styles.back}
                     disabled={
@@ -527,36 +572,36 @@ function LessonWorkspace({
                 onClick={next}
               >
                 {busy
-                  ? 'Đang lưu…'
-                  : mode === 'text'
-                    ? 'Về hoạt động'
+                  ? "Đang lưu…"
+                  : mode === "text"
+                    ? "Về hoạt động"
                     : canCheck
-                      ? 'Kiểm tra'
-                      : 'Tiếp tục'}
+                      ? "Kiểm tra"
+                      : "Tiếp tục"}
               </button>
             )}
           </div>
         </footer>
       )}
-      {(leaving || blocker.state === 'blocked') && (
+      {(leaving || blocker.state === "blocked") && (
         <WritingDialog
           titleId="lesson-leave"
           onClose={() => {
             setLeaving(false);
-            if (blocker.state === 'blocked') blocker.reset();
+            if (blocker.state === "blocked") blocker.reset();
           }}
         >
           <h2 id="lesson-leave">Thoát bài học?</h2>
           <p>
             {storageAvailable
-              ? 'Câu trả lời chưa gửi được giữ trong tab này.'
-              : 'Trình duyệt không giữ được bản dự phòng. Hãy sao chép câu trả lời cần giữ trước khi thoát.'}
+              ? "Câu trả lời chưa gửi được giữ trong tab này."
+              : "Trình duyệt không giữ được bản dự phòng. Hãy sao chép câu trả lời cần giữ trước khi thoát."}
           </p>
           <div>
             <Button
               onClick={() => {
                 setLeaving(false);
-                if (blocker.state === 'blocked') blocker.reset();
+                if (blocker.state === "blocked") blocker.reset();
               }}
             >
               Ở lại
@@ -566,7 +611,7 @@ function LessonWorkspace({
               onClick={() => {
                 leaveConfirmed.current = true;
                 setLeaving(false);
-                if (blocker.state === 'blocked') blocker.proceed();
+                if (blocker.state === "blocked") blocker.proceed();
                 else navigate(catalogPath);
               }}
             >

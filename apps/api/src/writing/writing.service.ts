@@ -1,3 +1,4 @@
+import { ContentIdentifiers } from '../learning/content-identifiers.js';
 import { recordLearningActivity } from '../learning/learning-activity.js';
 import {
   ConflictException,
@@ -13,6 +14,7 @@ import { CatalogService } from '../learning/catalog.service.js';
 import { jsonValue } from '../learning/learning.contracts.js';
 import type { LearningSpace } from '../learning/learning-space.js';
 import { wordCount } from './writing.validation.js';
+import { readFeedback } from '../feedback/feedback-content.js';
 
 type Save = { revision: number; key: string; content: string; outline: string };
 type Submit = Pick<Save, 'revision' | 'key'>;
@@ -22,15 +24,44 @@ export class WritingService {
   constructor(
     private readonly database: DatabaseService,
     private readonly catalog: CatalogService,
+    private readonly ids: ContentIdentifiers,
   ) {}
+
+  async responseWorkspace(
+    value: Awaited<ReturnType<WritingService['get']>>,
+    canonical: boolean,
+  ) {
+    if (canonical) return value;
+    return {
+      ...value,
+      task: {
+        ...value.task,
+        id: await this.ids.legacyId('task', value.task.id),
+        courseId: await this.ids.legacyId('course', value.task.courseId),
+      },
+    };
+  }
+  async responseList(accountId: string, canonical: boolean) {
+    const value = await this.list(accountId);
+    if (canonical) return value;
+    return {
+      workspaces: await Promise.all(
+        value.workspaces.map(async (w) => ({
+          ...w,
+          taskId: await this.ids.legacyId('task', String(w.taskId)),
+        })),
+      ),
+    };
+  }
 
   async list(accountId: string) {
     const [rows] = await this.database.getPool().execute<RowDataPacket[]>(
-      `SELECT h.maHoSoBaiViet AS id, d.maCongKhai AS taskId,
+      `SELECT h.maHoSoBaiViet AS id, d.maDeBai AS taskId,
       COALESCE(JSON_UNQUOTE(JSON_EXTRACT(h.anhChupDeBai, '$.title')), d.tieuDe) AS title,
       k.khongGian AS space, h.trangThai AS status, h.thoiDiemCapNhat AS updatedAt
       FROM HoSoBaiViet h JOIN DeBaiViet d ON d.maDeBai = h.deBaiId
-      JOIN KhoaHoc k ON k.maKhoaHoc = d.khoaHocId
+      LEFT JOIN HocPhan u ON u.maHocPhan=d.hocPhanId LEFT JOIN PhienBanKhoaHoc v ON v.maPhienBanKhoaHoc=u.phienBanKhoaHocId
+      JOIN KhoaHoc k ON k.maKhoaHoc=CASE WHEN d.hocPhanId IS NULL THEN d.khoaHocId ELSE v.khoaHocId END
       WHERE h.nguoiHocId = ? ORDER BY h.thoiDiemCapNhat DESC, h.maHoSoBaiViet`,
       [accountId],
     );
@@ -42,10 +73,12 @@ export class WritingService {
     publicId: string,
     space: LearningSpace = 'study',
   ) {
+    publicId = (await this.ids.resolve('task', publicId)).id;
     const [existing] = await this.database.getPool().execute<RowDataPacket[]>(
       `SELECT h.maHoSoBaiViet AS id FROM HoSoBaiViet h JOIN DeBaiViet d ON d.maDeBai = h.deBaiId
-      JOIN KhoaHoc k ON k.maKhoaHoc = d.khoaHocId
-      WHERE h.nguoiHocId = ? AND d.maCongKhai = ? AND k.khongGian = ?`,
+      LEFT JOIN HocPhan u ON u.maHocPhan=d.hocPhanId LEFT JOIN PhienBanKhoaHoc v ON v.maPhienBanKhoaHoc=u.phienBanKhoaHocId
+      JOIN KhoaHoc k ON k.maKhoaHoc=CASE WHEN d.hocPhanId IS NULL THEN d.khoaHocId ELSE v.khoaHocId END
+      WHERE h.nguoiHocId = ? AND d.maDeBai = ? AND k.khongGian = ?`,
       [accountId, publicId, space],
     );
     if (existing[0]) {
@@ -60,7 +93,7 @@ export class WritingService {
     const task = await this.catalog.writingTask(accountId, publicId, space);
     const id = await this.database.transaction(async (connection) => {
       const [tasks] = await connection.execute<RowDataPacket[]>(
-        'SELECT * FROM DeBaiViet WHERE maCongKhai = ? AND hienThi = true FOR UPDATE',
+        'SELECT * FROM DeBaiViet WHERE maDeBai = ? AND hienThi = true FOR UPDATE',
         [publicId],
       );
       const row = tasks[0];
@@ -95,9 +128,14 @@ export class WritingService {
     taskId: string,
   ) {
     const [[task]] = await connection.execute<RowDataPacket[]>(
-      'SELECT k.khongGian FROM DeBaiViet d JOIN KhoaHoc k ON k.maKhoaHoc=d.khoaHocId WHERE d.maDeBai=?',
+      `SELECT k.khongGian FROM DeBaiViet d
+       LEFT JOIN HocPhan u ON u.maHocPhan=d.hocPhanId
+       LEFT JOIN PhienBanKhoaHoc v ON v.maPhienBanKhoaHoc=u.phienBanKhoaHocId
+       JOIN KhoaHoc k ON k.maKhoaHoc=CASE WHEN d.hocPhanId IS NULL THEN d.khoaHocId ELSE v.khoaHocId END
+       WHERE d.maDeBai=?`,
       [taskId],
     );
+    if (!task) throw new ConflictException('Hồ sơ viết chưa xác định được không gian học.');
     await recordLearningActivity(
       connection,
       accountId,
@@ -157,15 +195,26 @@ export class WritingService {
       throw new ConflictException(
         'Bản nháp cũ chưa có bản chụp đề. Cần chuyển đổi dữ liệu trước khi sửa.',
       );
+    const [[context]] = await connection.execute<RowDataPacket[]>(
+      `SELECT CASE WHEN d.hocPhanId IS NULL THEN d.khoaHocId ELSE p.khoaHocId END AS courseId
+       FROM DeBaiViet d LEFT JOIN HocPhan u ON u.maHocPhan=d.hocPhanId
+       LEFT JOIN PhienBanKhoaHoc p ON p.maPhienBanKhoaHoc=u.phienBanKhoaHocId WHERE d.maDeBai=?`,
+      [row.deBaiId],
+    );
+    if (!context?.courseId)
+      throw new ConflictException(
+        'Đề viết thiếu liên kết Unit/phiên bản khóa học.',
+      );
     const [history] = await connection.execute<RowDataPacket[]>(
-      `SELECT p.maPhienBan AS id, p.soPhienBan AS version, p.noiDung AS content, p.danY AS outline,
+      `SELECT p.maPhienBan AS id, n.soLanNop AS version, p.noiDung AS content, p.danY AS outline,
         p.soTu AS words, n.trangThai AS status, n.thoiDiemNop AS submittedAt,
-        d.noiDungPhanHoi AS feedback, d.ketLuan AS conclusion, d.thoiDiemCongBo AS publishedAt,
+        d.maDanhGia,d.noiDungPhanHoi,d.phienBanChiTiet,d.phienBanChinhSua,d.diemManh,d.uuTienChinhSua,d.nhanXetTongQuan,
+        d.ketLuan AS conclusion, d.thoiDiemCongBo AS publishedAt,
         (d.goiYAIId IS NOT NULL) AS assistedByAi,j.trangThai AS assignmentStatus
         FROM BaiNopViet n JOIN PhienBanBaiViet p ON p.maPhienBan = n.phienBanBaiVietId
         LEFT JOIN DanhGiaBaiViet d ON d.baiNopVietId=n.maBaiNop AND d.trangThai='DaCongBo'
         LEFT JOIN CongViec j ON j.baiNopId=n.maBaiNop
-        WHERE n.hoSoBaiVietId = ? ORDER BY p.soPhienBan DESC`,
+        WHERE n.hoSoBaiVietId = ? ORDER BY n.soLanNop DESC`,
       [id],
     );
     return {
@@ -175,12 +224,16 @@ export class WritingService {
       content: row.noiDungBanNhap ?? '',
       outline: row.danY ?? '',
       updatedAt: row.thoiDiemCapNhat,
-      task: jsonValue<Record<string, unknown>>(row.anhChupDeBai),
-      history: history.map((item) => ({
+      task: {
+        ...jsonValue<Record<string, unknown>>(row.anhChupDeBai),
+        id: row.deBaiId as string,
+        courseId: context.courseId as string,
+      },
+      history: await Promise.all(history.map(async ({ maDanhGia, noiDungPhanHoi, phienBanChiTiet, phienBanChinhSua, diemManh, uuTienChinhSua, nhanXetTongQuan, ...item }) => ({
         ...item,
-        feedback: item.feedback ? jsonValue(item.feedback) : null,
+        feedback: maDanhGia ? await readFeedback(connection, { maDanhGia, noiDungPhanHoi, phienBanChiTiet, phienBanChinhSua, diemManh, uuTienChinhSua, nhanXetTongQuan } as RowDataPacket, item.content) : null,
         assistedByAi: Boolean(item.assistedByAi),
-      })),
+      }))),
     };
   }
 
@@ -245,6 +298,8 @@ export class WritingService {
         minWords: number | null;
         maxWords: number | null;
       }>(row.anhChupDeBai);
+      // Bài nộp giữ bộ tiêu chí đã chụp khi người học mở hồ sơ.
+      const rubricId = task.rubric?.id ?? null;
       const words = wordCount(content);
       if (
         (task.minWords != null && words < task.minWords) ||
@@ -253,7 +308,7 @@ export class WritingService {
         throw new BadRequestException('Số từ chưa đáp ứng yêu cầu trong đề.');
       // Sentence limits remain visible for learners/teachers; punctuation is not a reliable grader.
       const [[count]] = await connection.execute<RowDataPacket[]>(
-        'SELECT COALESCE(MAX(soPhienBan), 0) + 1 AS version FROM PhienBanBaiViet WHERE hoSoBaiVietId = ?',
+      'SELECT COALESCE(MAX(soLanNop), 0) + 1 AS version FROM BaiNopViet WHERE hoSoBaiVietId = ?',
         [id],
       );
       const submissionId = randomUUID();
@@ -269,7 +324,7 @@ export class WritingService {
           submissionId,
           id,
           versionId,
-          task.rubric?.id ?? null,
+          rubricId,
           count.version,
           input.key,
           input.revision,

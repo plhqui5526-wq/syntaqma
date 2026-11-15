@@ -5,13 +5,13 @@
   width: 100%;
   min-width: 0;
   min-height: var(--control-height);
-  padding: 0.625rem var(--space-3);
-  border: 1px solid var(--color-border);
+  padding: 0.425rem var(--space-3);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius-control);
   background: var(--color-surface);
   color: var(--color-ink);
   font: inherit;
-  font-size: 1rem;
+  font-size: 0.90rem;
   line-height: 1.5;
   transition:
     background-color var(--motion-control),
@@ -19,7 +19,7 @@
 }
 @media (hover: hover) {
   .control:hover:not(:disabled) {
-    border-color: var(--color-primary-soft);
+    border-color: var(--color-primary);
   }
 }
 .control:focus-visible {

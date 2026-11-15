@@ -15,7 +15,7 @@ import { isDeepStrictEqual } from 'node:util';
 import type { PoolConnection, RowDataPacket } from 'mysql2/promise';
 import { DatabaseService } from '../database/database.service.js';
 import { jsonValue } from '../learning/learning.contracts.js';
-import { readiness } from './authoring.validation.js';
+import { kinds, readiness } from './authoring.validation.js';
 import type { LessonDraft } from './authoring.validation.js';
 import { publishLesson } from './publication.js';
 @Injectable()
@@ -111,7 +111,7 @@ export class AuthoringService {
   }
   private async view(c: PoolConnection, row: RowDataPacket, editor = false) {
     const [history] = await c.execute<RowDataPacket[]>(
-      `SELECT s.maLanGuiDuyet AS id,s.soLanGui AS attempt,s.banChup AS snapshot,s.thoiDiemGui AS submittedAt,q.loaiQuyetDinh AS decision,q.ghiChu AS note,x.thoiDiemXuatBan AS publishedAt,b.maCongKhai AS lessonId FROM LanGuiDuyetBaiHoc s LEFT JOIN QuyetDinhDuyetBaiHoc q ON q.lanGuiDuyetId=s.maLanGuiDuyet LEFT JOIN XuatBanBaiHoc x ON x.lanGuiDuyetId=s.maLanGuiDuyet LEFT JOIN BaiHoc b ON b.maBaiHoc=x.baiHocId WHERE s.banNhapBaiHocId=? ORDER BY s.soLanGui DESC`,
+      `SELECT s.maLanGuiDuyet AS id,s.soLanGui AS attempt,s.banChup AS snapshot,s.thoiDiemGui AS submittedAt,q.loaiQuyetDinh AS decision,q.ghiChu AS note,x.thoiDiemXuatBan AS publishedAt,b.maBaiHoc AS lessonId FROM LanGuiDuyetBaiHoc s LEFT JOIN QuyetDinhDuyetBaiHoc q ON q.lanGuiDuyetId=s.maLanGuiDuyet LEFT JOIN XuatBanBaiHoc x ON x.lanGuiDuyetId=s.maLanGuiDuyet LEFT JOIN BaiHoc b ON b.maBaiHoc=x.baiHocId WHERE s.banNhapBaiHocId=? ORDER BY s.soLanGui DESC`,
       [row.maBanNhap],
     );
     if (editor && !history.length)
@@ -141,7 +141,7 @@ export class AuthoringService {
         : { title: '', sentences: [] });
     const data = editor
       ? submitted!.data
-      : jsonValue<LessonDraft>(row.noiDungBienSoan);
+      : await this.draftData(c, row);
     if (!data)
       throw new ConflictException(
         'Bản nháp cũ cần chuyển đổi trước khi biên soạn.',
@@ -181,6 +181,24 @@ export class AuthoringService {
       this.view(c, await this.row(c, actor, id, editor), editor),
     );
   }
+  private async draftData(c: PoolConnection, row: RowDataPacket): Promise<LessonDraft> {
+    const stored = jsonValue<LessonDraft>(row.noiDungBienSoan);
+    // Older releases retain the full form and don't mark its child-row revision.
+    if (row.phienBanChiTiet == null || row.phienBanChiTiet !== row.phienBanHoatDong)
+      return stored;
+    const [activities] = await c.execute<RowDataPacket[]>(
+      'SELECT noiDung FROM HoatDongBanNhapBaiHoc WHERE banNhapBaiHocId=? ORDER BY thuTu',
+      [row.maBanNhap],
+    );
+    return {
+      ...(stored?.centralText ? { centralText: stored.centralText } : {}),
+      title: row.tieuDe,
+      description: row.moTa ?? '',
+      objective: row.mucTieuBaiHoc,
+      minutes: row.thoiLuongDuKienPhut,
+      activities: activities.map((item) => jsonValue(item.noiDung)),
+    };
+  }
   async save(
     actor: string,
     id: string,
@@ -198,7 +216,7 @@ export class AuthoringService {
       if (row.khoaLanLuu === input.key) {
         if (
           row.phienBanChinhSua === input.revision + 1 &&
-          isDeepStrictEqual(jsonValue(row.noiDungBienSoan), input.data)
+          isDeepStrictEqual(await this.draftData(c, row), input.data)
         )
           return this.view(c, row);
         throw new ConflictException('Mã lưu đã được dùng cho nội dung khác.');
@@ -211,7 +229,7 @@ export class AuthoringService {
           'Bản nháp đã đổi hoặc đang khóa. Nội dung bạn nhập vẫn được giữ.',
         );
       await c.execute(
-        'UPDATE BanNhapBaiHoc SET tieuDe=?,moTa=?,mucTieuBaiHoc=?,thoiLuongDuKienPhut=?,noiDungBienSoan=?,khoaLanLuu=?,phienBanChinhSua=phienBanChinhSua+1,phienBanHoatDong=phienBanHoatDong+1,thoiDiemCapNhat=NOW(3) WHERE maBanNhap=?',
+        'UPDATE BanNhapBaiHoc SET tieuDe=?,moTa=?,mucTieuBaiHoc=?,thoiLuongDuKienPhut=?,noiDungBienSoan=?,khoaLanLuu=?,phienBanChinhSua=phienBanChinhSua+1,phienBanHoatDong=phienBanHoatDong+1,phienBanChiTiet=phienBanHoatDong,thoiDiemCapNhat=NOW(3) WHERE maBanNhap=?',
         [
           input.data.title,
           input.data.description,
@@ -221,6 +239,27 @@ export class AuthoringService {
           input.key,
           id,
         ],
+      );
+      await c.execute(
+        'UPDATE HoatDongBanNhapBaiHoc SET thuTu=-thuTu WHERE banNhapBaiHocId=?',
+        [id],
+      );
+      const labels = ['Doc', 'LuaChon', 'NhanDien', 'DienChoTrong', 'SuaLoi', 'SapXep'];
+      for (const [i, activity] of input.data.activities.entries()) {
+        const kind = labels[kinds.indexOf(activity.kind)];
+        const content = JSON.stringify(activity);
+        await c.execute(
+          `INSERT INTO HoatDongBanNhapBaiHoc
+           (maHoatDongBanNhap,banNhapBaiHocId,maKhoi,loaiHoatDong,tieuDe,huongDan,noiDung,thuTu,thoiDiemCapNhat)
+           VALUES (?,?,?,?,?,?,?,?,NOW(3))
+           ON DUPLICATE KEY UPDATE loaiHoatDong=?,tieuDe=?,huongDan=?,noiDung=?,thuTu=?,thoiDiemCapNhat=NOW(3)`,
+          [randomUUID(), id, activity.id, kind, activity.title, activity.prompt, content, i + 1,
+           kind, activity.title, activity.prompt, content, i + 1],
+        );
+      }
+      await c.execute(
+        'DELETE FROM HoatDongBanNhapBaiHoc WHERE banNhapBaiHocId=? AND thuTu<0',
+        [id],
       );
       return this.view(c, await this.row(c, actor, id));
     });
@@ -324,7 +363,7 @@ export class AuthoringService {
         throw new ConflictException(
           'Cần duyệt đúng phiên bản trước khi xuất bản.',
         );
-      const result = await publishLesson(c, row.hocPhanDichId, last.data);
+      const result = await publishLesson(c, row.hocPhanDichId, last.data, state.centralText);
       await c.execute(
         'INSERT INTO XuatBanBaiHoc (maXuatBan,lanGuiDuyetId,baiHocId,nguoiXuatBanId) VALUES (?,?,?,?)',
         [randomUUID(), last.id, result.lessonId, actor],

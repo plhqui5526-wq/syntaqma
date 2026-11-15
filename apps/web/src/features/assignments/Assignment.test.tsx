@@ -1,4 +1,5 @@
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -84,6 +85,27 @@ it('reloads the queue when returning from a work detail, including an item that 
       screen.queryByRole('button', { name: 'Xem / phân công' }),
     ).not.toBeInTheDocument(),
   );
+});
+it('restores the search input and results together when going back', async () => {
+  const list = vi.spyOn(assignmentApi, 'list').mockResolvedValue({
+    jobs: [], total: 0, page: 1, pageSize: 20,
+  });
+  const router = createMemoryRouter(
+    [{ path: '/jobs', element: <AssignmentWorkspace /> }],
+    { initialEntries: ['/jobs?q=first'] },
+  );
+  render(<RouterProvider router={router} />);
+  const user = userEvent.setup();
+  const search = screen.getByRole('textbox', { name: /Mã việc/ });
+  expect(search).toHaveValue('first');
+  await user.clear(search);
+  await user.type(search, 'second');
+  await user.click(screen.getByRole('button', { name: 'Tìm công việc' }));
+  await waitFor(() => expect(list).toHaveBeenLastCalledWith(expect.stringContaining('q=second')));
+
+  await act(async () => { await router.navigate(-1); });
+  expect(screen.getByRole('textbox', { name: /Mã việc/ })).toHaveValue('first');
+  await waitFor(() => expect(list).toHaveBeenLastCalledWith(expect.stringContaining('q=first')));
 });
 function open() {
   const router = createMemoryRouter(

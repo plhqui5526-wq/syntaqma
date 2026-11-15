@@ -46,7 +46,7 @@ export async function cloneCourse(c: PoolConnection, targetUnitId: string) {
   if (!source)
     throw new ConflictException('Khóa học chưa có phiên bản xuất bản.');
   const versionId = randomUUID();
-  const version = `editor-${randomUUID()}`;
+  const version = versionId; // retained compatibility marker, not another identifier
   // Make ordering deterministic even when two publications share one millisecond.
   await c.execute(
     "INSERT INTO PhienBanKhoaHoc (maPhienBanKhoaHoc,khoaHocId,soPhienBan,trangThai,thoiDiemXuatBan) VALUES (?,?,?,'DaXuatBan',GREATEST(NOW(3),TIMESTAMPADD(MICROSECOND,1000,?)))",
@@ -86,7 +86,7 @@ export async function cloneCourse(c: PoolConnection, targetUnitId: string) {
     const lessonMap = new Map<string, string>();
     for (const lesson of lessons) {
       const newLesson = randomUUID();
-      const publicId = `lesson-${randomUUID()}`;
+      const publicId = newLesson;
       lessonMap.set(lesson.maBaiHoc, newLesson);
       await copyRow(c, 'BaiHoc', lesson, {
         maBaiHoc: newLesson,
@@ -106,7 +106,7 @@ export async function cloneCourse(c: PoolConnection, targetUnitId: string) {
         await copyRow(c, 'HoatDongBaiHoc', activity, {
           maHoatDong: activityId,
           baiHocId: newLesson,
-          maCongKhai: randomUUID(),
+          maCongKhai: activityId,
         });
         const [policies] = await c.execute<RowDataPacket[]>(
           'SELECT * FROM ChinhSachChamDiemHoatDong WHERE hoatDongId=? FOR SHARE',
@@ -130,15 +130,17 @@ export async function cloneCourse(c: PoolConnection, targetUnitId: string) {
       'SELECT * FROM DeBaiViet WHERE hocPhanId=? FOR SHARE',
       [unit.maHocPhan],
     );
-    for (const task of tasks)
+    for (const task of tasks) {
+      const taskId = randomUUID();
       await copyRow(c, 'DeBaiViet', task, {
-        maDeBai: randomUUID(),
+        maDeBai: taskId,
         hocPhanId: newUnit,
         baiHocId: task.baiHocId ? (lessonMap.get(task.baiHocId) ?? null) : null,
-        maCongKhai: `writing-${randomUUID()}`,
+        maCongKhai: taskId,
         maDeBaiGocId: null,
         noiDungGocId: task.noiDungGocId ?? task.maDeBaiGocId ?? task.maDeBai,
       });
+    }
   }
   if (!newTarget)
     throw new ConflictException(
@@ -158,11 +160,21 @@ export async function publishLesson(
   c: PoolConnection,
   targetUnitId: string,
   data: LessonDraft,
+  approvedText?: { title: string; sentences: unknown[] },
 ) {
   const { newTarget, unitNumber, nextOrder, version } = await cloneCourse(
     c,
     targetUnitId,
   );
+  if (approvedText && !data.centralText) {
+    const [[text]] = await c.execute<RowDataPacket[]>(
+      'SELECT tieuDe AS title,cacCau AS sentences FROM NguLieuHocPhan WHERE hocPhanId=?',
+      [newTarget],
+    );
+    if (!text || text.title !== approvedText.title ||
+      !isDeepStrictEqual(jsonValue(text.sentences), approvedText.sentences))
+      throw new ConflictException('Ngữ liệu đích đã đổi so với lần gửi được duyệt. Cần gửi lại để duyệt đúng nội dung.');
+  }
   if (data.centralText) {
     const [[current]] = await c.execute<RowDataPacket[]>(
       'SELECT tieuDe,cacCau,thongTinBoSung FROM NguLieuHocPhan WHERE hocPhanId=? FOR UPDATE',
@@ -193,7 +205,7 @@ export async function publishLesson(
     );
   }
   const lessonId = randomUUID();
-  const publicId = `lesson-${randomUUID()}`;
+  const publicId = lessonId;
   await c.execute(
     `INSERT INTO BaiHoc (maBaiHoc,hocPhanId,maCongKhai,duongDan,soBaiHoc,tieuDe,moTa,thoiLuongDuKienPhut,phienBanNoiDung,trangThai,thuTu) VALUES (?,?,?,?,?,?,?,?,?,'SanSang',?)`,
     [
@@ -234,7 +246,7 @@ export async function publishLesson(
       [
         id,
         lessonId,
-        randomUUID(),
+        id,
         kinds[a.kind],
         a.title,
         a.prompt,

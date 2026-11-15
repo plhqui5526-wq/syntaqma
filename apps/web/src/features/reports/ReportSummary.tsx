@@ -1,13 +1,12 @@
 import { Link } from 'react-router-dom';
 import { MetricCard } from '../../shared/components/MetricCard';
-import { duration, reportTime } from './api';
+import { duration } from './api';
 import type { ReportRole, Summary, PersonalReport } from './api';
 import styles from './Reports.module.css';
 export function ReportSummary({
   summary,
   load,
   role,
-  asOf,
   month,
 }: {
   summary: Summary;
@@ -68,10 +67,8 @@ export function ReportSummary({
       >
         <div className={styles.sectionHead}>
           <div>
-            <p className={styles.eyebrow}>Tháng {month}</p>
-            <h2>Kết quả trong tháng đã chọn</h2>
+            <h2>Kết quả tháng {month}</h2>
           </div>
-          <span className={styles.scopeBadge}>Theo tháng</span>
         </div>
         <div className={styles.cards}>
           {primary.map(([label, value]) => (
@@ -116,19 +113,13 @@ export function ReportSummary({
       >
         <div className={styles.sectionHead}>
           <div>
-            <p className={styles.eyebrow}>Tình hình đang xử lý</p>
             <h2>
               {role === 'admin'
                 ? 'Tình hình toàn hệ thống hiện tại'
                 : 'Công việc hiện tại'}
             </h2>
           </div>
-          <span className={styles.scopeBadge}>Hiện tại</span>
         </div>
-        <p className={styles.note}>
-          Tại <time dateTime={asOf}>{reportTime(asOf)}</time> · Phần này phản
-          ánh hiện tại, không thay đổi theo tháng đã chọn.
-        </p>
         <div className={`${styles.cards} ${styles.currentCards}`}>
           {role === 'admin' && (
             <MetricCard label="Chờ phân công" value={load.waiting} />
@@ -165,7 +156,7 @@ export function ReportSummary({
         </div>
         {role === 'admin' && (
           <Link className={styles.textLink} to="/studio/admin?manage=jobs">
-            Mở hàng chờ để phân công hoặc xử lý việc quá hạn →
+            Mở hàng chờ phân công →
           </Link>
         )}
       </section>

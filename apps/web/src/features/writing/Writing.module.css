@@ -15,7 +15,7 @@
 .workspace {
   background: var(--color-surface, #fff);
   border: 1px solid var(--color-border);
-  border-radius: 24px;
+  border-radius: var(--radius-card);
   padding: clamp(1rem, 2.5vw, 2rem);
   min-width: 0;
   overflow-wrap: anywhere;
@@ -59,10 +59,10 @@
   flex-wrap: wrap;
 }
 .badge {
-  background: #eaf1ff;
-  color: #264b81;
+  background: var(--color-surface-soft);
+  color: var(--color-muted);
   padding: 0.4rem 0.8rem;
-  border-radius: 24px;
+  border-radius: var(--radius-label);
   font-size: 0.85rem;
 }
 .tabs {
@@ -106,7 +106,7 @@
 }
 .notice {
   background: #eef4fd;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 1rem;
   line-height: 1.7;
 }
@@ -116,14 +116,15 @@
 .error {
   color: var(--color-danger);
   background: var(--color-danger-soft);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 1rem;
 }
 .version {
   margin: 1rem 0;
-  border: 1px solid var(--color-border);
-  border-radius: 14px;
-  padding: 1rem;
+  border: 0;
+  border-radius: 0;
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border);
 }
 .version summary {
   cursor: pointer;
@@ -146,7 +147,7 @@
 .dialog {
   background: #fff;
   color: var(--color-ink);
-  border-radius: 24px;
+  border-radius: var(--radius-card);
   padding: 1.5rem;
   max-width: 560px;
   max-height: 85vh;
@@ -164,7 +165,7 @@
   list-style: none;
   margin: 1rem 0;
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   padding: 1rem;
   background: #fff;
 }

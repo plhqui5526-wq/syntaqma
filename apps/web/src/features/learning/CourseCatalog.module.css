@@ -25,7 +25,7 @@
 }
 
 .courseOrb {
-  --orb-ink: #054fce;
+  --orb-ink: var(--brand-indigo);
   position: relative;
   display: grid;
   place-items: center;
@@ -34,19 +34,22 @@
   margin-bottom: 0.7rem;
   border-radius: 50%;
   color: var(--orb-ink);
-  background: #e9f0ff;
+  background: #eef0fc;
   font-size: 2rem;
   font-weight: 750;
+  --orb-accent: var(--brand-sky);
 }
 
 .slide[data-space='practice'] .courseOrb {
-  --orb-ink: #98611b;
-  background: #fff1d9;
+  --orb-ink: var(--tone-pink);
+  background: #fceef4;
+  --orb-accent: var(--tone-pink-light);
 }
 
 .slide[data-space='practice'] .courseButton:nth-child(even) .courseOrb {
-  --orb-ink: #7650ad;
-  background: #f1eaff;
+  --orb-ink: var(--tone-purple);
+  background: #f3eefb;
+  --orb-accent: var(--tone-purple-light);
 }
 
 .slide .courseButton:hover:not(:disabled) {
@@ -58,23 +61,24 @@
 }
 
 .courseButton:focus-visible .courseOrb {
-  outline: 3px solid #054fce;
+  outline: 3px solid var(--color-primary);
   outline-offset: 6px;
 }
 
-.courseButton[data-upcoming='true'] .courseOrb {
-  --orb-ink: #6f7d91;
+.slide[data-space] .courseButton[data-upcoming='true'] .courseOrb {
+  --orb-ink: #626d7e;
   background: #e9edf3;
+  --orb-accent: #a3abb8;
 }
 
 .courseButton small {
-  color: #5b6f87;
+  color: var(--color-muted);
   font-size: 0.76rem;
 }
 
 .slide[data-has-selection='true'] .courseButton:not([data-selected='true']) {
   transform: scale(0.8);
-  opacity: 0.66;
+  opacity: 1;
 }
 
 .slide .courseButton[data-selected='true'] {
@@ -97,8 +101,8 @@
 .upcoming {
   text-align: center;
   padding: 2rem;
-  border: 1px solid #dce5ef;
-  border-radius: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
   background: white;
 }
 
@@ -109,8 +113,8 @@
 
 .paper {
   padding: clamp(1.4rem, 4vw, 3rem);
-  border: 1px solid #dce5ef;
-  border-radius: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
   background: white;
   margin: 1.5rem 0;
 }
@@ -127,9 +131,9 @@
 }
 
 .notice {
-  color: #5b6f87;
-  background: #edf3fc;
-  border-radius: 10px;
+  color: var(--color-muted);
+  background: var(--color-surface-soft);
+  border-radius: var(--radius-control);
   padding: 1rem 1.25rem;
 }
 

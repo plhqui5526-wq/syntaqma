@@ -37,9 +37,10 @@ export class LearningController {
     @Req() request: AuthenticatedRequest,
     @Query('space') space?: string,
   ) {
-    return this.catalog.catalog(
+    return this.catalog.responseCatalog(
       request.authenticatedUser.id,
       parseSpace(space),
+      request.headers['x-syntaqma-content-ids'] === 'pk',
     );
   }
 
@@ -50,11 +51,14 @@ export class LearningController {
     @Param('id') id: string,
     @Query('space') space?: string,
   ) {
-    return this.catalog.accessibleLesson(
-      request.authenticatedUser.id,
-      id,
-      parseSpace(space),
-    );
+    return this.catalog
+      .accessibleLesson(request.authenticatedUser.id, id, parseSpace(space))
+      .then((lesson) =>
+        this.catalog.responseLesson(
+          lesson,
+          request.headers['x-syntaqma-content-ids'] === 'pk',
+        ),
+      );
   }
 
   @Get('writing-tasks/:id')
@@ -64,10 +68,11 @@ export class LearningController {
     @Param('id') id: string,
     @Query('space') space?: string,
   ) {
-    return this.catalog.writingTask(
+    return this.catalog.responseTask(
       request.authenticatedUser.id,
       id,
       parseSpace(space),
+      request.headers['x-syntaqma-content-ids'] === 'pk',
     );
   }
 
@@ -79,11 +84,15 @@ export class LearningController {
     @Param('id') id: string,
     @Query('space') space?: string,
   ) {
-    return this.progress.open(
-      request.authenticatedUser.id,
-      id,
-      parseSpace(space),
-    );
+    return this.progress
+      .open(request.authenticatedUser.id, id, parseSpace(space))
+      .then((state) =>
+        this.catalog.responseProgress(
+          id,
+          state,
+          request.headers['x-syntaqma-content-ids'] === 'pk',
+        ),
+      );
   }
 
   @Post('lessons/:id/progress')
@@ -95,11 +104,19 @@ export class LearningController {
     @Body() body: unknown,
     @Query('space') space?: string,
   ) {
-    return this.progress.save(
-      request.authenticatedUser.id,
-      id,
-      parseProgressInput(body),
-      parseSpace(space),
-    );
+    return this.progress
+      .save(
+        request.authenticatedUser.id,
+        id,
+        parseProgressInput(body),
+        parseSpace(space),
+      )
+      .then((state) =>
+        this.catalog.responseProgress(
+          id,
+          state,
+          request.headers['x-syntaqma-content-ids'] === 'pk',
+        ),
+      );
   }
 }

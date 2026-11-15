@@ -3,7 +3,7 @@
  */
 import { z } from 'zod';
 import { request } from '../../shared/api/request';
-import { surveyResponsesSchema } from '../onboarding/model/survey';
+import { surveyResponsesSchema, surveyTopicOptionSchema } from '../onboarding/model/survey';
 import type { SurveyResponses } from '../onboarding/model/survey';
 
 // z.object tạo schema mô tả cấu trúc object cần có, chưa kiểm tra dữ liệu thực tế ở dòng khai báo.
@@ -14,7 +14,9 @@ const userSchema = z.object({
   email: z.string(),
   roles: z.array(z.string()),
   permissions: z.array(z.string()),
-  survey: surveyResponsesSchema.optional(),
+  survey: surveyResponsesSchema.extend({
+    topicDetails: z.array(surveyTopicOptionSchema).optional(),
+  }).optional(),
 });
 /**
  * discriminatedUnion chọn cấu trúc dựa trên trường status; z.literal chỉ chấp nhận đúng giá trị đã ghi.
@@ -30,6 +32,10 @@ export type Session = z.infer<typeof sessionSchema>;
 export const anonymousSession: Session = { status: 'anonymous', user: null };
 
 export const accountApi = {
+  async topics() {
+    return z.object({ topics: z.array(surveyTopicOptionSchema) })
+      .parse(await request('/api/auth/topics')).topics;
+  },
   /**
    * GET session kèm cookie qua request dùng chung, rồi Zod kiểm tra hình dạng phản hồi.
    * Lỗi mạng hoặc dữ liệu sai cấu trúc được Provider xử lý, không tự coi là anonymous.

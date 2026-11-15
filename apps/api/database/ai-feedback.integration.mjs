@@ -6,7 +6,7 @@ import { randomUUID } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { acceptanceContext } from './acceptance-context.mjs';
 import { assignSource } from './assignment-fixture.mjs';
-import { runMigrations } from './migrate.mjs';
+import { migrationStatus, runMigrations } from './migrate.mjs';
 import { enqueueJob } from '../dist/assignments/job-flow.js';
 import { aiPrompt, aiModel } from '../dist/ai-feedback/ai-prompt.js';
 import { prompts } from './ai-check.mjs';
@@ -69,22 +69,12 @@ try {
   process.env.GROQ_API_KEY = 'synthetic-integration-key';
   assert.equal(aiPrompt, prompts['beginner-v2']);
 
-  // Reproduce upgrading an existing 010 database, only inside this owned fixture.
-  const [[before]] = await c.query('SELECT COUNT(*) AS total FROM TaiKhoan');
-  await c.query(
-    'ALTER TABLE DanhGiaBaiViet DROP FOREIGN KEY DanhGiaBaiViet_goiYAI_fkey, DROP COLUMN goiYAIId',
-  );
-  await c.query('DROP TABLE HanMucGoiYAI');
-  await c.query('DROP TABLE LanGoiYAI');
-  await c.execute('DELETE FROM `_SyntaqmaMigration` WHERE name=?', [
-    '011_ai_feedback.sql',
-  ]);
-  assert.equal((await runMigrations(c)).applied, 1);
+  // Migration upgrades are exercised by the populated CDM fixture. Keep this
+  // suite on the latest schema so it also checks the new source and quota FKs.
+  assert.ok((await migrationStatus(c)).history.some((m) => m.name === '011_ai_feedback.sql'));
   assert.equal((await runMigrations(c)).applied, 0);
-  const [[after]] = await c.query('SELECT COUNT(*) AS total FROM TaiKhoan');
-  assert.equal(after.total, before.total);
   check(
-    '011 upgrades existing accounts without changing them; repeated migration is a no-op',
+    'AI schema is installed and re-running migrations is a no-op',
   );
 
   const path = '/api/writing/tasks/writing-1-unit-1-docx-v4-writing/open';

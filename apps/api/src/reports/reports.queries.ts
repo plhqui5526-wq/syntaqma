@@ -44,7 +44,12 @@ export function reportFacts(role: ReportRole) {
  FROM XuatBanBaiHoc x JOIN CongViec j ON j.lanGuiBaiHocId=x.lanGuiDuyetId`,
       `SELECT ${jobFields('b.maBanNhapDeBai', 'published', 'b.nguoiXuatBanId', 'b.thoiDiemCongBo')}
  FROM BanNhapDeBaiViet b JOIN LanGuiDuyetDeBaiViet s ON s.banNhapDeBaiId=b.maBanNhapDeBai
- AND s.soLanGui=(SELECT MAX(s2.soLanGui) FROM LanGuiDuyetDeBaiViet s2 WHERE s2.banNhapDeBaiId=b.maBanNhapDeBai)
+ AND s.maLanGuiDuyet=COALESCE(b.lanGuiCanCuId, (
+   SELECT CASE WHEN COUNT(*)=1 THEN MIN(s2.maLanGuiDuyet) END
+   FROM LanGuiDuyetDeBaiViet s2
+   JOIN QuyetDinhDuyetDeBaiViet q2 ON q2.lanGuiDuyetId=s2.maLanGuiDuyet AND q2.loaiQuyetDinh='PheDuyet'
+   WHERE s2.banNhapDeBaiId=b.maBanNhapDeBai
+ ))
  JOIN CongViec j ON j.lanGuiDeBaiId=s.maLanGuiDuyet
  WHERE b.trangThai='DaCongBo' AND b.nguoiXuatBanId IS NOT NULL`,
     ].join(' UNION ALL ');

@@ -1,3 +1,4 @@
+import type { LessonIdentity } from './content-identity.js';
 export interface Option {
   id: string;
   text: string;
@@ -16,6 +17,7 @@ export interface Activity {
 }
 
 export interface Lesson {
+  identity?: LessonIdentity;
   space?: 'study' | 'practice';
   id: string;
   unitId: string;

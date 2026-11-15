@@ -46,8 +46,8 @@ try {
   await runMigrations(connection);
   await seedAccess(connection);
   await seedCourses(connection);
-  await importUnit(connection, await readUnitPackage());
-  await importWritingRubric(connection);
+  const { rubricId } = await importWritingRubric(connection);
+  await importUnit(connection, await readUnitPackage(), { rubricId });
   const id = randomUUID();
   await connection.execute(
     `INSERT INTO TaiKhoan (maTaiKhoan, email, matKhauBam, trangThai, thoiDiemXacMinhEmail, thoiDiemCapNhat)
@@ -90,7 +90,10 @@ try {
         (activity) => activity.id === state.currentActivityId,
       );
       const sourceActivity = sourceLesson.activities.find(
-        (activity) => activity.id === current.id,
+        (activity) =>
+          activity.id ===
+          (lesson.identity?.activities.find((a) => a.id === current.id)
+            ?.legacyId ?? current.id),
       );
       const part = state.readingPositions[current.id] ?? 0;
       const action = state.awaitingContinue
@@ -794,6 +797,11 @@ try {
     200,
     JSON.stringify(practicePublished.data),
   );
+  const practiceWithoutTask = (
+    await call('/api/learning/catalog?space=practice', undefined, learner.cookie)
+  ).data.courses[0].units[0];
+  assert.equal(practiceWithoutTask.writingTask, null);
+  assert.equal(practiceWithoutTask.lessons[0].access, 'available');
   const collision = await publishPractice(competing, {
     ...practiceData,
     centralText: { ...practiceData.centralText, title: 'Conflicting text' },

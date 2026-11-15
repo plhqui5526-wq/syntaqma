@@ -24,10 +24,19 @@ import styles from './Teacher.module.css';
 
 export function TeacherWorkspace() {
   const { session } = useAccount();
+  const teacher = session.user;
+  if (!teacher?.permissions.includes('DANH_GIA_BAI_VIET')) {
+    return <p>Bạn cần quyền đánh giá bài viết để dùng chức năng này.</p>;
+  }
+  return <TeacherQueue key={teacher.id} accountId={teacher.id} />;
+}
+
+function TeacherQueue({ accountId }: { accountId: string }) {
   const [queue, setQueue] = useState<Awaited<
     ReturnType<typeof feedbackApi.list>
   > | null>(null);
   const [selected, setSelected] = useState<FeedbackDetail | null>(null);
+  const [opening, setOpening] = useState(false);
   const [error, setError] = useState('');
   const [reload, setReload] = useState(0);
   useEffect(() => {
@@ -44,14 +53,12 @@ export function TeacherWorkspace() {
       active = false;
     };
   }, [reload]);
-  if (!session.user?.permissions.includes('DANH_GIA_BAI_VIET'))
-    return <p>Bạn cần quyền đánh giá bài viết để dùng chức năng này.</p>;
   if (selected)
     return (
       <ReviewEditor
         key={selected.id}
         initial={selected}
-        accountId={session.user.id}
+        accountId={accountId}
         onBack={() => {
           setSelected(null);
           setReload(reload + 1);
@@ -98,12 +105,17 @@ export function TeacherWorkspace() {
                 </p>
               )}
               <Button
-                onClick={() => {
+                disabled={opening}
+                onClick={async () => {
                   setError('');
-                  void feedbackApi
-                    .get(item.id)
-                    .then(setSelected)
-                    .catch((e) => setError(e.message));
+                  setOpening(true);
+                  try {
+                    setSelected(await feedbackApi.get(item.id));
+                  } catch (e) {
+                    setError(e instanceof Error ? e.message : 'Chưa mở được bài nộp.');
+                  } finally {
+                    setOpening(false);
+                  }
                 }}
               >
                 Mở bài của {item.learner} · lần {item.attempt}
@@ -238,6 +250,12 @@ function ReviewEditor({
   }
   async function save() {
     if (requestBusy.current || locked) return null;
+    if (server.review && !dirtyData && baseRevision.current === server.review.revision) {
+      setNotice(stagedNote
+        ? 'Phản hồi đã lưu. Nhận xét đoạn đang soạn chưa được thêm.'
+        : 'Đã lưu nháp phản hồi.');
+      return server;
+    }
     requestBusy.current = true;
     setBusy(true);
     setError('');
@@ -254,10 +272,13 @@ function ReviewEditor({
         ...(aiRunId !== (server.review?.aiRunId ?? null) ? { aiRunId } : {}),
       });
       setServer(next);
+      saveKey.current = crypto.randomUUID();
+      const savedFeedback = next.review?.feedback ?? data;
+      setData(savedFeedback);
       setAiRunId(next.review?.aiRunId ?? null);
       baseRevision.current = next.review?.revision ?? 0;
       if (stagedNote)
-        store(data, note, selection, next.review?.aiRunId ?? null);
+        store(savedFeedback, note, selection, next.review?.aiRunId ?? null);
       else setStorageError(!removeBackup(key));
       setNotice(
         stagedNote

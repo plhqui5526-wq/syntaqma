@@ -74,6 +74,9 @@ export async function seedCourses(connection) {
         ],
       );
     }
+    await connection.query(`INSERT INTO PhienBanKhoaHoc (maPhienBanKhoaHoc,khoaHocId,soPhienBan,trangThai)
+      SELECT UUID(),k.maKhoaHoc,'cdm-b2-draft','BanNhap' FROM KhoaHoc k
+      WHERE NOT EXISTS (SELECT 1 FROM PhienBanKhoaHoc p WHERE p.khoaHocId=k.maKhoaHoc)`);
     await connection.commit();
     return { courses: 3 };
   } catch (error) {

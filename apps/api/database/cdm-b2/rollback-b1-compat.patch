@@ -1,0 +1,303 @@
+--- /dev/null
++++ b/apps/api/src/learning/content-identity.ts
+@@ -0,0 +1,110 @@
++// One reversible alias map per lesson. Options/groups are answer data and are
++// never passed through this map. Unknown/colliding keys stop, never reset state.
++export interface ContentAlias {
++  id: string;
++  legacyId: string;
++}
++export interface LessonIdentity {
++  format: 'pk' | 'legacy';
++  lesson: ContentAlias;
++  course: ContentAlias;
++  legacyVersion: string;
++  activities: ContentAlias[];
++}
++// MySQL VARCHAR counts Unicode code points, not UTF-16 units or display glyphs.
++export function validContentId(value: unknown): value is string {
++  return (
++    typeof value === 'string' &&
++    value.length > 0 &&
++    Array.from(value).length <= 191 &&
++    !Array.from(value).some((character) => {
++      const code = character.codePointAt(0)!;
++      return code < 32 || code === 127;
++    })
++  );
++}
++export function identityMap(entries: ContentAlias[], legacy = false) {
++  const result = new Map<string, string>();
++  for (const entry of entries) {
++    const target = legacy ? entry.legacyId : entry.id;
++    for (const source of [entry.id, entry.legacyId]) {
++      if (result.has(source) && result.get(source) !== target)
++        throw new Error('AMBIGUOUS_CONTENT_ID');
++      result.set(source, target);
++    }
++  }
++  return result;
++}
++export function mapActivityId(
++  id: string,
++  entries: ContentAlias[],
++  legacy = false,
++) {
++  const mapped = identityMap(entries, legacy).get(id);
++  if (mapped === undefined) throw new Error('UNMAPPED_ACTIVITY_ID');
++  return mapped;
++}
++export function mapActivityRecord<T>(
++  record: Record<string, T>,
++  entries: ContentAlias[],
++  legacy = false,
++) {
++  const pairs: [string, T][] = [],
++    seen = new Set<string>();
++  for (const [key, value] of Object.entries(record)) {
++    const id = mapActivityId(key, entries, legacy);
++    if (seen.has(id)) throw new Error('COLLIDING_ACTIVITY_KEYS');
++    seen.add(id);
++    pairs.push([id, value]);
++  }
++  return Object.fromEntries(pairs);
++}
++export function mapProgressIdentity<T extends object>(
++  value: T,
++  identity: LessonIdentity,
++  legacy = false,
++): T {
++  const state = structuredClone(value) as Record<string, unknown>;
++  if (
++    state.contentVersion !== undefined &&
++    state.contentVersion !== identity.lesson.id &&
++    state.contentVersion !== identity.legacyVersion
++  )
++    throw new Error('CONTENT_VERSION_MISMATCH');
++  if (state.currentActivityId !== undefined)
++    state.currentActivityId = mapActivityId(
++      state.currentActivityId as string,
++      identity.activities,
++      legacy,
++    );
++  for (const key of [
++    'completedActivityIds',
++    'queueOrder',
++    'navigationHistory',
++  ]) {
++    if (state[key] !== undefined) {
++      if (!Array.isArray(state[key])) throw new Error('INVALID_PROGRESS_ARRAY');
++      state[key] = (state[key] as string[]).map((id) =>
++        mapActivityId(id, identity.activities, legacy),
++      );
++    }
++  }
++  for (const key of ['answers', 'readingPositions']) {
++    if (state[key] !== undefined) {
++      if (
++        !state[key] ||
++        typeof state[key] !== 'object' ||
++        Array.isArray(state[key])
++      )
++        throw new Error('INVALID_PROGRESS_RECORD');
++      state[key] = mapActivityRecord(
++        state[key] as Record<string, unknown>,
++        identity.activities,
++        legacy,
++      );
++    }
++  }
++  if (state.contentVersion !== undefined)
++    state.contentVersion = legacy ? identity.legacyVersion : identity.lesson.id;
++  return state as T;
++}
+--- a/apps/api/src/learning/learning.contracts.ts
++++ b/apps/api/src/learning/learning.contracts.ts
+@@ -1,3 +1,4 @@
++import type { LessonIdentity } from './content-identity.js';
+ export interface Option {
+   id: string;
+   text: string;
+@@ -16,6 +17,7 @@
+ }
+ 
+ export interface Lesson {
++  identity?: LessonIdentity;
+   space?: 'study' | 'practice';
+   id: string;
+   unitId: string;
+--- a/apps/api/src/learning/catalog.service.ts
++++ b/apps/api/src/learning/catalog.service.ts
+@@ -1,5 +1,6 @@
+ import {
+   ForbiddenException,
++  ConflictException,
+   Injectable,
+   NotFoundException,
+ } from '@nestjs/common';
+@@ -80,16 +81,18 @@
+     const [courseRows] = await this.database
+       .getPool()
+       .execute<RowDataPacket[]>(
+-        'SELECT maCongKhai AS id, tenKhoaHoc AS title FROM KhoaHoc WHERE hienThi = true AND khongGian = ? ORDER BY thuTu, maCongKhai',
++        'SELECT maCongKhai AS id, maKhoaHoc AS canonicalId, tenKhoaHoc AS title FROM KhoaHoc WHERE hienThi = true AND khongGian = ? ORDER BY thuTu, maCongKhai',
+         [space],
+       );
+     const courses: {
+       id: string;
++      canonicalId?: string;
+       title: string;
+       availability: 'available' | 'coming-soon';
+       units: Unit[];
+     }[] = courseRows.map((course) => ({
+       id: course.id,
++      canonicalId:course.canonicalId,
+       title: course.title,
+       availability: 'coming-soon',
+       units: [],
+@@ -179,6 +182,9 @@
+     id: string,
+     space: LearningSpace = 'study',
+   ) {
++    const [tasks]=await this.database.getPool().execute<RowDataPacket[]>('SELECT maCongKhai FROM DeBaiViet WHERE maDeBai=? OR maCongKhai=?',[id,id]);
++    if(tasks.length!==1)throw new ConflictException('Content mapping is missing or ambiguous');
++    id=tasks[0].maCongKhai;
+     const { courses } = await this.catalog(accountId, space);
+     for (const course of courses) {
+       for (const unit of course.units) {
+@@ -206,6 +212,9 @@
+     id: string,
+     space: LearningSpace = 'study',
+   ): Promise<Lesson> {
++    const [matches] = await this.database.getPool().execute<RowDataPacket[]>('SELECT maCongKhai FROM BaiHoc WHERE maBaiHoc=? OR maCongKhai=?',[id,id]);
++    if(matches.length!==1)throw new ConflictException('Content mapping is missing or ambiguous');
++    id=matches[0].maCongKhai;
+     const catalog = await this.catalog(accountId, space);
+     const item = catalog.courses
+       .flatMap((course) => course.units)
+@@ -227,7 +236,7 @@
+   async lesson(id: string): Promise<Lesson> {
+     const [rows] = await this.database.getPool().execute<RowDataPacket[]>(
+       `SELECT b.*, h.maCongKhai AS unitPublicId,
+-      k.khongGian AS space, k.maCongKhai AS coursePublicId, k.tenKhoaHoc AS courseTitle, h.tenHocPhan AS unitTitle, h.thuTu AS unitNumber,
++      k.khongGian AS space, k.maKhoaHoc AS coursePk,k.maCongKhai AS coursePublicId, k.tenKhoaHoc AS courseTitle, h.tenHocPhan AS unitTitle, h.thuTu AS unitNumber,
+       n.tieuDe AS textTitle, n.cacCau AS sentences, n.thongTinBoSung AS textNotes
+       FROM BaiHoc b JOIN HocPhan h ON h.maHocPhan = b.hocPhanId
+       JOIN PhienBanKhoaHoc p ON p.maPhienBanKhoaHoc = h.phienBanKhoaHocId
+@@ -243,7 +252,7 @@
+     const [activities] = await this.database
+       .getPool()
+       .execute<RowDataPacket[]>(
+-        'SELECT maCongKhai, tieuDe, noiDungCongKhai FROM HoatDongBaiHoc WHERE baiHocId = ? ORDER BY thuTu',
++        'SELECT maHoatDong, maCongKhai, tieuDe, noiDungCongKhai FROM HoatDongBaiHoc WHERE baiHocId = ? ORDER BY thuTu',
+         [row.maBaiHoc],
+       );
+     return {
+@@ -257,6 +266,7 @@
+       unitNumber: row.unitNumber,
+       title: row.tieuDe,
+       contentVersion: row.phienBanNoiDung,
++      identity:{format:'legacy',lesson:{id:row.maBaiHoc,legacyId:row.maCongKhai},course:{id:row.coursePk,legacyId:row.coursePublicId},legacyVersion:row.phienBanNoiDung,activities:activities.map(a=>({id:a.maHoatDong,legacyId:a.maCongKhai}))},
+       notes: row.moTa ?? '',
+       centralText: {
+         title: row.textTitle,
+--- a/apps/api/src/learning/learning.controller.ts
++++ b/apps/api/src/learning/learning.controller.ts
+@@ -50,11 +50,10 @@
+     @Param('id') id: string,
+     @Query('space') space?: string,
+   ) {
+-    return this.catalog.accessibleLesson(
+-      request.authenticatedUser.id,
+-      id,
+-      parseSpace(space),
+-    );
++    return this.catalog.accessibleLesson(request.authenticatedUser.id,id,parseSpace(space)).then(value=>{
++      if(request.headers['x-syntaqma-content-ids']==='pk')return value;
++      const {identity,...legacy}=value;return legacy;
++    });
+   }
+ 
+   @Get('writing-tasks/:id')
+--- a/apps/api/src/learning/progress.service.ts
++++ b/apps/api/src/learning/progress.service.ts
+@@ -1,3 +1,4 @@
++import { mapProgressIdentity, mapActivityId } from './content-identity.js';
+ import { recordLearningActivity } from './learning-activity.js';
+ import {
+   BadRequestException,
+@@ -65,7 +66,7 @@
+         journey.maHanhTrinh,
+         record.maBaiHoc,
+         lesson.contentVersion,
+-        JSON.stringify(this.initial(lesson)),
++        JSON.stringify(mapProgressIdentity(this.initial(lesson),lesson.identity!)),
+       ],
+     );
+     const [[progress]] = await connection.execute<RowDataPacket[]>(
+@@ -80,7 +81,7 @@
+       row: progress,
+       state: restoreFlow(
+         lesson,
+-        jsonValue<LessonProgress>(progress.duLieuPhien),
++        mapProgressIdentity(jsonValue<LessonProgress>(progress.duLieuPhien),lesson.identity!,true),
+       ),
+       journeyId: journey.maHanhTrinh as string,
+     };
+@@ -114,6 +115,7 @@
+       lessonId,
+       space,
+     );
++    input={...input,activityId:mapActivityId(input.activityId,lesson.identity!.activities,true)};
+     const activity = lesson.activities.find(
+       (item) => item.id === input.activityId,
+     );
+@@ -265,7 +267,7 @@
+         WHERE maTienDoBaiHoc = ?`,
+         [
+           cursor.maHoatDong,
+-          JSON.stringify(state),
++          JSON.stringify(mapProgressIdentity(state,lesson.identity!)),
+           state.revision,
+           state.completed ? 'DaHoanThanh' : 'DangHoc',
+           JSON.stringify(result),
+--- a/apps/api/src/learning/grading.ts
++++ b/apps/api/src/learning/grading.ts
+@@ -53,7 +53,7 @@
+     (input.readingPart !== undefined &&
+       (!Number.isSafeInteger(input.readingPart) || input.readingPart < 0)) ||
+     typeof input.activityId !== 'string' ||
+-    input.activityId.length > 100
++    [...input.activityId].length > 191 || input.activityId.length===0
+   ) {
+     throw new BadRequestException('Yêu cầu lưu chưa hợp lệ.');
+   }
+--- a/apps/api/src/writing/writing.service.ts
++++ b/apps/api/src/writing/writing.service.ts
+@@ -42,6 +42,9 @@
+     publicId: string,
+     space: LearningSpace = 'study',
+   ) {
++    const [mapped]=await this.database.getPool().execute<RowDataPacket[]>('SELECT maCongKhai FROM DeBaiViet WHERE maDeBai=? OR maCongKhai=?',[publicId,publicId]);
++    if(mapped.length!==1)throw new ConflictException('Content mapping is missing or ambiguous');
++    publicId=mapped[0].maCongKhai;
+     const [existing] = await this.database.getPool().execute<RowDataPacket[]>(
+       `SELECT h.maHoSoBaiViet AS id FROM HoSoBaiViet h JOIN DeBaiViet d ON d.maDeBai = h.deBaiId
+       JOIN KhoaHoc k ON k.maKhoaHoc = d.khoaHocId
+@@ -157,6 +160,7 @@
+       throw new ConflictException(
+         'Bản nháp cũ chưa có bản chụp đề. Cần chuyển đổi dữ liệu trước khi sửa.',
+       );
++    const [[identity]]=await connection.execute<RowDataPacket[]>('SELECT d.maCongKhai AS taskId,k.maCongKhai AS courseId FROM DeBaiViet d LEFT JOIN HocPhan u ON u.maHocPhan=d.hocPhanId LEFT JOIN PhienBanKhoaHoc p ON p.maPhienBanKhoaHoc=u.phienBanKhoaHocId JOIN KhoaHoc k ON k.maKhoaHoc=CASE WHEN d.hocPhanId IS NULL THEN d.khoaHocId ELSE p.khoaHocId END WHERE d.maDeBai=?',[row.deBaiId]);
+     const [history] = await connection.execute<RowDataPacket[]>(
+       `SELECT p.maPhienBan AS id, p.soPhienBan AS version, p.noiDung AS content, p.danY AS outline,
+         p.soTu AS words, n.trangThai AS status, n.thoiDiemNop AS submittedAt,
+@@ -175,7 +179,7 @@
+       content: row.noiDungBanNhap ?? '',
+       outline: row.danY ?? '',
+       updatedAt: row.thoiDiemCapNhat,
+-      task: jsonValue<Record<string, unknown>>(row.anhChupDeBai),
++      task: {...jsonValue<Record<string, unknown>>(row.anhChupDeBai),id:identity.taskId,courseId:identity.courseId},
+       history: history.map((item) => ({
+         ...item,
+         feedback: item.feedback ? jsonValue(item.feedback) : null,

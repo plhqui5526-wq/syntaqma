@@ -9,6 +9,6 @@ export function spaceQuery(space: LearningSpace = 'study') {
 }
 
 export function unitTone(space: LearningSpace, number: number) {
-  if (space === 'practice') return number % 2 === 1 ? 'amber' : 'purple';
-  return number % 2 === 1 ? 'blue' : 'pink';
+  if (space === 'practice') return number % 2 === 1 ? 'pink' : 'purple';
+  return number % 2 === 1 ? 'purple' : 'blue';
 }

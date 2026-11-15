@@ -178,7 +178,7 @@ export function StaffLayout({
             className={styles.brand}
             onClick={() => setOpenKey(null)}
           >
-            <span aria-hidden="true">S</span>Syntaqma
+            Syntaqma
           </Link>
           {mobile && (
             <Button
@@ -271,7 +271,6 @@ export function StaffLayout({
       </aside>
       <main id="staff-content" className={styles.main} inert={mobile && open}>
         <header className={styles.pageHeader}>
-          <p className={styles.role}>{area?.title ?? 'Syntaqma'}</p>
           <h1 ref={heading} tabIndex={-1}>
             {current?.label ?? 'Chọn không gian làm việc'}
           </h1>

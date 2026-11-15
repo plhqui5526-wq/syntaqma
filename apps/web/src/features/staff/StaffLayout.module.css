@@ -2,22 +2,34 @@
  * Bố trí sidebar/khung nhân sự, trạng thái điều hướng và breakpoint khớp StaffLayout.tsx.
  */
 /**
- * Màu nhận diện vùng lấy từ data-tone, còn màu primary dùng chung cho điều hướng hiện tại.
+ * Màu vai trò kế thừa xuống các điều khiển trong vùng; màu chữ/nền vẫn trung tính.
  */
 .layout {
-  --staff-ink: #2455a3;
-  --staff-wash: #eaf1ff;
+  --staff-ink: var(--brand-indigo);
+  --staff-wash: #eff0fb;
   min-height: 100svh;
   color: var(--color-ink);
-  background: #f5f8fd;
+  background: var(--color-page);
 }
 .layout[data-tone='pink'] {
-  --staff-ink: #a42f70;
-  --staff-wash: #fbeaf3;
+  --staff-ink: var(--tone-pink);
+  --staff-wash: #fceef4;
+  --color-primary: var(--tone-pink);
+  --color-primary-hover: #a0144c;
+  --color-primary-pressed: #83103e;
+  --color-primary-soft: #f5d2e1;
+  --color-control-hover: #fceef4;
+  --color-control-pressed: #f8dce8;
 }
-.layout[data-tone='green'] {
-  --staff-ink: #237b50;
-  --staff-wash: #e6f5eb;
+.layout[data-tone='purple'] {
+  --staff-ink: var(--tone-purple);
+  --staff-wash: #f3eefb;
+  --color-primary: var(--tone-purple);
+  --color-primary-hover: #472091;
+  --color-primary-pressed: #381a73;
+  --color-primary-soft: #e4d8f5;
+  --color-control-hover: #f3eefb;
+  --color-control-pressed: #e8def6;
 }
 /**
  * Desktop giữ sidebar rộng 256px cố định; phần main chừa đúng chiều rộng này.
@@ -31,7 +43,7 @@
   padding: var(--space-6) var(--space-4);
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-4);
   border-right: 1px solid var(--color-border);
   background: var(--color-surface);
 }
@@ -48,7 +60,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
-  color: var(--color-primary);
+  color: var(--brand-indigo);
   text-decoration: none;
   font-size: 1.25rem;
   font-weight: 850;
@@ -67,7 +79,7 @@
   display: grid;
   gap: var(--space-2);
   color: var(--color-muted);
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   font-weight: 700;
 }
 .navigation {
@@ -84,20 +96,20 @@
   margin: 0 0 var(--space-2);
   padding-inline: var(--space-3);
   color: var(--color-muted);
-  font-size: 0.75rem;
+  font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.06em;
 }
 .group a {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 34px;
   margin-block: 4px;
   padding: 10px 12px;
   border-radius: var(--radius-control);
   color: var(--color-ink);
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-weight: 650;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -133,7 +145,7 @@
 }
 .footer > button {
   width: 100%;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
 }
 .learning {
   display: flex;
@@ -146,7 +158,7 @@
   text-align: center;
   text-decoration: none;
   color: var(--color-primary);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--color-surface-soft);
   font-size: 0.875rem;
   font-weight: 700;
@@ -170,30 +182,30 @@
   display: block;
   margin-top: 2px;
   color: var(--color-muted);
-  font-size: 0.75rem;
+  font-size: 0.65rem;
   overflow-wrap: anywhere;
 }
 .main {
   min-width: 0;
   margin-left: 256px;
-  padding: var(--space-8) clamp(24px, 3vw, 48px) var(--space-12);
+  padding: var(--space-8) clamp(20px, 3vw, 48px) var(--space-12);
 }
 .pageHeader {
   margin-bottom: var(--space-6);
 }
 .role {
   display: inline-block;
-  margin: 0 0 var(--space-3);
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  border-radius: 0;
   color: var(--staff-ink);
-  background: var(--staff-wash);
+  background: transparent;
   font-size: 0.8rem;
   font-weight: 700;
 }
 .pageHeader h1 {
   margin: 0;
-  font-size: clamp(1.6rem, 2.5vw, 2.15rem);
+  font-size: clamp(1.2rem, 1.5vw, 2.15rem);
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
@@ -228,7 +240,7 @@
   background: white;
   color: var(--color-primary);
   transform: translateY(-160%);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
 }
 .skip:focus {
   transform: translateY(0);

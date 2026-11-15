@@ -43,7 +43,7 @@ export async function publishTask(
       'INSERT INTO BoTieuChiDanhGia (maBoTieuChi,maCongKhai,maBoTieuChiGocId,soPhienBan,tieuDe,moTa) VALUES (?,?,?,?,?,?)',
       [
         rubricId,
-        `rubric-${randomUUID()}`,
+        rubricId,
         root,
         version,
         data.rubric.title,
@@ -54,28 +54,23 @@ export async function publishTask(
       const id = randomUUID();
       await c.execute(
         'INSERT INTO TieuChiDanhGia (maTieuChi,boTieuChiId,maCongKhai,tieuDe,moTa,thuTu) VALUES (?,?,?,?,?,?)',
-        [
-          id,
-          rubricId,
-          criterion.id,
-          criterion.title,
-          criterion.description,
-          i + 1,
-        ],
+        [id, rubricId, id, criterion.title, criterion.description, i + 1],
       );
-      for (const [j, l] of criterion.levels.entries())
+      for (const l of criterion.levels) {
+        const levelId = randomUUID();
         await c.execute(
           'INSERT INTO MucDanhGia (maMucDanhGia,tieuChiId,maCongKhai,nhan,moTa,diem,thuTu) VALUES (?,?,?,?,?,?,?)',
           [
-            randomUUID(),
+            levelId,
             id,
-            `level-${j + 1}`,
+            levelId,
             l.label,
             l.description,
             l.score,
-            j + 1,
+            criterion.levels.indexOf(l) + 1,
           ],
         );
+      }
     }
   }
   let version = 1;
@@ -88,7 +83,7 @@ export async function publishTask(
     version = Number(versions[0].soPhienBan) + 1;
   }
   const id = current?.taskId ?? randomUUID(),
-    publicId = `writing-${randomUUID()}`;
+    publicId = id;
   if (!current)
     await c.execute(
       'INSERT INTO DeBaiViet (maDeBai,khoaHocId,hocPhanId,maCongKhai,tieuDe,deBai,thoiDiemCapNhat) VALUES (?,?,?,?,?,?,NOW(3))',

@@ -46,8 +46,8 @@ try {
   await runMigrations(connection);
   await seedAccess(connection);
   await seedCourses(connection);
-  await importUnit(connection, await readUnitPackage());
-  await importWritingRubric(connection);
+  const { rubricId } = await importWritingRubric(connection);
+  await importUnit(connection, await readUnitPackage(), { rubricId });
   const id = randomUUID();
   await connection.execute(
     `INSERT INTO TaiKhoan (maTaiKhoan, email, matKhauBam, trangThai, thoiDiemXacMinhEmail, thoiDiemCapNhat)
@@ -140,7 +140,10 @@ try {
         (activity) => activity.id === state.currentActivityId,
       );
       const sourceActivity = sourceLesson.activities.find(
-        (activity) => activity.id === current.id,
+        (activity) =>
+          activity.id ===
+          (lesson.identity?.activities.find((a) => a.id === current.id)
+            ?.legacyId ?? current.id),
       );
       const part = state.readingPositions[current.id] ?? 0;
       const action = state.awaitingContinue
@@ -510,6 +513,12 @@ try {
   );
   state = results[0].data;
   assert.equal(state.published.version, 2);
+  assert.equal(state.published.submissionId, state.history.find((item) => item.attempt === 2).id);
+  const [[basis]] = await connection.execute(
+    'SELECT lanGuiCanCuId FROM BanNhapDeBaiViet WHERE maBanNhapDeBai=?',
+    [state.id],
+  );
+  assert.equal(basis.lanGuiCanCuId, state.published.submissionId);
   assert.ok(
     (await call(review, undefined, editor.cookie)).data.drafts.find(
       (d) => d.id === state.id,

@@ -1,3 +1,4 @@
+import { mapProgressIdentity, mapActivityId } from './content-identity.js';
 import { recordLearningActivity } from './learning-activity.js';
 import {
   BadRequestException,
@@ -33,8 +34,16 @@ export class ProgressService {
     private readonly catalog: CatalogService,
   ) {}
 
-  private initial(lesson: Lesson): LessonProgress {
-    return restoreFlow(lesson, {});
+  private normalize(state: LessonProgress, lesson: Lesson): LessonProgress {
+    try {
+      return mapProgressIdentity(state, lesson.identity!);
+    } catch {
+      throw new ConflictException({
+        code: 'PROGRESS_ID_MAPPING_REQUIRED',
+        message:
+          'Tiến độ chứa mã hoặc phiên bản chưa ánh xạ được. Dữ liệu gốc được giữ nguyên.',
+      });
+    }
   }
 
   private async lockProgress(
@@ -44,7 +53,7 @@ export class ProgressService {
   ) {
     const [[record]] = await connection.execute<RowDataPacket[]>(
       `SELECT b.maBaiHoc, h.phienBanKhoaHocId
-      FROM BaiHoc b JOIN HocPhan h ON h.maHocPhan = b.hocPhanId WHERE b.maCongKhai = ?`,
+      FROM BaiHoc b JOIN HocPhan h ON h.maHocPhan = b.hocPhanId WHERE b.maBaiHoc = ?`,
       [lesson.id],
     );
     if (!record) throw new NotFoundException('Không tìm thấy bài học.');
@@ -64,15 +73,15 @@ export class ProgressService {
         randomUUID(),
         journey.maHanhTrinh,
         record.maBaiHoc,
-        lesson.contentVersion,
-        JSON.stringify(this.initial(lesson)),
+        lesson.identity!.legacyVersion,
+        JSON.stringify(restoreFlow(lesson, {})),
       ],
     );
     const [[progress]] = await connection.execute<RowDataPacket[]>(
       'SELECT * FROM TienDoBaiHoc WHERE hanhTrinhId = ? AND baiHocId = ? FOR UPDATE',
       [journey.maHanhTrinh, record.maBaiHoc],
     );
-    if (progress.phienBanNoiDung !== lesson.contentVersion)
+    if (progress.phienBanNoiDung !== lesson.identity!.legacyVersion)
       throw new ConflictException(
         'Phiên bản nội dung đã khác tiến độ đang lưu.',
       );
@@ -80,7 +89,7 @@ export class ProgressService {
       row: progress,
       state: restoreFlow(
         lesson,
-        jsonValue<LessonProgress>(progress.duLieuPhien),
+        this.normalize(jsonValue<LessonProgress>(progress.duLieuPhien), lesson),
       ),
       journeyId: journey.maHanhTrinh as string,
     };
@@ -114,6 +123,19 @@ export class ProgressService {
       lessonId,
       space,
     );
+    try {
+      input = {
+        ...input,
+        activityId: mapActivityId(
+          input.activityId,
+          lesson.identity!.activities,
+        ),
+      };
+    } catch {
+      throw new BadRequestException(
+        'Hoạt động không có ánh xạ duy nhất trong bài học.',
+      );
+    }
     const activity = lesson.activities.find(
       (item) => item.id === input.activityId,
     );
@@ -126,7 +148,7 @@ export class ProgressService {
         lesson,
       );
       const [[storedActivity]] = await connection.execute<RowDataPacket[]>(
-        'SELECT maHoatDong FROM HoatDongBaiHoc WHERE baiHocId = ? AND maCongKhai = ?',
+        'SELECT maHoatDong FROM HoatDongBaiHoc WHERE baiHocId = ? AND maHoatDong = ?',
         [row.baiHocId, activity.id],
       );
       const activityId = storedActivity.maHoatDong as string;
@@ -256,7 +278,7 @@ export class ProgressService {
         ).length,
       };
       const [[cursor]] = await connection.execute<RowDataPacket[]>(
-        'SELECT maHoatDong FROM HoatDongBaiHoc WHERE baiHocId = ? AND maCongKhai = ?',
+        'SELECT maHoatDong FROM HoatDongBaiHoc WHERE baiHocId = ? AND maHoatDong = ?',
         [row.baiHocId, state.currentActivityId],
       );
       await connection.execute(

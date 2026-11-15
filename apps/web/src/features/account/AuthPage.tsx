@@ -10,6 +10,7 @@ import { signInDestination } from './sign-in-destination';
 import { ApiError } from '../../shared/api/request';
 import {
   hasSurveyResponses,
+  onboardingDraftSchema,
   responsesFromDraft,
 } from '../onboarding/model/survey';
 import {
@@ -49,12 +50,15 @@ export function AuthPage({ mode }: { mode: 'login' | 'register' }) {
     setBusy(true);
     try {
       if (registering) {
-        const survey = responsesFromDraft(readOnboardingDraft());
+        const routedDraft = onboardingDraftSchema.safeParse(state?.surveyDraft);
+        const survey = state?.skipSurvey
+          ? undefined
+          : responsesFromDraft(routedDraft.success ? routedDraft.data : readOnboardingDraft());
         const result = await accountApi.register({
           displayName,
           email,
           password,
-          survey: hasSurveyResponses(survey) ? survey : undefined,
+          survey: survey && hasSurveyResponses(survey) ? survey : undefined,
         });
         clearOnboardingDraft();
         setPassword('');

@@ -25,16 +25,12 @@ export const surveyStudyTimeSchema = z.enum([
   'ChuaCoLich',
 ]);
 
-export const surveyTopicSchema = z.enum([
-  'CuocSongHangNgay',
-  'HocTap',
-  'CongViec',
-  'MoiQuanHe',
-  'DuLich',
-  'CongNghe',
-  'CongDong',
-  'ChuaXacDinh',
-]);
+const surveyTopicSchema = z.string().min(1).max(100);
+export const surveyTopicOptionSchema = z.object({
+  code: surveyTopicSchema,
+  name: z.string(),
+});
+export type SurveyTopicOption = z.infer<typeof surveyTopicOptionSchema>;
 
 export const surveyResponsesSchema = z.object({
   purpose: surveyPurposeSchema.nullable(),

@@ -1,3 +1,4 @@
+import { validContentId } from '../learning/content-identity.js';
 import { BadRequestException } from '@nestjs/common';
 import { revisionInput } from '../authoring/authoring.validation.js';
 export type Rubric = {
@@ -58,8 +59,7 @@ export function parseTask(body: unknown) {
     const criteria = r.criteria.map((c) => {
       if (
         !c ||
-        !text(c.id, 64) ||
-        !/^[-a-zA-Z0-9]+$/.test(c.id) ||
+        !validContentId(c.id) ||
         ids.has(c.id) ||
         !text(c.title, 200) ||
         !text(c.description) ||

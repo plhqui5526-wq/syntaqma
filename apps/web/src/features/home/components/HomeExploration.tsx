@@ -7,24 +7,24 @@ export function HomeExploration() {
       <ExploreSection
         id="explore"
         marker="01 · Syntaqma là gì?"
-        title="Một nơi để học viết chậm, rõ và có chủ đích."
-        description="Syntaqma được xây như một lộ trình viết tiếng Anh dài hạn: từng ý được tách nhỏ, đi cùng ví dụ và một cơ hội tự suy nghĩ. Mục tiêu không phải tạo thêm áp lực hoàn thành, mà giúp người học hiểu mình đang luyện điều gì."
+        title="Một nơi để học viết"
+        description="Thay vì nhảy vào luyện đề ngay lập tức, người học sẽ được học theo một lộ trình giúp củng cố kỹ năng viết nền tảng."
         visual={<ClipboardVisual />}
       />
 
       <ExploreSection
         id="learning-spaces"
         marker="02 · Hai không gian"
-        title="Học tập và luyện tập song hành."
-        description="Không còn sợ việc quên đi kiến thức vừa mới học do đã có hai không gian học tập và luyện tập, giúp người học vừa tích lũy vừa củng cố kiến thức."
+        title="Học tập và luyện tập song hành"
+        description="Hai không gian học tập và luyện tập, giúp người học vừa tích lũy vừa củng cố kiến thức."
         visual={<LearningSpacesVisual />}
       />
 
       <ExploreSection
         id="lesson-rhythms"
         marker="03 · Nhịp của một bài học"
-        title="Đi từ nhận biết đến tự viết."
-        description="Mỗi chương và từng bài học sẽ có một cấu trúc nhất định, từ đó giúp người học đi từ cơ bản đến nâng cao mà không cảm thấy bị quá tải hay mất động lực."
+        title="Từ nhận biết đến tự viết"
+        description="Người học sẽ được làm quen với lý thuyết và làm các câu bài tập để có đủ nền tảng viết một bài luận."
         visual={<FlowVisual />}
       />
     </section>

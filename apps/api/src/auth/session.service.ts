@@ -101,7 +101,7 @@ export class SessionService {
         purpose: profile.purpose,
         confidence: profile.confidence,
         studyTime: profile.studyTime,
-        topics,
+        ...topics,
       },
     };
   }

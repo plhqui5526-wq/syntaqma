@@ -1,6 +1,3 @@
-import { surveyTopics } from './topics.js';
-export { surveyTopics } from './topics.js';
-
 export const surveyPurposes = [
   'NenTang',
   'HocTap',
@@ -47,7 +44,12 @@ export type SurveyConfidence = (typeof surveyConfidences)[number];
 
 export type SurveyStudyTime = (typeof surveyStudyTimes)[number];
 
-export type SurveyTopic = (typeof surveyTopics)[number];
+export type SurveyTopic = string;
+
+export interface SurveyTopicOption {
+  code: SurveyTopic;
+  name: string;
+}
 
 export type RoleName = (typeof roleNames)[number];
 
@@ -78,7 +80,7 @@ export interface AccountUserResponse {
   email: string;
   roles: RoleName[];
   permissions: PermissionName[];
-  survey?: SurveyInput;
+  survey?: SurveyInput & { topicDetails: SurveyTopicOption[] };
 }
 
 export interface AnonymousSessionResponse {

@@ -103,7 +103,7 @@ export class AiFeedbackService {
         true,
       );
       const [runs] = await c.execute<RowDataPacket[]>(
-        'SELECT * FROM LanGoiYAI WHERE baiNopId=? AND nguoiYeuCauId=? ORDER BY thoiDiemTao DESC,maLanGoi DESC LIMIT 5',
+        'SELECT r.*, j.baiNopId AS baiNopId FROM LanGoiYAI r JOIN CongViec j ON j.maCongViec=r.congViecId WHERE j.baiNopId=? AND r.nguoiYeuCauId=? ORDER BY r.thoiDiemTao DESC,r.maLanGoi DESC LIMIT 5',
         [submission, teacher],
       );
       return {
@@ -122,7 +122,7 @@ export class AiFeedbackService {
         true,
       );
       const [[run]] = await c.execute<RowDataPacket[]>(
-        'SELECT * FROM LanGoiYAI WHERE maLanGoi=? AND baiNopId=? AND nguoiYeuCauId=?',
+        'SELECT r.*, j.baiNopId AS baiNopId FROM LanGoiYAI r JOIN CongViec j ON j.maCongViec=r.congViecId WHERE r.maLanGoi=? AND j.baiNopId=? AND r.nguoiYeuCauId=?',
         [id, submission, teacher],
       );
       if (!run) throw new NotFoundException('Không tìm thấy gợi ý AI của bạn.');
@@ -139,7 +139,7 @@ export class AiFeedbackService {
         true,
       );
       const [[duplicate]] = await c.execute<RowDataPacket[]>(
-        'SELECT * FROM LanGoiYAI WHERE nguoiYeuCauId=? AND khoaYeuCau=?',
+        'SELECT r.*, j.baiNopId AS baiNopId FROM LanGoiYAI r JOIN CongViec j ON j.maCongViec=r.congViecId WHERE r.nguoiYeuCauId=? AND r.khoaYeuCau=?',
         [teacher, request.key],
       );
       if (duplicate) {
@@ -159,7 +159,7 @@ export class AiFeedbackService {
       const input = this.input(row),
         hash = aiInputHash(input);
       const [[cached]] = await c.execute<RowDataPacket[]>(
-        'SELECT * FROM LanGoiYAI WHERE baiNopId=? AND nguoiYeuCauId=? AND dauVaoHash=? AND phienBanPhanCong=? ORDER BY thoiDiemTao DESC,maLanGoi DESC LIMIT 1',
+        'SELECT r.*, j.baiNopId AS baiNopId FROM LanGoiYAI r JOIN CongViec j ON j.maCongViec=r.congViecId WHERE j.baiNopId=? AND r.nguoiYeuCauId=? AND r.dauVaoHash=? AND r.phienBanPhanCong=? ORDER BY r.thoiDiemTao DESC,r.maLanGoi DESC LIMIT 1',
         [submission, teacher, hash, assignment.phienBan],
       );
       if (cached && !request.regenerate)
@@ -175,8 +175,9 @@ export class AiFeedbackService {
         quota.ngayVietNam === day ? Number(quota.tokenDuPhongNgay) : 0;
       const [[counts]] = await c.execute<RowDataPacket[]>(
         `SELECT COUNT(*) AS allRuns,
-        COALESCE(SUM(baiNopId=?),0) AS submissionRuns,
-        COALESCE(SUM(thoiDiemTao>=?),0) AS todayRuns FROM LanGoiYAI WHERE nguoiYeuCauId=?`,
+        COALESCE(SUM(j.baiNopId=?),0) AS submissionRuns,
+        COALESCE(SUM(r.thoiDiemTao>=?),0) AS todayRuns FROM LanGoiYAI r
+        JOIN CongViec j ON j.maCongViec=r.congViecId WHERE r.nguoiYeuCauId=?`,
         [submission, start, teacher],
       );
       if (Number(counts!.submissionRuns) >= 2)

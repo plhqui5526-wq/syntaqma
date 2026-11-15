@@ -132,6 +132,32 @@ describe('account journey', () => {
     expect(screen.getByLabelText('Email')).toHaveValue('');
   });
 
+  it('presents the API topic label and carries the selected code when storage is blocked', async () => {
+    window.history.replaceState({}, '', '/survey');
+    writeOnboardingDraft({ ...emptyOnboardingDraft, currentStep: 3 });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('Storage blocked');
+    });
+    vi.spyOn(accountApi, 'topics').mockResolvedValue([
+      { code: 'NewTopic', name: 'Tên chủ đề từ API' },
+    ]);
+    const register = vi.spyOn(accountApi, 'register').mockResolvedValue({
+      status: 'verification-required', emailSent: true,
+    });
+    render(<App />);
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole('checkbox', { name: 'Tên chủ đề từ API' }));
+    await user.click(screen.getByRole('button', { name: 'Tiếp tục tạo tài khoản' }));
+    await user.type(screen.getByLabelText('Tên hiển thị'), 'Người học');
+    await user.type(screen.getByLabelText('Email'), 'learner@example.test');
+    await user.type(screen.getByLabelText('Mật khẩu'), 'a secure password');
+    await user.type(screen.getByLabelText('Nhập lại mật khẩu'), 'a secure password');
+    await user.click(screen.getByRole('button', { name: 'Tạo tài khoản' }));
+    expect(register).toHaveBeenCalledWith(expect.objectContaining({
+      survey: expect.objectContaining({ topics: ['NewTopic'] }),
+    }));
+  });
+
   it('does not confirm a link automatically and removes the token from the address bar', async () => {
     window.history.replaceState(
       {},

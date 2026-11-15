@@ -9,10 +9,82 @@ import { jsonValue } from './learning.contracts.js';
 import type { Activity, Lesson } from './learning.contracts.js';
 import type { LearningSpace } from './learning-space.js';
 import { readingPages } from './lesson-flow.js';
+import { ContentIdentifiers } from './content-identifiers.js';
+import { mapProgressIdentity } from './content-identity.js';
+import type { LessonProgress } from './learning.contracts.js';
 
 @Injectable()
 export class CatalogService {
-  constructor(private readonly database: DatabaseService) {}
+  constructor(
+    private readonly database: DatabaseService,
+    private readonly ids: ContentIdentifiers,
+  ) {}
+
+  async responseCatalog(
+    accountId: string,
+    space: LearningSpace,
+    canonical: boolean,
+  ) {
+    const result = await this.catalog(accountId, space);
+    if (canonical) return result;
+    return {
+      space,
+      courses: result.courses.map(({ legacyId, ...course }) => ({
+        ...course,
+        id: legacyId,
+        units: course.units.map((unit) => ({
+          ...unit,
+          writingTask: unit.writingTask
+            ? (({ legacyId, ...task }) => ({ ...task, id: legacyId }))(
+                unit.writingTask,
+              )
+            : null,
+          lessons: unit.lessons.map(({ legacyId, ...lesson }) => ({
+            ...lesson,
+            id: legacyId,
+          })),
+        })),
+      })),
+    };
+  }
+  responseLesson(lesson: Lesson, canonical: boolean) {
+    if (canonical) return lesson;
+    const { identity, ...result } = lesson;
+    return {
+      ...result,
+      id: identity!.lesson.legacyId,
+      courseId: identity!.course.legacyId,
+      contentVersion: identity!.legacyVersion,
+      activities: lesson.activities.map((a) => ({
+        ...a,
+        id: identity!.activities.find((x) => x.id === a.id)!.legacyId,
+      })),
+    };
+  }
+  async responseProgress(
+    id: string,
+    state: LessonProgress,
+    canonical: boolean,
+  ) {
+    return canonical
+      ? state
+      : mapProgressIdentity(state, await this.ids.lesson(id), true);
+  }
+  async responseTask(
+    accountId: string,
+    id: string,
+    space: LearningSpace,
+    canonical: boolean,
+  ) {
+    const task = await this.writingTask(accountId, id, space);
+    if (canonical) return task;
+    const { legacyId, ...rest } = task;
+    return {
+      ...rest,
+      id: legacyId,
+      courseId: await this.ids.legacyId('course', task.courseId),
+    };
+  }
 
   async catalog(accountId: string, space: LearningSpace = 'study') {
     const [staffAssignments] = await this.database
@@ -28,12 +100,12 @@ export class CatalogService {
     const canLearnOutOfOrder = staffAssignments.length > 0;
     const [rows] = await this.database.getPool().execute<RowDataPacket[]>(
       `SELECT
-      k.maCongKhai AS courseId, k.tenKhoaHoc AS courseTitle,
+      k.maKhoaHoc AS courseId, k.maCongKhai AS courseLegacyId, k.tenKhoaHoc AS courseTitle,
       h.maCongKhai AS unitId, h.tenHocPhan AS unitTitle, h.thuTu AS unitNumber,
-      b.maCongKhai AS lessonId, b.soBaiHoc AS lessonNumber, b.tieuDe AS lessonTitle,
+      b.maBaiHoc AS lessonId, b.maCongKhai AS lessonLegacyId, b.soBaiHoc AS lessonNumber, b.tieuDe AS lessonTitle,
       b.thoiLuongDuKienPhut AS estimatedMinutes, b.trangThai AS lessonState, t.trangThai AS progressStatus,
       n.tieuDe AS textTitle, n.cacCau AS sentences, n.thongTinBoSung AS textNotes,
-      d.maCongKhai AS writingId, d.tieuDe AS writingTitle, w.trangThai AS writingStatus,
+      d.maDeBai AS writingId, d.maCongKhai AS writingLegacyId, d.tieuDe AS writingTitle, w.trangThai AS writingStatus,
       d.deBai AS writingPrompt, d.huongDan AS writingInstructions, d.yeuCau AS requirements, d.soCauToiThieu AS minSentences, d.soCauToiDa AS maxSentences
       FROM KhoaHoc k JOIN PhienBanKhoaHoc p ON p.khoaHocId = k.maKhoaHoc
       JOIN HocPhan h ON h.phienBanKhoaHocId = p.maPhienBanKhoaHoc
@@ -59,6 +131,7 @@ export class CatalogService {
       centralText: Lesson['centralText'];
       writingTask: {
         id: string;
+        legacyId: string;
         title: string;
         access: 'locked' | 'available';
         status: string | null;
@@ -70,6 +143,7 @@ export class CatalogService {
       } | null;
       lessons: {
         id: string;
+        legacyId: string;
         number: string;
         title: string;
         estimatedMinutes: number;
@@ -80,26 +154,41 @@ export class CatalogService {
     const [courseRows] = await this.database
       .getPool()
       .execute<RowDataPacket[]>(
-        'SELECT maCongKhai AS id, tenKhoaHoc AS title FROM KhoaHoc WHERE hienThi = true AND khongGian = ? ORDER BY thuTu, maCongKhai',
+        'SELECT maKhoaHoc AS id, maCongKhai AS legacyId, tenKhoaHoc AS title FROM KhoaHoc WHERE hienThi = true AND khongGian = ? ORDER BY thuTu, maCongKhai',
         [space],
       );
     const courses: {
       id: string;
+      legacyId: string;
       title: string;
       availability: 'available' | 'coming-soon';
       units: Unit[];
     }[] = courseRows.map((course) => ({
       id: course.id,
+      legacyId: course.legacyId,
       title: course.title,
       availability: 'coming-soon',
       units: [],
     }));
     const completedBefore = new Map<string, boolean>();
+    const openUnits = new Set(
+      rows
+        .filter(
+          (row) =>
+            row.lessonState === 'SanSang' &&
+            jsonValue<{ text: string }[]>(row.sentences).some((sentence) =>
+              typeof sentence?.text === 'string' && sentence.text.trim(),
+            ) &&
+            (space === 'practice' || Boolean(row.writingPrompt?.trim())),
+        )
+        .map((row) => JSON.stringify([row.courseId, row.unitId])),
+    );
     for (const row of rows) {
       let course = courses.find((item) => item.id === row.courseId);
       if (!course) {
         course = {
           id: row.courseId,
+          legacyId: row.courseLegacyId,
           title: row.courseTitle,
           availability: 'coming-soon',
           units: [],
@@ -120,6 +209,7 @@ export class CatalogService {
           writingTask: row.writingPrompt
             ? {
                 id: row.writingId,
+                legacyId: row.writingLegacyId,
                 title: row.writingTitle,
                 access: 'locked',
                 status: row.writingStatus,
@@ -134,13 +224,16 @@ export class CatalogService {
         };
         course.units.push(unit);
       }
+      const unitOpen = openUnits.has(JSON.stringify([row.courseId, row.unitId]));
+      if (!unitOpen) unit.writingTask = null;
       if (!row.lessonId) continue;
-      const ready = row.lessonState === 'SanSang';
+      const ready = unitOpen && row.lessonState === 'SanSang';
       if (ready) course.availability = 'available';
       const completed = row.progressStatus === 'DaHoanThanh';
       const previousComplete = completedBefore.get(course.id) ?? true;
       unit.lessons.push({
         id: row.lessonId,
+        legacyId: row.lessonLegacyId,
         number: row.lessonNumber,
         title: row.lessonTitle,
         estimatedMinutes: row.estimatedMinutes,
@@ -171,7 +264,14 @@ export class CatalogService {
               : 'locked';
       }
     }
-    return { space, courses };
+    return {
+      space,
+      courses,
+      identity: {
+        format: 'pk' as const,
+        courses: courses.map((c) => ({ id: c.id, legacyId: c.legacyId })),
+      },
+    };
   }
 
   async writingTask(
@@ -179,6 +279,7 @@ export class CatalogService {
     id: string,
     space: LearningSpace = 'study',
   ) {
+    id = (await this.ids.resolve('task', id)).id;
     const { courses } = await this.catalog(accountId, space);
     for (const course of courses) {
       for (const unit of course.units) {
@@ -206,6 +307,7 @@ export class CatalogService {
     id: string,
     space: LearningSpace = 'study',
   ): Promise<Lesson> {
+    id = (await this.ids.resolve('lesson', id)).id;
     const catalog = await this.catalog(accountId, space);
     const item = catalog.courses
       .flatMap((course) => course.units)
@@ -225,14 +327,16 @@ export class CatalogService {
   }
 
   async lesson(id: string): Promise<Lesson> {
+    const identity = await this.ids.lesson(id);
+    id = identity.lesson.id;
     const [rows] = await this.database.getPool().execute<RowDataPacket[]>(
       `SELECT b.*, h.maCongKhai AS unitPublicId,
-      k.khongGian AS space, k.maCongKhai AS coursePublicId, k.tenKhoaHoc AS courseTitle, h.tenHocPhan AS unitTitle, h.thuTu AS unitNumber,
+      k.khongGian AS space, k.maKhoaHoc AS coursePublicId, k.tenKhoaHoc AS courseTitle, h.tenHocPhan AS unitTitle, h.thuTu AS unitNumber,
       n.tieuDe AS textTitle, n.cacCau AS sentences, n.thongTinBoSung AS textNotes
       FROM BaiHoc b JOIN HocPhan h ON h.maHocPhan = b.hocPhanId
       JOIN PhienBanKhoaHoc p ON p.maPhienBanKhoaHoc = h.phienBanKhoaHocId
       JOIN KhoaHoc k ON k.maKhoaHoc = p.khoaHocId JOIN NguLieuHocPhan n ON n.hocPhanId = h.maHocPhan
-      WHERE b.maCongKhai = ? AND b.trangThai = 'SanSang' AND k.hienThi = true AND p.trangThai = 'DaXuatBan'`,
+      WHERE b.maBaiHoc = ? AND b.trangThai = 'SanSang' AND k.hienThi = true AND p.trangThai = 'DaXuatBan'`,
       [id],
     );
     const row = rows[0];
@@ -243,7 +347,7 @@ export class CatalogService {
     const [activities] = await this.database
       .getPool()
       .execute<RowDataPacket[]>(
-        'SELECT maCongKhai, tieuDe, noiDungCongKhai FROM HoatDongBaiHoc WHERE baiHocId = ? ORDER BY thuTu',
+        'SELECT maHoatDong, maCongKhai, tieuDe, noiDungCongKhai FROM HoatDongBaiHoc WHERE baiHocId = ? ORDER BY thuTu',
         [row.maBaiHoc],
       );
     return {
@@ -256,7 +360,8 @@ export class CatalogService {
       unitTitle: row.unitTitle,
       unitNumber: row.unitNumber,
       title: row.tieuDe,
-      contentVersion: row.phienBanNoiDung,
+      contentVersion: id,
+      identity,
       notes: row.moTa ?? '',
       centralText: {
         title: row.textTitle,
@@ -266,7 +371,7 @@ export class CatalogService {
       activities: activities.map((activity) => {
         const content = jsonValue<Activity>(activity.noiDungCongKhai);
         return {
-          id: activity.maCongKhai,
+          id: activity.maHoatDong,
           title: activity.tieuDe,
           kind: content.kind,
           prompt: content.prompt,

@@ -1,19 +1,19 @@
 .page {
   min-height: 100vh;
-  background: #f5f8fd;
+  background: var(--color-surface);
   color: var(--color-ink);
 }
 
 .page[data-space='practice'] {
-  background: #fdfaff;
-}
-
-.unit[data-tone='amber'] h3 {
-  color: #98611b;
+  background: var(--color-surface);
 }
 
 .unit[data-tone='purple'] h3 {
-  color: #7650ad;
+  color: var(--tone-purple);
+}
+
+.unit[data-tone='blue'] h3 {
+  color: var(--brand-indigo);
 }
 .main {
   max-width: 1180px;
@@ -25,6 +25,7 @@
   font-size: clamp(1.6rem, 4vw, 2.3rem);
   line-height: 1.25;
   color: var(--color-ink);
+  margin-bottom: var(--space-2);
 }
 .main h2,
 .main h3 {
@@ -35,10 +36,10 @@
   color: var(--color-primary);
 }
 .main button:where(:not([data-variant])) {
-  border: 1px solid #9cb8de;
-  border-radius: 10px;
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-control);
   padding: 10px 16px;
-  color: #173d70;
+  color: var(--color-primary);
   background: white;
   cursor: pointer;
   font: inherit;
@@ -51,7 +52,7 @@
   cursor: default;
 }
 .main :focus-visible {
-  outline: 3px solid #054fce;
+  outline: 3px solid var(--color-primary);
   outline-offset: 3px;
 }
 .main summary {
@@ -71,16 +72,17 @@
   margin-bottom: 6px;
 }
 .muted {
-  color: #536b85;
+  color: var(--color-muted);
   font-size: 0.92rem;
   white-space: pre-line;
 }
 .unit {
-  border: 1px solid var(--color-border);
-  background: white;
-  padding: 26px;
-  border-radius: 18px;
-  margin: 22px 0;
+  border: 0;
+  background: transparent;
+  padding: var(--space-8) 0;
+  border-radius: 0;
+  margin: var(--space-8) 0;
+  border-top: 1px solid var(--color-border);
 }
 .unitHeading {
   display: flex;
@@ -96,10 +98,10 @@
   margin: 0;
 }
 .unit[data-tone='pink'] h3 {
-  color: #a52a6c;
+  color: var(--tone-pink);
 }
 .unitProgress {
-  color: #536b85;
+  color: var(--color-muted);
   font-size: 0.85rem;
   margin: 0;
   white-space: nowrap;
@@ -124,7 +126,7 @@
 }
 .lessonLink small {
   display: block;
-  color: #536b85;
+  color: var(--color-muted);
 }
 .status {
   white-space: nowrap;
@@ -136,7 +138,7 @@
 }
 .centralText {
   background: #f0f5fd;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 16px 20px;
   margin: 12px 0 22px;
 }
@@ -171,7 +173,7 @@
 }
 .steps button[aria-current] {
   background: #dceaff;
-  border-color: #054fce;
+  border-color: var(--color-primary);
 }
 .steps span {
   font-weight: 800;
@@ -181,7 +183,7 @@
   background: white;
   padding: 28px;
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
 }
 .prompt {
   font-size: 1.05rem;
@@ -193,14 +195,14 @@
 }
 .choices legend {
   font-size: 0.9rem;
-  color: #536b85;
+  color: var(--color-muted);
 }
 .choices label {
   display: flex;
   align-items: baseline;
   gap: 12px;
   border: 1px solid #cad9ec;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 12px;
   margin: 10px 0;
   cursor: pointer;
@@ -216,7 +218,7 @@
   width: 100%;
   padding: 12px;
   border: 1px solid #9cb8de;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   font: inherit;
   background: white;
   color: var(--color-ink);
@@ -233,30 +235,30 @@
   margin: 8px 0;
 }
 .main .primary {
-  background: #054fce;
-  border-color: #054fce;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
   color: white;
 }
 .main .primary:hover:not(:disabled) {
-  background: #194e9f;
+  background: var(--color-primary-hover);
 }
 .success {
   color: #126343;
   background: #e9f7ef;
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
 }
 .feedback {
   color: #74531e;
   background: #fff5dc;
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
 }
 .error {
   color: #8d2534;
   background: #fff0f1;
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
 }
 .activityNavigation {
   display: flex;

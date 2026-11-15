@@ -74,8 +74,8 @@ export async function acceptanceContext(webOrigin = 'http://127.0.0.1:5190') {
     await runMigrations(c);
     await seedAccess(c);
     await seedCourses(c);
-    await importUnit(c, await readUnitPackage());
-    await importWritingRubric(c);
+    const { rubricId } = await importWritingRubric(c);
+    await importUnit(c, await readUnitPackage(), { rubricId });
     process.env.DATABASE_URL =
       process.env.TEST_DATABASE_URL ?? process.env.SHADOW_DATABASE_URL;
     process.env.WEB_ORIGIN = webOrigin;

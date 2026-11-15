@@ -288,6 +288,89 @@ export async function acceptanceScenario(ctx) {
   check(
     'content → assignment → revision and new assignment → approval/publication → independent Practice progress → correct editor report',
   );
+
+  const taskAuthor = '/api/writing-authoring/drafts';
+  const currentPracticeUnit = (await ok(u.teacher, taskAuthor + '/contexts')).units.find(
+    (x) => x.space === 'practice' && x.course === target.course && x.number === target.number,
+  );
+  assert.ok(currentPracticeUnit);
+  let practiceDraft = await ok(u.teacher, taskAuthor, {
+    unitId: currentPracticeUnit.id,
+    key: key(),
+    inherit: false,
+  });
+  const taskPath = taskAuthor + '/' + practiceDraft.id;
+  const taskReview = '/api/writing-editorial/drafts/' + practiceDraft.id;
+  const title = 'DEMO · Practice: describe a hobby';
+  practiceDraft = await ok(u.teacher, taskPath + '/save', {
+    revision: practiceDraft.revision,
+    key: key(),
+    data: {
+      ...practiceDraft.data,
+      title,
+      prompt: 'Describe a hobby you enjoy.',
+      requirements: ['Explain why you enjoy the hobby.'],
+    },
+  });
+  practiceDraft = await ok(u.teacher, taskPath + '/submit', {
+    revision: practiceDraft.revision,
+    key: key(),
+  });
+  queue = await ok(u.admin, '/api/assignments?queue=content&status=waiting');
+  job = queue.jobs.find((item) => item.title === title && item.type === 'task');
+  assert.ok(job);
+  await assign(job, u.editor);
+  practiceDraft = await ok(u.editor, taskReview + '/decision', {
+    revision: practiceDraft.revision,
+    key: key(),
+    decision: 'approve',
+    note: 'Ready.',
+  });
+  practiceDraft = await ok(u.editor, taskReview + '/publish', {
+    revision: practiceDraft.revision,
+    key: key(),
+  });
+  assert.equal(practiceDraft.published.submissionId, practiceDraft.history[0].id);
+  const updatedPractice = await ok(u.writer, '/api/learning/catalog?space=practice');
+  const unitWithTask = updatedPractice.courses.flatMap((course) => course.units)
+    .find((item) => item.writingTask?.title === title);
+  assert.ok(unitWithTask);
+  for (const item of unitWithTask.lessons) await completeLesson(u.writer, item.id, 'practice');
+  let practiceWorkspace = await ok(
+    u.writer,
+    '/api/writing/tasks/' + encodeURIComponent(unitWithTask.writingTask.id) + '/open?space=practice',
+    {},
+  );
+  const practiceWorkspacePath = '/api/writing/workspaces/' + practiceWorkspace.id;
+  practiceWorkspace = await ok(u.writer, practiceWorkspacePath + '/draft', {
+    revision: practiceWorkspace.revision,
+    key: key(),
+    content: 'I like drawing because it helps me relax.',
+    outline: '',
+  });
+  await ok(u.writer, practiceWorkspacePath + '/submissions', {
+    revision: practiceWorkspace.revision,
+    key: key(),
+  });
+  queue = await ok(u.admin, '/api/assignments?queue=writing&status=waiting&space=practice');
+  job = queue.jobs.find((item) => item.senderId === u.writer.id && item.title === title);
+  assert.ok(job);
+  await assign(job, u.teacher);
+  const [[practiceSubmission]] = await c.execute(
+    'SELECT maBaiNop AS id FROM BaiNopViet WHERE hoSoBaiVietId=?',
+    [practiceWorkspace.id],
+  );
+  const practiceFeedback = '/api/feedback/submissions/' + practiceSubmission.id;
+  assert.equal((await ok(u.teacher, practiceFeedback)).task.rubric, null);
+  await ok(u.teacher, practiceFeedback + '/draft', {
+    revision: 0,
+    key: key(),
+    feedback: { ...feedback, criteria: [] },
+  });
+  await ok(u.teacher, practiceFeedback + '/publish', { revision: 1, conclusion: 'complete' });
+  assert.equal((await ok(u.writer, practiceWorkspacePath)).history[0].feedback.overall, feedback.overall);
+  check('optional Practice task is published from its approved submission and can be graded without a rubric');
+
   return {
     workspaceId: workspace.id,
     studyTaskId: 'writing-1-unit-1-docx-v4-writing',

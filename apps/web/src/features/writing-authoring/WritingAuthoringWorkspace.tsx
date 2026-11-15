@@ -246,29 +246,24 @@ function TaskEditor({
   onSuccessor: (next: TaskDetail) => void;
 }) {
   const key = `syntaqma:task-authoring:${actor}:${initial.id}:${editor ? 'review' : 'draft'}`;
-  const [backupRead] = useState(() => readBackup(key));
+  const [recovery] = useState(() => {
+    const stored = readBackup(key);
+    const value = stored.value as { revision: number; data: unknown } | null;
+    if (!value || !Number.isSafeInteger(value.revision)) {
+      return { backup: null, failed: stored.failed };
+    }
+    const parsed = taskDraftSchema.safeParse(value.data);
+    const backup = parsed.success ? { revision: value.revision, data: parsed.data } : null;
+    return { backup, failed: stored.failed };
+  });
+  const { backup } = recovery;
   const noteKey = key + ':note:' + (initial.history[0]?.id ?? 'none');
   const [legacyNote] = useState(() => readTextBackup(key + ':note'));
   const [noteRead] = useState(() => readTextBackup(noteKey));
   const [storageError, setStorageError] = useState(
-    backupRead.failed || noteRead.failed,
+    recovery.failed || noteRead.failed,
   );
   const requestBusy = useRef(false);
-  const [backup] = useState(() => {
-    try {
-      const x = backupRead.value as { revision: number; data: unknown } | null;
-      return x &&
-        Number.isSafeInteger(x.revision) &&
-        taskDraftSchema.safeParse(x.data).success
-        ? {
-            revision: x.revision as number,
-            data: taskDraftSchema.parse(x.data),
-          }
-        : null;
-    } catch {
-      return null;
-    }
-  });
   const [server, setServer] = useState(initial);
   const [data, setData] = useState<TaskDraft>(
     editor ? initial.data : (backup?.data ?? initial.data),
@@ -288,17 +283,16 @@ function TaskEditor({
   const editable =
     !editor && ['BanNhap', 'CanChinhSua'].includes(server.status);
   const shownData = !editor && !editable ? server.data : data;
-  const recoveryData =
-    !editor && !editable
-      ? JSON.stringify(data) !== JSON.stringify(server.data)
-        ? data
-        : backup && JSON.stringify(backup.data) !== JSON.stringify(server.data)
-          ? backup.data
-          : null
-      : null;
-  const dirty =
-    (!editor && JSON.stringify(data) !== JSON.stringify(server.data)) ||
-    (editor && Boolean(note.trim()));
+  const hasDraftChanges =
+    !editor && JSON.stringify(data) !== JSON.stringify(server.data);
+  let recoveryData = null;
+  if (!editor && !editable) {
+    if (hasDraftChanges) recoveryData = data;
+    else if (backup && JSON.stringify(backup.data) !== JSON.stringify(server.data)) {
+      recoveryData = backup.data;
+    }
+  }
+  const dirty = hasDraftChanges || (editor && Boolean(note.trim()));
   const blocker = useBlocker(dirty || busy);
   useEffect(() => {
     const listener = (e: BeforeUnloadEvent) => {
@@ -328,6 +322,10 @@ function TaskEditor({
   }
   async function save() {
     if (!editable || requestBusy.current) return null;
+    if (!dirty && revision.current === server.revision) {
+      setNotice('Đã lưu nháp đề viết.');
+      return server;
+    }
     requestBusy.current = true;
     setBusy(true);
     setError('');
@@ -339,6 +337,8 @@ function TaskEditor({
         saveKey.current,
       );
       accept(next);
+      setData(next.data);
+      saveKey.current = crypto.randomUUID();
       setNotice('Đã lưu nháp đề viết.');
       return next;
     } catch (e) {
@@ -633,6 +633,7 @@ function TaskEditor({
                 : h.decision
                   ? 'Yêu cầu sửa'
                   : 'Chờ duyệt'}
+              {server.published?.submissionId === h.id && ' · Dùng để xuất bản'}
             </summary>
             <p>{h.note}</p>
             <TaskPreview data={h.data} />

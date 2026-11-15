@@ -166,6 +166,7 @@ it('keeps browser-storage failure separate from a successful task save', async (
   });
   fireEvent.click(screen.getByRole('button', { name: 'Lưu nháp đề viết' }));
   await screen.findByText('Đã lưu nháp đề viết.');
+  fireEvent.click(screen.getByRole('button', { name: 'Lưu nháp đề viết' }));
   expect(save).toHaveBeenCalledTimes(1);
   expect(screen.getByRole('alert')).toHaveTextContent(
     'Không truy cập được bản dự phòng',

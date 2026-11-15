@@ -48,7 +48,11 @@
     "test:cdm:preparation": "node --test database/cdm-b0/preparation.test.mjs",
     "test:cdm:integration": "bun run build && node database/cdm-sync.integration.mjs",
     "cdm:b1:preflight": "node database/cdm-b1-preflight.mjs",
-    "test:cdm:b1": "bun run build && node database/cdm-b1.integration.mjs"
+    "test:cdm:b1": "bun run build && node database/cdm-b1.integration.mjs",
+    "build:b2:test": "node database/cdm-b2/build.mjs",
+    "test:cdm:b2": "bun run build:b2:test && node database/cdm-b2.integration.mjs",
+    "test:cdm:b2:regression": "node database/cdm-b2/regressions.mjs",
+    "cdm:b2:preflight": "node database/cdm-b2-preflight.mjs"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

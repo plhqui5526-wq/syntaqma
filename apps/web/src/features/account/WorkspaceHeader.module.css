@@ -1,5 +1,5 @@
 /**
- * Style pill/avatar dùng chung; data/aria từ component quyết định trạng thái.
+ * Style điều hướng/avatar dùng chung; data/aria từ component quyết định trạng thái.
  */
 .workspace,
 .workspaceContent {
@@ -18,7 +18,7 @@
 }
 
 /**
- * Ba cột đặt thương hiệu, pill ở giữa và avatar; giữ vùng chạm tối thiểu cho điều khiển.
+ * Ba cột đặt thương hiệu, điều hướng ở giữa và avatar; giữ vùng chạm tối thiểu cho điều khiển.
  */
 .header {
   --pill-item: 108px;
@@ -30,7 +30,7 @@
   gap: 8px;
   padding: 12px max(12px, env(safe-area-inset-right), 4vw) 12px
     max(12px, env(safe-area-inset-left), 4vw);
-  border-bottom: 1px solid #dce5ef;
+  border-bottom: 1px solid var(--color-border);
   background: white;
   color: var(--color-ink);
   line-height: 1.4;
@@ -67,9 +67,9 @@
   align-items: center;
   gap: var(--pill-gap);
   padding: 4px;
-  border: 1px solid #dce5ef;
-  border-radius: 999px;
-  background: #f5f8fd;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-soft);
 }
 
 .pill :focus-visible {
@@ -85,7 +85,7 @@
   bottom: 4px;
   left: 4px;
   width: var(--pill-item);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: var(--color-primary);
   pointer-events: none;
   transform: translateX(0);
@@ -104,7 +104,7 @@
   min-height: 44px;
   padding: 0 6px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 750;
@@ -127,12 +127,12 @@
 
 @media (hover: hover) {
   .tab[href]:not([aria-current]):hover {
-    background: #eaf1ff;
+    background: var(--color-control-hover);
   }
 }
 
 .links a:hover {
-  background: #eaf1ff;
+  background: var(--color-control-hover);
 }
 
 /**
@@ -145,12 +145,12 @@
 .avatar {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   border: 1px solid #d3e1fa;
   border-radius: 50%;
-  background: #eaf1ff;
+  background: var(--color-control-hover);
   color: var(--color-primary);
   font: inherit;
   font-weight: 800;
@@ -164,8 +164,8 @@
   max-height: min(75dvh, 38rem);
   overflow: auto;
   padding: 16px;
-  border: 1px solid #dce5ef;
-  border-radius: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
   background: white;
   box-shadow: 0 12px 36px #243a5326;
   overflow-wrap: anywhere;
@@ -203,7 +203,7 @@
 
 .links {
   display: grid;
-  border-top: 1px solid #dce5ef;
+  border-top: 1px solid var(--color-border);
   padding-top: 6px;
 }
 
@@ -212,7 +212,7 @@
   align-items: center;
   min-height: 44px;
   padding: 4px 8px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   color: var(--color-primary);
   text-decoration: none;
 }

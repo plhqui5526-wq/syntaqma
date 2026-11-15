@@ -64,7 +64,7 @@ try {
     { lessons: 7, activities: 77, policies: 56, texts: 1, tasks: 1 },
   );
   const [[task]] = await connection.query(
-    'SELECT soTuToiThieu, soTuToiDa, soCauToiThieu, soCauToiDa, boTieuChiDanhGiaId FROM DeBaiViet',
+    'SELECT maDeBai, soTuToiThieu, soTuToiDa, soCauToiThieu, soCauToiDa, boTieuChiDanhGiaId FROM DeBaiViet',
   );
   assert.equal(task.soTuToiThieu, null);
   assert.equal(task.boTieuChiDanhGiaId, null);
@@ -130,6 +130,10 @@ try {
     return { status: response.status, data: await response.json() };
   }
   const path = `/lessons/${content.lessons[0].id}`;
+  await connection.execute('UPDATE DeBaiViet SET hienThi=false WHERE maDeBai=?', [task.maDeBai]);
+  assert.equal((await call(path, undefined, learner.cookie)).status, 403);
+  assert.equal((await call(path, undefined, teacher.cookie)).status, 403);
+  await connection.execute('UPDATE DeBaiViet SET hienThi=true WHERE maDeBai=?', [task.maDeBai]);
   assert.equal((await call('/catalog', undefined, '')).status, 401);
   assert.equal((await call('/catalog', undefined, teacher.cookie)).status, 200);
   assert.equal(

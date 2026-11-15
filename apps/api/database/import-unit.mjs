@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { openDatabase } from './connection.mjs';
 import { migrationStatus } from './migrate.mjs';
+import { importWritingRubric } from './import-writing-rubric.mjs';
 
 const kinds = {
   reading: 'Doc',
@@ -65,7 +66,7 @@ export async function readUnitPackage(
   return content;
 }
 
-export async function importUnit(connection, content) {
+export async function importUnit(connection, content, { rubricId = null } = {}) {
   const checksum = createHash('sha256')
     .update(JSON.stringify(content))
     .digest('hex');
@@ -80,8 +81,8 @@ export async function importUnit(connection, content) {
       [courseId, content.course.id, content.course.title],
     );
     const [[course]] = await connection.execute(
-      'SELECT maKhoaHoc FROM KhoaHoc WHERE maCongKhai = ? FOR UPDATE',
-      [content.course.id],
+      'SELECT maKhoaHoc FROM KhoaHoc WHERE maKhoaHoc = ? FOR UPDATE',
+      [courseId],
     );
     if (course.maKhoaHoc !== courseId)
       throw new Error('Mã khóa học đang thuộc dữ liệu khác; không tự ghi đè.');
@@ -130,8 +131,8 @@ export async function importUnit(connection, content) {
     );
     const task = content.unit.writingTask;
     await connection.execute(
-      `INSERT INTO DeBaiViet (maDeBai, khoaHocId, hocPhanId, maCongKhai, tieuDe, deBai, huongDan, soCauToiThieu, soCauToiDa, yeuCau, thoiDiemCapNhat)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(3))`,
+      `INSERT INTO DeBaiViet (maDeBai, khoaHocId, hocPhanId, maCongKhai, tieuDe, deBai, huongDan, soCauToiThieu, soCauToiDa, yeuCau, boTieuChiDanhGiaId, thoiDiemCapNhat)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(3))`,
       [
         `${unitId}:writing`,
         courseId,
@@ -143,6 +144,7 @@ export async function importUnit(connection, content) {
         task.minSentences,
         task.maxSentences,
         JSON.stringify(task.requirements),
+        rubricId,
       ],
     );
     for (const [index, lesson] of content.lessons.entries()) {
@@ -217,7 +219,10 @@ if (process.argv[1]?.replaceAll('\\', '/').endsWith('/import-unit.mjs')) {
       const state = await migrationStatus(connection);
       if (!state.managed || state.pending.length)
         throw new Error('Cần áp dụng các migration trước khi nhập nội dung.');
-      console.log(JSON.stringify(await importUnit(connection, content)));
+      const options = process.argv.includes('--with-rubric')
+        ? await importWritingRubric(connection)
+        : {};
+      console.log(JSON.stringify(await importUnit(connection, content, options)));
     }
   } catch (error) {
     console.error(

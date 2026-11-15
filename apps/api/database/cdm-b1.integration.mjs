@@ -133,12 +133,12 @@ try {
   const [catalogue] = await upgraded.connection.query(
     'SELECT maChuDe,tenChuDe FROM ChuDe ORDER BY maChuDe',
   );
-  const { topicCatalogue } = await import('../dist/auth/topics.js');
+  const { catalogue: expectedCatalogue } = JSON.parse(
+    await readFile(new URL('./cdm-b1/browser-contracts.json', import.meta.url), 'utf8'),
+  );
   assert.deepEqual(
     catalogue,
-    topicCatalogue
-      .map((t) => ({ maChuDe: t.code, tenChuDe: t.name }))
-      .sort((a, b) => a.maChuDe.localeCompare(b.maChuDe)),
+    expectedCatalogue,
   );
   assert.equal(
     (
