@@ -2,9 +2,7 @@
  * Style orb trang chủ, trạng thái mở/hover/focus và chuyển động trang trí.
  */
 .orb {
-  --orb-size: clamp(16rem, 25vw, 20rem);
-
-  inline-size: var(--orb-size);
+  inline-size: clamp(16rem, 25vw, 20rem);
   aspect-ratio: 1;
   border-radius: 50%;
 

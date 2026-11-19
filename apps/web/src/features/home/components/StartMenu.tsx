@@ -20,6 +20,7 @@ export function StartMenu({ isOpen }: StartMenuProps) {
       id="start-options"
       className={styles.menu}
       data-state={isOpen ? 'open' : 'closed'}
+      data-session={session.status}
       aria-hidden={!isOpen}
       inert={!isOpen}
     >

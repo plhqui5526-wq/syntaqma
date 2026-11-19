@@ -1,17 +1,22 @@
 .inner {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem;
+  gap: 3rem;
   align-items: center;
 
   position: relative;
 
-  padding: 10vw;
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding: 5rem 4rem;
 }
 
 @media (max-width: 48rem) {
   .inner {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 2rem 1rem;
   }
 }
 
@@ -36,14 +41,14 @@
   color: var(--color-ink);
   font-size: clamp(2rem, 5vw, 4rem);
   font-weight: 600;
-  line-height: 0.98;
+  line-height: 1.13;
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .description {
   max-inline-size: 34rem;
-  margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+  margin: var(--space-3) 0 0;
 
   color: var(--color-ink);
   font-size: clamp(1rem, 1.5vw, 1.15rem);

@@ -5,7 +5,8 @@
   opacity: 0;
   visibility: hidden;
 
-  inline-size: min(100%, 36rem);
+  inline-size: 100%;
+  max-inline-size: 36rem;
   min-block-size: 4rem;
 
   display: grid;
@@ -18,6 +19,11 @@
     opacity 220ms ease,
     transform 220ms ease,
     visibility 0s linear 220ms;
+}
+
+.menu[data-session='authenticated'] {
+  grid-template-columns: minmax(0, 17rem);
+  justify-content: center;
 }
 
 .menu[data-state='open'] {

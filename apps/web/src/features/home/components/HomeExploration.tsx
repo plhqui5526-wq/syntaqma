@@ -6,7 +6,7 @@ export function HomeExploration() {
     <section className={styles.exploration}>
       <ExploreSection
         id="explore"
-        marker="01 · Syntaqma là gì?"
+        marker="Syntaqma là gì?"
         title="Một nơi để học viết"
         description="Thay vì nhảy vào luyện đề ngay lập tức, người học sẽ được học theo một lộ trình giúp củng cố kỹ năng viết nền tảng."
         visual={<ClipboardVisual />}
@@ -14,15 +14,15 @@ export function HomeExploration() {
 
       <ExploreSection
         id="learning-spaces"
-        marker="02 · Hai không gian"
+        marker="Study và Practice"
         title="Học tập và luyện tập song hành"
-        description="Hai không gian học tập và luyện tập, giúp người học vừa tích lũy vừa củng cố kiến thức."
+        description="Study xây nền tảng viết. Practice giúp bạn luyện lại các kỹ năng đã học."
         visual={<LearningSpacesVisual />}
       />
 
       <ExploreSection
         id="lesson-rhythms"
-        marker="03 · Nhịp của một bài học"
+        marker="Nhịp của một bài học"
         title="Từ nhận biết đến tự viết"
         description="Người học sẽ được làm quen với lý thuyết và làm các câu bài tập để có đủ nền tảng viết một bài luận."
         visual={<FlowVisual />}

@@ -5,7 +5,8 @@
 .paperObject,
 .spacesObject,
 .flowObject {
-  inline-size: min(100%, 29rem);
+  inline-size: 100%;
+  max-inline-size: 29rem;
 }
 
 .paperObject {
