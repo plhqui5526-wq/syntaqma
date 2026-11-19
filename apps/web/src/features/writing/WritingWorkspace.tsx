@@ -41,7 +41,7 @@ export function WritingWorkspace({ initial }: { initial: Workspace }) {
         <section className={styles.workspace} aria-label="Không gian viết">
           <div className={styles.titleRow}>
             <h2>Bài viết của bạn</h2>
-            <span className={styles.badge}>{writingStatus(server.status)}</span>
+            <span className={styles.badge} data-status={server.status}>{writingStatus(server.status)}</span>
           </div>
           <div
             className={styles.tabs}
@@ -137,7 +137,7 @@ export function WritingWorkspace({ initial }: { initial: Workspace }) {
                 value={text.outline}
                 readOnly={disabled}
                 maxLength={10000}
-                rows={5}
+                rows={3}
                 onChange={(event) =>
                   draft.change('outline', event.target.value)
                 }
@@ -152,7 +152,7 @@ export function WritingWorkspace({ initial }: { initial: Workspace }) {
                 value={text.content}
                 readOnly={disabled}
                 maxLength={60000}
-                rows={13}
+                rows={9}
                 lang="en"
                 spellCheck
                 onChange={(event) =>
@@ -197,7 +197,7 @@ export function WritingWorkspace({ initial }: { initial: Workspace }) {
               )}
             </>
           ) : (
-            <div>
+            <div className={styles.submissionHistory} tabIndex={0} aria-label="Lịch sử bài nộp">
               <h3>Các phiên bản đã nộp</h3>
               {!server.history.length && (
                 <p>Chưa có lần nộp nào. Bản nháp vẫn nằm trong Soạn bài.</p>

@@ -59,7 +59,7 @@ export function WritingHub() {
                 vụ viết ở cuối lộ trình.
               </p>
             )}
-            <ul>
+            <ul tabIndex={0} aria-label="Danh sách bài viết">
               {data.workspaces.map((item) => (
                 <li key={item.id}>
                   <Link

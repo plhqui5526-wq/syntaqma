@@ -39,36 +39,6 @@ export function WritingBrief({ task }: { task: Workspace['task'] }) {
         <summary>Ngữ liệu trung tâm · {task.centralText.title}</summary>
         <CentralText text={task.centralText} />
       </details>
-      <details>
-        <summary>
-          Tiêu chí đánh giá {task.rubric ? `· ${task.rubric.title}` : ''}
-        </summary>
-        {task.rubric ? (
-          <>
-            <p>
-              {task.rubric.description} · Phiên bản {task.rubric.version}
-            </p>
-            {task.rubric.criteria.map((criterion) => (
-              <section key={criterion.id}>
-                <h3>{criterion.title}</h3>
-                <p>{criterion.description}</p>
-                <ul>
-                  {criterion.levels.map((level) => (
-                    <li key={level.score}>
-                      <strong>
-                        {level.label} ({level.score})
-                      </strong>{' '}
-                      — {level.description}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </>
-        ) : (
-          <p>Chưa có bộ tiêu chí cho đề này.</p>
-        )}
-      </details>
     </aside>
   );
 }
