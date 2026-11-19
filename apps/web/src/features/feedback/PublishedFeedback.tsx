@@ -1,4 +1,6 @@
 import type { Feedback } from './api';
+import { RubricLevel } from './RubricLevel';
+import styles from './Feedback.module.css';
 export function PublishedFeedback({
   feedback,
   conclusion,
@@ -8,16 +10,21 @@ export function PublishedFeedback({
 }: {
   feedback: Feedback;
   conclusion?: string | null;
-  criteria?: { id: string; title: string }[];
+  criteria?: { id: string; title: string; levels?: { score: number; label: string }[] }[];
   draft?: boolean;
   assistedByAi?: boolean;
 }) {
   return (
     <section aria-label="Phản hồi của giáo viên">
       <h3>
-        {draft
-          ? 'Bản dự phòng phản hồi'
-          : `Phản hồi của giáo viên · ${conclusion === 'complete' ? 'Hoàn thành' : 'Cần chỉnh sửa'}`}
+        {draft ? 'Bản dự phòng phản hồi' : (
+          <>
+            Phản hồi của giáo viên ·{' '}
+            <span className={styles.conclusion} data-tone={conclusion === 'complete' ? 'positive' : conclusion === 'revise' ? 'negative' : undefined}>
+              {conclusion === 'complete' ? 'Hoàn thành' : 'Cần chỉnh sửa'}
+            </span>
+          </>
+        )}
       </h3>
       {assistedByAi && <p>Phản hồi do Giáo viên công bố, có hỗ trợ AI.</p>}
       <h4>Nhận xét tổng quan</h4>
@@ -26,21 +33,24 @@ export function PublishedFeedback({
       <p style={{ whiteSpace: 'pre-wrap' }}>{feedback.strengths || '—'}</p>
       <h4>Ưu tiên chỉnh sửa</h4>
       <p style={{ whiteSpace: 'pre-wrap' }}>{feedback.priorities || '—'}</p>
-      {feedback.criteria.map((c) => (
-        <p key={c.criterionId}>
-          <strong>
-            {criteria?.find((x) => x.id === c.criterionId)?.title ?? 'Tiêu chí'}{' '}
-            · Mức {c.score}
-          </strong>
-          <br />
-          {c.comment}
-        </p>
-      ))}
-      {feedback.inline.map((c, i) => (
-        <blockquote key={i}>
-          <p style={{ whiteSpace: 'pre-wrap' }}>{c.quote}</p>
-          <p>{c.comment}</p>
-        </blockquote>
+      {feedback.criteria.map((item) => {
+        const criterion = criteria?.find((entry) => entry.id === item.criterionId);
+        return (
+          <p key={item.criterionId}>
+            <span className={styles.criterionTitle}>{criterion?.title ?? 'Tiêu chí'}</span>
+            {' · '}
+            <RubricLevel score={item.score} levels={criterion?.levels} />
+            <br />
+            {item.comment}
+          </p>
+        );
+      })}
+      {feedback.inline.length > 0 && <h4>Nhận xét theo đoạn</h4>}
+      {feedback.inline.map((item, index) => (
+        <div key={index} className={styles.inlineComment}>
+          <p><em>“{item.quote}”</em></p>
+          <p>→ {item.comment}</p>
+        </div>
       ))}
     </section>
   );

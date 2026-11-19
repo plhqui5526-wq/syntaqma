@@ -1,0 +1,12 @@
+.criterionTitle { font-weight: 600; }
+.level { font-weight: 800; }
+.level[data-tone='positive'],
+.conclusion[data-tone='positive'] { color: var(--color-success); }
+.level[data-tone='negative'],
+.conclusion[data-tone='negative'] { color: var(--color-danger); }
+.inlineComment {
+  margin-block: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.inlineComment p { margin: 4px 0; }

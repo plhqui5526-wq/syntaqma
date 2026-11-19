@@ -396,6 +396,8 @@ it('shows published feedback with its criterion and selected quote', () => {
   expect(
     screen.getByRole('region', { name: 'Phản hồi của giáo viên' }),
   ).toHaveTextContent('Cần chỉnh sửa');
-  expect(screen.getByText('Ngôn ngữ · Mức 2')).toBeInTheDocument();
-  expect(screen.getByText('Use am')).toBeInTheDocument();
+  expect(screen.getByRole('region', { name: 'Phản hồi của giáo viên' })).toHaveTextContent('Ngôn ngữ · Mức 2');
+  expect(screen.getByRole('heading', { name: 'Nhận xét theo đoạn' })).toBeInTheDocument();
+  expect(screen.getByText('“I is”').tagName).toBe('EM');
+  expect(screen.getByText('→ Use am')).toBeInTheDocument();
 });

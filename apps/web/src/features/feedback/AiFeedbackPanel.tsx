@@ -11,6 +11,8 @@ import { WritingDialog } from '../writing/WritingDialog';
 import { aiFeedbackApi } from './api';
 import type { AiSuggestion, FeedbackDetail } from './api';
 import styles from './AiFeedbackPanel.module.css';
+import feedbackStyles from './Feedback.module.css';
+import { RubricLevel } from './RubricLevel';
 
 type Pending = { key: string; regenerate: boolean; beforeIds: string[] };
 const statusText = {
@@ -200,17 +202,13 @@ export function AiFeedbackPanel({
     new Date(value).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
   return (
     <section className={styles.panel} aria-labelledby="ai-feedback-heading">
-      <div className={styles.heading}>
-        <div>
-          <span className={styles.eyebrow}>TRỢ LÝ CHẤM BÀI</span>
-          <h3 id="ai-feedback-heading">Gợi ý AI</h3>
-          <p>
-            Đọc, đối chiếu với bài viết và chỉnh sửa trước khi đưa vào phản hồi
-            của bạn.
-          </p>
-        </div>
-        <span className={styles.badge}>Giáo viên quyết định</span>
-      </div>
+      <header className={styles.heading}>
+        <h3 id="ai-feedback-heading">Gợi ý AI</h3>
+        <p>
+          Đối chiếu và chỉnh sửa gợi ý trước khi dùng. Giáo viên quyết định
+          nội dung phản hồi.
+        </p>
+      </header>
       <div className={styles.actions}>
         <Button
           variant="primary"
@@ -315,12 +313,54 @@ export function AiFeedbackPanel({
                 <>
                   <div className={styles.preview}>
                     <div>
-                      <h4>Nhận xét tổng quan</h4>
-                      <p>{selected.feedback.overall}</p>
-                      <h4>Điểm mạnh</h4>
-                      <p>{selected.feedback.strengths}</p>
-                      <h4>Ưu tiên chỉnh sửa</h4>
-                      <p>{selected.feedback.priorities}</p>
+                      {selected.feedback.overall.trim() && (
+                        <>
+                          <h4>Nhận xét tổng quan</h4>
+                          <p>{selected.feedback.overall}</p>
+                        </>
+                      )}
+                      {selected.feedback.strengths.trim() && (
+                        <>
+                          <h4>Điểm mạnh</h4>
+                          <p>{selected.feedback.strengths}</p>
+                        </>
+                      )}
+                      {selected.feedback.priorities.trim() && (
+                        <>
+                          <h4>Ưu tiên chỉnh sửa</h4>
+                          <p>{selected.feedback.priorities}</p>
+                        </>
+                      )}
+                      {selected.feedback.inline.length > 0 && (
+                        <details className={styles.inline}>
+                          <summary>
+                            Nhận xét theo đoạn ({selected.feedback.inline.length})
+                          </summary>
+                          {selected.feedback.inline.map((item, i) => (
+                            <div key={i} className={feedbackStyles.inlineComment}>
+                              <p><em>“{item.quote}”</em></p>
+                              <p>→ {item.comment}</p>
+                            </div>
+                          ))}
+                        </details>
+                      )}
+                      {!selected.canApply && (
+                        <p>
+                          Gợi ý này không còn áp dụng được theo phân công hoặc trạng
+                          thái bài hiện tại.
+                        </p>
+                      )}
+                      <Button
+                        disabled={
+                          !selected.canApply || locked || editorBusy || creating
+                        }
+                        onClick={() => {
+                          setApplyError('');
+                          setDialog('apply');
+                        }}
+                      >
+                        Áp dụng vào bản nháp
+                      </Button>
                     </div>
                     <div>
                       <h4>Gợi ý theo tiêu chí</h4>
@@ -330,18 +370,16 @@ export function AiFeedbackPanel({
                             submission.task.rubric?.criteria.find(
                               (x) => x.id === item.criterionId,
                             );
-                          const level = criterion?.levels.find(
-                            (x) => x.score === item.score,
-                          );
                           return (
                             <div
                               key={item.criterionId}
                               className={styles.criterion}
                             >
-                              <strong>
-                                {criterion?.title ?? 'Tiêu chí'} ·{' '}
-                                {level?.label ?? item.score}
-                              </strong>
+                              <span className={feedbackStyles.criterionTitle}>
+                                {criterion?.title ?? 'Tiêu chí'}
+                              </span>
+                              {' · '}
+                              <RubricLevel score={item.score} levels={criterion?.levels} />
                               <p>{item.comment}</p>
                             </div>
                           );
@@ -351,36 +389,7 @@ export function AiFeedbackPanel({
                       )}
                     </div>
                   </div>
-                  {selected.feedback.inline.length > 0 && (
-                    <details className={styles.inline}>
-                      <summary>
-                        Nhận xét theo đoạn ({selected.feedback.inline.length})
-                      </summary>
-                      {selected.feedback.inline.map((item, i) => (
-                        <div key={i}>
-                          <blockquote>{item.quote}</blockquote>
-                          <p>{item.comment}</p>
-                        </div>
-                      ))}
-                    </details>
-                  )}
-                  {!selected.canApply && (
-                    <p>
-                      Gợi ý này không còn áp dụng được theo phân công hoặc trạng
-                      thái bài hiện tại.
-                    </p>
-                  )}
-                  <Button
-                    disabled={
-                      !selected.canApply || locked || editorBusy || creating
-                    }
-                    onClick={() => {
-                      setApplyError('');
-                      setDialog('apply');
-                    }}
-                  >
-                    Áp dụng vào bản nháp
-                  </Button>
+
                 </>
               )}
             </div>

@@ -3,6 +3,7 @@ import { Button } from '../../shared/components/Button';
 import { Input, Select, Textarea } from '../../shared/components/FormControls';
 import { useEffect, useState, useRef } from 'react';
 import { PublishedFeedback } from './PublishedFeedback';
+import feedbackStyles from './Feedback.module.css';
 import {
   readBackup,
   storeBackup,
@@ -83,7 +84,7 @@ function TeacherQueue({ accountId }: { accountId: string }) {
       ) : !queue.submissions.length ? (
         <p>Chưa có bài nộp cần phản hồi.</p>
       ) : (
-        <ul className={styles.queue}>
+        <ul className={styles.queue} tabIndex={0} aria-label="Danh sách bài nộp cần phản hồi">
           {queue.submissions.map((item) => (
             <li key={item.id}>
               <h3>{item.title}</h3>
@@ -443,7 +444,7 @@ function ReviewEditor({
           {note && <p>Nhận xét đoạn chưa thêm: {note}</p>}
         </details>
       )}
-      {notice && <p role="status">{notice}</p>}
+      {notice && <p role="status" className={styles.notice}>{notice}</p>}
       {aiRunId && (
         <p className={styles.aiSource}>
           {locked
@@ -541,10 +542,11 @@ function ReviewEditor({
             >
               Thêm nhận xét đoạn
             </Button>
+            {visibleData.inline.length > 0 && <h3>Nhận xét theo đoạn</h3>}
             {visibleData.inline.map((x, i) => (
-              <blockquote key={i}>
-                <p>{x.quote}</p>
-                <p>{x.comment}</p>
+              <div key={i} className={feedbackStyles.inlineComment}>
+                <p><em>“{x.quote}”</em></p>
+                <p>→ {x.comment}</p>
                 <Button
                   onClick={() =>
                     change({
@@ -555,7 +557,7 @@ function ReviewEditor({
                 >
                   Xóa nhận xét {i + 1}
                 </Button>
-              </blockquote>
+              </div>
             ))}
           </fieldset>
         </section>
@@ -564,7 +566,7 @@ function ReviewEditor({
           aria-label="Đánh giá và phản hồi"
         >
           <fieldset disabled={busy || locked}>
-            <legend>Phản hồi</legend>
+            <legend>Phản hồi của giáo viên</legend>
             {(['strengths', 'priorities', 'overall'] as const).map(
               (field, i) => (
                 <label key={field}>
