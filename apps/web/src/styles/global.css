@@ -41,7 +41,6 @@
   --space-4: 1rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
-  --space-12: 3rem;
   --control-height: 34px;
   --radius-control: 4px;
   --radius-card: 14px;
@@ -53,6 +52,10 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
+@media (pointer: coarse) {
+  :root { --control-height: 44px; }
+}
+
 * { box-sizing: border-box; }
 body { margin: 0; }
 h1, h2, h3 { font-family: var(--font-heading); }
