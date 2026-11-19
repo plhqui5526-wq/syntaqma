@@ -167,7 +167,7 @@ export function SurveyPage() {
           </div>
 
           <fieldset className={styles.fieldset}>
-            <legend ref={questionRef} tabIndex={-1}>
+            <legend id="survey-title" ref={questionRef} tabIndex={-1}>
               {stepTitles[currentStep]}
             </legend>
 
@@ -285,7 +285,6 @@ export function SurveyPage() {
           <div className={styles.actions}>
             <Button
               type="button"
-              className={styles.secondaryButton}
               onClick={goBack}
             >
               {currentStep === 0 ? 'Về trang chủ' : 'Quay lại'}
@@ -294,7 +293,6 @@ export function SurveyPage() {
             <Button
               variant="primary"
               type="button"
-              className={styles.primaryButton}
               disabled={currentStep === 3 && draft.topics.length > 0 &&
                 (topics === null || unavailableTopics.length > 0)}
               onClick={goForward}

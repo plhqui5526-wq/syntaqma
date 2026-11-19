@@ -2,20 +2,21 @@
   min-height: 100svh;
   display: grid;
   place-items: center;
-  padding: clamp(2rem, 5vw, 4rem);
+  padding: 3rem 1rem;
   background: var(--color-page);
 }
 
 .layout {
   display: grid;
   align-items: center;
-  gap: clamp(2rem, 6vw, 6rem);
-  width: min(100%, 72rem);
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 62rem;
 }
 
 .card {
   min-width: 0;
-  padding: clamp(1.5rem, 4vw, 2.75rem);
+  padding: 2.5rem;
   background: #ffffff;
   border: 1px solid var(--color-primary-soft);
   border-radius: var(--radius-card);
@@ -33,11 +34,11 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.5rem;
-  margin: 1.25rem 0;
+  margin: var(--space-3) 0 var(--space-4);
 }
 
 .progress span {
-  height: 0.35rem;
+  height: 0.25rem;
   border-radius: var(--radius-control);
   background: #e1ebff;
 }
@@ -49,15 +50,16 @@
 .fieldset {
   min-width: 0;
   margin: 0;
-  padding: 0;
+  padding: 10px;
   border: 0;
 }
 
 .fieldset legend {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-3);
   font-family: var(--font-heading);
-  font-size: clamp(1.4rem, 1.85vw, 2rem);
-  line-height: 1.25;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 750;
+  line-height: 1.35;
 }
 
 .fieldset legend:focus {
@@ -74,15 +76,15 @@
 .choiceGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: var(--space-3);
 }
 
 .choice {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  min-height: 1.75rem;
-  padding: 0.9rem;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-3) var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
   cursor: pointer;
@@ -110,42 +112,24 @@
 }
 
 .status {
-  min-height: 1.2rem;
-  margin: 1rem 0;
+  margin: 0;
+}
+
+.status:not(:empty) {
+  margin-block: var(--space-2);
 }
 
 .actions {
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
-}
-
-.primaryButton,
-.secondaryButton {
-  min-height: 3rem;
-  padding: 0.75rem 1.25rem;
-  border-radius: var(--radius-control);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.primaryButton {
-  color: #ffffff;
-  background: var(--color-primary);
-  border: 1px solid var(--color-primary);
-}
-
-.secondaryButton {
-  color: var(--color-primary);
-  background: #ffffff;
-  border: 1px solid var(--color-primary-soft);
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  flex-wrap: wrap;
 }
 
 .skipButton {
   display: block;
-  margin: 1.25rem auto 0;
-  padding: 0.5rem;
+  margin: var(--space-2) auto 0;
   color: var(--color-ink);
   background: transparent;
   border: 0;
@@ -153,34 +137,12 @@
   cursor: pointer;
 }
 
-@media (max-width: 60rem) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 44rem;
-  }
-
-  .intro {
-    text-align: center;
-    justify-items: center;
-  }
-
-  .intro h1 {
-    max-width: 16ch;
-  }
-
-  .stepOrb {
-    display: none;
-  }
-}
-
 @media (max-width: 38rem) {
   .page {
     padding: 1rem;
   }
 
-  .card {
-    padding: 1.25rem;
-  }
+  .card { padding: 24px; }
 
   .choiceGrid {
     grid-template-columns: minmax(0, 1fr);
@@ -190,24 +152,15 @@
     flex-direction: column;
   }
 
-  .primaryButton,
-  .secondaryButton {
+  .actions > button {
     width: 100%;
   }
 }
 
-.skipButton {
-  min-height: 44px;
-}
 .choice {
   transition:
     background-color var(--motion-control),
     border-color var(--motion-control);
-}
-@media (max-width: 38rem) {
-  .actions > button {
-    width: 100%;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .choice {

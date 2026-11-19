@@ -7,34 +7,33 @@
   flex: 1;
   display: grid;
   place-items: center;
-  padding: var(--space-8) var(--space-4);
+  padding: 3rem 1rem 2rem;
 }
 .layout {
-  width: min(100%, 32rem);
+  width: 100%;
+  max-width: 29rem;
   min-width: 0;
   display: grid;
-  gap: var(--space-8);
+  gap: var(--space-4);
 }
 .card {
   min-width: 0;
-  padding: clamp(0.5rem, 3vw, 1.5rem);
-  border: 0;
-  border-radius: var(--radius-card);
-  background: transparent;
+  padding: 0 var(--space-2);
 }
 .card h1 {
-  margin: 0 0 var(--space-6);
-  font-size: 1.75rem;
-  line-height: 1.4;
+  margin: 0 0 var(--space-4);
+  font-size: 1.5rem;
+  line-height: 1.35;
 }
 .form {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 .field {
   display: grid;
   gap: var(--space-1);
   min-width: 0;
+  font-size: 0.9rem;
   font-weight: 650;
 }
 .error {
@@ -51,12 +50,14 @@
 }
 .hint {
   color: var(--color-muted);
-  line-height: 1.7;
+  line-height: 1.55;
+  margin: var(--space-3) 0;
 }
 .actions {
   display: grid;
-  gap: var(--space-3);
-  margin-top: var(--space-6);
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
 }
 .card a {
   color: var(--color-primary);
@@ -66,14 +67,16 @@
 .hint a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--control-height);
 }
 .actions a {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 10px 16px;
+  min-height: var(--control-height);
+  padding: 0.3125rem var(--space-3);
+  font-size: 0.9rem;
+  line-height: 1.5;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
   text-align: center;
