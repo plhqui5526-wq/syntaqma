@@ -44,10 +44,10 @@
   );
 }
 .focus[data-feedback='wrong'] {
-  --feedback-ink: #a93951;
+  --feedback-ink: var(--color-danger);
 }
 .focus[data-feedback='right'] {
-  --feedback-ink: #23794e;
+  --feedback-ink: var(--color-success);
 }
 .focus[data-feedback='wrong']::before {
   opacity: 1;
@@ -71,18 +71,19 @@
   outline-offset: 4px;
 }
 .top {
-  width: min(1040px, 100%);
+  width: 100%;
+  max-width: 1040px;
   margin: 0 auto;
   display: flex;
   align-items: flex-start;
-  gap: 22px;
-  padding: 28px 28px 14px;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6) var(--space-2);
 }
-.close {
+.focus .close {
   background: none;
   border: 0;
   color: #6e7e92;
-  font-size: 30px !important;
+  font-size: 1.65rem;
   line-height: 1;
   min-width: 44px;
   min-height: 44px;
@@ -95,7 +96,7 @@
 }
 .progressArea progress {
   width: 100%;
-  height: 12px;
+  height: 8px;
   appearance: none;
   display: block;
   border: 0;
@@ -119,7 +120,7 @@
 .progressArea p {
   font-size: 0.83rem;
   color: var(--color-muted);
-  margin: 10px 0 0;
+  margin: var(--space-2) 0 0;
 }
 .count {
   font-size: 0.85rem;
@@ -130,16 +131,18 @@
 .tabs {
   display: flex;
   align-self: center;
-  gap: 6px;
+  gap: var(--space-1);
   border-radius: var(--radius-control);
-  padding: 5px;
+  padding: var(--space-1);
   background: #eaf0f8;
   margin: 12px 20px 0;
 }
 .tabs button {
   border: 0;
   border-radius: var(--radius-control);
-  padding: 8px 22px;
+  min-height: var(--control-height);
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.9rem;
   color: var(--color-muted);
   background: transparent;
 }
@@ -149,15 +152,16 @@
   box-shadow: 0 1px 4px #16396012;
 }
 .body {
-  width: min(690px, 100%);
+  width: 100%;
+  max-width: 690px;
   margin: 0 auto;
-  padding: 42px 28px 48px;
+  padding: var(--space-6) var(--space-6) var(--space-8);
   flex: 1;
 }
 .body h1 {
-  font-size: clamp(1.35rem, 3vw, 1.8rem);
-  line-height: 1.45;
-  margin: 0 0 26px;
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+  line-height: 1.4;
+  margin: 0 0 var(--space-4);
   color: var(--color-ink);
 }
 .context {
@@ -195,9 +199,11 @@
   backdrop-filter: blur(10px);
 }
 .footerInner {
-  width: min(1040px, 100%);
+  width: 100%;
+  max-width: 1040px;
   margin: 0 auto;
-  padding: 20px 28px max(20px, env(safe-area-inset-bottom));
+  padding: 12px 24px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -210,9 +216,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 158px;
-  min-height: 50px;
-  padding: 10px 24px;
+  min-width: 8rem;
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-4);
+  text-align: center;
   border: 0;
   border-bottom: 1px solid var(--color-primary-pressed);
   border-radius: var(--radius-control);
@@ -247,8 +254,8 @@
   font-size: 1.5rem;
 }
 .error {
-  background: #fff0f3;
-  color: #8f3046;
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
   padding: 16px;
   border-radius: var(--radius-control);
   margin-bottom: 24px;
@@ -257,16 +264,22 @@
   margin: 0 0 10px;
 }
 .error button:not([data-variant]),
-.finish button:not([data-variant]),
-.exitDialog button:not([data-variant]) {
+.finish button:not([data-variant]) {
   border: 1px solid #b7c9df;
   border-radius: var(--radius-control);
   background: white;
   color: var(--color-ink);
   padding: 9px 18px;
 }
+.correctAnswer {
+  margin: 16px 0 0;
+  color: var(--color-ink);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
 .storageWarning {
-  color: #8f3046;
+  color: var(--color-danger);
   margin-top: 20px;
   font-size: 0.9rem;
 }
@@ -285,12 +298,12 @@
 .choices label {
   display: flex;
   align-items: baseline;
-  gap: 14px;
-  border: 2px solid #dce5f0;
+  gap: var(--space-3);
+  border: 1px solid #dce5f0;
   background: #ffffffb3;
   border-radius: var(--radius-control);
-  padding: 14px 18px;
-  margin: 12px 0;
+  padding: var(--space-2) var(--space-3);
+  margin: var(--space-2) 0;
   cursor: pointer;
 }
 .choices label:has(input:checked) {
@@ -309,10 +322,12 @@
 .answerField input,
 .answerField textarea {
   width: 100%;
-  padding: 16px;
-  border: 2px solid #d5e0ef;
+  min-height: var(--control-height);
+  padding: 0.3125rem var(--space-3);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius-control);
   font-size: 1rem;
+  line-height: 1.5;
   color: var(--color-ink);
   background: #ffffffbd;
 }
@@ -390,8 +405,8 @@
   border-radius: 50%;
   width: 76px;
   height: 76px;
-  background: #e1f4e8;
-  color: #23794e;
+  background: var(--color-success-soft);
+  color: var(--color-success);
   font-size: 2.4rem;
   margin-bottom: 24px;
 }
@@ -399,40 +414,17 @@
   margin: 0 0 22px;
   color: var(--color-muted);
 }
-.exitDialog {
-  max-width: min(440px, calc(100% - 40px));
-  border: 1px solid #dce5f0;
-  border-radius: var(--radius-card);
-  padding: 28px;
-  color: var(--color-ink);
-  background: white;
-}
-.exitDialog::backdrop {
-  background: #172b4670;
-}
-.exitDialog h2 {
-  margin: 0;
-}
-.exitDialog > div {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  margin-top: 24px;
-}
 @media (max-width: 600px) {
   .top {
-    gap: 12px;
-    padding: 18px 16px 8px;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-3) var(--space-1);
   }
   .body {
-    padding: 32px 22px;
+    padding: var(--space-4);
   }
   .footerInner {
-    padding: 16px 20px max(16px, env(safe-area-inset-bottom));
-  }
-  .primary {
-    min-width: 134px;
-    padding-inline: 20px;
+    padding: 8px 16px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
   }
   .reading {
     font-size: 1.07rem;
@@ -458,13 +450,6 @@
   border-radius: var(--radius-control);
   color: var(--color-primary);
 }
-.tabs {
-  border-radius: var(--radius-control);
-}
-.tabs button {
-  min-height: 44px;
-  border-radius: var(--radius-control);
-}
 .tabs button[aria-disabled='true'] {
   opacity: 0.65;
   cursor: wait;
@@ -479,7 +464,7 @@
   min-width: 0;
 }
 .choices label {
-  min-height: 52px;
+  min-height: 44px;
   align-items: center;
 }
 .choices label:has(input:focus-visible) {

@@ -60,6 +60,7 @@ const progress = z.object({
       value: z.union([z.string(), z.array(z.string())]),
       correct: z.boolean(),
       attempts: z.number(),
+      acceptedAnswers: z.array(z.string()).optional(),
     }),
   ),
 });

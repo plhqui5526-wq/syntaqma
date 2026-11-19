@@ -95,6 +95,43 @@ export class ProgressService {
     };
   }
 
+  // Chỉ bổ sung đáp án vào phản hồi sau một lượt chấm sai, không ghi vào tiến độ.
+  private async withAnswerFeedback(
+    connection: PoolConnection,
+    lesson: Lesson,
+    state: LessonProgress,
+  ): Promise<LessonProgress> {
+    const activity = lesson.activities.find((item) => item.id === state.currentActivityId);
+    const answer = activity && state.answers[activity.id];
+    if (!activity || !answer || answer.correct || !state.awaitingContinue) return state;
+
+    const [[policy]] = await connection.execute<RowDataPacket[]>(
+      'SELECT dapAn FROM ChinhSachChamDiemHoatDong WHERE hoatDongId = ?',
+      [activity.id],
+    );
+    if (!policy) return state;
+    const { accepted } = jsonValue<{ accepted: string[] }>(policy.dapAn);
+    let acceptedAnswers = accepted;
+    if (activity.kind === 'choice') {
+      acceptedAnswers = accepted.map((id) =>
+        activity.options?.find((option) => option.id === id)?.text ?? id,
+      );
+    } else if (activity.kind === 'order') {
+      acceptedAnswers = [
+        accepted.map((id) =>
+          activity.groups?.find((group) => group.id === id)?.text ?? id,
+        ).join(' → '),
+      ];
+    }
+    return {
+      ...state,
+      answers: {
+        ...state.answers,
+        [activity.id]: { ...answer, acceptedAnswers },
+      },
+    };
+  }
+
   async open(
     accountId: string,
     lessonId: string,
@@ -108,7 +145,7 @@ export class ProgressService {
     return this.database.transaction(async (connection) => {
       const progress = await this.lockProgress(connection, accountId, lesson);
       await recordLearningActivity(connection, accountId, space, 'lesson');
-      return progress.state;
+      return this.withAnswerFeedback(connection, lesson, progress.state);
     });
   }
 
@@ -173,7 +210,7 @@ export class ProgressService {
           throw new ConflictException(
             'Mã lần gửi đã được dùng với nội dung khác.',
           );
-        return state;
+        return this.withAnswerFeedback(connection, lesson, state);
       }
       if (input.revision !== state.revision)
         throw new ConflictException({
@@ -301,7 +338,7 @@ export class ProgressService {
       );
       await recordLearningActivity(connection, accountId, space, 'lesson');
       // A completed lesson does not complete the course's separate writing tasks.
-      return state;
+      return this.withAnswerFeedback(connection, lesson, state);
     });
   }
 }

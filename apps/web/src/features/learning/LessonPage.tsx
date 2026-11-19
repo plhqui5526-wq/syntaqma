@@ -506,14 +506,32 @@ function LessonWorkspace({
                 ) : (
                   <>
                     <h1>{activity.prompt}</h1>
-                    <ActivityAnswer
-                      activity={activity}
-                      value={value}
-                      disabled={locked}
-                      onChange={(nextValue) =>
-                        storeDrafts({ ...drafts, [activity.id]: nextValue })
-                      }
-                    />
+                    <form
+                      id="activity-answer"
+                      onSubmit={(event) => {
+                        event.preventDefault();
+                        if (canCheck && !empty && !locked) next();
+                      }}
+                    >
+                      <ActivityAnswer
+                        activity={activity}
+                        value={value}
+                        disabled={locked}
+                        onChange={(nextValue) =>
+                          storeDrafts({ ...drafts, [activity.id]: nextValue })
+                        }
+                      />
+                    </form>
+                    {feedback === "wrong" && answer?.acceptedAnswers?.length ? (
+                      <p className={styles.correctAnswer} role="status">
+                        <strong>
+                          {answer.acceptedAnswers.length === 1
+                            ? "Đáp án đúng"
+                            : "Các đáp án được chấp nhận"}
+                        </strong>
+                        {" · "}{answer.acceptedAnswers.join(" / ")}
+                      </p>
+                    ) : null}
                   </>
                 )}
                 {!storageAvailable && Object.keys(drafts).length > 0 && (
@@ -568,8 +586,10 @@ function LessonWorkspace({
             ) : (
               <button
                 className={styles.primary}
+                type={canCheck ? "submit" : "button"}
+                form={canCheck ? "activity-answer" : undefined}
                 disabled={busy || fading || (canCheck && empty)}
-                onClick={next}
+                onClick={canCheck ? undefined : next}
               >
                 {busy
                   ? "Đang lưu…"

@@ -106,37 +106,6 @@
   background: white;
 }
 
-.writingPage {
-  max-width: 55rem;
-  margin: 1.5rem auto;
-}
-
-.paper {
-  padding: clamp(1.4rem, 4vw, 3rem);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-  background: white;
-  margin: 1.5rem 0;
-}
-
-.paper h1 {
-  margin-top: 0;
-}
-
-.prompt {
-  font-size: 1.15rem;
-  line-height: 1.8;
-  white-space: pre-line;
-  margin: 1.5rem 0;
-}
-
-.notice {
-  color: var(--color-muted);
-  background: var(--color-surface-soft);
-  border-radius: var(--radius-control);
-  padding: 1rem 1.25rem;
-}
-
 @keyframes unfold {
   from {
     opacity: 0;

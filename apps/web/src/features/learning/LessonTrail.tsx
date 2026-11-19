@@ -1,13 +1,10 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { spacePath, unitTone } from './learning-space';
 import type { LearningSpace } from './learning-space';
 import { OrbRings } from '../../shared/components/OrbRings';
 import type { CatalogLesson, CatalogWritingTask } from './api';
 import styles from './LessonTrail.module.css';
-
-const positions = [6.25, 18.75, 31.25, 43.75, 56.25, 68.75, 81.25, 93.75, 106.25];
 
 function statusLabel(lesson: CatalogLesson) {
   if (lesson.access === 'completed') return 'Đã hoàn thành';
@@ -80,8 +77,7 @@ export function LessonTrail({
       data-tone={unitTone(space, unitNumber)}
       aria-label={`Lộ trình bài học Unit ${unitNumber}`}
     >
-      {items.map((lesson, index) => {
-        const x = positions[index % positions.length];
+      {items.map((lesson) => {
         const selected = lesson.id === selectedId;
         const label = lesson.writing
           ? lesson.access === 'locked'
@@ -102,26 +98,9 @@ export function LessonTrail({
         return (
           <div
             className={styles.step}
-            style={{ '--node-x': `${x}%` } as CSSProperties}
             data-state={lesson.access}
             key={lesson.id}
           >
-            {/* {index > 0 && (
-              <svg
-                className={styles.connector}
-                data-completed={
-                  previous.access === 'completed' &&
-                  lesson.access === 'completed'
-                }
-                viewBox="0 0 100 100"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path
-                  d={`M ${previousX} 0 C ${previousX} 50, ${x} 50, ${x} 100`}
-                />
-              </svg>
-            )} */}
             <div className={styles.node}>
               <button
                 type="button"
@@ -156,8 +135,6 @@ export function LessonTrail({
                   </span>
                 )}
               </button>
-              {/* <strong className={styles.title}>{lesson.title}</strong>
-              <small className={styles.status}>{label}</small> */}
             </div>
             {selected && (
               <section

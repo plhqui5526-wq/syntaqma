@@ -44,6 +44,7 @@ export function ActivityAnswer({
           {activity.groups?.map((group) => (
             <button
               key={group.id}
+              type="button"
               disabled={disabled || selected.includes(group.id)}
               onClick={() => onChange([...selected, group.id])}
             >
@@ -55,6 +56,7 @@ export function ActivityAnswer({
           {selected.map((id) => (
             <li key={id}>
               <button
+                type="button"
                 disabled={disabled}
                 onClick={() => onChange(selected.filter((item) => item !== id))}
               >
@@ -88,6 +90,12 @@ export function ActivityAnswer({
           value={typeof value === 'string' ? value : ''}
           maxLength={2000}
           disabled={disabled}
+          onKeyDown={(event) => {
+            // Enter đang xác nhận ký tự IME không phải thao tác kiểm tra bài.
+            if (event.key === 'Enter' && (event.nativeEvent.isComposing || event.keyCode === 229)) {
+              event.preventDefault();
+            }
+          }}
           onChange={(event) => onChange(event.target.value)}
         />
       )}

@@ -41,6 +41,7 @@ export interface AnswerState {
   value: string | string[];
   correct: boolean;
   attempts: number;
+  acceptedAnswers?: string[];
 }
 
 export interface LessonProgress {

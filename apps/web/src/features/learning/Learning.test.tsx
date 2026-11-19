@@ -230,6 +230,45 @@ describe('learning journey', () => {
     );
     expect(screen.getByRole('alert')).toHaveTextContent('Session check failed');
   });
+  it('submits a short answer once with Enter and shows server-approved alternatives', async () => {
+    let finish!: (value: Progress) => void;
+    const save = vi.spyOn(learningApi, 'save').mockImplementation(() =>
+      new Promise((resolve) => { finish = resolve; }),
+    );
+    memoryLesson();
+    const user = userEvent.setup();
+    const input = await screen.findByLabelText('Phần điền vào chỗ trống');
+    await user.click(input);
+    await user.keyboard('{Enter}');
+    expect(save).not.toHaveBeenCalled();
+    await user.type(input, 'at');
+    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter', isComposing: true });
+    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter', keyCode: 229 });
+    expect(save).not.toHaveBeenCalled();
+    await user.keyboard('{Enter}{Enter}');
+    expect(save).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText('Các đáp án được chấp nhận')).not.toBeInTheDocument();
+    await act(async () => finish({
+      ...initial, revision: 1, awaitingContinue: true,
+      answers: { fill: { value: 'at', correct: false, attempts: 1, acceptedAnswers: ['from', 'From'] } },
+    }));
+    expect(await screen.findByText('Các đáp án được chấp nhận')).toBeInTheDocument();
+    expect(screen.getByText(/from \/ From/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Tiếp tục' })).toBeEnabled();
+  });
+
+  it('keeps Enter as a newline in correction textareas', async () => {
+    vi.mocked(learningApi.lesson).mockResolvedValue({
+      ...lesson, activities: [{ ...lesson.activities[0], kind: 'correct' }],
+    });
+    const save = vi.spyOn(learningApi, 'save');
+    memoryLesson();
+    const input = await screen.findByLabelText('Câu sau khi sửa lỗi');
+    await userEvent.setup().type(input, 'First line{Enter}Second line');
+    expect(input).toHaveValue('First line\nSecond line');
+    expect(save).not.toHaveBeenCalled();
+  });
+
   it('preserves input after network failure and retries the same submission ID', async () => {
     const save = vi
       .spyOn(learningApi, 'save')

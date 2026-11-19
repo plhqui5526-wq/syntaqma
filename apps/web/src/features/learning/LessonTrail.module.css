@@ -1,7 +1,6 @@
 .trail {
   --orb-ink: var(--brand-indigo);
   --orb-wash: #eef0fc;
-  --step-height: 10rem;
   --orb-size: 6.25rem;
   width: 100%;
   margin: 2rem 0 7rem;
@@ -26,7 +25,6 @@
 
 .step {
   position: relative;
-  /* min-height: var(--step-height); */
   display: grid;
   align-items: center;
   justify-items: center;
@@ -44,31 +42,11 @@
   --orb-accent: #a3abb8;
 }
 
-.connector {
-  position: absolute;
-  inset-inline: 0;
-  top: calc(var(--step-height) * -1 + var(--orb-size) / 2);
-  width: 100%;
-  height: var(--step-height);
-  pointer-events: none;
-}
-
-.connector path {
-  fill: none;
-  stroke: var(--color-border);
-  stroke-width: 2;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.connector[data-completed='true'] path {
-  stroke: #9bc9ac;
-}
-
 .node {
   position: relative;
   z-index: 1;
-  width: min(10.5rem, 100%);
+  width: 100%;
+  max-width: 10.5rem;
   display: grid;
   justify-items: center;
   text-align: center;
@@ -148,24 +126,6 @@
   font-size: 0.8rem;
 }
 
-.title {
-  font-size: 0.92rem;
-  line-height: 1.45;
-  font-weight: 650;
-  color: var(--color-ink);
-  background: white;
-}
-
-.status {
-  color: var(--orb-ink);
-  background: white;
-  font-size: 0.76rem;
-}
-
-.step[data-state='locked'] .title {
-  color: #6b7787;
-}
-
 .detail {
   position: absolute;
   z-index: 5;
@@ -238,16 +198,13 @@
 @media (max-width: 600px) {
   .trail {
     --orb-size: 5.25rem;
-    --step-height: 14rem;
   }
   .core {
     font-size: 1.2rem;
   }
   .node {
-    width: min(9rem, 48%);
-  }
-  .title {
-    font-size: 0.8rem;
+    width: 48%;
+    max-width: 9rem;
   }
 }
 

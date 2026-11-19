@@ -16,13 +16,14 @@
   color: var(--brand-indigo);
 }
 .main {
-  max-width: 1180px;
+  width: 100%;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 34px 24px 64px;
   line-height: 1.7;
 }
 .main h1 {
-  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  font-size: clamp(1.2rem, 2vw, 2.3rem);
   line-height: 1.25;
   color: var(--color-ink);
   margin-bottom: var(--space-2);
@@ -106,36 +107,6 @@
   margin: 0;
   white-space: nowrap;
 }
-.lessonList {
-  padding: 0;
-  list-style: none;
-}
-.lessonList li + li {
-  border-top: 1px solid #e1e9f4;
-}
-.lessonLink {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding: 18px 0;
-  text-decoration: none;
-}
-.lessonLink strong {
-  display: block;
-}
-.lessonLink small {
-  display: block;
-  color: var(--color-muted);
-}
-.status {
-  white-space: nowrap;
-  font-size: 0.9rem;
-}
-.writingTask {
-  border-top: 1px solid var(--color-border);
-  padding-top: 12px;
-}
 .centralText {
   background: #f0f5fd;
   border-radius: var(--radius-control);
@@ -155,149 +126,16 @@
   background: #dbeaff;
   border-radius: 3px;
 }
-.workspace {
-  display: grid;
-  grid-template-columns: 250px minmax(0, 1fr);
-  gap: 26px;
-  margin-top: 24px;
-}
-.steps {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  align-self: start;
-}
-.steps button {
-  text-align: left;
-  font-size: 0.9rem;
-}
-.steps button[aria-current] {
-  background: #dceaff;
-  border-color: var(--color-primary);
-}
-.steps span {
-  font-weight: 800;
-  margin-right: 7px;
-}
-.activity {
-  background: white;
-  padding: 28px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
-}
-.prompt {
-  font-size: 1.05rem;
-}
-.choices {
-  border: 0;
-  padding: 0;
-  margin: 18px 0;
-}
-.choices legend {
-  font-size: 0.9rem;
-  color: var(--color-muted);
-}
-.choices label {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  border: 1px solid #cad9ec;
-  border-radius: var(--radius-control);
-  padding: 12px;
-  margin: 10px 0;
-  cursor: pointer;
-}
-.answerField {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 18px 0;
-}
-.answerField input,
-.answerField textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #9cb8de;
-  border-radius: var(--radius-control);
-  font: inherit;
-  background: white;
-  color: var(--color-ink);
-}
-.groups {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.order ol {
-  min-height: 32px;
-}
-.order li {
-  margin: 8px 0;
-}
-.main .primary {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: white;
-}
-.main .primary:hover:not(:disabled) {
-  background: var(--color-primary-hover);
-}
-.success {
-  color: #126343;
-  background: #e9f7ef;
-  padding: 12px 16px;
-  border-radius: var(--radius-control);
-}
-.feedback {
-  color: #74531e;
-  background: #fff5dc;
-  padding: 12px 16px;
-  border-radius: var(--radius-control);
-}
-.error {
-  color: #8d2534;
-  background: #fff0f1;
-  padding: 12px 16px;
-  border-radius: var(--radius-control);
-}
-.activityNavigation {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-top: 20px;
-}
 @media (max-width: 760px) {
   .main {
     padding: 24px 16px 48px;
   }
-  .workspace {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-  .steps {
-    flex-direction: row;
-    overflow-x: auto;
-    padding: 3px 3px 10px;
-  }
-  .steps button {
-    flex: 0 0 190px;
-  }
-  .unit,
-  .activity {
+  .unit {
     padding: 18px;
   }
   .unitHeading {
     flex-wrap: wrap;
     gap: 8px;
-  }
-  .lessonLink {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .activityNavigation {
-    flex-wrap: wrap;
   }
 }
 
