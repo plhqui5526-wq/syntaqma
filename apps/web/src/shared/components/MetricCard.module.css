@@ -25,4 +25,5 @@
   font-size: 0.75rem;
   line-height: 1.4;
 }
-.card[data-alert='true'] .value { color: var(--color-danger); }
+.card[data-tone='negative'] .value { color: var(--color-danger); }
+.card[data-tone='positive'] .value { color: var(--color-success); }

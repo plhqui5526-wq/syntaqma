@@ -281,13 +281,11 @@ export function ReportsWorkspace({
           <>
             <div className={styles.context}>
               <div>
-                <p className={styles.eyebrow}>
-                  {data.kind === 'team'
-                    ? 'Phạm vi đội ngũ'
-                    : mode === 'mine'
-                      ? 'Báo cáo cá nhân'
-                      : 'Chi tiết nhân sự'}
-                </p>
+                {data.kind === 'person' && (
+                  <p className={styles.eyebrow}>
+                    {mode === 'mine' ? 'Báo cáo cá nhân' : 'Chi tiết nhân sự'}
+                  </p>
+                )}
                 <h2>
                   {data.kind === 'person'
                     ? `${data.person.name ?? 'Chưa có tên'} · ${roleLabels[selectedRole]}`
@@ -317,17 +315,13 @@ export function ReportsWorkspace({
           </>
         ))}
       <section className={styles.panel} aria-label="Dữ liệu chi tiết">
-        <div className={styles.sectionHead}>
-          <div>
-            <h2>
-              {mode === 'learners'
-                ? 'Danh sách học viên'
-                : mode === 'mine' || person
-                  ? 'Chi tiết hoạt động trong tháng'
-                  : 'Nhân sự và kết quả trong tháng'}
-            </h2>
-          </div>
-        </div>
+        <h2 className={styles.detailTitle}>
+          {mode === 'learners'
+            ? 'Danh sách học viên'
+            : mode === 'mine' || person
+              ? 'Chi tiết hoạt động trong tháng'
+              : 'Nhân sự và kết quả trong tháng'}
+        </h2>
         <div className={styles.detailTools}>
           {mode === 'mine' || person
             ? activityFilter

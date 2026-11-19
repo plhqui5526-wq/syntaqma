@@ -28,10 +28,14 @@
   min-width: 0;
 }
 .sectionHead h2,
-.context h2 {
+.context h2,
+.detailTitle {
   margin: 0;
   font-size: 1.1rem;
   line-height: 1.45;
+}
+.detailTitle {
+  margin-bottom: var(--space-3);
 }
 .sectionHead p:not(.eyebrow) {
   margin: var(--space-2) 0 0;
@@ -59,18 +63,6 @@
   display: block;
   margin-top: var(--space-1);
   font-variant-numeric: tabular-nums;
-}
-.scopeBadge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-control);
-  color: var(--color-muted);
-  background: transparent;
-  font-size: 0.75rem;
-  font-weight: 750;
-  white-space: nowrap;
 }
 .cards {
   display: grid;
@@ -124,7 +116,7 @@
 }
 .filters {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
   gap: var(--space-4);
   align-items: end;
 }
@@ -154,7 +146,8 @@
   margin-bottom: var(--space-4);
 }
 .activityFilter {
-  width: min(100%, 20rem);
+  width: 100%;
+  max-width: 20rem;
 }
 .tabs {
   align-items: center;
@@ -218,6 +211,18 @@
   border-radius: 0;
   border-top: 1px solid var(--color-border);
 }
+@media (min-width: 1024px) {
+  .table {
+    max-height: 55dvh;
+    overflow-y: auto;
+  }
+  .table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+}
+
 .table table {
   border-collapse: collapse;
   width: 100%;
@@ -227,7 +232,7 @@
 }
 .table th,
 .table td {
-  padding: var(--space-4);
+  padding: var(--space-3) var(--space-4);
   min-width: 7rem;
   border-bottom: 1px solid var(--color-border);
   vertical-align: top;
@@ -300,6 +305,10 @@
   border-color: var(--color-danger-border);
   color: var(--color-danger);
 }
+.supporting dd[data-tone='positive'] {
+  color: var(--color-success);
+}
+.supporting dd[data-tone='negative'],
 .alert {
   color: var(--color-danger);
   font-weight: 800;
@@ -327,7 +336,7 @@
 }
 .emptyState,
 .errorState {
-  padding: var(--space-6) 0;
+  padding: var(--space-3) 0;
   border: 0;
   border-radius: var(--radius-control);
   text-align: left;
@@ -340,6 +349,7 @@
   margin: var(--space-2) 0 0;
 }
 .errorState {
+  padding-inline: var(--space-3);
   border-color: var(--color-danger-border);
   background: var(--color-danger-soft);
   color: var(--color-danger);
@@ -362,11 +372,19 @@
   }
 }
 @container (max-width:30rem) {
+  .filters { grid-template-columns: 1fr; }
   .panel {
     padding: var(--space-4) 0;
   }
   .sectionHead > button {
     width: 100%;
+  }
+  .table th,
+  .table td {
+    padding: var(--space-2) var(--space-3);
+  }
+  .search label {
+    flex-basis: 100%;
   }
   .pagination,
   .pagination > div {

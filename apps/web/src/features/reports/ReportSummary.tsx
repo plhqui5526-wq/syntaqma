@@ -15,13 +15,13 @@ export function ReportSummary({
   asOf: string;
   month: string;
 }) {
-  const metrics: [string, string | number | null][] =
+  const metrics: [string, string | number | null, ('positive' | 'negative')?][] =
     role === 'teacher'
       ? [
           ['Bài viết đã chấm', summary.graded],
           ['Lượt nội dung đã gửi', summary.submitted],
-          ['Hoàn tất đúng hạn', summary.onTime],
-          ['Hoàn tất trễ hạn', summary.late],
+          ['Hoàn tất đúng hạn', summary.onTime, summary.onTime > 0 ? 'positive' : undefined],
+          ['Hoàn tất trễ hạn', summary.late, summary.late > 0 ? 'negative' : undefined],
           ['Chưa có hạn để đối chiếu', summary.unknownDeadline],
           [
             'Từ giao đến xử lý · TB',
@@ -41,8 +41,8 @@ export function ReportSummary({
             ['Đã phê duyệt', summary.approved],
             ['Đã yêu cầu sửa', summary.revision],
             ['Đã xuất bản', summary.published],
-            ['Duyệt đúng hạn', summary.onTime],
-            ['Duyệt trễ hạn', summary.late],
+            ['Duyệt đúng hạn', summary.onTime, summary.onTime > 0 ? 'positive' : undefined],
+            ['Duyệt trễ hạn', summary.late, summary.late > 0 ? 'negative' : undefined],
             ['Chưa có hạn để đối chiếu', summary.unknownDeadline],
             [
               'Từ giao đến duyệt · TB',
@@ -71,21 +71,21 @@ export function ReportSummary({
           </div>
         </div>
         <div className={styles.cards}>
-          {primary.map(([label, value]) => (
+          {primary.map(([label, value, tone]) => (
             <MetricCard
               key={label}
               label={label}
               value={value}
-              alert={label === 'Hoàn tất trễ hạn' && Number(value) > 0}
+              tone={tone}
             />
           ))}
         </div>
         {supporting.length > 0 && (
           <dl className={styles.supporting} aria-label="Chỉ số bổ sung">
-            {supporting.map(([label, value]) => (
+            {supporting.map(([label, value, tone]) => (
               <div key={label}>
                 <dt>{label}</dt>
-                <dd>
+                <dd data-tone={tone}>
                   {value ?? '—'}
                   {value === null && <small>Chưa có dữ liệu</small>}
                 </dd>
@@ -128,7 +128,7 @@ export function ReportSummary({
           <MetricCard
             label="Đang quá hạn"
             value={load.overdue}
-            alert={load.overdue > 0}
+            tone={load.overdue > 0 ? 'negative' : undefined}
           />
           {role !== 'teacher' && (
             <MetricCard
@@ -140,7 +140,7 @@ export function ReportSummary({
             <MetricCard
               label="Cần kiểm tra phân công"
               value={load.needsAttention}
-              alert={load.needsAttention > 0}
+              tone={load.needsAttention > 0 ? 'negative' : undefined}
             />
           )}
           {role !== 'editor' && (

@@ -3,14 +3,14 @@ import styles from './MetricCard.module.css';
 export function MetricCard({
   label,
   value,
-  alert = false,
+  tone,
 }: {
   label: string;
   value: string | number | null;
-  alert?: boolean;
+  tone?: 'positive' | 'negative';
 }) {
   return (
-    <div className={styles.card} data-alert={alert || undefined}>
+    <div className={styles.card} data-tone={tone}>
       <span className={styles.label}>{label}</span>
       <strong className={styles.value}>{value ?? '—'}</strong>
       {value === null && <span className={styles.detail}>Chưa có dữ liệu</span>}

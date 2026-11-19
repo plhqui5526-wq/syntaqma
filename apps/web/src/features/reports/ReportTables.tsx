@@ -251,7 +251,7 @@ export function TeamTable({
                   )}
                   {role !== 'admin' && (
                     <>
-                      <td className={styles.numeric}>{person.late}</td>
+                      <td className={`${styles.numeric} ${person.late > 0 ? styles.alert : ''}`}>{person.late}</td>
                       <td className={styles.numeric}>
                         {person.unknownDeadline}
                       </td>
