@@ -62,20 +62,9 @@ beforeEach(() => {
       effective: true,
     })),
   }));
-  vi.spyOn(administrationApi, 'roles').mockResolvedValue([
-    {
-      id: 'teacher',
-      name: 'GiaoVien',
-      description: 'Teacher',
-      permissions: [
-        { name: 'BIEN_SOAN_NOI_DUNG', description: 'Author content' },
-      ],
-    },
-  ]);
   vi.spyOn(administrationApi, 'accounts').mockResolvedValue([
     structuredClone(target),
   ]);
-  vi.spyOn(administrationApi, 'events').mockResolvedValue([]);
 });
 afterEach(() => vi.restoreAllMocks());
 
@@ -160,7 +149,7 @@ describe('minimal role administration', () => {
     expect(
       screen.getByRole('option', { name: 'Giáo viên' }),
     ).toBeInTheDocument();
-    expect(administrationApi.events).toHaveBeenCalledWith(target.id);
+    expect(screen.queryByLabelText('Nhật ký phân công')).not.toBeInTheDocument();
   });
 
   it('retains the end reason after a lost response and can check actual server state', async () => {
@@ -213,7 +202,7 @@ describe('minimal role administration', () => {
       id: 'admin',
       activeRoles: [{ ...saved, roleName: 'QuanTriVien' }],
     };
-    const user = await selectTarget();
+    await selectTarget();
     expect(
       await screen.findByRole('button', {
         name: 'Kết thúc vai trò Quản trị viên',
@@ -222,10 +211,9 @@ describe('minimal role administration', () => {
     expect(
       screen.getByText(/Bạn không thể tự kết thúc vai trò Quản trị viên/),
     ).toBeInTheDocument();
-    await user.click(screen.getByText('Giáo viên', { selector: 'summary' }));
-    expect(screen.getByText('Biên soạn nội dung')).toBeInTheDocument();
+    expect(screen.getByText('Học khóa học')).toBeInTheDocument();
   });
-  it('assigns the selected account, updates its roles and reloads audit history', async () => {
+  it('assigns the selected account, updates its roles without rendering a separate audit history', async () => {
     const assign = vi
       .spyOn(administrationApi, 'assign')
       .mockImplementation(async () => {
@@ -254,9 +242,7 @@ describe('minimal role administration', () => {
       screen.queryByRole('option', { name: 'Giáo viên' }),
     ).not.toBeInTheDocument();
     expect(screen.getByLabelText('Lý do phân công')).toHaveValue('');
-    await waitFor(() =>
-      expect(administrationApi.events).toHaveBeenCalledWith(target.id),
-    );
+    expect(screen.queryByLabelText('Nhật ký phân công')).not.toBeInTheDocument();
   });
 
   it('keeps the reason on a lost response and refreshes actual roles before another attempt', async () => {

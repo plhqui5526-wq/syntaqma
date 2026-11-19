@@ -55,7 +55,7 @@ export function AccountSearch({
   }
   return (
     <section
-      className={`${workStyles.panel} ${styles.panel}`}
+      className={`${workStyles.panel} ${styles.accountSearch}`}
       aria-label="Tìm tài khoản"
     >
       <h2>Tìm tài khoản</h2>
@@ -92,7 +92,7 @@ export function AccountSearch({
             {accounts.length === 0 ? (
               <p>Không tìm thấy tài khoản phù hợp.</p>
             ) : (
-              <ul className={styles.accounts}>
+              <ul className={styles.accounts} tabIndex={0} aria-label="Kết quả tìm tài khoản">
                 {accounts.map((account) => (
                   <li key={account.id}>
                     <Button

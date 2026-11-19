@@ -83,51 +83,60 @@ export function AccountAccess({
     void load();
   }
   return (
-    <div className={styles.access}>
-      {loading && <p role="status">Đang tải quyền và phân công…</p>}
-      {error && (
-        <p role="alert" className={styles.error}>
-          {error}
-        </p>
-      )}
-      <RoleAssignmentForm
-        account={detail?.account ?? account}
-        disabled={loading || writing || Boolean(error)}
-        onBusy={setWriting}
-        onAssigned={changed}
-      />
-      {detail && (
-        <section
-          className={`${workStyles.panel} ${styles.panel}`}
-          aria-label="Quyền và lịch sử tài khoản"
+    <section className={styles.access} aria-label="Quản lý quyền tài khoản">
+      <header className={styles.accessHeader}>
+        <h2>Quyền và phân công</h2>
+        <Button
+          type="button"
+          disabled={loading || writing}
+          onClick={() => void load()}
         >
-          <h3>Quyền hiện tại của tài khoản</h3>
-          {detail.permissions.length ? (
-            <ul>
-              {detail.permissions.map((p) => (
-                <li key={p.name}>{permissionLabels[p.name] ?? p.name}</li>
-              ))}
-            </ul>
-          ) : (
-            <p>Hiện không có quyền sử dụng được.</p>
-          )}
-          <RoleEndForm
-            detail={detail}
-            disabled={loading || writing || Boolean(error)}
-            onBusy={setWriting}
-            onEnded={() => changed()}
-            onReload={() => void load()}
-          />
-        </section>
-      )}
-      <Button
-        className={styles.refresh}
-        type="button"
-        disabled={loading || writing}
-        onClick={() => void load()}
+          Kiểm tra lại tài khoản
+        </Button>
+      </header>
+      <div
+        className={styles.accessBody}
+        role="region"
+        tabIndex={0}
+        aria-label="Chi tiết quyền và phân công"
       >
-        Kiểm tra lại tài khoản
-      </Button>
-    </div>
+        {loading && <p role="status">Đang tải quyền và phân công…</p>}
+        {error && (
+          <p role="alert" className={styles.error}>
+            {error}
+          </p>
+        )}
+        <RoleAssignmentForm
+          account={detail?.account ?? account}
+          disabled={loading || writing || Boolean(error)}
+          onBusy={setWriting}
+          onAssigned={changed}
+        />
+        {detail && (
+          <section
+            className={`${workStyles.panel} ${styles.panel}`}
+            aria-label="Quyền và lịch sử tài khoản"
+          >
+            <h3>Quyền hiện tại của tài khoản</h3>
+            {detail.permissions.length ? (
+              <ul>
+                {detail.permissions.map((p) => (
+                  <li key={p.name}>{permissionLabels[p.name] ?? p.name}</li>
+                ))}
+              </ul>
+            ) : (
+              <p>Hiện không có quyền sử dụng được.</p>
+            )}
+            <RoleEndForm
+              detail={detail}
+              disabled={loading || writing || Boolean(error)}
+              onBusy={setWriting}
+              onEnded={() => changed()}
+              onReload={() => void load()}
+            />
+          </section>
+        )}
+      </div>
+    </section>
   );
 }

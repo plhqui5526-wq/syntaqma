@@ -21,16 +21,6 @@ const account = z.object({
   ]),
   activeRoles: z.array(assignment),
 });
-const event = z.object({
-  id: z.string(),
-  action: z.enum(['KhoiTaoQuanTriVien', 'GanVaiTro', 'KetThucVaiTro']),
-  roleName,
-  actorName: z.string(),
-  targetEmail: z.string(),
-  targetName: z.string(),
-  reason: z.string(),
-  occurredAt: z.string(),
-});
 export type ManagedAccount = z.infer<typeof account>;
 export type RoleAssignment = z.infer<typeof assignment>;
 const permission = z.object({ name: z.string(), description: z.string() });
@@ -62,20 +52,6 @@ export const administrationApi = {
       await request(`/api/administration/accounts/${encodeURIComponent(id)}`),
     );
   },
-  async roles() {
-    return z
-      .object({
-        roles: z.array(
-          z.object({
-            id: z.string(),
-            name: roleName,
-            description: z.string(),
-            permissions: z.array(permission),
-          }),
-        ),
-      })
-      .parse(await request('/api/administration/roles')).roles;
-  },
   async end(id: string, assignmentId: string, reason: string) {
     return z
       .object({ assignmentId: z.string(), roleName, endedAt: z.string() })
@@ -85,16 +61,6 @@ export const administrationApi = {
           { reason },
         ),
       );
-  },
-  async events(accountId?: string) {
-    return z
-      .object({ events: z.array(event) })
-      .parse(
-        await request(
-          '/api/administration/role-events' +
-            (accountId ? `?accountId=${encodeURIComponent(accountId)}` : ''),
-        ),
-      ).events;
   },
   async assign(
     id: string,

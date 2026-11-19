@@ -1,29 +1,17 @@
 import {
-  BadRequestException,
-  Body,
-  Controller,
-  Get,
-  Header,
-  HttpCode,
-  Param,
-  Post,
-  Query,
-  Req,
-  UseGuards,
-} from '@nestjs/common';
-import {
-  SessionAuthGuard,
-  PermissionGuard,
-  RequirePermissions,
-} from '../auth/access.guard.js';
+  BadRequestException, Body,
+  Controller, Get,
+  Header, HttpCode,
+  Param, Post,
+  Query, Req,
+  UseGuards, } from '@nestjs/common';
+import { SessionAuthGuard, PermissionGuard, RequirePermissions,} from '../auth/access.guard.js';
 import type { AuthenticatedRequest } from '../auth/access.guard.js';
 import { AuthRequestGuard } from '../auth/request.guard.js';
 import { AdministrationService } from './administration.service.js';
 import {
-  parseAccountSearch,
-  parseAssignRole,
-  parseRoleReason,
-  parseAdministrationId,
+  parseAccountSearch, parseAssignRole,
+  parseRoleReason, parseAdministrationId,
 } from './administration.validation.js';
 
 @Controller('api/administration')
