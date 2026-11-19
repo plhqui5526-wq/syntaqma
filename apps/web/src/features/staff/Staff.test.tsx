@@ -30,7 +30,6 @@ beforeEach(() => {
   vi.spyOn(authoringApi, 'contexts').mockResolvedValue({ units: [] });
   vi.spyOn(feedbackApi, 'list').mockResolvedValue({ submissions: [] });
   vi.spyOn(administrationApi, 'accounts').mockResolvedValue([]);
-  vi.spyOn(administrationApi, 'events').mockResolvedValue([]);
 });
 
 describe('staff draft pages', () => {

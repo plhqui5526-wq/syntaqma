@@ -79,7 +79,7 @@ export function AssignmentWorkspace({
       className={`${workStyles.workspace} ${styles.workspace} ${workStyles.panel} ${styles.panel}`}
       aria-label="Phân công công việc"
     >
-      <h2>Phân công công việc</h2>
+      {!navigationInSidebar && <h2>Phân công công việc</h2>}
       <div className={styles.workFilters}>
         {!navigationInSidebar && (
           <label>

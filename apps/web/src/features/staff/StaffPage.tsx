@@ -67,7 +67,6 @@ function StaffGate({
         replace
       />
     );
-  // Toán tử điều kiện A ? B : C: có area thì kiểm tra đúng vùng đó, không có thì kiểm tra có vùng nào được mở không.
   const allowed = area
     ? canOpenArea(session.user, area)
     : accessibleStaffAreas(session.user).length > 0;
@@ -134,7 +133,6 @@ function StaffContent({ area }: { area?: StaffArea }) {
           {accessibleStaffAreas(session.user).map((item) => (
             <Link key={item.id} to={item.path} className={styles.choice}>
               <strong>{item.title}</strong>
-              <span>Mở không gian làm việc →</span>
             </Link>
           ))}
         </div>

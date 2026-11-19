@@ -184,7 +184,7 @@ export function WritingAuthoringWorkspace({
             : 'Chưa có bản nháp đề viết.'}
         </p>
       ) : (
-        <ul className={styles.drafts}>
+        <ul className={styles.drafts} tabIndex={0} aria-label="Danh sách bản nháp đề viết">
           {list.drafts
             .filter((x) => (x.space ?? 'study') === space)
             .map((x) => (

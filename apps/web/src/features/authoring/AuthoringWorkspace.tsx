@@ -163,7 +163,7 @@ export function AuthoringWorkspace({ editor = false }: { editor?: boolean }) {
             : 'Chưa có bản nháp bài học.'}
         </p>
       ) : (
-        <ul className={styles.drafts}>
+        <ul className={styles.drafts} tabIndex={0} aria-label="Danh sách bản nháp bài học">
           {list.drafts
             .filter((x) => (x.space ?? 'study') === space)
             .map((x) => (
