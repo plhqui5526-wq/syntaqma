@@ -532,6 +532,11 @@ function LessonWorkspace({
                         {" · "}{answer.acceptedAnswers.join(" / ")}
                       </p>
                     ) : null}
+                    {feedback && answer?.explanation && (
+                      <p className={styles.reading}>
+                        <strong>Lời giải</strong><br />{answer.explanation}
+                      </p>
+                    )}
                   </>
                 )}
                 {!storageAvailable && Object.keys(drafts).length > 0 && (

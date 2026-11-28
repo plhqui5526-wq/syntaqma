@@ -61,6 +61,7 @@ const progress = z.object({
       correct: z.boolean(),
       attempts: z.number(),
       acceptedAnswers: z.array(z.string()).optional(),
+      explanation: z.string().optional(),
     }),
   ),
 });

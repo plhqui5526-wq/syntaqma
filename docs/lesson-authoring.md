@@ -1,5 +1,7 @@
 # Ưu tiên 4 — Soạn bài học, duyệt và xuất bản
 
+Cập nhật 28/11/2026. CSDL local đã áp dụng migration 015 và chạy lại sau khi kiểm backup, phục hồi và smoke. Xem [checkpoint đồng bộ CSDL local](security-hardening-checkpoints.md#đồng-bộ-csdl-local-ngày-28112026). Các số liệu ghi ngày 27/11 bên dưới là mốc trước khi đồng bộ.
+
 Ngày triển khai 03/11/2026. Phạm vi đã chốt: Giáo viên soạn bài học → Biên tập viên duyệt → xuất bản lên lộ trình.
 
 ## Cách dùng
@@ -68,3 +70,35 @@ Cập nhật sau Ưu tiên 5 cùng ngày: biên soạn/duyệt/xuất bản đ�
 Cập nhật Ưu tiên 8, 03/11/2026: đã rà soát bảo vệ dữ liệu đang nhập, giữ nhận xét đoạn chưa thêm, bản khôi phục khác phiên bản, chặn Back/Forward khi học, tách lỗi dự phòng khỏi lưu máy chủ và giữ trình soạn khi kiểm tra phiên. Ghi chú duyệt gắn với lần gửi. Chi tiết tại [bảo vệ bản nháp](draft-protection.md).
 
 Cập nhật Chặng D, 04/11/2026: bài nộp/nội dung gửi duyệt đi qua Quản trị viên để phân công trước khi Giáo viên/Biên tập viên xử lý. Không còn tự nhận việc từ hàng chờ chung. Có deadline, lịch sử và đổi người phụ trách. Xem [phân công công việc](work-assignments.md).
+
+## Chỉnh sửa bài đã xuất bản
+
+Quyết định ngày 27/11/2026. Quyền biên soạn tiếp tục được cấp toàn hệ thống qua `PhanCongVaiTro`. Giáo viên có quyền `BIEN_SOAN_NOI_DUNG` còn hiệu lực được tạo bài mới hoặc mở nháp sửa bài đã xuất bản trong các khóa học đang hiển thị. Tác giả chỉ đọc và sửa nháp của mình. Biên tập viên tiếp tục duyệt và xuất bản đúng lần gửi do Quản trị viên phân công. Không tự duyệt hoặc tự xuất bản bài của mình.
+
+### Cách sửa một bài đã xuất bản
+
+1. Trong Biên soạn bài học, chọn không gian Study/Practice, Unit và bài đang xuất bản. Bấm **Mở bản nháp chỉnh sửa**. Màn hình ghi số bài và phiên bản khóa học nguồn. Chọn lại nguồn có nội dung tương đương sẽ mở nháp đang xử lý của cùng tác giả.
+2. Dùng editor hiện có để sửa tên, mục tiêu, mô tả, thời lượng, câu hỏi, đáp án và lời giải. Có thể thêm, xóa hoặc đổi thứ tự hoạt động. Lưu theo revision và mã yêu cầu. Mục tiêu vốn chưa có ở bài nhập cũ được giữ trống khi sửa một phần. Ngữ liệu chung của Unit tiếp tục là dữ liệu tham chiếu. Việc sửa đề viết và rubric dùng editor đề viết hiện có.
+3. Gửi duyệt tạo bản chụp riêng với nội dung và nguồn bài, khóa nháp và đưa đúng lần gửi vào hàng phân công. Yêu cầu sửa mở lại nháp. Lần gửi mới giữ lịch sử lần trước. Đáp án và lời giải chỉ có trong không gian biên soạn, duyệt và kết quả chấm phù hợp.
+4. Khi xuất bản, giao dịch `cloneCourse` khóa theo khóa học, xác định bài đích trong bản hiện hành và đối chiếu nội dung nguồn, hoạt động, chính sách chấm và ngữ liệu. Bài khác cùng khóa có thể xuất bản tuần tự khi nội dung nguồn của bài đang xử lý còn khớp. Nếu nguồn đã đổi hoặc vị trí bài không còn xác định duy nhất, xuất bản trả xung đột. Tác giả có thể mở bản hiện hành để đối chiếu và giữ lại nháp cũ.
+5. Phiên bản khóa học mới thay bài ở đúng số bài và thứ tự cũ. Các bài khác và nhiệm vụ viết của Unit được sao chép theo cơ chế hiện có. Hành trình cũ tiếp tục dùng định danh cũ của bài học, hoạt động, tiến độ, kết quả luyện tập, đề viết và rubric. Lịch sử nộp, điểm và phản hồi giữ các tham chiếu đang dùng. Hành trình mới dùng phiên bản mới nhất.
+
+### Cơ chế dữ liệu
+
+- `PhienBanKhoaHoc` là bản khóa học công bố. `BanNhapBaiHoc.phienBanChinhSua` kiểm soát ghi đè giữa các lượt lưu và chuyển trạng thái nháp. `LanGuiDuyetBaiHoc.soLanGui` xác định lần gửi với snapshot bất biến. `XuatBanBaiHoc` liên kết lần gửi đã duyệt với bài học mới. Các mốc này được quản lý riêng.
+- Nguồn sửa được lưu bằng dữ liệu server quản lý trong JSON bản nháp và snapshot. `HocPhan.maCongKhai`, `BaiHoc.soBaiHoc` và `BaiHoc.thuTu` xác định vị trí cần đối chiếu trong phiên bản mới nhất. Nội dung và chính sách chấm của bài nguồn được kiểm tra trước khi clone. Các bản đã công bố và tệp migration được giữ nguyên.
+- LE-CP1 đã đối chiếu CDM, schema, hai báo cáo hardening và các luồng liên quan. Kiểm tra MySQL chỉ đọc xác nhận 14 migration đã áp dụng, migration 015 đang chờ và 7 bài Sẵn sàng trong 10 Unit hiện hành có vị trí phân biệt được. Kiểm tra tính duy nhất khi xuất bản vẫn bắt buộc vì schema chưa đặt khóa duy nhất trên số bài và thứ tự trong Unit.
+
+### Checkpoint kiểm chứng
+
+| Checkpoint | Kết quả | Tệp và bằng chứng chính |
+|---|---|---|
+| LE-CP1 | Đạt. Chốt quyền biên soạn toàn hệ thống và dùng schema hiện có. | `docs/lesson-authoring.md`. Đối chiếu CDM, mã và metadata MySQL chỉ đọc. |
+| LE-CP2 | Đạt. Chọn bài đang công bố theo Unit, mở hoặc tiếp tục một nháp của tác giả và lưu theo revision. | `authoring.controller.ts`, `authoring.service.ts`, `lesson-source.ts` và `AuthoringWorkspace.tsx`. HTTP/MySQL xác nhận mở đồng thời trả về cùng nháp, dữ liệu nguồn được nạp và bản lưu mở lại được. |
+| LE-CP3 | Đạt. Snapshot từng lần gửi, duyệt theo phân công, thay bài trong bản clone và giữ hành trình cũ. | `publication.ts` và `authoring.integration.mjs`. Kiểm tra rollback khi ghi hoạt động thất bại, chặn nguồn cũ, chống xuất bản trùng, xuất bản hai bài khác nhau và so khớp tiến độ, lượt trả lời, bài nộp, rubric và phản hồi cũ. |
+| LE-CP4 | Đạt. UI hiển thị phiên bản nguồn, dùng editor hiện có và render nội dung dưới dạng văn bản. Lời giải đi theo phản hồi sau chấm. | `ActivityEditor.tsx`, `AuthoringWorkspace.tsx`, `progress.service.ts`, `LessonPage.tsx`. Kiểm tra quyền bị thu hồi, chủ sở hữu, Biên tập viên được phân công, CSRF, revision và render trên Chromium. |
+| LE-CP5 | Đạt. 36 Vitest, 16 nhóm HTTP/MySQL biên soạn, và 41 nhóm hồi quy học tập, đề viết/rubric và phản hồi. | Build production API/web và image `syntaqma:lesson-editing-20261127` Linux amd64, UID 1000. Chromium qua smoke trên MySQL thử ở 390 px và 1366 px. ZAP 2.17.0 phân tích thụ động 9 phản hồi, chỉ còn 3 loại Informational. Kiểm tên tệp và marker trên 105 artifact. |
+
+Trong lúc kiểm thử đã sửa cách lấy snapshot đọc nháp sau khi khóa khóa học, để hai yêu cầu mở cùng nguồn không tạo hai nháp. Build Linux cũng phát hiện hai import MFA có sẵn bị chú thích. Khôi phục chính xác hai dòng từ bản hardening, sau đó chạy lại build và các test MFA chọn lọc. Manifest và lockfile giữ nguyên trong lượt này.
+
+**Ready for private staging với dữ liệu giả.** Image local có ID `sha256:30897ab98936273b6033c6aa829a90d2ea9913f3f0eb9e13d8f7be17dfd5f2ac`. CSDL ứng dụng vẫn ở 014, migration 015 đang chờ và không có migration 016. Khi bài nguồn thay đổi, bản nháp cũ được giữ để đối chiếu thủ công. Các kiểm tra trên hạ tầng Google Cloud tiếp tục theo [báo cáo hardening](security-hardening-release-report.md).

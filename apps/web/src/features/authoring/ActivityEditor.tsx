@@ -86,6 +86,7 @@ export function ActivityEditor({
               )
               .join(' → ')}
           </p>
+          {a.explanation && <p>Lời giải · {a.explanation}</p>}
         </details>
       </section>
     );
@@ -102,6 +103,7 @@ export function ActivityEditor({
               ...a,
               kind: e.target.value as DraftActivity['kind'],
               accepted: [],
+              explanation: undefined,
             })
           }
         >
@@ -250,6 +252,11 @@ export function ActivityEditor({
               />
             </label>
           )}
+          <label>
+            Lời giải sau khi chấm
+            <Textarea value={a.explanation ?? ''} rows={3} maxLength={10000}
+              onChange={(event) => onChange({ ...a, explanation: event.target.value })} />
+          </label>
         </>
       )}
       <details>

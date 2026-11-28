@@ -24,6 +24,7 @@ let passed = 0;
 const check = (label) => console.log('PASS ' + ++passed + ': ' + label);
 let connection;
 let app;
+let origin;
 let owned = false;
 let locked = false;
 try {
@@ -71,11 +72,14 @@ try {
   );
   process.env.DATABASE_URL = testUrl;
   process.env.WEB_ORIGIN = 'http://127.0.0.1:5174';
-  const fixture = await Test.createTestingModule({
-    imports: [AppModule],
-  }).compile();
-  app = fixture.createNestApplication({ logger: false });
-  await app.listen(0, '127.0.0.1');
+  async function startApp() {
+    if (app) await app.close();
+    const fixture = await Test.createTestingModule({ imports: [AppModule] }).compile();
+    app = fixture.createNestApplication({ logger: false });
+    await app.listen(0, '127.0.0.1');
+    origin = await app.getUrl();
+  }
+  await startApp();
   // Complete one real lesson through the same service used by HTTP, only in the owned QA database.
   for (const sourceLesson of (await readUnitPackage()).lessons) {
     const lesson = await app
@@ -121,7 +125,6 @@ try {
     }
   }
 
-  const origin = await app.getUrl();
   async function account(roleName) {
     const userId = randomUUID();
     await connection.execute(
@@ -957,6 +960,211 @@ try {
   check(
     'Practice progress and writing stay separate from Study, including wrong-space URL rejection',
   );
+
+  {
+    await startApp();
+    const latestContext = (await call(author + '/contexts')).data.units.find(
+      ({ space, course, number }) => space === 'study' && course === 'Writing 1' && number === 1,
+    );
+    const sourcePath = `${author}/contexts/${latestContext.id}/lessons`;
+    assert.equal((await call(sourcePath, undefined, '')).status, 401);
+    assert.equal((await call(sourcePath, undefined, learner.cookie)).status, 403);
+    const listed = await call(sourcePath);
+    assert.equal(listed.status, 200);
+    const baseA = listed.data.lessons.find(({ number }) => number === '1.1');
+    const baseB = listed.data.lessons.find(({ number }) => number === '1.2');
+    assert.ok(baseA && baseB);
+    assert.ok(listed.data.lessons.every((lesson) => !('activities' in lesson)));
+    const start = (source, actor = teacher) => call(author, {
+      unitId: latestContext.id, lessonId: source.id, key: randomUUID(),
+    }, actor.cookie);
+    assert.equal((await call(author, { unitId: latestContext.id, lessonId: randomUUID(), key: randomUUID() })).status, 404);
+    const [openedA, resumedA] = await Promise.all([start(baseA), start(baseA)]);
+    assert.equal(openedA.status, 200, JSON.stringify(openedA.data));
+    assert.equal(resumedA.status, 200, JSON.stringify(resumedA.data));
+    let editA = openedA.data;
+    assert.equal(resumedA.data.id, editA.id);
+    assert.equal(editA.source.lessonId, baseA.id);
+    assert.equal(editA.source.version, baseA.version);
+    assert.equal(editA.data.title, baseA.title);
+    assert.equal(editA.data.activities.length, 11);
+    assert.ok(editA.data.activities.some(({ accepted }) => accepted.length > 0));
+    assert.deepEqual(editA.issues, []);
+    const draftRoute = (base, draft) => `${base}/${encodeURIComponent(draft.id)}`;
+    assert.equal((await call(draftRoute(author, editA), undefined, other.cookie)).status, 404);
+    const staleCreated = await start(baseA, other);
+    const secondCreated = await start(baseB);
+    assert.equal(staleCreated.status, 200);
+    assert.equal(secondCreated.status, 200);
+    assert.notEqual(staleCreated.data.id, editA.id);
+    let staleEdit = staleCreated.data;
+    let editB = secondCreated.data;
+
+    const oldCatalog = (await call('/api/learning/catalog', undefined, learner.cookie)).data;
+    const oldId = oldCatalog.courses[0].units[0].lessons[0].id;
+    const originalLesson = await call('/api/learning/lessons/' + oldId, undefined, learner.cookie);
+    assert.equal(originalLesson.status, 200, JSON.stringify(originalLesson.data));
+    const oldLesson = originalLesson.data;
+    const progressSql = `SELECT t.* FROM TienDoBaiHoc t JOIN HanhTrinhHocTap j ON j.maHanhTrinh=t.hanhTrinhId
+      WHERE j.taiKhoanId=? ORDER BY t.maTienDoBaiHoc`;
+    const answersSql = `SELECT l.* FROM LanTraLoiHoatDong l JOIN TienDoBaiHoc t ON t.maTienDoBaiHoc=l.tienDoBaiHocId
+      JOIN HanhTrinhHocTap j ON j.maHanhTrinh=t.hanhTrinhId WHERE j.taiKhoanId=? ORDER BY l.maLanTraLoi`;
+    const [oldProgress] = await connection.execute(progressSql, [learner.id]);
+    const [oldAnswers] = await connection.execute(answersSql, [learner.id]);
+    assert.ok(oldProgress.length && oldAnswers.length, `Fixture progress ${oldProgress.length}, attempts ${oldAnswers.length}`);
+    const taskIdBeforeEdit = oldCatalog.courses[0].units[0].writingTask.id;
+    const writing = await call(`/api/writing/tasks/${taskIdBeforeEdit}/open`, {}, learner.cookie);
+    assert.equal(writing.status, 200, JSON.stringify(writing.data));
+    const workPath = `/api/writing/workspaces/${writing.data.id}`;
+    const written = await call(workPath + '/draft', {
+      revision: writing.data.revision, key: randomUUID(), outline: 'Name and goal',
+      content: 'My name is Bao. I study English. I live nearby. I read every night. I want to write well.',
+    }, learner.cookie);
+    assert.equal(written.status, 200, JSON.stringify(written.data));
+    const submittedWriting = await call(workPath + '/submissions', {
+      revision: written.data.revision, key: randomUUID(),
+    }, learner.cookie);
+    assert.equal(submittedWriting.status, 200, JSON.stringify(submittedWriting.data));
+    const [[writingSubmission]] = await connection.execute('SELECT maBaiNop AS id FROM BaiNopViet WHERE hoSoBaiVietId=?', [writing.data.id]);
+    await assignSource(connection, app, operator, 'writing', writingSubmission.id, teacher.id);
+    const feedbackPath = `/api/feedback/submissions/${writingSubmission.id}`;
+    const rubric = written.data.task.rubric;
+    const feedback = await call(feedbackPath + '/draft', { revision: 0, key: randomUUID(), feedback: {
+      strengths: 'Clear introduction.', priorities: 'Keep practicing.', overall: 'This feedback belongs to the prior course version.',
+      criteria: rubric.criteria.map((criterion) => ({ criterionId: criterion.id, score: criterion.levels[2].score, comment: 'Fixture criterion.' })),
+      inline: [],
+    } });
+    assert.equal(feedback.status, 200, JSON.stringify(feedback.data));
+    assert.equal((await call(feedbackPath + '/publish', { revision: 1, conclusion: 'revise' })).status, 200);
+    const oldWriting = (await call(workPath, undefined, learner.cookie)).data;
+    assert.equal(oldWriting.history[0].feedback.overall, 'This feedback belongs to the prior course version.');
+    const catalogBeforePublication = (await call('/api/learning/catalog', undefined, learner.cookie)).data;
+    const draftSave = (draft, data, actor = teacher, key = randomUUID()) => call(draftRoute(author, draft) + '/save', {
+      revision: draft.revision, key, data,
+    }, actor.cookie);
+    const write = async (draft, data, actor = teacher) => {
+      const result = await draftSave(draft, data, actor);
+      assert.equal(result.status, 200, JSON.stringify(result.data));
+      return result.data;
+    };
+    const submitEdit = async (draft, actor = teacher) => {
+      const result = await call(draftRoute(author, draft) + '/submit', { revision: draft.revision, key: randomUUID() }, actor.cookie);
+      assert.equal(result.status, 200, JSON.stringify(result.data));
+      return result.data;
+    };
+    const decideEdit = async (draft, decision) => {
+      const result = await call(draftRoute(review, draft) + '/decision', {
+        revision: draft.revision, key: randomUUID(), decision, note: 'Fixture review.',
+      }, editor.cookie);
+      assert.equal(result.status, 200, JSON.stringify(result.data));
+      return result.data;
+    };
+    const publishEdit = (draft, revision = draft.revision) => call(draftRoute(review, draft) + '/publish', {
+      revision, key: randomUUID(),
+    }, editor.cookie);
+
+    const explanation = 'Lời giải dạng văn bản <b>dùng am</b>.';
+    const addedActivity = {
+      id: 'fixture-added', kind: 'fill', title: 'Điền động từ', prompt: 'I ___ here.', explanation,
+      paragraphs: [], options: [], groups: [], accepted: ['am'], references: [1],
+    };
+    const beforeActivities = editA.data.activities;
+    const changedA = {
+      ...editA.data, title: 'Bản sửa <b>dạng chữ</b>',
+      activities: [addedActivity, beforeActivities[1], beforeActivities[0], ...beforeActivities.slice(2, -1)],
+    };
+    const savedKey = randomUUID();
+    const competingSaves = await Promise.all([
+      draftSave(editA, changedA, teacher, savedKey),
+      draftSave(editA, { ...changedA, description: 'Ghi chú đồng thời.' }),
+    ]);
+    assert.deepEqual(competingSaves.map(({ status }) => status).sort(), [200, 409]);
+    const winning = competingSaves.find(({ status }) => status === 200);
+    if (competingSaves[0].status === 200) assert.equal((await draftSave(editA, changedA, teacher, savedKey)).status, 200);
+    editA = winning.data;
+    assert.deepEqual((await call(draftRoute(author, editA))).data.data, editA.data);
+    assert.equal((await call(draftRoute(author, editA) + '/save', {
+      revision: editA.revision, key: randomUUID(), data: { ...editA.data, minutes: 0 },
+    })).status, 400);
+    check('published-source draft resumes idempotently and keeps answers private, ownership, validation and optimistic revisions');
+
+    const submittedA = await submitEdit(editA);
+    assert.equal((await call(draftRoute(review, submittedA), undefined, alternateEditor.cookie)).status, 403);
+    assert.equal((await publishEdit(submittedA)).status, 409);
+    assert.equal((await draftSave(submittedA, changedA)).status, 409);
+    const requestedChanges = await decideEdit(submittedA, 'revise');
+    editA = await write(requestedChanges, { ...requestedChanges.data, title: 'Bản sửa duyệt lại <b>dạng chữ</b>' });
+    editA = await submitEdit(editA);
+    editA = await decideEdit(editA, 'approve');
+    assert.equal(editA.history.length, 2);
+    assert.equal(editA.history[1].data.title, submittedA.data.title);
+    assert.equal(editA.history[0].data.title, editA.data.title);
+    assert.equal(editA.source.lessonId, baseA.id);
+
+    staleEdit = await write(staleEdit, { ...staleEdit.data, title: 'Bản sửa cùng nguồn của tác giả khác' }, other);
+    staleEdit = await decideEdit(await submitEdit(staleEdit, other), 'approve');
+    editB = await write(editB, { ...editB.data, title: 'Chỉnh bài thứ hai cùng khóa' });
+    editB = await decideEdit(await submitEdit(editB), 'approve');
+    const [[beforeVersions]] = await connection.execute(`SELECT COUNT(*) AS total FROM PhienBanKhoaHoc
+      WHERE khoaHocId=(SELECT khoaHocId FROM PhienBanKhoaHoc WHERE maPhienBanKhoaHoc=?)`, [editA.source.versionId]);
+    await connection.query("ALTER TABLE HoatDongBaiHoc ADD CONSTRAINT qa_edit_activity_rollback CHECK (tieuDe <> 'Điền động từ')");
+    try {
+      assert.equal((await publishEdit(editA)).status, 500);
+      const [[rolledBack]] = await connection.execute(`SELECT COUNT(*) AS total FROM PhienBanKhoaHoc
+        WHERE khoaHocId=(SELECT khoaHocId FROM PhienBanKhoaHoc WHERE maPhienBanKhoaHoc=?)`, [editA.source.versionId]);
+      assert.equal(rolledBack.total, beforeVersions.total);
+    } finally {
+      await connection.query('ALTER TABLE HoatDongBaiHoc DROP CHECK qa_edit_activity_rollback');
+    }
+    const firstPublishes = await Promise.all([publishEdit(editA), publishEdit(editA)]);
+    assert.deepEqual(firstPublishes.map(({ status }) => status), [200, 200]);
+    assert.equal(firstPublishes[0].data.history[0].lessonId, firstPublishes[1].data.history[0].lessonId);
+    assert.notEqual(firstPublishes[0].data.history[0].lessonId, baseA.id);
+    assert.equal((await publishEdit(editA, editA.revision - 1)).status, 409);
+    const conflicting = await publishEdit(staleEdit);
+    assert.equal(conflicting.status, 409);
+    assert.equal(conflicting.data.code, 'LESSON_SOURCE_CHANGED');
+    const [[afterConflict]] = await connection.execute(`SELECT COUNT(*) AS total FROM PhienBanKhoaHoc
+      WHERE khoaHocId=(SELECT khoaHocId FROM PhienBanKhoaHoc WHERE maPhienBanKhoaHoc=?)`, [editA.source.versionId]);
+    assert.equal(Number(afterConflict.total), Number(beforeVersions.total) + 1);
+    assert.equal((await publishEdit(editB)).status, 200);
+    check('requests for revision keep immutable snapshots; duplicate publish reuses one version; a stale same-lesson edit conflicts and an independent edit succeeds');
+
+    assert.deepEqual((await call('/api/learning/catalog', undefined, learner.cookie)).data, catalogBeforePublication);
+    assert.deepEqual((await call('/api/learning/lessons/' + oldId, undefined, learner.cookie)).data, oldLesson);
+    assert.deepEqual((await connection.execute(progressSql, [learner.id]))[0], oldProgress);
+    assert.deepEqual((await connection.execute(answersSql, [learner.id]))[0], oldAnswers);
+    assert.deepEqual((await call(workPath, undefined, learner.cookie)).data, oldWriting);
+    const [[sourceRow]] = await connection.execute('SELECT tieuDe FROM BaiHoc WHERE maBaiHoc=?', [baseA.id]);
+    assert.equal(sourceRow.tieuDe, baseA.title);
+
+    const latestLearner = await account('NguoiHoc');
+    const currentCatalog = (await call('/api/learning/catalog', undefined, latestLearner.cookie)).data;
+    const latest = currentCatalog.courses[0].units[0];
+    assert.equal(latest.lessons.length, listed.data.lessons.length);
+    assert.deepEqual(latest.lessons.slice(0, 2).map(({ title }) => title), [editA.data.title, editB.data.title]);
+    const latestPath = '/api/learning/lessons/' + latest.lessons[0].id;
+    const latestLesson = await call(latestPath, undefined, latestLearner.cookie);
+    assert.equal(latestLesson.status, 200);
+    assert.deepEqual(latestLesson.data.activities.map(({ title }) => title), editA.data.activities.map(({ title }) => title));
+    assert.equal(JSON.stringify(latestLesson.data).includes(explanation), false);
+    const progress = (await call(latestPath + '/open', {}, latestLearner.cookie)).data;
+    const activityId = latestLesson.data.activities[0].id;
+    const graded = await call(latestPath + '/progress', {
+      revision: progress.revision, requestId: randomUUID(), action: 'answer', activityId, value: 'am',
+    }, latestLearner.cookie);
+    assert.equal(graded.status, 200, JSON.stringify(graded.data));
+    assert.equal(graded.data.answers[activityId].correct, true);
+    assert.equal(graded.data.answers[activityId].explanation, explanation);
+    const [[progressRow]] = await connection.execute('SELECT duLieuPhien FROM TienDoBaiHoc WHERE baiHocId=?', [latest.lessons[0].id]);
+    assert.equal(JSON.stringify(progressRow.duLieuPhien).includes(explanation), false);
+    check('progress, answers, submission, rubric and published feedback are unchanged for old learners; new learners see both replacements');
+
+    await connection.execute('DELETE FROM PhanCongVaiTro WHERE taiKhoanId=?', [other.id]);
+    assert.equal((await call(sourcePath, undefined, other.cookie)).status, 403);
+    assert.equal((await call(draftRoute(author, staleEdit), undefined, other.cookie)).status, 403);
+    check('revoked authoring role is effective for an existing session and draft');
+  }
 
   await connection.execute('DELETE FROM PhanCongVaiTro WHERE taiKhoanId=?', [
     editor.id,

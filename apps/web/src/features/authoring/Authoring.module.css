@@ -36,6 +36,10 @@
   flex: 1 1 12rem;
   margin: 0;
 }
+.source {
+  overflow-wrap: anywhere;
+}
+
 .create {
   display: flex;
   flex: 2 1 24rem;

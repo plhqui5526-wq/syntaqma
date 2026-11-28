@@ -8,6 +8,7 @@ import {
 import {
   enqueueJob,
   requireAssigned,
+  requireWorkPermission,
   finishJob,
 } from '../assignments/job-flow.js';
 import { randomUUID } from 'node:crypto';
@@ -18,6 +19,12 @@ import { jsonValue } from '../learning/learning.contracts.js';
 import { kinds, readiness } from './authoring.validation.js';
 import type { LessonDraft } from './authoring.validation.js';
 import { publishLesson } from './publication.js';
+import { readLessonSource } from './lesson-source.js';
+import type { LessonSource } from './lesson-source.js';
+
+type StoredLessonDraft = LessonDraft & { source?: LessonSource };
+const draftSource = (row: RowDataPacket) => jsonValue<StoredLessonDraft | null>(row.noiDungBienSoan)?.source;
+
 @Injectable()
 export class AuthoringService {
   constructor(private readonly db: DatabaseService) {}
@@ -53,39 +60,81 @@ export class AuthoringService {
     );
     return { drafts: rows };
   }
-  async create(actor: string, unitId: string, key: string) {
+  async publishedLessons(unitId: string) {
+    const [rows] = await this.db.getPool().execute<RowDataPacket[]>(
+      `SELECT b.maBaiHoc AS id,b.soBaiHoc AS number,b.tieuDe AS title,p.soPhienBan AS version
+       FROM HocPhan h JOIN PhienBanKhoaHoc p ON p.maPhienBanKhoaHoc=h.phienBanKhoaHocId
+       JOIN KhoaHoc k ON k.maKhoaHoc=p.khoaHocId
+       LEFT JOIN BaiHoc b ON b.hocPhanId=h.maHocPhan AND b.trangThai='SanSang'
+       WHERE h.maHocPhan=? AND k.hienThi=true AND p.maPhienBanKhoaHoc=(
+         SELECT maPhienBanKhoaHoc FROM PhienBanKhoaHoc WHERE khoaHocId=k.maKhoaHoc AND trangThai='DaXuatBan'
+         ORDER BY thoiDiemXuatBan DESC,maPhienBanKhoaHoc DESC LIMIT 1)
+       ORDER BY b.thuTu,b.maBaiHoc`, [unitId],
+    );
+    if (!rows.length) throw new NotFoundException('Unit không còn trong phiên bản hiện hành.');
+    return { lessons: rows.filter(({ id }) => id !== null) };
+  }
+  async create(actor: string, unitId: string, key: string, lessonId?: string) {
     if (typeof key !== 'string' || !/^[-a-zA-Z0-9]{16,64}$/.test(key))
       throw new BadRequestException('Mã tạo bản nháp chưa hợp lệ.');
-    if (!(await this.contexts()).units.some((x) => x.id === unitId))
-      throw new BadRequestException('Chọn Unit trong phiên bản hiện hành.');
+    const [[unit]] = await this.db.getPool().execute<RowDataPacket[]>(
+      `SELECT h.maCongKhai AS code,h.phienBanKhoaHocId AS versionId,p.khoaHocId
+       FROM HocPhan h JOIN PhienBanKhoaHoc p ON p.maPhienBanKhoaHoc=h.phienBanKhoaHocId WHERE h.maHocPhan=?`,
+      [unitId],
+    );
+    if (!unit) throw new BadRequestException('Chọn Unit trong phiên bản hiện hành.');
     const id = `draft:${key}`;
-    await this.db.transaction(async (c) => {
-      await c.execute(
-        'SELECT maHocPhan FROM HocPhan WHERE maHocPhan=? FOR UPDATE',
-        [unitId],
+    const draftId = await this.db.transaction(async (c) => {
+      await requireWorkPermission(c, actor, 'BIEN_SOAN_NOI_DUNG');
+      // Lock the course before taking a consistent read of any drafts.
+      const [[course]] = await c.execute<RowDataPacket[]>(
+        'SELECT hienThi AS visible FROM KhoaHoc WHERE maKhoaHoc=? FOR UPDATE', [unit.khoaHocId],
       );
-      const [rows] = await c.execute<RowDataPacket[]>(
-        'SELECT * FROM BanNhapBaiHoc WHERE maBanNhap=? FOR UPDATE',
-        [id],
+      if (!course?.visible) throw new BadRequestException('Chọn Unit trong phiên bản hiện hành.');
+      const [[existing]] = await c.execute<RowDataPacket[]>(
+        'SELECT * FROM BanNhapBaiHoc WHERE maBanNhap=?', [id],
       );
-      if (rows[0]) {
-        if (rows[0].nguoiSoanId !== actor || rows[0].hocPhanDichId !== unitId)
+      if (existing) {
+        if (existing.nguoiSoanId !== actor || existing.hocPhanDichId !== unitId ||
+            draftSource(existing)?.lessonId !== lessonId)
           throw new ConflictException('Mã tạo đã được dùng.');
-        return;
+        return id;
       }
-      const data: LessonDraft = {
-        title: '',
-        objective: '',
-        description: '',
-        minutes: 10,
-        activities: [],
-      };
-      await c.execute(
-        `INSERT INTO BanNhapBaiHoc (maBanNhap,nguoiSoanId,tieuDe,mucTieuBaiHoc,thoiLuongDuKienPhut,hocPhanDichId,noiDungBienSoan,thoiDiemCapNhat) VALUES (?,?,'','',10,?,?,NOW(3))`,
-        [id, actor, unitId, JSON.stringify(data)],
+      const [[latest]] = await c.execute<RowDataPacket[]>(
+        `SELECT maPhienBanKhoaHoc AS id FROM PhienBanKhoaHoc WHERE khoaHocId=? AND trangThai='DaXuatBan'
+         ORDER BY thoiDiemXuatBan DESC,maPhienBanKhoaHoc DESC LIMIT 1 FOR SHARE`, [unit.khoaHocId],
       );
+      if (latest?.id !== unit.versionId)
+        throw new ConflictException('Phiên bản khóa học đã đổi. Tải lại danh sách bài học.');
+      const published = lessonId ? await readLessonSource(c, unitId, { id: lessonId }) : null;
+      if (lessonId && !published)
+        throw new NotFoundException('Bài học nguồn không thuộc Unit hiện hành.');
+      if (published) {
+        const [[ongoing]] = await c.execute<RowDataPacket[]>(
+          `SELECT b.maBanNhap AS id FROM BanNhapBaiHoc b
+           JOIN HocPhan h ON h.maHocPhan=b.hocPhanDichId
+           JOIN PhienBanKhoaHoc p ON p.maPhienBanKhoaHoc=h.phienBanKhoaHocId
+           WHERE b.nguoiSoanId=? AND p.khoaHocId=? AND h.maCongKhai=?
+             AND b.trangThai IN ('BanNhap','CanChinhSua','ChoDuyet','DaPheDuyet')
+             AND JSON_UNQUOTE(JSON_EXTRACT(b.noiDungBienSoan,'$.source.fingerprint'))=?
+             AND NOT EXISTS (SELECT 1 FROM LanGuiDuyetBaiHoc s JOIN XuatBanBaiHoc x ON x.lanGuiDuyetId=s.maLanGuiDuyet
+               WHERE s.banNhapBaiHocId=b.maBanNhap)
+           ORDER BY b.thoiDiemCapNhat DESC,b.maBanNhap LIMIT 1`,
+          [actor, unit.khoaHocId, unit.code, published.source.fingerprint],
+        );
+        if (ongoing) return ongoing.id as string;
+      }
+      const data: StoredLessonDraft = published
+        ? { ...published.data, source: published.source }
+        : { title: '', objective: '', description: '', minutes: 10, activities: [] };
+      await c.execute(
+        `INSERT INTO BanNhapBaiHoc (maBanNhap,nguoiSoanId,tieuDe,moTa,mucTieuBaiHoc,thoiLuongDuKienPhut,hocPhanDichId,noiDungBienSoan,thoiDiemCapNhat)
+         VALUES (?,?,?,?,?,?,?,?,NOW(3))`,
+        [id, actor, data.title, data.description, data.objective, data.minutes, unitId, JSON.stringify(data)],
+      );
+      return id;
     });
-    return this.get(actor, id);
+    return this.get(actor, draftId);
   }
   private async row(
     c: PoolConnection,
@@ -123,6 +172,7 @@ export class AuthoringService {
     const submitted = editor
       ? jsonValue<{
           data: LessonDraft;
+          source?: LessonSource;
           centralText?: {
             title: string;
             sentences: { number: number; text: string }[];
@@ -146,6 +196,7 @@ export class AuthoringService {
       throw new ConflictException(
         'Bản nháp cũ cần chuyển đổi trước khi biên soạn.',
       );
+    const source = editor ? submitted!.source : draftSource(row);
     const centralText = data.centralText ?? sourceText;
     const [targets] = await c.execute<RowDataPacket[]>(
       `SELECT k.khongGian AS space,k.tenKhoaHoc AS course,h.thuTu AS number,h.tenHocPhan AS title
@@ -161,9 +212,10 @@ export class AuthoringService {
       target: targets[0] ?? null,
       data,
       centralText,
+      source: source ?? null,
       canSetCentralText:
-        targets[0]?.space === 'practice' && !sourceText.sentences.length,
-      issues: readiness(data, centralText.sentences.length),
+        !source && targets[0]?.space === 'practice' && !sourceText.sentences.length,
+      issues: readiness(data, centralText.sentences.length, !source?.objectiveWasMissing),
       history: history.map((item) => ({
         id: String(item.id),
         attempt: Number(item.attempt),
@@ -181,11 +233,14 @@ export class AuthoringService {
       this.view(c, await this.row(c, actor, id, editor), editor),
     );
   }
-  private async draftData(c: PoolConnection, row: RowDataPacket): Promise<LessonDraft> {
-    const stored = jsonValue<LessonDraft>(row.noiDungBienSoan);
-    // Older releases retain the full form and don't mark its child-row revision.
-    if (row.phienBanChiTiet == null || row.phienBanChiTiet !== row.phienBanHoatDong)
-      return stored;
+  private async draftData(c: PoolConnection, row: RowDataPacket): Promise<LessonDraft | null> {
+    const stored = jsonValue<StoredLessonDraft | null>(row.noiDungBienSoan);
+    if (!stored) return null;
+    // Older releases and newly opened drafts keep their form in JSON.
+    if (row.phienBanChiTiet == null || row.phienBanChiTiet !== row.phienBanHoatDong) {
+      const { source: _source, ...data } = stored;
+      return data;
+    }
     const [activities] = await c.execute<RowDataPacket[]>(
       'SELECT noiDung FROM HoatDongBanNhapBaiHoc WHERE banNhapBaiHocId=? ORDER BY thuTu',
       [row.maBanNhap],
@@ -205,7 +260,9 @@ export class AuthoringService {
     input: { revision: number; key: string; data: LessonDraft },
   ) {
     return this.db.transaction(async (c) => {
+      await requireWorkPermission(c, actor, 'BIEN_SOAN_NOI_DUNG');
       const row = await this.row(c, actor, id, false, true);
+      const source = draftSource(row);
       if (input.data.centralText) {
         const current = await this.view(c, row);
         if (!current.canSetCentralText)
@@ -235,7 +292,7 @@ export class AuthoringService {
           input.data.description,
           input.data.objective,
           input.data.minutes,
-          JSON.stringify(input.data),
+          JSON.stringify({ ...input.data, ...(source ? { source } : {}) }),
           input.key,
           id,
         ],
@@ -266,6 +323,7 @@ export class AuthoringService {
   }
   async submit(actor: string, id: string, revision: number) {
     return this.db.transaction(async (c) => {
+      await requireWorkPermission(c, actor, 'BIEN_SOAN_NOI_DUNG');
       const row = await this.row(c, actor, id, false, true);
       const state = await this.view(c, row);
       if (row.trangThai === 'ChoDuyet' && row.phienBanChinhSua === revision + 1)
@@ -293,7 +351,7 @@ export class AuthoringService {
           state.history.length + 1,
           row.phienBanChinhSua,
           row.phienBanHoatDong,
-          JSON.stringify({ data: state.data, centralText: state.centralText }),
+          JSON.stringify({ data: state.data, centralText: state.centralText, source: state.source ?? undefined }),
         ],
       );
       await enqueueJob(c, 'lesson', submissionId);
@@ -354,7 +412,7 @@ export class AuthoringService {
         throw new ForbiddenException('Không thể tự xuất bản bài của mình.');
       const state = await this.view(c, row, true);
       const last = state.history[0];
-      if (last.publishedAt) return state;
+      if (last.publishedAt && row.phienBanChinhSua === revision) return state;
       if (
         row.trangThai !== 'DaPheDuyet' ||
         row.phienBanChinhSua !== revision ||
@@ -363,7 +421,9 @@ export class AuthoringService {
         throw new ConflictException(
           'Cần duyệt đúng phiên bản trước khi xuất bản.',
         );
-      const result = await publishLesson(c, row.hocPhanDichId, last.data, state.centralText);
+      if (!isDeepStrictEqual(state.source, draftSource(row) ?? null))
+        throw new ConflictException('Nguồn bài học không khớp bản đã duyệt.');
+      const result = await publishLesson(c, row.hocPhanDichId, last.data, state.centralText, state.source ?? undefined);
       await c.execute(
         'INSERT INTO XuatBanBaiHoc (maXuatBan,lanGuiDuyetId,baiHocId,nguoiXuatBanId) VALUES (?,?,?,?)',
         [randomUUID(), last.id, result.lessonId, actor],

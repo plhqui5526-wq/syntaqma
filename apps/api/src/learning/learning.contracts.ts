@@ -42,6 +42,7 @@ export interface AnswerState {
   correct: boolean;
   attempts: number;
   acceptedAnswers?: string[];
+  explanation?: string;
 }
 
 export interface LessonProgress {
@@ -64,6 +65,11 @@ export interface ProgressInput {
   activityId: string;
   value?: string | string[];
   readingPart?: number;
+}
+
+export function answerExplanation(feedback: unknown): string | undefined {
+  if (feedback && typeof feedback === 'object' && 'explanation' in feedback &&
+      typeof feedback.explanation === 'string') return feedback.explanation;
 }
 
 export function jsonValue<T>(value: unknown): T {

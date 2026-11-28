@@ -10,7 +10,7 @@ import { randomUUID } from 'node:crypto';
 import type { PoolConnection, RowDataPacket } from 'mysql2/promise';
 import { DatabaseService } from '../database/database.service.js';
 import { CatalogService } from './catalog.service.js';
-import { jsonValue } from './learning.contracts.js';
+import { answerExplanation, jsonValue } from './learning.contracts.js';
 import type {
   Lesson,
   LessonProgress,
@@ -95,7 +95,7 @@ export class ProgressService {
     };
   }
 
-  // Chỉ bổ sung đáp án vào phản hồi sau một lượt chấm sai, không ghi vào tiến độ.
+  // Phản hồi của lượt chấm chỉ có trong response, không lưu cùng tiến độ.
   private async withAnswerFeedback(
     connection: PoolConnection,
     lesson: Lesson,
@@ -103,20 +103,22 @@ export class ProgressService {
   ): Promise<LessonProgress> {
     const activity = lesson.activities.find((item) => item.id === state.currentActivityId);
     const answer = activity && state.answers[activity.id];
-    if (!activity || !answer || answer.correct || !state.awaitingContinue) return state;
+    if (!activity || !answer || !state.awaitingContinue) return state;
 
     const [[policy]] = await connection.execute<RowDataPacket[]>(
-      'SELECT dapAn FROM ChinhSachChamDiemHoatDong WHERE hoatDongId = ?',
+      'SELECT dapAn,phanHoi FROM ChinhSachChamDiemHoatDong WHERE hoatDongId = ?',
       [activity.id],
     );
     if (!policy) return state;
+    const explanation = answerExplanation(policy.phanHoi);
+    if (answer.correct && !explanation) return state;
     const { accepted } = jsonValue<{ accepted: string[] }>(policy.dapAn);
-    let acceptedAnswers = accepted;
-    if (activity.kind === 'choice') {
+    let acceptedAnswers = answer.correct ? undefined : accepted;
+    if (acceptedAnswers && activity.kind === 'choice') {
       acceptedAnswers = accepted.map((id) =>
         activity.options?.find((option) => option.id === id)?.text ?? id,
       );
-    } else if (activity.kind === 'order') {
+    } else if (acceptedAnswers && activity.kind === 'order') {
       acceptedAnswers = [
         accepted.map((id) =>
           activity.groups?.find((group) => group.id === id)?.text ?? id,
@@ -127,7 +129,11 @@ export class ProgressService {
       ...state,
       answers: {
         ...state.answers,
-        [activity.id]: { ...answer, acceptedAnswers },
+        [activity.id]: {
+          ...answer,
+          ...(acceptedAnswers ? { acceptedAnswers } : {}),
+          ...(explanation ? { explanation } : {}),
+        },
       },
     };
   }

@@ -17,6 +17,7 @@ export type DraftActivity = {
   groups: { id: string; text: string }[];
   accepted: string[];
   references: number[];
+  explanation?: string;
 };
 export type CentralTextDraft = {
   title: string;
@@ -89,7 +90,8 @@ export function parseLesson(body: unknown) {
       ids.has(a.id) ||
       !kinds.includes(a.kind) ||
       !text(a.title, 250) ||
-      !text(a.prompt, 10000)
+      !text(a.prompt, 10000) ||
+      (a.explanation !== undefined && !text(a.explanation, 10000))
     )
       fail();
     ids.add(a.id);
@@ -124,6 +126,7 @@ export function parseLesson(body: unknown) {
       groups: a.groups.map((x) => ({ id: x.id, text: x.text })),
       accepted: a.accepted,
       references: a.references,
+      ...(a.kind !== 'reading' && a.explanation !== undefined ? { explanation: a.explanation } : {}),
     };
   });
   return {
@@ -149,7 +152,7 @@ export function parseLesson(body: unknown) {
     },
   };
 }
-export function readiness(data: LessonDraft, sentenceCount: number) {
+export function readiness(data: LessonDraft, sentenceCount: number, requireObjective = true) {
   const issues: string[] = [];
   if (
     data.centralText &&
@@ -159,7 +162,7 @@ export function readiness(data: LessonDraft, sentenceCount: number) {
   )
     issues.push('Ngữ liệu trung tâm cần tên và ít nhất một câu đầy đủ.');
   if (!data.title.trim()) issues.push('Thiếu tên bài.');
-  if (!data.objective.trim()) issues.push('Thiếu mục tiêu bài học.');
+  if (requireObjective && !data.objective.trim()) issues.push('Thiếu mục tiêu bài học.');
   if (!data.activities.length) issues.push('Cần ít nhất một hoạt động.');
   for (const [index, a] of data.activities.entries()) {
     const prefix = `Hoạt động ${index + 1}: `;

@@ -27,6 +27,11 @@ export class AuthoringController {
   @Get('contexts') @Header('Cache-Control', 'no-store') contexts() {
     return this.service.contexts();
   }
+  @Get('contexts/:unitId/lessons')
+  @Header('Cache-Control', 'no-store')
+  publishedLessons(@Param('unitId') unitId: string) {
+    return this.service.publishedLessons(unitId);
+  }
   @Get() @Header('Cache-Control', 'no-store') list(
     @Req() r: AuthenticatedRequest,
   ) {
@@ -34,11 +39,14 @@ export class AuthoringController {
   }
   @Post() @HttpCode(200) @Header('Cache-Control', 'no-store') create(
     @Req() r: AuthenticatedRequest,
-    @Body() b: { unitId: string; key: string },
+    @Body() b: { unitId: string; key: string; lessonId?: string },
   ) {
-    if (!b || typeof b.unitId !== 'string')
+    if (!b || typeof b.unitId !== 'string' || !b.unitId || b.unitId.length > 191)
       throw new BadRequestException('Chọn Unit.');
-    return this.service.create(r.authenticatedUser.id, b.unitId, b.key);
+    if (b.lessonId !== undefined &&
+        (typeof b.lessonId !== 'string' || !b.lessonId || b.lessonId.length > 191))
+      throw new BadRequestException('Chọn bài học nguồn.');
+    return this.service.create(r.authenticatedUser.id, b.unitId, b.key, b.lessonId);
   }
   @Get(':id') @Header('Cache-Control', 'no-store') get(
     @Req() r: AuthenticatedRequest,

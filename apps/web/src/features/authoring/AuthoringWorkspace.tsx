@@ -35,12 +35,18 @@ export function AuthoringWorkspace({ editor = false }: { editor?: boolean }) {
     Awaited<ReturnType<typeof authoringApi.contexts>>
   >({ units: [] });
   const [unit, setUnit] = useState('');
+  const [lessonId, setLessonId] = useState('');
+  const [published, setPublished] = useState<{
+    unitId: string;
+    lessons: Awaited<ReturnType<typeof authoringApi.publishedLessons>>['lessons'];
+  } | null>(null);
   const [space, setSpace] = useState<'study' | 'practice'>('study');
   const [selected, setSelected] = useState<DraftDetail | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const createKey = useRef(crypto.randomUUID());
+  const editKey = useRef(crypto.randomUUID());
   useEffect(() => {
     let active = true;
     authoringApi
@@ -64,6 +70,45 @@ export function AuthoringWorkspace({ editor = false }: { editor?: boolean }) {
       active = false;
     };
   }, [editor, attempt]);
+  useEffect(() => {
+    if (editor || !unit) return;
+    let active = true;
+    authoringApi.publishedLessons(unit).then(({ lessons }) => {
+      if (active) setPublished({ unitId: unit, lessons });
+    }).catch((error) => {
+      if (active) setError(error.message);
+    });
+    return () => { active = false; };
+  }, [editor, unit, attempt]);
+
+  function selectLesson(next: string) {
+    setLessonId(next);
+    editKey.current = crypto.randomUUID();
+  }
+
+  function selectUnit(next: string) {
+    setUnit(next);
+    setPublished(null);
+    selectLesson('');
+    setError('');
+    createKey.current = crypto.randomUUID();
+  }
+
+  async function openDraft(sourceId?: string) {
+    const key = sourceId ? editKey : createKey;
+    setBusy(true);
+    setError('');
+    try {
+      setSelected(await authoringApi.create(unit, key.current, sourceId));
+      key.current = crypto.randomUUID();
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'Chưa mở được bản nháp.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const currentLessons = published?.unitId === unit ? published.lessons : undefined;
   if (selected)
     return (
       <DraftEditor
@@ -73,6 +118,7 @@ export function AuthoringWorkspace({ editor = false }: { editor?: boolean }) {
         actor={session.user?.id ?? ''}
         onBack={() => {
           setSelected(null);
+          if (selected.source) selectUnit('');
           setAttempt(attempt + 1);
         }}
       />
@@ -102,8 +148,7 @@ export function AuthoringWorkspace({ editor = false }: { editor?: boolean }) {
             value={space}
             onChange={(event) => {
               setSpace(event.target.value as 'study' | 'practice');
-              setUnit('');
-              createKey.current = crypto.randomUUID();
+              selectUnit('');
             }}
           >
             <option value="study">Study</option>
@@ -116,10 +161,8 @@ export function AuthoringWorkspace({ editor = false }: { editor?: boolean }) {
               Unit đích
               <Select
                 value={unit}
-                onChange={(e) => {
-                  setUnit(e.target.value);
-                  createKey.current = crypto.randomUUID();
-                }}
+                disabled={busy}
+                onChange={(e) => selectUnit(e.target.value)}
               >
                 <option value="">Chọn khóa học và Unit</option>
                 {contexts.units
@@ -134,23 +177,30 @@ export function AuthoringWorkspace({ editor = false }: { editor?: boolean }) {
             <Button
               variant="primary"
               disabled={!unit || busy}
-              onClick={async () => {
-                setBusy(true);
-                setError('');
-                try {
-                  setSelected(
-                    await authoringApi.create(unit, createKey.current),
-                  );
-                  createKey.current = crypto.randomUUID();
-                } catch (e) {
-                  setError(e instanceof Error ? e.message : 'Chưa tạo được.');
-                } finally {
-                  setBusy(false);
-                }
-              }}
+              onClick={() => void openDraft()}
             >
               Tạo bài học mới
             </Button>
+            {unit && (
+              <>
+                <label>
+                  Bài học đã xuất bản
+                  <Select value={lessonId} disabled={busy || !currentLessons?.length}
+                    onChange={(event) => selectLesson(event.target.value)}>
+                    <option value="">
+                      {currentLessons?.length ? 'Chọn bài để chỉnh sửa' : currentLessons ? 'Unit chưa có bài đã xuất bản' : error ? 'Chưa tải được bài đã xuất bản' : 'Đang tải bài đã xuất bản…'}
+                    </option>
+                    {currentLessons?.map((lesson) => (
+                      <option key={lesson.id} value={lesson.id}>{lesson.number} · {lesson.title}</option>
+                    ))}
+                  </Select>
+                </label>
+                <Button disabled={busy || !currentLessons?.some((lesson) => lesson.id === lessonId)}
+                  onClick={() => void openDraft(lessonId)}>
+                  Mở bản nháp chỉnh sửa
+                </Button>
+              </>
+            )}
           </div>
         )}
       </div>
@@ -415,6 +465,12 @@ function DraftEditor({
       </Button>
       <h2>{shownData.title || 'Bài học mới'}</h2>
       <PublicationTarget target={server.target} />
+      {server.source && (
+        <p className={styles.source}>
+          Nguồn bài {server.source.number} · {server.source.title}<br />
+          Phiên bản khóa học {server.source.version}
+        </p>
+      )}
       <p>{last?.publishedAt ? 'Đã xuất bản' : statusName(server.status)}</p>
       {storageError && <p role="alert">{backupWarning}</p>}
       {editor && legacyNote.value && (
@@ -805,6 +861,7 @@ function DraftEditor({
                     )
                     .join(' → ')}
                 </p>
+                {a.explanation && <p>Lời giải · {a.explanation}</p>}
               </div>
             ))}
           </details>
@@ -827,8 +884,9 @@ function DraftEditor({
           </h2>
           {confirm === 'publish' && (
             <p>
-              Bài học “{server.data.title}” sẽ được thêm ở cuối Unit, trước
-              nhiệm vụ viết.
+              {server.source
+                ? `Bản chỉnh sửa “${server.data.title}” sẽ thay bài ${server.source.number} trong phiên bản mới.`
+                : `Bài học “${server.data.title}” sẽ được thêm ở cuối Unit, trước nhiệm vụ viết.`}
             </p>
           )}
           {confirm === 'publish' && (

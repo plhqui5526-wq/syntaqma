@@ -79,9 +79,25 @@ beforeEach(() => {
       { id: 'unit', title: 'Introduction', course: 'Writing 1', number: 1 },
     ],
   });
+  vi.spyOn(authoringApi, 'publishedLessons').mockResolvedValue({ lessons: [] });
   vi.spyOn(authoringApi, 'get').mockResolvedValue(structuredClone(state));
 });
 afterEach(() => vi.restoreAllMocks());
+it('opens a published lesson in the same draft editor and shows its source version', async () => {
+  const source = { lessonId: 'source-a', title: 'Published lesson', number: '1.1', version: 'edition-1' };
+  vi.mocked(authoringApi.publishedLessons).mockResolvedValue({ lessons: [{ ...source, id: source.lessonId }] });
+  const create = vi.spyOn(authoringApi, 'create').mockResolvedValue({ ...state, source });
+  const router = createMemoryRouter([{ path: '/', element: <AuthoringWorkspace /> }]);
+  render(<AccountContext.Provider value={account}><RouterProvider router={router} /></AccountContext.Provider>);
+  await screen.findByRole('option', { name: /Writing 1 · Unit 1/ });
+  fireEvent.change(screen.getByLabelText('Unit đích'), { target: { value: 'unit' } });
+  await screen.findByRole('option', { name: '1.1 · Published lesson' });
+  fireEvent.change(screen.getByLabelText('Bài học đã xuất bản'), { target: { value: source.lessonId } });
+  fireEvent.click(screen.getByRole('button', { name: 'Mở bản nháp chỉnh sửa' }));
+  expect(await screen.findByText(/Phiên bản khóa học edition-1/)).toBeVisible();
+  expect(screen.getByLabelText('Mục tiêu bài học')).toHaveValue('Use be.');
+  expect(create).toHaveBeenCalledWith('unit', expect.any(String), source.lessonId);
+});
 it('preserves an unused review note when publishing an already approved lesson', async () => {
   const history = {
     id: 'send',

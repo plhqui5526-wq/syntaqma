@@ -11,6 +11,7 @@ export const draftActivity = z.object({
   groups: z.array(option),
   accepted: z.array(z.string()),
   references: z.array(z.number()),
+  explanation: z.string().optional(),
 });
 const centralTextDraft = z.object({
   title: z.string(),
@@ -42,6 +43,7 @@ const detail = z.object({
     .nullable()
     .optional(),
   data: lessonDraft,
+  source: z.object({ lessonId: z.string(), title: z.string(), number: z.string(), version: z.string() }).nullable().optional(),
   centralText: z.object({
     title: z.string(),
     sentences: z.array(z.object({ number: z.number(), text: z.string() })),
@@ -103,10 +105,13 @@ export const authoringApi = {
         ),
       );
   },
-  async create(unitId: string, key: string) {
-    return detail.parse(
-      await request('/api/authoring/lessons', { unitId, key }),
-    );
+  async publishedLessons(unitId: string) {
+    return z.object({
+      lessons: z.array(z.object({ id: z.string(), title: z.string(), number: z.string(), version: z.string() })),
+    }).parse(await request(`/api/authoring/lessons/contexts/${encodeURIComponent(unitId)}/lessons`));
+  },
+  async create(unitId: string, key: string, lessonId?: string) {
+    return detail.parse(await request('/api/authoring/lessons', { unitId, key, lessonId }));
   },
   async get(id: string, editor = false) {
     return detail.parse(
