@@ -343,6 +343,14 @@ try {
   );
 
   const item = await source({ authorId: u.writer.id });
+  const quota = async (submission, teacher = u.teacher) =>
+    (await ok(teacher, submission.route + '/ai-suggestions')).quota;
+  const initialQuota = await quota(item);
+  assert.equal(initialQuota.limit, 10);
+  assert.equal(initialQuota.remaining, 10);
+  assert.equal(initialQuota.blockReason, null);
+  assert.ok(initialQuota.refreshAfterSeconds > 0);
+  assert.equal((await call(u.teacher2, item.route + '/ai-suggestions')).status, 403);
   const firstInput = consent(),
     beforeCalls = remoteCalls;
   const result = await ok(u.teacher, item.route + '/ai-suggestion', firstInput);
@@ -357,6 +365,9 @@ try {
     result.id,
   );
   assert.equal(remoteCalls, beforeCalls + 1);
+  assert.equal((await quota(item)).remaining, 9);
+  const otherTeacherItem = await source({ owner: u.teacher2 });
+  assert.equal((await quota(otherTeacherItem, u.teacher2)).remaining, 10);
   assert.equal((await ok(u.teacher, item.route)).review, null);
   const [[unchanged]] = await c.execute(
     'SELECT trangThai FROM BaiNopViet WHERE maBaiNop=?',
@@ -422,6 +433,9 @@ try {
   await freshBudget();
   const concurrent = await source();
   const active = await held(concurrent);
+  const whileProcessing = await quota(concurrent);
+  assert.equal(whileProcessing.remaining, 9);
+  assert.equal(whileProcessing.blockReason, 'cooldown');
   const twin = await request(concurrent, active.input);
   assert.equal(twin.data.status, 'processing');
   assert.equal(
@@ -433,6 +447,7 @@ try {
   const completed = await active.promise;
   assert.equal(completed.status, 200);
   assert.equal(twin.data.id, completed.data.id);
+  assert.equal((await quota(concurrent)).remaining, whileProcessing.remaining);
   check(
     'a duplicate while processing returns the same run; regeneration cannot queue another call',
   );
@@ -447,6 +462,7 @@ try {
     (await request(item, { ...consent(), regenerate: true })).status,
     429,
   );
+  assert.equal((await quota(item)).blockReason, 'submission');
   check(
     'at most two generations per teacher/submission, including explicit regeneration',
   );
@@ -458,6 +474,9 @@ try {
   const limited = await request(failed);
   assert.equal(limited.data.status, 'failed');
   assert.equal(limited.data.errorCode, 'RATE_LIMITED');
+  const failureQuota = await quota(failed);
+  assert.equal(failureQuota.remaining, 9);
+  assert.equal(failureQuota.blockReason, 'cooldown');
   assert.equal((await request(failed)).data.id, limited.data.id);
   assert.equal(remoteCalls, countBefore + 1);
   assert.ok(
@@ -560,19 +579,22 @@ try {
   check('a snapshot without rubric produces comments without invented scores');
 
   await freshBudget();
-  const quotaSource = await source();
+  const quotaSource = await source({ rubric: false });
   await c.query(
     "UPDATE HanMucGoiYAI SET ngayVietNam=DATE_FORMAT(DATE_ADD(UTC_TIMESTAMP(),INTERVAL 7 HOUR),'%Y-%m-%d'),soLanNgay=20",
   );
   const beforeLimit = remoteCalls;
+  assert.equal((await quota(quotaSource)).blockReason, 'system_daily');
+  assert.equal((await quota(quotaSource)).remaining, 10);
+  assert.equal((await request(quotaSource)).status, 429);
+  assert.equal(remoteCalls, beforeLimit);
+  await freshBudget();
+  await c.query('UPDATE HanMucGoiYAI SET tokenDuPhongNgay=160000');
+  assert.equal((await quota(quotaSource)).blockReason, 'system_daily');
   assert.equal((await request(quotaSource)).status, 429);
   assert.equal(remoteCalls, beforeLimit);
   await freshBudget();
   // Ten failed reservations also consume the per-teacher allowance.
-  await c.query('UPDATE HanMucGoiYAI SET tokenDuPhongNgay=160000');
-  assert.equal((await request(quotaSource)).status, 429);
-  assert.equal(remoteCalls, beforeLimit);
-  await freshBudget();
   for (let i = 0; i < 10; i++)
     await c.execute(
       `INSERT INTO LanGoiYAI (maLanGoi,baiNopId,nguoiYeuCauId,congViecId,phienBanPhanCong,khoaYeuCau,dauVaoHash,nhaCungCap,model,phienBanPrompt,phienBanCauTruc,trangThai,thoiDiemTao,hetHanXuLy)
@@ -587,13 +609,35 @@ try {
         failed.id,
       ],
     );
+  const exhausted = await quota(quotaSource);
+  assert.equal(exhausted.blockReason, 'teacher_daily');
+  assert.equal(exhausted.remaining, 0);
   assert.equal((await request(quotaSource)).status, 429);
   assert.equal(remoteCalls, beforeLimit);
+  assert.equal((await quota(quotaSource)).remaining, 0);
+  assert.equal((await quota(otherTeacherItem, u.teacher2)).remaining, 10);
+  const manualDraft = await ok(u.teacher, quotaSource.route + '/draft', {
+    revision: 0,
+    key: key(),
+    feedback: {
+      overall: 'Phản hồi đã viết thủ công khi hết lượt AI.',
+      strengths: '',
+      priorities: 'Kiểm tra cách chia động từ trong câu thứ hai.',
+      criteria: [],
+      inline: [],
+    },
+  });
+  const manualPublication = await ok(u.teacher, quotaSource.route + '/publish', {
+    revision: manualDraft.review.revision,
+    conclusion: 'revise',
+  });
+  assert.equal(manualPublication.review.status, 'DaCongBo');
   check(
-    'global 20/day, reserved 160K tokens/day and teacher 10/day caps include failures and block before the network call',
+    'system and teacher limits reject new AI calls, while an exhausted teacher can save and publish manual feedback',
   );
 
   await freshBudget();
+  assert.equal((await quota(quotaSource)).remaining, 10);
   const published = await source(),
     publication = await held(published);
   const manual = {
@@ -629,7 +673,7 @@ try {
   assert.equal(
     (await ok(u.teacher, '/api/reports/mine?role=teacher&month=' + month))
       .summary.graded,
-    1,
+    2,
   );
   check(
     'late AI does not overwrite a published human review; only explicit teacher publication counts KPI',
@@ -654,7 +698,7 @@ try {
   assert.equal(
     (await ok(u.teacher, '/api/reports/mine?role=teacher&month=' + month))
       .summary.graded,
-    2,
+    3,
   );
   check(
     'learner sees only published human feedback and the assisted label, never private AI runs; publication alone counts KPI',
@@ -712,7 +756,7 @@ try {
   assert.equal(
     (await ok(u.teacher, '/api/reports/mine?role=teacher&month=' + month))
       .summary.graded,
-    2,
+    3,
   );
   check(
     'deadline extension invalidates new AI adoption but preserves the source of an already adopted manual draft without adding KPI',

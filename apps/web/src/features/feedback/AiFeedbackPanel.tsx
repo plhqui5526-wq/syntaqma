@@ -9,7 +9,7 @@ import {
 } from '../../shared/draft-backup';
 import { WritingDialog } from '../writing/WritingDialog';
 import { aiFeedbackApi } from './api';
-import type { AiSuggestion, FeedbackDetail } from './api';
+import type { AiQuota, AiSuggestion, FeedbackDetail } from './api';
 import styles from './AiFeedbackPanel.module.css';
 import feedbackStyles from './Feedback.module.css';
 import { RubricLevel } from './RubricLevel';
@@ -31,6 +31,12 @@ const failureText: Record<string, string> = {
   ACCESS_CHANGED: 'Quyền hoặc phân công đã thay đổi.',
   ASSIGNMENT_CHANGED: 'Phân công đã thay đổi.',
   ALREADY_PUBLISHED: 'Phản hồi đã được công bố.',
+};
+const quotaText = {
+  submission: 'Đã dùng hết lượt gợi ý cho bài nộp này.',
+  system_daily: 'Toàn hệ thống đã hết hạn mức AI trong ngày.',
+  teacher_daily: 'Bạn đã hết lượt AI trong ngày.',
+  cooldown: 'AI đang bận hoặc cần chờ trước khi gọi tiếp.',
 };
 
 export function AiFeedbackPanel({
@@ -62,6 +68,7 @@ export function AiFeedbackPanel({
   });
   const [runs, setRuns] = useState<AiSuggestion[]>([]);
   const [enabled, setEnabled] = useState(false);
+  const [quota, setQuota] = useState<AiQuota | null>(null);
   const [selectedId, setSelectedId] = useState(appliedRunId ?? '');
   const [loading, setLoading] = useState(true);
   const [creating, setCreating] = useState(false);
@@ -71,7 +78,8 @@ export function AiFeedbackPanel({
   const [dialog, setDialog] = useState<'generate' | 'apply' | null>(null);
   const [consent, setConsent] = useState(false);
   const [applyError, setApplyError] = useState('');
-  const [refresh, setRefresh] = useState(0);
+  const [refresh, setRefresh] = useState({ quotaOnly: false });
+  const channel = useRef<BroadcastChannel | null>(null);
   const mounted = useRef(false);
   const version = useRef(0);
   const createBusy = useRef(false);
@@ -102,8 +110,10 @@ export function AiFeedbackPanel({
       .list(submission.id)
       .then((result) => {
         if (!mounted.current || current !== version.current) return;
-        setRuns(result.suggestions);
         setEnabled(result.enabled);
+        setQuota(result.quota);
+        if (refresh.quotaOnly) return;
+        setRuns(result.suggestions);
         setSelectedId((id) =>
           result.suggestions.some((x) => x.id === id)
             ? id
@@ -120,8 +130,10 @@ export function AiFeedbackPanel({
       })
       .catch((e) => {
         if (mounted.current && current === version.current) {
+          setQuota(null);
           setNeedsRecheck(true);
-          setError(e instanceof Error ? e.message : 'Chưa tải được gợi ý AI.');
+          if (!refresh.quotaOnly)
+            setError(e instanceof Error ? e.message : 'Chưa tải được gợi ý AI.');
         }
       })
       .finally(() => {
@@ -134,10 +146,33 @@ export function AiFeedbackPanel({
   }, [submission.id, refresh]);
 
   useEffect(() => {
-    if (!processing || creating || loading || error) return;
-    const timer = setTimeout(() => setRefresh((x) => x + 1), 4000);
+    const revalidate = () => {
+      if (!createBusy.current) setRefresh({ quotaOnly: false });
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') revalidate();
+    };
+    window.addEventListener('focus', revalidate);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    const updates = typeof BroadcastChannel === 'undefined'
+      ? null
+      : new BroadcastChannel(`syntaqma:ai-feedback:${accountId}`);
+    channel.current = updates;
+    if (updates) updates.onmessage = revalidate;
+    return () => {
+      window.removeEventListener('focus', revalidate);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      updates?.close();
+      channel.current = null;
+    };
+  }, [accountId]);
+
+  useEffect(() => {
+    if (creating || loading || locked || !quota) return;
+    const delay = processing ? 4000 : Math.max(4, quota.refreshAfterSeconds) * 1000;
+    const timer = setTimeout(() => setRefresh({ quotaOnly: !processing }), delay);
     return () => clearTimeout(timer);
-  }, [processing, creating, loading, error, refresh]);
+  }, [processing, creating, loading, locked, quota, refresh]);
 
   useEffect(() => {
     if (!retryUntil) return;
@@ -149,7 +184,7 @@ export function AiFeedbackPanel({
   }, [retryUntil]);
 
   async function generate() {
-    if (!consent || createBusy.current || editorBusy || locked) return;
+    if (!consent || createBusy.current || cannotGenerate) return;
     const input = pendingRef.current ?? {
       key: crypto.randomUUID(),
       regenerate: runs.length > 0,
@@ -184,20 +219,25 @@ export function AiFeedbackPanel({
         setRetryUntil(Date.now() + e.retryAfterSeconds * 1000);
     } finally {
       createBusy.current = false;
-      if (mounted.current) setCreating(false);
+      if (mounted.current) {
+        setCreating(false);
+        setRefresh({ quotaOnly: true });
+        channel.current?.postMessage('refresh');
+      }
     }
   }
 
   const cannotGenerate =
     !enabled ||
+    !quota ||
+    Boolean(quota.blockReason) ||
     locked ||
     editorBusy ||
     creating ||
     loading ||
     processing ||
     needsRecheck ||
-    Boolean(retryUntil) ||
-    (runs.length >= 2 && !pending);
+    Boolean(retryUntil);
   const time = (value: string) =>
     new Date(value).toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
   return (
@@ -209,6 +249,18 @@ export function AiFeedbackPanel({
           nội dung phản hồi.
         </p>
       </header>
+      {quota && (
+        <div
+          className={styles.quota}
+          data-tone={quota.remaining === 0 ? 'empty' : quota.remaining <= 2 ? 'low' : 'normal'}
+        >
+          <label>
+            Hạn mức AI hôm nay
+            <strong aria-live="polite">{quota.remaining}/{quota.limit} lượt còn lại</strong>
+            <progress value={quota.remaining} max={quota.limit} />
+          </label>
+        </div>
+      )}
       <div className={styles.actions}>
         <Button
           variant="primary"
@@ -228,7 +280,7 @@ export function AiFeedbackPanel({
         </Button>
         <Button
           disabled={loading || creating || editorBusy}
-          onClick={() => setRefresh((x) => x + 1)}
+          onClick={() => setRefresh({ quotaOnly: false })}
         >
           Tải lại gợi ý
         </Button>
@@ -263,10 +315,9 @@ export function AiFeedbackPanel({
           gửi yêu cầu tiếp theo.
         </p>
       )}
-      {runs.length >= 2 && (
+      {enabled && !locked && quota?.blockReason && (
         <p>
-          Đã dùng hai lượt gợi ý cho bài này. Bạn có thể tiếp tục chỉnh sửa phản
-          hồi thủ công.
+          {quotaText[quota.blockReason]} Bạn vẫn có thể chấm và viết phản hồi thủ công.
         </p>
       )}
       {runs.length > 0 && (

@@ -55,6 +55,7 @@ beforeEach(() => {
   sessionStorage.clear();
   vi.spyOn(aiFeedbackApi, 'list').mockResolvedValue({
     enabled: false,
+    quota: { limit: 10, remaining: 10, blockReason: null, refreshAfterSeconds: 3600 },
     suggestions: [],
   });
   vi.spyOn(feedbackApi, 'list').mockResolvedValue({

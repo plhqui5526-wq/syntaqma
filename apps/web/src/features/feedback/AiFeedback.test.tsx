@@ -13,7 +13,7 @@ import { TeacherWorkspace } from './TeacherWorkspace';
 import { AiFeedbackPanel } from './AiFeedbackPanel';
 import { PublishedFeedback } from './PublishedFeedback';
 import { feedbackApi, aiFeedbackApi, emptyFeedback } from './api';
-import type { AiSuggestion, FeedbackDetail } from './api';
+import type { AiQuota, AiSuggestion, FeedbackDetail } from './api';
 import { ApiError } from '../../shared/api/request';
 
 const detail: FeedbackDetail = {
@@ -66,6 +66,7 @@ const account = {
   refresh: vi.fn(),
   acceptSession: vi.fn(),
 };
+const quota: AiQuota = { limit: 12, remaining: 7, blockReason: null, refreshAfterSeconds: 3600 };
 beforeEach(() => {
   sessionStorage.clear();
   vi.spyOn(feedbackApi, 'list').mockResolvedValue({
@@ -95,12 +96,14 @@ beforeEach(() => {
   vi.spyOn(aiFeedbackApi, 'list').mockResolvedValue({
     enabled: true,
     suggestions: [],
+    quota,
   });
   vi.spyOn(aiFeedbackApi, 'get').mockResolvedValue(structuredClone(run));
   vi.spyOn(aiFeedbackApi, 'create').mockResolvedValue(structuredClone(run));
 });
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
   vi.useRealTimers();
 });
 async function open() {
@@ -310,6 +313,7 @@ it('keeps the manual review usable when AI is disabled and makes published sugge
   vi.mocked(aiFeedbackApi.list).mockResolvedValue({
     enabled: false,
     suggestions: [run],
+    quota,
   });
   render(
     <AiFeedbackPanel
@@ -343,6 +347,7 @@ it('polls a processing run using reads only and stops after unmount', async () =
   vi.useFakeTimers();
   vi.mocked(aiFeedbackApi.list).mockResolvedValue({
     enabled: true,
+    quota,
     suggestions: [
       { ...run, status: 'processing', feedback: null, canApply: false },
     ],
@@ -403,6 +408,7 @@ it('recovers a request after leaving the screen by reading its completed result,
   vi.mocked(aiFeedbackApi.list).mockResolvedValue({
     enabled: true,
     suggestions: [run],
+    quota,
   });
   render(<AiFeedbackPanel {...props} />);
   await screen.findByText('AI overall');
@@ -531,9 +537,10 @@ it('allows manual saving when AI cannot load and keeps the two-run limit disable
   vi.mocked(aiFeedbackApi.list).mockResolvedValue({
     enabled: true,
     suggestions: [run, { ...run, id: 'bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb' }],
+    quota: { ...quota, blockReason: 'submission' },
   });
   fireEvent.click(screen.getByRole('button', { name: 'Tải lại gợi ý' }));
-  await screen.findByText(/Đã dùng hai lượt/);
+  await screen.findByText(/hết lượt gợi ý cho bài nộp này/);
   expect(
     screen.getByRole('button', { name: 'Tạo lại gợi ý AI' }),
   ).toBeDisabled();
@@ -541,4 +548,78 @@ it('allows manual saving when AI cannot load and keeps the two-run limit disable
     'Manual review remains available',
   );
   expect(aiFeedbackApi.create).not.toHaveBeenCalled();
+});
+
+it('shows the server quota and rereads it after a failed AI run, while manual saving remains available', async () => {
+  await open();
+  const progress = screen.getByRole('progressbar', { name: /Hạn mức AI hôm nay/ });
+  expect(progress).toHaveAttribute('value', '7');
+  expect(progress).toHaveAttribute('max', '12');
+  expect(screen.getByText('7/12 lượt còn lại')).toBeInTheDocument();
+  const failed = { ...run, status: 'failed' as const, feedback: null, errorCode: 'TIMEOUT' };
+  vi.mocked(aiFeedbackApi.create).mockResolvedValue(failed);
+  vi.mocked(aiFeedbackApi.list).mockResolvedValue({
+    enabled: true,
+    suggestions: [failed],
+    quota: { ...quota, remaining: 0, blockReason: 'teacher_daily' },
+  });
+  await consent();
+  await screen.findByText('0/12 lượt còn lại');
+  expect(progress).toHaveAttribute('value', '0');
+  expect(screen.getByText(/Bạn đã hết lượt AI trong ngày/)).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Tạo lại gợi ý AI' })).toBeDisabled();
+  typeComment('Manual feedback when the daily limit is reached');
+  fireEvent.click(screen.getByRole('button', { name: 'Lưu nháp phản hồi' }));
+  await screen.findByText('Đã lưu nháp phản hồi.');
+  expect(aiFeedbackApi.create).toHaveBeenCalledTimes(1);
+});
+
+it('both open grading tabs reread quota when one tab creates a suggestion', async () => {
+  const channels = new Set<TabChannel>();
+  class TabChannel {
+    onmessage: (() => void) | null = null;
+    readonly name: string;
+    constructor(name: string) {
+      this.name = name;
+      channels.add(this);
+    }
+    postMessage() {
+      for (const channel of channels) {
+        if (channel !== this && channel.name === this.name) channel.onmessage?.();
+      }
+    }
+    close() { channels.delete(this); }
+  }
+  vi.stubGlobal('BroadcastChannel', TabChannel);
+  const openTab = (id: string) => within(render(
+    <AiFeedbackPanel
+      submission={{ ...detail, id }}
+      accountId="teacher"
+      editorBusy={false}
+      hasDraft={false}
+      appliedRunId={null}
+      onApply={vi.fn()}
+    />,
+  ).container);
+  const first = openTab(detail.id);
+  const second = openTab('another-submission');
+  await first.findByText('7/12 lượt còn lại');
+  await second.findByText('7/12 lượt còn lại');
+  vi.mocked(aiFeedbackApi.create).mockImplementation(async () => {
+    vi.mocked(aiFeedbackApi.list).mockResolvedValue({
+      enabled: true,
+      suggestions: [],
+      quota: { ...quota, remaining: 2, blockReason: 'system_daily' },
+    });
+    return run;
+  });
+  fireEvent.click(first.getByRole('button', { name: 'Tạo gợi ý AI' }));
+  const dialog = within(screen.getByRole('dialog'));
+  fireEvent.click(dialog.getByRole('checkbox'));
+  fireEvent.click(dialog.getByRole('button', { name: 'Xác nhận tạo gợi ý' }));
+  await first.findByText('2/12 lượt còn lại');
+  await second.findByText('2/12 lượt còn lại');
+  expect(second.getByText(/Toàn hệ thống đã hết hạn mức AI/)).toBeInTheDocument();
+  expect(second.getByRole('button', { name: 'Tạo gợi ý AI' })).toBeDisabled();
+  expect(aiFeedbackApi.create).toHaveBeenCalledTimes(1);
 });

@@ -144,9 +144,17 @@ export const aiSuggestionSchema = z.object({
   requiresTeacherReview: z.literal(true),
 });
 export type AiSuggestion = z.infer<typeof aiSuggestionSchema>;
+const aiQuotaSchema = z.object({
+  limit: z.number().int().positive(),
+  remaining: z.number().int().nonnegative(),
+  blockReason: z.enum(['submission', 'system_daily', 'teacher_daily', 'cooldown']).nullable(),
+  refreshAfterSeconds: z.number().int().positive(),
+});
+export type AiQuota = z.infer<typeof aiQuotaSchema>;
 const aiListSchema = z.object({
   enabled: z.boolean(),
   suggestions: z.array(aiSuggestionSchema),
+  quota: aiQuotaSchema,
 });
 export const aiFeedbackApi = {
   async list(submission: string) {

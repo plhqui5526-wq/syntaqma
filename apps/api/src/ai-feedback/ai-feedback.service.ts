@@ -22,6 +22,19 @@ import {
   GroqFeedbackProvider,
 } from './groq-feedback.provider.js';
 
+const teacherDailyLimit = 10;
+const submissionLimit = 2;
+const systemDailyLimit = 20;
+const tokensPerRun = 8000;
+const systemDailyTokenLimit = 160000;
+
+const quotaMessage = {
+  submission: `Mỗi Giáo viên được tạo tối đa ${submissionLimit} gợi ý cho một lần nộp. Bạn vẫn có thể chấm thủ công.`,
+  system_daily: 'Đã đạt giới hạn AI toàn hệ thống trong ngày. Bạn vẫn có thể chấm thủ công.',
+  teacher_daily: 'Bạn đã hết lượt AI trong ngày. Bạn vẫn có thể chấm thủ công.',
+  cooldown: 'AI đang bận hoặc cần chờ quota. Không gửi lại tự động.',
+};
+
 @Injectable()
 export class AiFeedbackService {
   constructor(
@@ -57,6 +70,53 @@ export class AiFeedbackService {
       }
     }
     return { quota: quota!, now };
+  }
+  private async usage(
+    c: PoolConnection,
+    quota: RowDataPacket,
+    now: Date,
+    teacher: string,
+    submission: string,
+  ) {
+    const { day, start } = vietnamDay(now);
+    const daily = quota.ngayVietNam === day ? Number(quota.soLanNgay) : 0;
+    const reservedTokens =
+      quota.ngayVietNam === day ? Number(quota.tokenDuPhongNgay) : 0;
+    const [[counts]] = await c.execute<RowDataPacket[]>(
+      `SELECT COALESCE(SUM(j.baiNopId=?),0) AS submissionRuns,
+        COALESCE(SUM(r.thoiDiemTao>=?),0) AS todayRuns FROM LanGoiYAI r
+        JOIN CongViec j ON j.maCongViec=r.congViecId WHERE r.nguoiYeuCauId=?`,
+      [submission, start, teacher],
+    );
+    const remaining = Math.max(0, teacherDailyLimit - Number(counts!.todayRuns));
+    const nextAllowed = (quota.choPhepSau as Date | null)?.getTime();
+    const retryAfterSeconds =
+      quota.lanDangXuLy || (nextAllowed ?? 0) > now.getTime()
+        ? Math.max(1, Math.ceil(((nextAllowed ?? now.getTime() + 60000) - now.getTime()) / 1000))
+        : null;
+    let blockReason: keyof typeof quotaMessage | null = null;
+    if (Number(counts!.submissionRuns) >= submissionLimit) blockReason = 'submission';
+    else if (daily >= systemDailyLimit || reservedTokens + tokensPerRun > systemDailyTokenLimit)
+      blockReason = 'system_daily';
+    else if (remaining === 0) blockReason = 'teacher_daily';
+    else if (retryAfterSeconds !== null) blockReason = 'cooldown';
+
+    const secondsUntilNextDay = Math.ceil((start.getTime() + 86400000 - now.getTime()) / 1000);
+    return {
+      day,
+      daily,
+      reservedTokens,
+      retryAfterSeconds,
+      availability: {
+        limit: teacherDailyLimit,
+        remaining,
+        blockReason,
+        refreshAfterSeconds:
+          blockReason === 'cooldown' && retryAfterSeconds !== null
+            ? Math.min(secondsUntilNextDay, retryAfterSeconds)
+            : secondsUntilNextDay,
+      },
+    };
   }
   private input(row: RowDataPacket): AiInput {
     return {
@@ -95,7 +155,7 @@ export class AiFeedbackService {
   }
   async list(teacher: string, submission: string) {
     return this.database.transaction(async (c) => {
-      await this.quota(c);
+      const { quota, now } = await this.quota(c);
       const { row, assignment } = await this.feedback.load(
         c,
         teacher,
@@ -109,6 +169,7 @@ export class AiFeedbackService {
       return {
         enabled: this.provider.isEnabled(),
         suggestions: runs.map((run) => this.present(run, row, assignment)),
+        quota: (await this.usage(c, quota, now, teacher, submission)).availability,
       };
     });
   }
@@ -169,49 +230,14 @@ export class AiFeedbackService {
           'Một gợi ý đang được tạo. Không tạo lại hoặc gửi lại tự động.',
         );
       this.provider.assertConfigured();
-      const { day, start } = vietnamDay(now);
-      const daily = quota.ngayVietNam === day ? Number(quota.soLanNgay) : 0;
-      const reservedTokens =
-        quota.ngayVietNam === day ? Number(quota.tokenDuPhongNgay) : 0;
-      const [[counts]] = await c.execute<RowDataPacket[]>(
-        `SELECT COUNT(*) AS allRuns,
-        COALESCE(SUM(j.baiNopId=?),0) AS submissionRuns,
-        COALESCE(SUM(r.thoiDiemTao>=?),0) AS todayRuns FROM LanGoiYAI r
-        JOIN CongViec j ON j.maCongViec=r.congViecId WHERE r.nguoiYeuCauId=?`,
-        [submission, start, teacher],
-      );
-      if (Number(counts!.submissionRuns) >= 2)
+      const { day, daily, reservedTokens, retryAfterSeconds, availability } =
+        await this.usage(c, quota, now, teacher, submission);
+      if (availability.blockReason) {
+        const message = quotaMessage[availability.blockReason];
         throw new HttpException(
-          'Mỗi Giáo viên được tạo tối đa hai gợi ý cho một lần nộp. Bạn vẫn có thể chấm thủ công.',
-          429,
-        );
-      if (
-        daily >= 20 ||
-        reservedTokens + 8000 > 160000 ||
-        Number(counts!.todayRuns) >= 10
-      )
-        throw new HttpException(
-          'Đã đạt giới hạn AI trong ngày. Bạn vẫn có thể chấm thủ công.',
-          429,
-        );
-      if (
-        quota.lanDangXuLy ||
-        (quota.choPhepSau && (quota.choPhepSau as Date) > now)
-      ) {
-        const retryAfterSeconds = Math.max(
-          1,
-          Math.ceil(
-            (((quota.choPhepSau as Date | null)?.getTime() ??
-              now.getTime() + 60000) -
-              now.getTime()) /
-              1000,
-          ),
-        );
-        throw new HttpException(
-          {
-            message: 'AI đang bận hoặc cần chờ quota. Không gửi lại tự động.',
-            retryAfterSeconds,
-          },
+          availability.blockReason === 'cooldown'
+            ? { message, retryAfterSeconds }
+            : message,
           429,
         );
       }
@@ -241,7 +267,7 @@ export class AiFeedbackService {
         [
           day,
           daily + 1,
-          reservedTokens + 8000,
+          reservedTokens + tokensPerRun,
           id,
           new Date(now.getTime() + 60000),
         ],
