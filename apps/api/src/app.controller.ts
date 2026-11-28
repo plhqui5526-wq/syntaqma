@@ -29,4 +29,9 @@ export class AppController {
       message: this.appService.getIntroduction(),
     };
   }
+
+  @Get('healthz')
+  getHealth(): { status: 'ok' } {
+    return { status: 'ok' };
+  }
 }
