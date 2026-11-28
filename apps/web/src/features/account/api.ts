@@ -14,6 +14,7 @@ const userSchema = z.object({
   email: z.string(),
   roles: z.array(z.string()),
   permissions: z.array(z.string()),
+  mfaEnabled: z.boolean().optional(),
   survey: surveyResponsesSchema.extend({
     topicDetails: z.array(surveyTopicOptionSchema).optional(),
   }).optional(),
@@ -30,6 +31,9 @@ const sessionSchema = z.discriminatedUnion('status', [
 // Kiểu TypeScript hỗ trợ lúc viết/build; .parse bên dưới mới kiểm tra dữ liệu nhận được khi chương trình chạy.
 export type Session = z.infer<typeof sessionSchema>;
 export const anonymousSession: Session = { status: 'anonymous', user: null };
+const mfaStatusSchema = z.object({ status: z.enum(['mfa-required', 'mfa-setup']) });
+const mfaResultSchema = z.object({ session: sessionSchema, recoveryCodes: z.array(z.string()).optional() });
+export type MfaMode = z.infer<typeof mfaStatusSchema>['status'];
 
 export const accountApi = {
   async topics() {
@@ -45,25 +49,39 @@ export const accountApi = {
     return sessionSchema.parse(await request('/api/auth/session'));
   },
   async login(email: string, password: string) {
-    return sessionSchema.parse(
+    return sessionSchema.or(mfaStatusSchema).parse(
       await request('/api/auth/login', { email, password }),
     );
   },
-  async register(input: {
-    displayName: string;
-    email: string;
-    password: string;
-    survey?: SurveyResponses;
-  }) {
+  async register(email: string) {
     return z
-      .object({
-        status: z.literal('verification-required'),
-        emailSent: z.boolean(),
-      })
-      .parse(await request('/api/auth/register', input));
+      .object({ status: z.literal('verification-required') })
+      .parse(await request('/api/auth/register', { email }));
   },
-  async verify(id: string, token: string) {
-    await request('/api/auth/verify-email', { id, token });
+  async verify(input: { id: string; token: string; password: string; displayName: string; survey?: SurveyResponses }) {
+    await request('/api/auth/verify-email', input);
+  },
+  async forgot(email: string) {
+    await request('/api/auth/forgot-password', { email });
+  },
+  async reset(id: string, token: string, password: string) {
+    await request('/api/auth/reset-password', { id, token, password });
+  },
+  async changePassword(currentPassword: string, password: string) {
+    await request('/api/auth/change-password', { currentPassword, password });
+  },
+  async mfaSetup(signal?: AbortSignal) {
+    return z.object({ secret: z.string(), image: z.string().startsWith('data:image/svg+xml;base64,') })
+      .parse(await request('/api/auth/mfa/setup', undefined, signal));
+  },
+  async mfaFinish(code: string) {
+    return mfaResultSchema.parse(await request('/api/auth/mfa/finish', { code }));
+  },
+  async mfaBegin(password: string, code?: string) {
+    return mfaStatusSchema.parse(await request('/api/auth/mfa/begin', { password, code }));
+  },
+  async mfaManage(password: string, code: string, action: 'rotate' | 'disable') {
+    return mfaResultSchema.parse(await request('/api/auth/mfa/manage', { password, code, action }));
   },
   async resend(email: string) {
     await request('/api/auth/resend-verification', { email });

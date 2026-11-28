@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { Test } from '@nestjs/testing';
 import { AppModule } from '../dist/app.module.js';
 import { SessionService } from '../dist/auth/session.service.js';
+import { createTestSession } from './test-session.mjs';
 import {
   databaseUrl,
   openTestDatabase,
@@ -75,12 +76,17 @@ try {
 
   process.env.DATABASE_URL = testUrl;
   process.env.WEB_ORIGIN = 'http://localhost:5173';
-  const fixture = await Test.createTestingModule({
-    imports: [AppModule],
-  }).compile();
-  app = fixture.createNestApplication({ logger: false });
-  await app.listen(0, '127.0.0.1');
-  const origin = await app.getUrl();
+  let origin;
+  async function startApp() {
+    if (app) await app.close();
+    const fixture = await Test.createTestingModule({
+      imports: [AppModule],
+    }).compile();
+    app = fixture.createNestApplication({ logger: false });
+    await app.listen(0, '127.0.0.1');
+    origin = await app.getUrl();
+  }
+  await startApp();
   async function user(role = 'NguoiHoc') {
     const id = randomUUID();
     await connection.execute(
@@ -100,7 +106,7 @@ try {
       'INSERT INTO PhanCongVaiTro (maPhanCong, taiKhoanId, vaiTroId, khoaDangHieuLuc) VALUES (?, ?, ?, ?)',
       [randomUUID(), id, assigned.maVaiTro, `${id}:${assigned.maVaiTro}`],
     );
-    const session = await app.get(SessionService).create(id, {});
+    const session = await createTestSession(app, app.get(SessionService), id);
     return { id, cookie: `syntaqma_session=${session.token}` };
   }
   const learner = await user();
@@ -502,7 +508,11 @@ try {
     'older saved progress opens with a retry queue while preserving answers, attempts and completed activities',
   );
 
-  for (const lesson of content.lessons) {
+  // This fixture completes a whole Unit in seconds. Use two app lifecycles
+  // while verifying that the same learner's session and progress survive.
+  await startApp();
+  for (const [index, lesson] of content.lessons.entries()) {
+    if (index === Math.floor(content.lessons.length / 2)) await startApp();
     const lessonPath = `/lessons/${lesson.id}`;
     state = (await call(lessonPath + '/open', {})).data;
     const publicData = (await call(lessonPath)).data;

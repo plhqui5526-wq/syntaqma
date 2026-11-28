@@ -5,15 +5,16 @@ import type { CookieOptions } from 'express';
 import { secureCookies } from './auth.config.js';
 
 export const SESSION_COOKIE = 'syntaqma_session';
+export const MFA_COOKIE = 'syntaqma_mfa';
 
 /**
  * Tách Cookie header và chỉ lấy cookie có đúng tên; decode lỗi trả undefined.
  * Giá trị vẫn cần SessionService kiểm tra định dạng, hash, hạn và trạng thái.
  */
-export function readSessionCookie(header?: string): string | undefined {
+export function readSessionCookie(header?: string, name = SESSION_COOKIE): string | undefined {
   for (const part of header?.split(';') ?? []) {
     const separator = part.indexOf('=');
-    if (part.slice(0, separator).trim() !== SESSION_COOKIE) continue;
+    if (separator < 0 || part.slice(0, separator).trim() !== name) continue;
     try {
       return decodeURIComponent(part.slice(separator + 1).trim());
     } catch {

@@ -28,7 +28,7 @@ it('waits for server success, prevents duplicate requests and counts down before
   expect(screen.getByRole('button', { name: 'Đang gửi…' })).toBeDisabled();
   expect(screen.queryByRole('status')).not.toBeInTheDocument();
   await act(async () => resolve());
-  const sent = screen.getByRole('button', { name: 'Đã gửi thư xác minh · 60s' });
+  const sent = screen.getByRole('button', { name: 'Đã nhận yêu cầu · 60s' });
   expect(sent).toBeDisabled();
   fireEvent.click(sent);
   expect(resend).toHaveBeenCalledExactlyOnceWith('learner@example.com');

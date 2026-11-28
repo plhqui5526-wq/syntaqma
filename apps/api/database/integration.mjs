@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { openTestDatabase, quoteIdentifier } from './connection.mjs';
 import { migrationStatus, runMigrations } from './migrate.mjs';
 import { seedAccess } from './seed.mjs';
@@ -10,6 +10,7 @@ import {
   schemaDescription,
   schemaHash,
   applySql,
+  accountSecurityBaselineFile,
 } from './schema.mjs';
 
 // Refuse to touch a database containing even one existing table.
@@ -55,21 +56,14 @@ try {
   );
 
   if (process.argv.includes('--write-baseline')) {
-    const migrations = await readMigrations();
-    await writeFile(
-      new URL('./schema-baseline.json', import.meta.url),
-      JSON.stringify(
-        {
-          migrations: migrations.map(({ name, checksum }) => ({
-            name,
-            checksum,
-          })),
-          schemaHash: schemaHash(await schemaDescription(connection, name)),
-        },
-        null,
-        2,
-      ) + '\n',
-    );
+    const migrations = expectedMigrations.map(({ name, checksum }) => ({ name, checksum }));
+    const previous = JSON.parse(await readFile(accountSecurityBaselineFile, 'utf8'));
+    const schemaHashes = JSON.stringify(previous.migrations) === JSON.stringify(migrations)
+      ? previous.schemaHashes
+      : {};
+    const [[{ tableNameMode }]] = await connection.query('SELECT @@lower_case_table_names AS tableNameMode');
+    schemaHashes[tableNameMode] = schemaHash(await schemaDescription(connection, name));
+    await writeFile(accountSecurityBaselineFile, JSON.stringify({ migrations, schemaHashes }, null, 2) + '\n');
   }
 
   await seedAccess(connection);

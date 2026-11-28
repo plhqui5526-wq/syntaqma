@@ -6,6 +6,11 @@
     "apps/*",
     "packages/*"
   ],
+  "overrides": {
+    "body-parser": "2.4.0",
+    "multer": "2.5.0",
+    "qs": "6.17.0"
+  },
   "scripts": {
     "test:ai-feedback:integration": "bun run --filter api test:ai-feedback:integration",
     "ai:evaluate": "bun run --filter api ai:evaluate",

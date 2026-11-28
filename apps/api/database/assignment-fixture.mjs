@@ -4,6 +4,7 @@ import { WritingAuthoringService } from '../dist/writing-authoring/writing-autho
 import { randomUUID } from 'node:crypto';
 import { AssignmentService } from '../dist/assignments/assignment.service.js';
 import { SessionService } from '../dist/auth/session.service.js';
+import { createTestSession } from './test-session.mjs';
 
 // Called only after the integration runner owns its configured empty test database.
 export async function createOperator(connection, app) {
@@ -27,7 +28,7 @@ export async function createOperator(connection, app) {
     id,
     cookie:
       'syntaqma_session=' +
-      (await app.get(SessionService).create(id, {})).token,
+      (await createTestSession(app, app.get(SessionService), id)).token,
   };
 }
 

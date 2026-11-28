@@ -85,6 +85,8 @@ export function AccountPage() {
       )}
       <div className={styles.actions}>
         {confirmLogout && <Link to="/account">Hủy đăng xuất</Link>}
+        {!confirmLogout && <Link to="/account/change-password">Đổi mật khẩu</Link>}
+        {!confirmLogout && <Link to="/account/mfa">Xác thực hai bước</Link>}
         {accessibleStaffAreas(session.user).map((area) => (
           <Link key={area.id} to={area.path}>
             Vào không gian {area.title} →

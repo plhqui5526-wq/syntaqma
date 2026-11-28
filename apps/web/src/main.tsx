@@ -4,6 +4,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 // Import CSS để Vite nạp kiểu dáng chung; không lấy một biến JavaScript như các import component bên dưới.
+import './styles/fonts/nunito-sans.css';
 import './styles/global.css';
 import App from './App.tsx';
 

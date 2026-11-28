@@ -26,6 +26,7 @@ import {
 export class ReportsController {
   constructor(private readonly reports: ReportsService) {}
   @Get('mine')
+  @RequirePermissions()
   @Header('Cache-Control', 'no-store')
   mine(
     @Req() req: AuthenticatedRequest,

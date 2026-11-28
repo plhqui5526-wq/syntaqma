@@ -8,6 +8,7 @@ import { seedAccess, seedCourses } from './seed.mjs';
 import { importUnit, readUnitPackage } from './import-unit.mjs';
 import { AppModule } from '../dist/app.module.js';
 import { SessionService } from '../dist/auth/session.service.js';
+import { createTestSession } from './test-session.mjs';
 import { FeedbackService } from '../dist/feedback/feedback.service.js';
 import { WritingService } from '../dist/writing/writing.service.js';
 import { ProgressService } from '../dist/learning/progress.service.js';
@@ -67,7 +68,7 @@ try {
       id,
       cookie:
         'syntaqma_session=' +
-        (await app.get(SessionService).create(id, {})).token,
+        (await createTestSession(app, app.get(SessionService), id)).token,
     };
   }
   const admin = await account('QuanTriVien', 'Quản trị viên QA'),

@@ -83,123 +83,74 @@ describe('account journey', () => {
     expect(logout).toHaveBeenCalledTimes(2);
   });
 
-  it('preserves survey on failed registration and sends it on the successful retry', async () => {
+  it('keeps the survey in the tab while requesting a verification email', async () => {
     window.history.replaceState({}, '', '/register');
-    writeOnboardingDraft({
-      ...emptyOnboardingDraft,
-      purpose: 'HocTap',
-      topics: ['CongNghe'],
-      currentStep: 3,
-    });
-    const register = vi
-      .spyOn(accountApi, 'register')
+    writeOnboardingDraft({ ...emptyOnboardingDraft, purpose: 'HocTap', topics: ['CongNghe'], currentStep: 3 });
+    const register = vi.spyOn(accountApi, 'register')
       .mockRejectedValueOnce(new ApiError('Chưa gửi được yêu cầu.', 503))
-      .mockResolvedValue({ status: 'verification-required', emailSent: true });
+      .mockResolvedValue({ status: 'verification-required' });
     render(<App />);
     const user = userEvent.setup();
-    await user.type(screen.getByLabelText('Tên hiển thị'), 'Người học');
     await user.type(screen.getByLabelText('Email'), 'learner@example.com');
-    await user.type(screen.getByLabelText('Mật khẩu'), 'a secure password');
-    await user.type(
-      screen.getByLabelText('Nhập lại mật khẩu'),
-      'a secure password',
-    );
-    await user.click(screen.getByRole('button', { name: 'Tạo tài khoản' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Chưa gửi được yêu cầu.',
-    );
+    expect(screen.queryByLabelText('Mật khẩu')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Gửi thư xác minh' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Chưa gửi được yêu cầu.');
+    await user.click(screen.getByRole('button', { name: 'Gửi thư xác minh' }));
+    expect(await screen.findByRole('heading', { name: 'Kiểm tra hộp thư của bạn' })).toBeInTheDocument();
+    expect(register).toHaveBeenLastCalledWith('learner@example.com');
     expect(readOnboardingDraft().purpose).toBe('HocTap');
-    expect(screen.getByLabelText('Mật khẩu')).toHaveValue('a secure password');
-    await user.click(screen.getByRole('button', { name: 'Tạo tài khoản' }));
-    expect(
-      await screen.findByRole('heading', { name: 'Kiểm tra hộp thư của bạn' }),
-    ).toBeInTheDocument();
-    expect(register).toHaveBeenLastCalledWith(
-      expect.objectContaining({
-        survey: {
-          purpose: 'HocTap',
-          confidence: null,
-          studyTime: null,
-          topics: ['CongNghe'],
-        },
-      }),
-    );
-    expect(readOnboardingDraft().purpose).toBeNull();
-    await user.click(screen.getByRole('link', { name: 'Đến trang đăng nhập' }));
-    expect(
-      await screen.findByRole('heading', { name: 'Chào mừng bạn trở lại' }),
-    ).toBeInTheDocument();
-    expect(screen.getByLabelText('Email')).toHaveValue('');
   });
 
-  it('presents the API topic label and carries the selected code when storage is blocked', async () => {
+  it('retains the survey flow even when storage is blocked', async () => {
     window.history.replaceState({}, '', '/survey');
     writeOnboardingDraft({ ...emptyOnboardingDraft, currentStep: 3 });
-    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
-      throw new Error('Storage blocked');
-    });
-    vi.spyOn(accountApi, 'topics').mockResolvedValue([
-      { code: 'NewTopic', name: 'Tên chủ đề từ API' },
-    ]);
-    const register = vi.spyOn(accountApi, 'register').mockResolvedValue({
-      status: 'verification-required', emailSent: true,
-    });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => { throw new Error('Storage blocked'); });
+    vi.spyOn(accountApi, 'topics').mockResolvedValue([{ code: 'NewTopic', name: 'Tên chủ đề từ API' }]);
+    const register = vi.spyOn(accountApi, 'register').mockResolvedValue({ status: 'verification-required' });
     render(<App />);
     const user = userEvent.setup();
     await user.click(await screen.findByRole('checkbox', { name: 'Tên chủ đề từ API' }));
     await user.click(screen.getByRole('button', { name: 'Tiếp tục tạo tài khoản' }));
-    await user.type(screen.getByLabelText('Tên hiển thị'), 'Người học');
     await user.type(screen.getByLabelText('Email'), 'learner@example.test');
-    await user.type(screen.getByLabelText('Mật khẩu'), 'a secure password');
-    await user.type(screen.getByLabelText('Nhập lại mật khẩu'), 'a secure password');
-    await user.click(screen.getByRole('button', { name: 'Tạo tài khoản' }));
-    expect(register).toHaveBeenCalledWith(expect.objectContaining({
-      survey: expect.objectContaining({ topics: ['NewTopic'] }),
-    }));
+    await user.click(screen.getByRole('button', { name: 'Gửi thư xác minh' }));
+    expect(register).toHaveBeenCalledWith('learner@example.test');
   });
 
-  it('does not confirm a link automatically and removes the token from the address bar', async () => {
-    window.history.replaceState(
-      {},
-      '',
-      '/verify-email#id=test-id&token=private-token',
-    );
+  async function fillVerification() {
+    const user = userEvent.setup();
+    await user.type(screen.getByLabelText('Tên hiển thị'), 'Người học');
+    await user.type(screen.getByLabelText('Mật khẩu mới', { exact: true }), 'a river runs past my home');
+    await user.type(screen.getByLabelText('Nhập lại mật khẩu mới'), 'a river runs past my home');
+    return user;
+  }
+
+  it('clears the fragment and requires the email owner to set a password and choose any survey draft', async () => {
+    window.history.replaceState({}, '', '/verify-email#id=test-id&token=private-token');
+    writeOnboardingDraft({ ...emptyOnboardingDraft, purpose: 'HocTap', topics: ['CongNghe'], currentStep: 3 });
     const verify = vi.spyOn(accountApi, 'verify').mockResolvedValue(undefined);
-    render(
-      <StrictMode>
-        <App />
-      </StrictMode>,
-    );
+    render(<StrictMode><App /></StrictMode>);
     expect(window.location.hash).toBe('');
     expect(verify).not.toHaveBeenCalled();
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Xác minh email' }),
-    );
-    expect(
-      await screen.findByRole('heading', { name: 'Email đã được xác minh' }),
-    ).toBeInTheDocument();
-    expect(verify).toHaveBeenCalledExactlyOnceWith('test-id', 'private-token');
+    const user = await fillVerification();
+    await user.click(screen.getByRole('checkbox', { name: 'Lưu câu trả lời khảo sát đang giữ trên tab này' }));
+    await user.click(screen.getByRole('button', { name: 'Xác minh và đặt mật khẩu' }));
+    expect(await screen.findByRole('heading', { name: 'Email đã được xác minh' })).toBeInTheDocument();
+    expect(verify).toHaveBeenCalledExactlyOnceWith({
+      id: 'test-id', token: 'private-token', displayName: 'Người học',
+      password: 'a river runs past my home',
+      survey: { purpose: 'HocTap', confidence: null, studyTime: null, topics: ['CongNghe'] },
+    });
+    expect(readOnboardingDraft().purpose).toBeNull();
   });
 
   it('shows a recoverable expired-link error', async () => {
-    window.history.replaceState(
-      {},
-      '',
-      '/verify-email#id=test-id&token=private-token',
-    );
-    vi.spyOn(accountApi, 'verify').mockRejectedValue(
-      new ApiError('Liên kết đã hết hạn.', 400),
-    );
+    window.history.replaceState({}, '', '/verify-email#id=test-id&token=private-token');
+    vi.spyOn(accountApi, 'verify').mockRejectedValue(new ApiError('Liên kết đã hết hạn.', 400));
     render(<App />);
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Xác minh email' }),
-    );
-    expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Liên kết đã hết hạn.',
-    );
-    expect(
-      screen.getByRole('link', { name: 'Gửi lại thư xác minh' }),
-    ).toHaveAttribute('href', '/resend-verification');
+    const user = await fillVerification();
+    await user.click(screen.getByRole('button', { name: 'Xác minh và đặt mật khẩu' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Liên kết đã hết hạn.');
+    expect(screen.getByRole('link', { name: 'Yêu cầu liên kết mới' })).toHaveAttribute('href', '/resend-verification');
   });
 
   it('does not let a slow initial session request overwrite a successful login', async () => {

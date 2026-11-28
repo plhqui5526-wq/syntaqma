@@ -56,13 +56,14 @@ export class PermissionGuard implements CanActivate {
       this.reflector.getAllAndOverride<PermissionName[]>(permissionKey, [
         context.getHandler(),
         context.getClass(),
-      ]) ?? [];
+      ]);
     const user = context
       .switchToHttp()
       .getRequest<AuthenticatedRequest>().authenticatedUser;
     if (!user)
       throw new UnauthorizedException('Bạn cần đăng nhập để tiếp tục.');
     if (
+      !permissions ||
       !permissions.every((permission) => user.permissions.includes(permission))
     )
       throw new ForbiddenException(

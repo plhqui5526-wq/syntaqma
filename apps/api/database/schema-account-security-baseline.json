@@ -1,0 +1,68 @@
+{
+  "migrations": [
+    {
+      "name": "001_initial.sql",
+      "checksum": "889da20697c1f1a20f55fcbbdad93c15414a6cc548b4d647e15e81b7f59fd1d5"
+    },
+    {
+      "name": "002_unit_content.sql",
+      "checksum": "6b6386ac55180f23f5bdc96622e95d4f783af56984507119b4d1ceb0eb4e0221"
+    },
+    {
+      "name": "003_writing_workspace.sql",
+      "checksum": "797dca527c8f0b8a75c1afa1de5712d36ececf44311d47ee3fe4334b3d789ed7"
+    },
+    {
+      "name": "004_teacher_feedback.sql",
+      "checksum": "14db56db64b9c70026ff8623ca7ac1e22b7ba8886bfcf1854235acfb7c388a21"
+    },
+    {
+      "name": "005_lesson_authoring.sql",
+      "checksum": "d0a493a7fe7a0077ad39cfddeec91cac529c3f152fa03130d43179720f185b86"
+    },
+    {
+      "name": "006_writing_authoring.sql",
+      "checksum": "be9a116a83bd8c0b88284b06d42d0056e49739c484c509746c6b8c8a448b86fd"
+    },
+    {
+      "name": "007_practice_space.sql",
+      "checksum": "1706a92d4c95a324b059a6c971e01d82578b20f7e95ecb33d5d4b6958770f796"
+    },
+    {
+      "name": "008_work_assignments.sql",
+      "checksum": "f0f528ff036c8031631f32c9be44453752387930ac0ef3a5a5055856dba40f44"
+    },
+    {
+      "name": "009_learning_activity.sql",
+      "checksum": "bde0e062ca8f7e25b69f75eecc2c0e4f0855625bbc8a4a0ea20fba05c94fd04d"
+    },
+    {
+      "name": "010_staff_learning_access.sql",
+      "checksum": "1fa061d32879c25b4124a7766b74bee827842d0f24f401b53f0f30ad16cb06de"
+    },
+    {
+      "name": "011_ai_feedback.sql",
+      "checksum": "e3ed0c7d96380f24625010f398372c9db19fc7df031052664aa803dcc4e21bcf"
+    },
+    {
+      "name": "012_cdm_topics.sql",
+      "checksum": "87b0ce9daa0f438e7e4f21e72da34f99d90059124aadb497367f9f7c8eb03474"
+    },
+    {
+      "name": "013_cdm_content_context.sql",
+      "checksum": "e3c4f3f0405faf90cbb1bd5aafa233a9a9f1ab359f96f67ad0d3967cd84d9da5"
+    },
+    {
+      "name": "014_cdm_publication_and_integrity.sql",
+      "checksum": "4cb0970cc74516b4eccca58b6bc0917633a764324021a6a011a8c1cb75c92220"
+    },
+    {
+      "name": "015_account_security.sql",
+      "checksum": "881355cdcdaba78fcadf18dbd300222e22a3502f63a663eaebb469cab51e11db"
+    }
+  ],
+  "schemaHashes": {
+    "0": "936f527547492df4f71a1de0e7b63de2640c9fc8f118bc294ea62a15c4e7d6d1",
+    "1": "61f25e5b6d132aabe3a1786d71deb1167c380573ac6830993cdeb6177622b599"
+  }
+}

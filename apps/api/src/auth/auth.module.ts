@@ -7,6 +7,7 @@ import { SessionService } from './session.service.js';
 import { EmailVerificationService } from './email-verification.service.js';
 import { SessionAuthGuard, PermissionGuard } from './access.guard.js';
 import { AuthRequestGuard } from './request.guard.js';
+import { MfaService } from './mfa.service.js';
 
 @Module({
   controllers: [AuthController],
@@ -19,6 +20,7 @@ import { AuthRequestGuard } from './request.guard.js';
     SessionAuthGuard,
     PermissionGuard,
     AuthRequestGuard,
+    MfaService,
   ],
   exports: [
     AuthService,

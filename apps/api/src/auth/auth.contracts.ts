@@ -63,10 +63,7 @@ export interface SurveyInput {
 }
 
 export interface RegisterInput {
-  displayName: string;
   email: string;
-  password: string;
-  survey?: SurveyInput;
 }
 
 export interface LoginInput {
@@ -80,6 +77,7 @@ export interface AccountUserResponse {
   email: string;
   roles: RoleName[];
   permissions: PermissionName[];
+  mfaEnabled: boolean;
   survey?: SurveyInput & { topicDetails: SurveyTopicOption[] };
 }
 

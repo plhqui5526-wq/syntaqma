@@ -10,6 +10,7 @@ import type {
   SurveyInput,
 } from './auth.contracts.js';
 import { BadRequestException } from '@nestjs/common';
+import { domainToASCII } from 'node:url';
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -124,16 +125,28 @@ function parseSurvey(value: unknown): SurveyInput | undefined {
   };
 }
 
-function parseEmail(source: Record<string, unknown>): string {
-  const email = requiredString(source, 'email', 'email', 3, 254).toLowerCase();
+export function mailbox(value: string): string | undefined {
+  const [local, domain, extra] = value.trim().split('@');
+  if (!local || !domain || extra !== undefined || local.length > 64 ||
+      !/^[a-z0-9_+%'!#$&*=~^?-]+(?:\.[a-z0-9_+%'!#$&*=~^?-]+)*$/i.test(local) ||
+      /[/?#:\\%\[\]\s]/u.test(domain)) return;
+  const host = domainToASCII(domain);
+  if (!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(host)) return;
+  const address = `${local}@${host}`.toLowerCase();
+  return address.length <= 254 ? address : undefined;
+}
 
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+function parseEmail(source: Record<string, unknown>, legacy = false): string {
+  const email = requiredString(source, 'email', 'email', 3, 254).toLowerCase();
+  const address = mailbox(String(source.email));
+  if (legacy && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return email;
+  if (!address) {
     throw validationError('Thông tin gửi lên chưa hợp lệ.', {
       email: 'Email chưa đúng định dạng',
     });
   }
 
-  return email;
+  return address;
 }
 
 export function parseEmailInput(body: unknown): string {
@@ -142,10 +155,17 @@ export function parseEmailInput(body: unknown): string {
   return parseEmail(body);
 }
 
-export function parseVerificationInput(body: unknown): {
-  id: string;
-  token: string;
-} {
+export function parseVerificationInput(body: unknown) {
+  const input = parsePasswordLink(body);
+  const data = body as Record<string, unknown>;
+  return {
+    ...input,
+    displayName: requiredString(data, 'displayName', 'tên hiển thị', 2, 50),
+    survey: parseSurvey(data.survey),
+  };
+}
+
+export function parsePasswordLink(body: unknown) {
   if (
     !isRecord(body) ||
     typeof body.id !== 'string' ||
@@ -153,23 +173,65 @@ export function parseVerificationInput(body: unknown): {
   ) {
     throw new BadRequestException('Liên kết xác minh không hợp lệ.');
   }
-  return { id: body.id, token: body.token };
+  return { id: body.id, token: body.token, password: newPassword(body) };
 }
 
-function parsePassword(source: Record<string, unknown>): string {
-  const password = source.password;
+function parsePassword(source: Record<string, unknown>, field = 'password'): string {
+  const password = source[field];
 
   if (
     typeof password !== 'string' ||
     password.length < 8 ||
-    password.length > 128
+    password.length > 256 ||
+    [...password].length > 128
   ) {
     throw validationError('Thông tin gửi lên chưa hợp lệ.', {
-      password: 'Mật khẩu cần có từ 8 đến 128 ký tự.',
+      [field]: 'Mật khẩu hiện tại chưa hợp lệ.',
     });
   }
 
   return password;
+}
+
+function newPassword(body: Record<string, unknown>): string {
+  const password = body.password;
+  if (typeof password !== 'string' || password.length > 256 ||
+      [...password].length < 15 || [...password].length > 128) {
+    throw validationError('Mật khẩu chưa hợp lệ.', { password: 'Dùng từ 15 đến 128 ký tự.' });
+  }
+  const simple = password.normalize('NFKC').toLowerCase().trim().replace(/[\s_.!-]+/g, '');
+  if (simple.length < 8 ||
+      /^(password|matkhau|qwerty|letmein|syntaqma|1234567890)+[0-9]*$/.test(simple) ||
+      /^(123456789|0123456789|9876543210|abcdefghijklmnopqrstuvwxyz)$/i.test(simple) ||
+      /^(.{1,4})\1+$/u.test(simple)) {
+    throw validationError('Mật khẩu chưa hợp lệ.', { password: 'Chọn mật khẩu khó đoán hơn.' });
+  }
+  return password;
+}
+
+export function parsePasswordChange(body: unknown) {
+  if (!isRecord(body)) throw new BadRequestException('Yêu cầu chưa hợp lệ.');
+  return { current: parsePassword(body, 'currentPassword'), password: newPassword(body) };
+}
+
+export function parseMfaCode(body: unknown): string {
+  if (!isRecord(body) || typeof body.code !== 'string' ||
+      !/^[a-f0-9 -]{6,40}$/i.test(body.code)) {
+    throw new BadRequestException('Nhập mã xác thực hợp lệ.');
+  }
+  return body.code;
+}
+
+export function parseMfaSettings(body: unknown, management = false) {
+  if (!isRecord(body)) throw new BadRequestException('Yêu cầu chưa hợp lệ.');
+  if (management && body.action !== 'rotate' && body.action !== 'disable') {
+    throw new BadRequestException('Thao tác MFA chưa hợp lệ.');
+  }
+  return {
+    password: parsePassword(body),
+    code: management || body.code ? parseMfaCode(body) : undefined,
+    action: body.action === 'disable' ? 'disable' as const : 'rotate' as const,
+  };
 }
 
 export function parseRegisterInput(body: unknown): RegisterInput {
@@ -180,10 +242,7 @@ export function parseRegisterInput(body: unknown): RegisterInput {
   }
 
   return {
-    displayName: requiredString(body, 'displayName', 'tên hiển thị', 2, 50),
     email: parseEmail(body),
-    password: parsePassword(body),
-    survey: parseSurvey(body.survey),
   };
 }
 
@@ -195,7 +254,7 @@ export function parseLoginInput(body: unknown): LoginInput {
   }
 
   return {
-    email: parseEmail(body),
+    email: parseEmail(body, true),
     password: parsePassword(body),
   };
 }

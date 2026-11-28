@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { setTimeout as delay } from 'node:timers/promises';
+import { Secret, TOTP } from 'otpauth';
 import { Test } from '@nestjs/testing';
 import { Controller, Get, UseGuards } from '@nestjs/common';
 import { AppModule } from '../dist/app.module.js';
 import { AuthModule } from '../dist/auth/auth.module.js';
 import { MailService } from '../dist/auth/mail.service.js';
+import { MFA_COOKIE, SESSION_COOKIE } from '../dist/auth/session-cookie.js';
 import {
   SessionAuthGuard,
   PermissionGuard,
@@ -52,9 +55,14 @@ const mail = {
     if (this.fail) throw new Error('test-SMTP-failure');
     this.sent.push({ email, id, token });
   },
+  async sendRecovery(email, id, token) {
+    if (this.fail) throw new Error('test-SMTP-failure');
+    this.sent.push({ email, id, token, purpose: 'recovery' });
+  },
 };
 let connection;
 let app;
+let origin;
 let owned = false;
 let locked = false;
 let passed = 0;
@@ -62,6 +70,30 @@ function check(label) {
   passed++;
   console.log(`PASS ${passed}: ${label}`);
 }
+async function startApp() {
+  const fixture = await Test.createTestingModule({
+    imports: [AppModule, AuthModule],
+    controllers: [AccessProbe],
+  })
+    .overrideProvider(MailService)
+    .useValue(mail)
+    .compile();
+  app = fixture.createNestApplication({ logger: false });
+  await app.listen(0, '127.0.0.1');
+  origin = await app.getUrl();
+}
+
+function fixtureCookie(response, name) {
+  const value = response.cookies.find((cookie) => cookie.startsWith(`${name}=`));
+  assert.ok(value, `Missing fixture cookie ${name}`);
+  return value.split(';', 1)[0];
+}
+
+async function allowTimeInWindow(windowMs, minimumMs) {
+  const remaining = windowMs - (Date.now() % windowMs);
+  if (remaining < minimumMs) await delay(remaining + 100);
+}
+
 try {
   databaseUrl();
   const testUrl =
@@ -86,16 +118,9 @@ try {
   await seedAccess(connection);
   process.env.DATABASE_URL = testUrl;
   process.env.WEB_ORIGIN = 'http://localhost:5173';
-  const fixture = await Test.createTestingModule({
-    imports: [AppModule, AuthModule],
-    controllers: [AccessProbe],
-  })
-    .overrideProvider(MailService)
-    .useValue(mail)
-    .compile();
-  app = fixture.createNestApplication({ logger: false });
-  await app.listen(0, '127.0.0.1');
-  const origin = await app.getUrl();
+  process.env.MFA_ENCRYPTION_KEY = randomBytes(32).toString('base64url');
+  process.env.AI_FEEDBACK_ENABLED = 'false';
+  await startApp();
   async function call(path, body, cookie, extra = {}) {
     const response = await fetch(origin + path, {
       method: body === undefined ? 'GET' : 'POST',
@@ -117,6 +142,7 @@ try {
       status: response.status,
       data,
       cookie: response.headers.get('set-cookie'),
+      cookies: response.headers.getSetCookie(),
       headers: response.headers,
     };
   }
@@ -132,17 +158,16 @@ try {
     },
   };
   const registration = await call('/api/auth/register', account);
-  assert.equal(registration.status, 201);
+  assert.equal(registration.status, 202);
   assert.deepEqual(registration.data, {
     status: 'verification-required',
-    emailSent: true,
   });
   assert.equal(registration.cookie, null);
   const [[stored]] = await connection.execute(
     'SELECT maTaiKhoan, matKhauBam, trangThai, thoiDiemXacMinhEmail FROM TaiKhoan WHERE email = ?',
     [account.email],
   );
-  assert.match(stored.matKhauBam, /^\$argon2id\$/);
+  assert.equal(stored.matKhauBam, '!pending-verification');
   assert.equal(stored.trangThai, 'ChoXacMinhEmail');
   assert.equal(stored.thoiDiemXacMinhEmail, null);
   const [[verification]] = await connection.execute(
@@ -155,7 +180,7 @@ try {
   );
   assert.ok(!JSON.stringify(registration.data).includes(mail.sent[0].token));
   check(
-    'registration stores Argon2id, pending state, survey and hashed verification token; no session or raw token is returned',
+    'registration creates a pending account and hashed token without a usable password',
   );
 
   assert.equal(
@@ -165,7 +190,7 @@ try {
         email: ' LEARNER@EXAMPLE.TEST ',
       })
     ).status,
-    409,
+    202,
   );
   assert.equal(
     (
@@ -189,13 +214,15 @@ try {
     email: account.email,
     password: account.password,
   });
-  assert.equal(pendingLogin.status, 403);
-  assert.equal(pendingLogin.data.code, 'EMAIL_UNVERIFIED');
-  check('duplicate email, wrong credentials and unverified login are rejected');
+  assert.equal(pendingLogin.status, 401);
+  check('duplicate registration and unverified login have generic responses');
+
+  const verify = (link) => call('/api/auth/verify-email', { ...account, ...link });
+  assert.equal((await call('/api/auth/verify-email', mail.sent[0])).status, 400);
 
   assert.equal(
     (
-      await call('/api/auth/verify-email', {
+      await verify({
         id: mail.sent[0].id,
         token: 'x'.repeat(43),
       })
@@ -214,7 +241,7 @@ try {
   );
   const latest = mail.sent.at(-1);
   assert.notEqual(latest.id, first.id);
-  assert.equal((await call('/api/auth/verify-email', first)).status, 400);
+  assert.equal((await verify(first)).status, 400);
   const sentCount = mail.sent.length;
   assert.equal(
     (await call('/api/auth/resend-verification', { email: account.email }))
@@ -230,20 +257,20 @@ try {
     'UPDATE MaXacMinh SET thoiDiemHetHan = DATE_SUB(NOW(3), INTERVAL 1 MINUTE) WHERE maXacMinh = ?',
     [latest.id],
   );
-  assert.equal((await call('/api/auth/verify-email', latest)).status, 400);
+  assert.equal((await verify(latest)).status, 400);
   await connection.execute(
     'UPDATE MaXacMinh SET thoiDiemHetHan = DATE_ADD(NOW(3), INTERVAL 30 MINUTE) WHERE maXacMinh = ?',
     [latest.id],
   );
   const confirmations = await Promise.all([
-    call('/api/auth/verify-email', latest),
-    call('/api/auth/verify-email', latest),
+    verify(latest),
+    verify(latest),
   ]);
   assert.deepEqual(
     confirmations.map((result) => result.status).sort(),
     [200, 400],
   );
-  assert.equal((await call('/api/auth/verify-email', latest)).status, 400);
+  assert.equal((await verify(latest)).status, 400);
   check(
     'expired links fail; concurrent verification succeeds once and replay is rejected',
   );
@@ -256,7 +283,8 @@ try {
   assert.match(login.cookie, /HttpOnly/i);
   assert.match(login.cookie, /SameSite=Lax/i);
   const cookie = login.cookie.split(';')[0];
-  assert.deepEqual(login.data.user.survey, account.survey);
+  assert.deepEqual(login.data.user.survey.topics.toSorted(), account.survey.topics.toSorted());
+  assert.equal(login.data.user.survey.purpose, account.survey.purpose);
   assert.deepEqual(login.data.user.roles, ['NguoiHoc']);
   assert.deepEqual(login.data.user.permissions, ['HOC_KHOA_HOC']);
   const rawToken = decodeURIComponent(cookie.split('=')[1]);
@@ -307,30 +335,33 @@ try {
     "UPDATE TaiKhoan SET trangThai = 'DangHoatDong', thoiDiemCapNhat = NOW(3) WHERE maTaiKhoan = ?",
     [stored.maTaiKhoan],
   );
+  assert.equal((await call('/api/auth/me', undefined, cookie)).status, 401);
   check(
     'role revocation and account locking take effect immediately in an existing session',
   );
 
+  const freshLogin = await call('/api/auth/login', { email: account.email, password: account.password });
+  const freshCookie = freshLogin.cookie.split(';')[0];
   assert.equal(
     (
-      await call('/api/auth/logout', {}, cookie, {
+      await call('/api/auth/logout', {}, freshCookie, {
         Origin: 'https://foreign.example',
       })
     ).status,
     403,
   );
   assert.equal(
-    (await call('/api/auth/logout', {}, cookie, { 'X-Syntaqma-Request': '' }))
+    (await call('/api/auth/logout', {}, freshCookie, { 'X-Syntaqma-Request': '' }))
       .status,
     403,
   );
   assert.equal(
-    (await call('/api/auth/session', undefined, cookie)).data.status,
+    (await call('/api/auth/session', undefined, freshCookie)).data.status,
     'authenticated',
   );
-  assert.equal((await call('/api/auth/logout', {}, cookie)).status, 204);
+  assert.equal((await call('/api/auth/logout', {}, freshCookie)).status, 204);
   assert.equal(
-    (await call('/api/auth/session', undefined, cookie)).data.status,
+    (await call('/api/auth/session', undefined, freshCookie)).data.status,
     'anonymous',
   );
   check(
@@ -352,20 +383,37 @@ try {
   );
   check('expired sessions cannot be reused');
 
+  const activeLogin = await call('/api/auth/login', { email: account.email, password: account.password });
+  const activeCookie = activeLogin.cookie.split(';')[0];
+  const resetRequest = await call('/api/auth/forgot-password', { email: account.email });
+  assert.equal(resetRequest.status, 202);
+  assert.deepEqual(resetRequest.data, (await call('/api/auth/forgot-password', { email: 'unknown@example.test' })).data);
+  const recovery = mail.sent.at(-1);
+  assert.equal(recovery.purpose, 'recovery');
+  const newPassword = 'a long trail across two hills';
+  assert.equal((await verify({ ...recovery, password: newPassword })).status, 400);
+  assert.equal((await call('/api/auth/reset-password', { ...latest, password: newPassword })).status, 400);
+  const resetInput = { ...recovery, password: newPassword };
+  assert.equal((await call('/api/auth/reset-password', resetInput)).status, 204);
+  assert.equal((await call('/api/auth/reset-password', resetInput)).status, 400);
+  assert.equal((await call('/api/auth/me', undefined, activeCookie)).status, 401);
+  assert.equal((await call('/api/auth/login', { email: account.email, password: newPassword })).status, 200);
+  check('recovery tokens are purpose-bound, single-use, and reset revokes existing sessions');
+
   mail.fail = true;
   const failedDelivery = await call('/api/auth/register', {
     ...account,
     email: 'delivery-failure@example.test',
   });
-  assert.equal(failedDelivery.status, 201);
-  assert.equal(failedDelivery.data.emailSent, false);
+  assert.equal(failedDelivery.status, 202);
+  assert.deepEqual(failedDelivery.data, registration.data);
   const [[failedAccount]] = await connection.query(
     "SELECT trangThai FROM TaiKhoan WHERE email = 'delivery-failure@example.test'",
   );
   assert.equal(failedAccount.trangThai, 'ChoXacMinhEmail');
   mail.fail = false;
   check(
-    'SMTP delivery failure keeps the account pending and reports delivery failure honestly',
+    'SMTP failure keeps the account pending and returns the standard acknowledgement',
   );
 
   const concurrent = await Promise.all([
@@ -374,33 +422,87 @@ try {
   ]);
   assert.deepEqual(
     concurrent.map((result) => result.status).sort(),
-    [201, 409],
+    [202, 202],
   );
   const [[{ profiles }]] = await connection.query(
     "SELECT COUNT(*) AS profiles FROM HoSoNguoiDung h JOIN TaiKhoan t ON t.maTaiKhoan = h.taiKhoanId WHERE t.email = 'race@example.test'",
   );
-  assert.equal(Number(profiles), 1);
+  assert.equal(Number(profiles), 0);
   check(
-    'concurrent registration creates exactly one account/profile and rolls back the loser',
+    'concurrent registration does not create a profile before email verification',
   );
 
-  let limited = false;
-  for (let attempt = 0; attempt < 6; attempt++) {
-    if (
-      (
-        await call('/api/auth/resend-verification', {
-          email: 'unknown@example.test',
-        })
-      ).status === 429
-    ) {
-      limited = true;
-      break;
-    }
-  }
-  assert.equal(limited, true);
-  check('repeated verification requests are rate-limited');
+  // A separate synthetic account keeps the MFA cases independent of the learner's history.
+  await connection.query('DELETE FROM HanMucBaoMat');
+  const promotedId = randomUUID();
+  const promotedEmail = 'promoted@example.test';
+  await connection.execute(
+    `INSERT INTO TaiKhoan (maTaiKhoan, email, matKhauBam, trangThai,
+     thoiDiemXacMinhEmail, thoiDiemCapNhat)
+     SELECT ?, ?, matKhauBam, 'DangHoatDong', NOW(3), NOW(3)
+     FROM TaiKhoan WHERE maTaiKhoan = ?`,
+    [promotedId, promotedEmail, stored.maTaiKhoan],
+  );
+  await connection.execute(
+    `INSERT INTO HoSoNguoiDung (maHoSoNguoiDung, taiKhoanId, tenHienThi, thoiDiemCapNhat)
+     VALUES (?, ?, ?, NOW(3))`,
+    [randomUUID(), promotedId, 'MFA fixture'],
+  );
+  const loginPromoted = () => call('/api/auth/login', { email: promotedEmail, password: newPassword });
+  const ordinaryLogin = await loginPromoted();
+  assert.equal(ordinaryLogin.status, 200);
+  const ordinarySession = fixtureCookie(ordinaryLogin, SESSION_COOKIE);
+  assert.equal((await call('/api/auth/me', undefined, ordinarySession)).status, 200);
+  await connection.execute(
+    `INSERT INTO PhanCongVaiTro (maPhanCong, taiKhoanId, vaiTroId, khoaDangHieuLuc)
+     SELECT ?, ?, maVaiTro, CONCAT(?, ':', maVaiTro) FROM VaiTro WHERE tenVaiTro = 'QuanTriVien'`,
+    [randomUUID(), promotedId, promotedId],
+  );
+  assert.equal((await call('/test-access/admin', undefined, ordinarySession)).status, 401);
+  const enroll = await loginPromoted();
+  assert.equal(enroll.data.status, 'mfa-setup');
+  const enrollCookie = fixtureCookie(enroll, MFA_COOKIE);
+  const setup = await call('/api/auth/mfa/setup', undefined, enrollCookie);
+  assert.equal(setup.status, 200);
+  const totp = new TOTP({ secret: Secret.fromBase32(setup.data.secret), digits: 6, algorithm: 'SHA1', period: 30 });
+  const finish = (code, challenge) => call('/api/auth/mfa/finish', { code }, challenge);
+  await allowTimeInWindow(30_000, 3_000);
+  const enrollmentCode = totp.generate({ timestamp: Date.now() - 30_000 });
+  const enrolled = await finish(enrollmentCode, enrollCookie);
+  assert.equal(enrolled.status, 200);
+  assert.equal(enrolled.data.recoveryCodes.length, 8);
+  const adminSession = fixtureCookie(enrolled, SESSION_COOKIE);
+  assert.equal((await call('/test-access/admin', undefined, adminSession)).status, 200);
+  check('promotion invalidates a password-only session and enrollment enables administrator access');
+
+  const totpLogin = await loginPromoted();
+  assert.equal(totpLogin.data.status, 'mfa-required');
+  const totpChallenge = fixtureCookie(totpLogin, MFA_COOKIE);
+  assert.equal((await finish(enrollmentCode, totpChallenge)).status, 401);
+  const authenticated = await finish(totp.generate(), totpChallenge);
+  assert.equal(authenticated.status, 200);
+  assert.equal((await call('/test-access/admin', undefined, fixtureCookie(authenticated, SESSION_COOKIE))).status, 200);
+  const recoveryLogin = await loginPromoted();
+  const recovered = await finish(enrolled.data.recoveryCodes[0], fixtureCookie(recoveryLogin, MFA_COOKIE));
+  assert.equal(recovered.status, 200);
+  const nextRecoveryLogin = await loginPromoted();
+  assert.equal((await finish(enrolled.data.recoveryCodes[0], fixtureCookie(nextRecoveryLogin, MFA_COOKIE))).status, 401);
+  check('TOTP login rejects a previously accepted code and one recovery code is consumed only once');
+
+  await connection.query('DELETE FROM HanMucBaoMat');
+  await allowTimeInWindow(60_000, 12_000);
+  const resendFixture = () => call('/api/auth/resend-verification', { email: 'threshold@example.test' });
+  const limited = await Promise.all(Array.from({ length: 4 }, resendFixture));
+  assert.deepEqual(limited.map(({ status }) => status).sort(), [202, 202, 202, 429]);
+  await app.close();
+  app = undefined;
+  await startApp();
+  assert.equal((await resendFixture()).status, 429);
+  check('concurrent requests share a persisted rate window across application restarts');
 } catch (error) {
+  const location = error.stack?.match(/auth\.integration\.mjs:(\d+)/)?.[1];
   console.error(error.sqlMessage ? `FAIL MySQL: ${error.code}` : error.message);
+  if (location) console.error(`Fixture line: ${location}`);
   process.exitCode = 1;
 } finally {
   if (app) await app.close();

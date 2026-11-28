@@ -1,4 +1,6 @@
 import { createHash } from 'node:crypto';
+
+export const accountSecurityBaselineFile = new URL('./schema-account-security-baseline.json', import.meta.url);
 import { readFile, readdir } from 'node:fs/promises';
 
 export async function readMigrations(
@@ -73,19 +75,20 @@ export async function schemaDescription(connection, database) {
 
 export async function verifyExistingSchema(connection, database, migrations) {
   // Generated only after applying the SQL to an empty test database.
-  const reference = JSON.parse(
-    await readFile(new URL('./schema-baseline.json', import.meta.url), 'utf8'),
-  );
-  if (
-    JSON.stringify(reference.migrations) !==
-    JSON.stringify(migrations.map(({ name, checksum }) => ({ name, checksum })))
-  ) {
+  const baselineFile = migrations.length >= 15
+    ? accountSecurityBaselineFile
+    : new URL('./schema-baseline.json', import.meta.url);
+  const reference = JSON.parse(await readFile(baselineFile, 'utf8'));
+  if (JSON.stringify(reference.migrations) !==
+      JSON.stringify(migrations.map(({ name, checksum }) => ({ name, checksum })))) {
     throw new Error(
       'Mốc cấu trúc không khớp các tệp SQL. Cần tạo lại bằng database kiểm thử trống.',
     );
   }
+  const [[{ tableNameMode }]] = await connection.query('SELECT @@lower_case_table_names AS tableNameMode');
+  const expectedHash = reference.schemaHashes?.[tableNameMode] ?? reference.schemaHash;
   const actual = await schemaDescription(connection, database);
-  if (schemaHash(actual) !== reference.schemaHash) {
+  if (schemaHash(actual) !== expectedHash) {
     throw new Error(
       'Cấu trúc hiện có khác SQL: giữ nguyên dữ liệu, chưa ghi baseline. Cần đối chiếu cột/chỉ mục/khóa ngoại.',
     );

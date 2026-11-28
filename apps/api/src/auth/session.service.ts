@@ -29,6 +29,7 @@ interface UserRow extends RowDataPacket {
   purpose: SurveyInput['purpose'];
   confidence: SurveyInput['confidence'];
   studyTime: SurveyInput['studyTime'];
+  mfaEnabled: number;
 }
 interface AccessRow extends RowDataPacket {
   role: string;
@@ -36,7 +37,10 @@ interface AccessRow extends RowDataPacket {
 }
 interface SessionRow extends RowDataPacket {
   taiKhoanId: string;
+  mfaAt: Date | null;
+  factorChangedAt: Date | null;
 }
+const adminMfaMaxAge = 8 * 60 * 60 * 1000;
 /**
  * Dùng SHA-256 để tra token phiên; đây không phải thuật toán băm mật khẩu người dùng.
  */
@@ -58,8 +62,10 @@ export class SessionService {
     const [profiles] = await pool.execute<UserRow[]>(
       `SELECT t.maTaiKhoan AS id, t.email,
       h.maHoSoNguoiDung AS profileId, h.tenHienThi AS displayName, h.mucTieuHocTap AS purpose,
-      h.mucDoTuTin AS confidence, h.thoiLuongHocTuan AS studyTime
+      h.mucDoTuTin AS confidence, h.thoiLuongHocTuan AS studyTime,
+      m.biMatMaHoa IS NOT NULL AS mfaEnabled
       FROM TaiKhoan t JOIN HoSoNguoiDung h ON h.taiKhoanId = t.maTaiKhoan
+      LEFT JOIN TaiKhoanMfa m ON m.taiKhoanId = t.maTaiKhoan
       WHERE t.maTaiKhoan = ? AND t.trangThai = 'DangHoatDong' AND t.thoiDiemXacMinhEmail IS NOT NULL`,
       [accountId],
     );
@@ -79,6 +85,7 @@ export class SessionService {
       id: profile.id,
       email: profile.email,
       displayName: profile.displayName,
+      mfaEnabled: Boolean(profile.mfaEnabled),
       roles: [
         ...new Set(
           access
@@ -110,18 +117,24 @@ export class SessionService {
    * Tạo token ngẫu nhiên và thời hạn sau khi loadUser xác nhận tài khoản hợp lệ.
    * Ghi hash token và hạn vào phiên; token gốc chỉ trả cho controller để đặt cookie.
    */
-  async create(accountId: string, _metadata?: SessionMetadata) {
+  async create(accountId: string, _metadata?: SessionMetadata, expectedHash?: string, mfaAt?: Date) {
     const user = await this.loadUser(accountId);
-    if (!user)
+    const admin = user?.permissions.includes('VAN_HANH_HE_THONG');
+    if (!user || (admin && !user.mfaEnabled) || (user.mfaEnabled && !mfaAt))
       throw new UnauthorizedException('Tài khoản hiện chưa thể đăng nhập.');
     const token = randomBytes(32).toString('base64url');
-    const expiresAt = new Date(Date.now() + sessionTtlMs());
+    const ttl = admin ? Math.min(sessionTtlMs(), adminMfaMaxAge) : sessionTtlMs();
+    const expiresAt = new Date(Date.now() + ttl);
     const [result] = await this.database.getPool().execute<ResultSetHeader>(
       `INSERT INTO PhienDangNhap
-      (maPhienDangNhap, taiKhoanId, giaTriBam, thoiDiemHetHan)
-      SELECT ?, maTaiKhoan, ?, ? FROM TaiKhoan WHERE maTaiKhoan = ?
-        AND trangThai = 'DangHoatDong' AND thoiDiemXacMinhEmail IS NOT NULL`,
-      [randomUUID(), tokenHash(token), expiresAt, accountId],
+      (maPhienDangNhap, taiKhoanId, giaTriBam, thoiDiemHetHan, thoiDiemXacThucMfa)
+      SELECT ?, t.maTaiKhoan, ?, ?, ? FROM TaiKhoan t
+        LEFT JOIN TaiKhoanMfa m ON m.taiKhoanId = t.maTaiKhoan
+        WHERE t.maTaiKhoan = ? AND t.trangThai = 'DangHoatDong'
+        AND t.thoiDiemXacMinhEmail IS NOT NULL AND (? IS NULL OR BINARY t.matKhauBam = ?)
+        AND (m.biMatMaHoa IS NULL OR m.thoiDiemCapNhat <= ?)`,
+      [randomUUID(), tokenHash(token), expiresAt, mfaAt ?? null, accountId,
+        expectedHash ?? null, expectedHash ?? null, mfaAt ?? null],
     );
     if (result.affectedRows !== 1)
       throw new UnauthorizedException('Tài khoản hiện chưa thể đăng nhập.');
@@ -140,13 +153,27 @@ export class SessionService {
     if (!token || !/^[A-Za-z0-9_-]{43}$/.test(token))
       return anonymousSessionResponse;
     const [rows] = await this.database.getPool().execute<SessionRow[]>(
-      `SELECT taiKhoanId FROM PhienDangNhap
-      WHERE giaTriBam = ? AND thoiDiemThuHoi IS NULL AND thoiDiemHetHan > NOW(3)`,
+      `SELECT p.taiKhoanId, p.thoiDiemXacThucMfa AS mfaAt,
+        IF(m.biMatMaHoa IS NULL, NULL, m.thoiDiemCapNhat) AS factorChangedAt
+      FROM PhienDangNhap p
+      JOIN TaiKhoan t ON t.maTaiKhoan = p.taiKhoanId
+      LEFT JOIN TaiKhoanMfa m ON m.taiKhoanId = t.maTaiKhoan
+      WHERE p.giaTriBam = ? AND p.thoiDiemThuHoi IS NULL AND p.thoiDiemHetHan > NOW(3)
+        AND t.trangThai = 'DangHoatDong'
+        AND COALESCE(p.lanCuoiSuDung, p.thoiDiemTao) >= t.thoiDiemCapNhat`,
       [tokenHash(token)],
     );
-    if (!rows[0]) return anonymousSessionResponse;
+    const session = rows[0];
+    if (!session) return anonymousSessionResponse;
     // Reload assignments on every request, including an already-existing session.
-    const user = await this.loadUser(rows[0].taiKhoanId);
+    const user = await this.loadUser(session.taiKhoanId);
+    const admin = user?.permissions.includes('VAN_HANH_HE_THONG');
+    if ((admin || user?.mfaEnabled) &&
+        (!session.mfaAt ||
+          (session.factorChangedAt && session.mfaAt < session.factorChangedAt) ||
+          (admin && (!user?.mfaEnabled || Date.now() - session.mfaAt.getTime() >= adminMfaMaxAge)))) {
+      return anonymousSessionResponse;
+    }
     // Phiên còn hạn vẫn phải có tài khoản hợp lệ; object này là dữ liệu được accountApi.session kiểm tra bằng Zod ở giao diện.
     return user ? { status: 'authenticated', user } : anonymousSessionResponse;
   }

@@ -6,11 +6,19 @@
  * Guard request ghi dùng origin này; hàm không tự cấu hình CORS trên app.
  */
 export function webOrigin(): string {
-  const url = new URL(process.env.WEB_ORIGIN ?? 'http://localhost:5173');
+  let url: URL;
+  try {
+    url = new URL(process.env.WEB_ORIGIN ?? 'http://localhost:5173');
+  } catch {
+    throw new Error('WEB_ORIGIN không hợp lệ.');
+  }
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
   if (
     url.username ||
     url.password ||
+    url.pathname !== '/' ||
+    !!url.search ||
+    !!url.hash ||
     !['https:', 'http:'].includes(url.protocol) ||
     (url.protocol === 'http:' &&
       (!local || process.env.NODE_ENV === 'production'))

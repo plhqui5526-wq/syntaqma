@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { mock } from 'node:test';
 import { acceptanceContext } from './acceptance-context.mjs';
 import { assignSource } from './assignment-fixture.mjs';
 import { migrationStatus, runMigrations } from './migrate.mjs';
@@ -55,7 +56,15 @@ async function persistLiveReport() {
   await writeFile(reportFile, JSON.stringify(liveReport, null, 2) + '\n');
 }
 let mode = 'normal';
-const check = (label) => console.log(`PASS ${++checks}: ${label}`);
+const realNow = Date.now;
+let elapsedMinutes = 0;
+let testClock = mock.method(Date, 'now', () => realNow() + elapsedMinutes * 60000);
+const check = (label) => {
+  console.log(`PASS ${++checks}: ${label}`);
+  // Independent scenarios share one socket peer. Advance the HTTP guard's
+  // minute window between them while quota calculations still use MySQL time.
+  elapsedMinutes++;
+};
 const key = () => randomUUID();
 const consent = () => ({ key: key(), allowExternalProcessing: true });
 const content =
@@ -354,7 +363,7 @@ try {
     [item.id],
   );
   assert.equal(unchanged.trangThai, 'ChoDanhGia');
-  const month = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 7);
+  const month = new Date(realNow() + 7 * 3600000).toISOString().slice(0, 7);
   assert.equal(
     (await ok(u.teacher, '/api/reports/mine?role=teacher&month=' + month))
       .summary.graded,
@@ -709,6 +718,10 @@ try {
     'deadline extension invalidates new AI adoption but preserves the source of an already adopted manual draft without adding KPI',
   );
 
+  if (live) {
+    testClock.mock.restore();
+    testClock = null;
+  }
   if (liveSuite || liveNoRubric) {
     assert.ok(
       original.GROQ_API_KEY && original.AI_FREE_TIER_CONFIRMED === 'true',
@@ -917,6 +930,7 @@ try {
     }),
   );
 } finally {
+  testClock?.mock.restore();
   release?.();
   await Promise.allSettled(pending);
   globalThis.fetch = realFetch;

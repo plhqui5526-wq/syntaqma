@@ -1,21 +1,55 @@
-/**
- * Điểm vào API NestJS; các guard và dịch vụ được ghép qua AppModule.
- */
+import { ConsoleLogger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module.js';
 import type { NestExpressApplication } from '@nestjs/platform-express';
+import { config } from 'dotenv';
+import { AppModule } from './app.module.js';
+import { MailService } from './auth/mail.service.js';
+import { mfaEncryptionKey } from './auth/mfa.service.js';
+import { configureHttp, serverPort, validateProductionConfig } from './production.js';
 
-/**
- * Tạo app, giới hạn JSON 512kb, bật shutdown hooks và lắng nghe PORT (mặc định 3000).
- * Không bật CORS tại đây; UI phát triển gọi /api qua proxy, origin của request ghi được guard kiểm tra.
- */
-async function bootstrap() {
-  // NestFactory dựng ứng dụng từ module gốc; <NestExpressApplication> chỉ rõ kiểu để TypeScript hiểu các hàm dành cho Express.
-  const app = await NestFactory.create<NestExpressApplication>(AppModule);
-  // Đọc chuỗi JSON trong request thành object; giới hạn này chặn body quá lớn trước khi tới các hàm nghiệp vụ.
-  app.useBodyParser('json', { limit: '512kb' });
-  app.enableShutdownHooks();
-  await app.listen(process.env.PORT ?? 3000);
+class ProductionLogger extends ConsoleLogger {
+  override error(): void {
+    super.error('Syntaqma gặp lỗi nội bộ.');
+  }
+
+  override fatal(): void {
+    super.fatal('Syntaqma gặp lỗi nghiêm trọng.');
+  }
 }
-// await ở cấp module chờ khởi động xong; không phải lời gọi lại bootstrap cho mỗi lần trình duyệt mở trang.
-await bootstrap();
+
+async function bootstrap() {
+  config({ quiet: true });
+  const production = process.env.NODE_ENV === 'production';
+  let port: number;
+  try {
+    port = serverPort();
+    validateProductionConfig();
+    mfaEncryptionKey();
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : 'Cấu hình khởi động Syntaqma không hợp lệ.');
+    process.exitCode = 1;
+    return;
+  }
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    abortOnError: false,
+    ...(production ? { logger: new ProductionLogger() } : {}),
+  });
+  try {
+    if (production) app.get(MailService).assertConfigured();
+    configureHttp(app);
+    app.useBodyParser('json', { limit: '512kb' });
+    app.useBodyParser('urlencoded', { limit: '32kb', extended: false });
+    app.enableShutdownHooks();
+    await app.listen(port, '0.0.0.0');
+  } catch (error) {
+    await app.close();
+    throw error;
+  }
+}
+
+try {
+  await bootstrap();
+} catch {
+  console.error('Syntaqma không khởi động được. Kiểm tra cấu hình, bản build web và kết nối MySQL.');
+  process.exitCode = 1;
+}

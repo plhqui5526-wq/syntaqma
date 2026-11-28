@@ -13,6 +13,7 @@ import { importUnit, readUnitPackage } from './import-unit.mjs';
 import { importWritingRubric } from './import-writing-rubric.mjs';
 import { AppModule } from '../dist/app.module.js';
 import { SessionService } from '../dist/auth/session.service.js';
+import { createTestSession } from './test-session.mjs';
 import { MailService } from '../dist/auth/mail.service.js';
 const require = createRequire(new URL('../package.json', import.meta.url));
 const { Test } = require('@nestjs/testing');
@@ -118,7 +119,7 @@ export async function acceptanceContext(webOrigin = 'http://127.0.0.1:5190') {
         name,
         cookie:
           'syntaqma_session=' +
-          (await app.get(SessionService).create(id, {})).token,
+          (await createTestSession(app, app.get(SessionService), id)).token,
       };
     }
     const users = {};

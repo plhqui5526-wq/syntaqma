@@ -5,77 +5,88 @@ import type { FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { AccountLayout } from './AccountLayout';
 import { accountApi } from './api';
+import { NewPasswordFields, passwordFrom } from './PasswordPage';
 import { ApiError } from '../../shared/api/request';
+import { hasSurveyResponses, responsesFromDraft } from '../onboarding/model/survey';
+import { clearOnboardingDraft, readOnboardingDraft } from '../onboarding/storage/onboardingDraftStore';
 import styles from './Account.module.css';
 
 export function VerificationPage() {
-  const [credentials] = useState(
-    () => new URLSearchParams(window.location.hash.slice(1)),
-  );
-  const [status, setStatus] = useState<'ready' | 'busy' | 'done' | 'error'>(
-    'ready',
-  );
+  return <PasswordLinkPage />;
+}
+
+export function ResetPasswordPage() {
+  return <PasswordLinkPage recovery />;
+}
+
+function PasswordLinkPage({ recovery = false }: { recovery?: boolean }) {
+  const [credentials] = useState(() => new URLSearchParams(window.location.hash.slice(1)));
+  const [survey] = useState(() => recovery ? undefined : responsesFromDraft(readOnboardingDraft()));
+  const [status, setStatus] = useState<'ready' | 'busy' | 'done'>('ready');
   const [error, setError] = useState('');
-  useEffect(() => {
-    window.history.replaceState(
-      window.history.state,
-      '',
-      window.location.pathname + window.location.search,
-    );
-  }, []);
   const id = credentials.get('id');
   const token = credentials.get('token');
-  async function confirm() {
-    if (!id || !token || status === 'busy' || status === 'done') return;
+  const retry = recovery ? '/forgot-password' : '/resend-verification';
+
+  useEffect(() => {
+    window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+  }, []);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!id || !token || status !== 'ready') return;
+    const data = new FormData(event.currentTarget);
     setStatus('busy');
+    setError('');
     try {
-      await accountApi.verify(id, token);
+      const password = passwordFrom(data);
+      if (recovery) {
+        await accountApi.reset(id, token, password);
+      } else {
+        await accountApi.verify({
+          id, token, password,
+          displayName: String(data.get('displayName') ?? ''),
+          ...(data.has('useSurvey') && survey ? { survey } : {}),
+        });
+        clearOnboardingDraft();
+      }
       setStatus('done');
     } catch (failure) {
-      setStatus('error');
-      setError(
-        failure instanceof ApiError
-          ? failure.message
-          : 'Chưa xác minh được email. Hãy thử lại.',
-      );
+      setError(failure instanceof Error ? failure.message : 'Chưa thực hiện được yêu cầu. Hãy thử lại.');
+      setStatus('ready');
     }
   }
+
+  const title = recovery ? 'Đặt lại mật khẩu' : 'Xác minh email và đặt mật khẩu';
+  if (status === 'done') return (
+    <AccountLayout title={recovery ? 'Đã đặt lại mật khẩu' : 'Email đã được xác minh'}>
+      <Link to="/login">Đăng nhập</Link>
+    </AccountLayout>
+  );
+
   return (
-    <AccountLayout
-      title={status === 'done' ? 'Email đã được xác minh' : 'Xác minh email'}
-    >
-      {status === 'done' ? (
-        <>
-          <p>Bạn đã có thể đăng nhập vào Syntaqma.</p>
-          <Link to="/login">Đăng nhập</Link>
-        </>
-      ) : (
-        <>
-          <p>
-            {id && token
-              ? 'Bấm nút bên dưới để xác nhận bạn sở hữu địa chỉ email này.'
-              : 'Hãy mở liên kết trong thư xác minh. Nếu liên kết bị thiếu hoặc đã hết hạn, bạn có thể yêu cầu thư mới.'}
-          </p>
-          {status === 'error' && (
-            <p className={styles.error} role="alert">
-              {error}
-            </p>
+    <AccountLayout title={title}>
+      {id && token ? (
+        <form className={styles.form} onSubmit={submit}>
+          {!recovery && (
+            <label className={styles.field}>
+              Tên hiển thị
+              <Input name="displayName" autoComplete="nickname" required minLength={2} maxLength={50} />
+            </label>
           )}
-          <div className={styles.actions}>
-            {id && token && (
-              <Button
-                loading={status === 'busy'}
-                variant="primary"
-                disabled={status === 'busy'}
-                onClick={() => void confirm()}
-              >
-                {status === 'busy' ? 'Đang xác minh…' : 'Xác minh email'}
-              </Button>
-            )}
-            <Link to="/resend-verification">Gửi lại thư xác minh</Link>
-          </div>
-        </>
+          <NewPasswordFields />
+          {survey && hasSurveyResponses(survey) && (
+            <label><input type="checkbox" name="useSurvey" /> Lưu câu trả lời khảo sát đang giữ trên tab này</label>
+          )}
+          {error && <p className={styles.error} role="alert">{error}</p>}
+          <Button variant="primary" type="submit" loading={status === 'busy'} disabled={status === 'busy'}>
+            {recovery ? 'Đặt lại mật khẩu' : 'Xác minh và đặt mật khẩu'}
+          </Button>
+        </form>
+      ) : (
+        <p>Hãy mở liên kết trong thư. Nếu liên kết cũ không dùng được, hãy yêu cầu liên kết mới.</p>
       )}
+      <Link to={retry}>Yêu cầu liên kết mới</Link>
     </AccountLayout>
   );
 }
@@ -161,7 +172,7 @@ export function ResendVerificationPage() {
           {busy
             ? 'Đang gửi…'
             : sent && remaining > 0
-              ? `Đã gửi thư xác minh · ${remaining}s`
+              ? `Đã nhận yêu cầu · ${remaining}s`
               : sent
                 ? 'Gửi lại thư xác minh'
                 : 'Gửi thư xác minh'}

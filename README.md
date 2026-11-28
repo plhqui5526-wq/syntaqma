@@ -12,7 +12,11 @@ Tại `C:\Users\lenovo\syntaqma`:
 bun install
 ```
 
-Tạo `apps/api/.env` theo mẫu `apps/api/.env.example`, điền tài khoản MySQL và tên database do bạn quản lý. `.env` đang có thì giữ nguyên, không chép mẫu đè lên.
+Tạo `apps/api/.env` theo mẫu `apps/api/.env.example`, điền tài khoản MySQL và tên database do bạn quản lý. Nếu đã có file, bổ sung các mục cần thiết vào file đó. Lệnh `bun run dev:api` chạy trong workspace `apps/api`. Biến môi trường mà tiến trình đã nhận được ưu tiên hơn giá trị trong `.env`.
+
+Backend kiểm tra `MFA_ENCRYPTION_KEY` ngay khi khởi động, kể cả ở local. Với CSDL chưa có bí mật MFA đã mã hóa trong `TaiKhoanMfa` hoặc `XacThucTam`, tạo khóa bằng `crypto.randomBytes(32).toString('base64url')` và lưu trực tiếp vào `apps/api/.env`. Định dạng gồm 43 ký tự base64url, không có dấu `=` ở cuối. Khi CSDL đã có dữ liệu MFA mã hóa, dùng lại khóa gốc khi khởi động hoặc phục hồi backup. Giữ khóa trong nơi lưu bí mật và giữ `.env` ngoài Git.
+
+`AI_DATA_POLICY_APPROVED` và `ENABLE_HSTS` có thể để mặc định tắt khi phát triển local. SMTP cần cấu hình khi dùng các luồng gửi email.
 
 ```powershell
 bun run db:status

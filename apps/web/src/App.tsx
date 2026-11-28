@@ -16,8 +16,11 @@ import { WorkspaceLayout } from './features/account/WorkspaceHeader';
 import { AccountProvider } from './features/account/AccountProvider';
 import { AuthPage } from './features/account/AuthPage';
 import { AccountPage } from './features/account/AccountPage';
+import { ChangePasswordPage, ForgotPasswordPage } from './features/account/PasswordPage';
+import { MfaSettingsPage } from './features/account/MfaPage';
 import {
   VerificationPage,
+  ResetPasswordPage,
   ResendVerificationPage,
 } from './features/account/VerificationPage';
 import { NoticePage } from './shared/pages/NoticePage';
@@ -53,12 +56,16 @@ const createAppRouter = () =>
           <Route path="/practice/writing/:id" element={<LearningGate> <WritingTaskPage space="practice" /> </LearningGate>} />
           <Route path="/practice" element={<LearningGate><CatalogPage space="practice" /></LearningGate>} />
           <Route path="/account" element={<AccountPage />} />
+          <Route path="/account/change-password" element={<ChangePasswordPage />} />
+          <Route path="/account/mfa" element={<MfaSettingsPage />} />
         </Route>
         <Route path="/" element={<HomePage />} />
         <Route path="/survey" element={<SurveyPage />} />
         <Route path="/register" element={<AuthPage key="register" mode="register" />} />
         <Route path="/login" element={<AuthPage key="login" mode="login" />} />
         <Route path="/verify-email" element={<VerificationPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/resend-verification" element={<ResendVerificationPage />} />
         <Route path="*" element={<NoticePage
               title="Không tìm thấy trang"

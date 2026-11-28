@@ -40,13 +40,28 @@ describe('verification email', () => {
     );
     expect(sendMail).toHaveBeenCalledWith(
       expect.objectContaining({
-        to: 'learner@example.test',
+        to: { name: '', address: 'learner@example.test' },
+        envelope: { from: 'sender@example.test', to: ['learner@example.test'] },
         text: expect.stringContaining(
           'http://localhost:5173/verify-email#id=some-id&token=secret-token',
         ),
       }),
     );
     expect(close).toHaveBeenCalled();
+  });
+  it('uses implicit TLS on 465 and a separate recovery path', async () => {
+    configure();
+    vi.stubEnv('SMTP_PORT', '465');
+    const sendMail = vi.fn().mockResolvedValue({ accepted: ['learner@example.test'] });
+    const transport = vi.spyOn(nodemailer, 'createTransport').mockReturnValue({
+      sendMail,
+      close: vi.fn(),
+    } as unknown as ReturnType<typeof nodemailer.createTransport>);
+    await new MailService().sendRecovery('learner@example.test', 'a-test-id', 'test-token');
+    expect(transport).toHaveBeenCalledWith(expect.objectContaining({ secure: true, port: 465 }));
+    expect(sendMail).toHaveBeenCalledWith(expect.objectContaining({
+      text: expect.stringContaining('/reset-password#id=a-test-id&token=test-token'),
+    }));
   });
   it('does not expose provider errors or pretend a rejected message was sent', async () => {
     configure();

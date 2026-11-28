@@ -21,6 +21,7 @@ export class GroqFeedbackProvider {
   isEnabled() {
     return (
       process.env.AI_FEEDBACK_ENABLED === 'true' &&
+      (process.env.NODE_ENV !== 'production' || process.env.AI_DATA_POLICY_APPROVED === 'true') &&
       process.env.AI_FREE_TIER_CONFIRMED === 'true' &&
       !!process.env.GROQ_API_KEY?.trim()
     );

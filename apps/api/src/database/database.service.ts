@@ -6,9 +6,8 @@ import {
   type OnModuleInit,
   type OnModuleDestroy,
 } from '@nestjs/common';
-// Import này nạp biến từ .env vào process.env; giá trị kết nối riêng không được viết thẳng vào source.
-import 'dotenv/config';
 import { createPool, type Pool, type PoolConnection } from 'mysql2/promise';
+import { databaseUrl } from '../production.js';
 
 @Injectable()
 // implements kiểm tra class có các hàm vòng đời đúng kiểu; Nest gọi onModuleInit/onModuleDestroy ở thời điểm tương ứng.
@@ -57,13 +56,16 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
    * Chỉ đọc biến môi trường tại runtime; không nhúng giá trị kết nối vào source/tài liệu.
    */
   constructor() {
-    const databaseUrl = process.env.DATABASE_URL;
-
-    if (!databaseUrl) {
-      throw new Error('Không thể tìm DATABASE_URL');
-    }
-
-    this.pool = createPool({ uri: databaseUrl, timezone: 'Z' });
+    const production = process.env.NODE_ENV === 'production';
+    this.pool = createPool({
+      uri: databaseUrl(),
+      timezone: 'Z',
+      charset: 'UTF8MB4_UNICODE_CI',
+      connectTimeout: 5000,
+      connectionLimit: production ? 4 : 10,
+      queueLimit: production ? 24 : 0,
+      multipleStatements: false,
+    });
     this.pool.pool.on('connection', (connection) => {
       connection.query("SET time_zone = '+00:00'", (error) => {
         if (error) connection.destroy();

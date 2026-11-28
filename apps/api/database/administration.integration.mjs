@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { Test } from '@nestjs/testing';
 import { AppModule } from '../dist/app.module.js';
 import { SessionService } from '../dist/auth/session.service.js';
+import { createTestSession } from './test-session.mjs';
 import { AdministrationService } from '../dist/administration/administration.service.js';
 import { bootstrapAdministrator } from './bootstrap-admin.mjs';
 import {
@@ -132,14 +133,19 @@ try {
 
   process.env.DATABASE_URL = testUrl;
   process.env.WEB_ORIGIN = 'http://localhost:5173';
-  const fixture = await Test.createTestingModule({
-    imports: [AppModule],
-  }).compile();
-  app = fixture.createNestApplication({ logger: false });
-  await app.listen(0, '127.0.0.1');
-  const origin = await app.getUrl();
+  let origin;
+  async function startApp() {
+    if (app) await app.close();
+    const fixture = await Test.createTestingModule({
+      imports: [AppModule],
+    }).compile();
+    app = fixture.createNestApplication({ logger: false });
+    await app.listen(0, '127.0.0.1');
+    origin = await app.getUrl();
+  }
+  await startApp();
   async function cookie(account) {
-    return `syntaqma_session=${(await app.get(SessionService).create(account.id, {})).token}`;
+    return `syntaqma_session=${(await createTestSession(app, app.get(SessionService), account.id)).token}`;
   }
   const adminCookie = await cookie(admin),
     learnerCookie = await cookie(learner),
@@ -245,6 +251,8 @@ try {
     'invalid roles, short reasons and inactive/unverified/missing targets cannot create assignments or audits',
   );
 
+  // Start a fresh HTTP window for the successful assignment cases.
+  await startApp();
   const results = await Promise.all([
     call(targetPath, grant),
     call(targetPath, grant),
@@ -498,6 +506,8 @@ try {
     'regrant creates a distinct assignment; stale end cannot revoke it; expired assignments can be closed without deleting history',
   );
 
+  // The prior cases exercise multiple revocations within the same minute.
+  await startApp();
   const adminDetail = (await call('/accounts/' + admin.id)).data;
   const adminAssignment = adminDetail.account.activeRoles.find(
     (r) => r.roleName === 'QuanTriVien',
@@ -517,7 +527,7 @@ try {
   );
   try {
     assert.equal(
-      (await call(adminEndPath, endReason, otherCookie)).status,
+      (await call(adminEndPath, endReason, await cookie(other))).status,
       409,
     );
   } finally {
@@ -535,13 +545,15 @@ try {
     'self-removal and removing the last verified active administrator are blocked without changing assignments',
   );
 
-  const newAdminCookie = await cookie(notAdmin);
-  assert.equal((await call('/roles', undefined, newAdminCookie)).status, 403);
+  const prePromotionCookie = await cookie(notAdmin);
+  assert.equal((await call('/roles', undefined, prePromotionCookie)).status, 403);
   const additional = await call(`/accounts/${notAdmin.id}/role-assignments`, {
     roleName: 'QuanTriVien',
     reason: 'Phân công quản trị viên dự phòng trong kiểm thử.',
   });
   assert.equal(additional.status, 200);
+  assert.equal((await call('/roles', undefined, prePromotionCookie)).status, 401);
+  const newAdminCookie = await cookie(notAdmin);
   assert.equal((await call('/roles', undefined, newAdminCookie)).status, 200);
   const newAdminEndPath = `/accounts/${notAdmin.id}/role-assignments/${additional.data.assignmentId}/end`;
   const crossing = await Promise.all([
@@ -571,7 +583,7 @@ try {
     /không còn quyền/,
   );
   check(
-    'additional admin gains access in the existing session; crossing revocations serialize, deny the revoked operator, and leave one admin',
+    'admin promotion requires a new MFA session; crossing revocations serialize, deny the revoked operator, and leave one admin',
   );
 
   await connection.execute(
