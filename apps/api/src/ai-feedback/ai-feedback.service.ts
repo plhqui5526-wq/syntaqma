@@ -124,6 +124,17 @@ export class AiFeedbackService {
       task: jsonValue<AiTask>(row.anhChupDeBai),
     };
   }
+  private async historyStart(c: PoolConnection, jobId: string) {
+    // Deadline extensions and completion increment the revision without
+    // changing assignment ownership. Only handoffs start a new history scope.
+    const [[row]] = await c.execute<RowDataPacket[]>(
+      `SELECT COALESCE(MAX(CAST(duLieu->>'$.after.revision' AS UNSIGNED)),0) AS revision
+       FROM NhatKyPhanCongCongViec
+       WHERE congViecId=? AND hanhDong IN ('assign','reassign','unassign')`,
+      [jobId],
+    );
+    return Number(row!.revision);
+  }
   private present(
     run: RowDataPacket,
     row: RowDataPacket,
@@ -163,8 +174,9 @@ export class AiFeedbackService {
         true,
       );
       const [runs] = await c.execute<RowDataPacket[]>(
-        'SELECT r.*, j.baiNopId AS baiNopId FROM LanGoiYAI r JOIN CongViec j ON j.maCongViec=r.congViecId WHERE j.baiNopId=? AND r.nguoiYeuCauId=? ORDER BY r.thoiDiemTao DESC,r.maLanGoi DESC LIMIT 5',
-        [submission, teacher],
+        `SELECT * FROM LanGoiYAI WHERE baiNopId=? AND congViecId=? AND nguoiYeuCauId=?
+         AND phienBanPhanCong BETWEEN ? AND ? ORDER BY thoiDiemTao DESC,maLanGoi DESC`,
+        [submission, assignment.maCongViec, teacher, await this.historyStart(c, assignment.maCongViec), assignment.phienBan],
       );
       return {
         enabled: this.provider.isEnabled(),
@@ -183,8 +195,9 @@ export class AiFeedbackService {
         true,
       );
       const [[run]] = await c.execute<RowDataPacket[]>(
-        'SELECT r.*, j.baiNopId AS baiNopId FROM LanGoiYAI r JOIN CongViec j ON j.maCongViec=r.congViecId WHERE r.maLanGoi=? AND j.baiNopId=? AND r.nguoiYeuCauId=?',
-        [id, submission, teacher],
+        `SELECT * FROM LanGoiYAI WHERE maLanGoi=? AND baiNopId=? AND congViecId=? AND nguoiYeuCauId=?
+         AND phienBanPhanCong BETWEEN ? AND ?`,
+        [id, submission, assignment.maCongViec, teacher, await this.historyStart(c, assignment.maCongViec), assignment.phienBan],
       );
       if (!run) throw new NotFoundException('Không tìm thấy gợi ý AI của bạn.');
       return this.present(run, row, assignment);
@@ -206,7 +219,10 @@ export class AiFeedbackService {
       if (duplicate) {
         if (
           duplicate.baiNopId !== submission ||
-          Boolean(duplicate.taoLai) !== request.regenerate
+          duplicate.congViecId !== assignment.maCongViec ||
+          Boolean(duplicate.taoLai) !== request.regenerate ||
+          duplicate.phienBanPhanCong > assignment.phienBan ||
+          duplicate.phienBanPhanCong < await this.historyStart(c, assignment.maCongViec)
         )
           throw new ConflictException(
             'Mã yêu cầu AI đã dùng cho thao tác khác.',

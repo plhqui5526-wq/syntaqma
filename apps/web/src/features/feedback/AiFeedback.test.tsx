@@ -574,6 +574,34 @@ it('shows the server quota and rereads it after a failed AI run, while manual sa
   expect(aiFeedbackApi.create).toHaveBeenCalledTimes(1);
 });
 
+it('shows both saved runs after reloading and keeps the manual feedback when choosing a run', async () => {
+  await open();
+  typeComment('Giữ lại phản hồi đang soạn');
+  const failed = {
+    ...run, id: 'failed-second-run', status: 'failed' as const, feedback: null,
+    errorCode: 'TIMEOUT', createdAt: '2026-11-05T00:01:00.000Z',
+  };
+  vi.mocked(aiFeedbackApi.list).mockResolvedValue({
+    enabled: true, quota: { ...quota, blockReason: 'submission' },
+    suggestions: [failed, run],
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Tải lại gợi ý' }));
+  const history = within(await screen.findByRole('group', { name: 'Lịch sử gợi ý AI' }));
+  const first = history.getByRole('button', { name: /Lượt 1/ });
+  const second = history.getByRole('button', { name: /Lượt 2/ });
+  expect(first).toHaveAttribute('aria-pressed', 'true');
+  expect(second).toHaveTextContent('Chưa tạo được');
+  expect(screen.getByText('AI overall')).toBeInTheDocument();
+  fireEvent.click(second);
+  expect(screen.getByText('Dịch vụ AI phản hồi quá chậm.')).toBeInTheDocument();
+  fireEvent.click(first);
+  expect(screen.getByText('AI overall')).toBeInTheDocument();
+  expect(screen.getByLabelText('Nhận xét tổng quan')).toHaveValue('Giữ lại phản hồi đang soạn');
+  expect(aiFeedbackApi.create).not.toHaveBeenCalled();
+  expect(aiFeedbackApi.get).not.toHaveBeenCalled();
+  expect(feedbackApi.save).not.toHaveBeenCalled();
+});
+
 it('both open grading tabs reread quota when one tab creates a suggestion', async () => {
   const channels = new Set<TabChannel>();
   class TabChannel {

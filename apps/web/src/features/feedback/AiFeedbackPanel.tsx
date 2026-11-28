@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '../../shared/components/Button';
-import { Input, Select } from '../../shared/components/FormControls';
+import { Input } from '../../shared/components/FormControls';
 import { ApiError } from '../../shared/api/request';
 import {
   readBackup,
@@ -69,7 +69,7 @@ export function AiFeedbackPanel({
   const [runs, setRuns] = useState<AiSuggestion[]>([]);
   const [enabled, setEnabled] = useState(false);
   const [quota, setQuota] = useState<AiQuota | null>(null);
-  const [selectedId, setSelectedId] = useState(appliedRunId ?? '');
+  const [selectedId, setSelectedId] = useState('');
   const [loading, setLoading] = useState(true);
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState('');
@@ -117,7 +117,7 @@ export function AiFeedbackPanel({
         setSelectedId((id) =>
           result.suggestions.some((x) => x.id === id)
             ? id
-            : (result.suggestions[0]?.id ?? ''),
+            : (result.suggestions.find((run) => run.status === 'succeeded') ?? result.suggestions[0])?.id ?? '',
         );
         const previous = pendingRef.current;
         if (
@@ -130,6 +130,10 @@ export function AiFeedbackPanel({
       })
       .catch((e) => {
         if (mounted.current && current === version.current) {
+          if (e instanceof ApiError && [401, 403, 404].includes(e.status)) {
+            setRuns([]);
+            setSelectedId('');
+          }
           setQuota(null);
           setNeedsRecheck(true);
           if (!refresh.quotaOnly)
@@ -207,7 +211,9 @@ export function AiFeedbackPanel({
       if (!mounted.current) return;
       remember(null);
       setRuns((old) => [result, ...old.filter((x) => x.id !== result.id)]);
-      setSelectedId(result.id);
+      setSelectedId(result.status === 'succeeded'
+        ? result.id
+        : runs.find((run) => run.status === 'succeeded')?.id ?? result.id);
       setNeedsRecheck(false);
     } catch (e) {
       if (!mounted.current) return;
@@ -322,21 +328,26 @@ export function AiFeedbackPanel({
       )}
       {runs.length > 0 && (
         <>
-          <label className={styles.history}>
-            Lượt gợi ý
-            <Select
-              value={selectedId}
-              disabled={creating || editorBusy}
-              onChange={(e) => setSelectedId(e.target.value)}
-            >
+          <div className={styles.history} role="group" aria-label="Lịch sử gợi ý AI">
+            <h4>Lịch sử gợi ý</h4>
+            <ul>
               {runs.map((run, i) => (
-                <option key={run.id} value={run.id}>
-                  Lượt {runs.length - i} · {statusText[run.status]} ·{' '}
-                  {time(run.createdAt)}
-                </option>
+                <li key={run.id}>
+                  <Button
+                    aria-pressed={run.id === selectedId}
+                    onClick={() => {
+                      setApplyError('');
+                      setDialog(null);
+                      setSelectedId(run.id);
+                    }}
+                  >
+                    Lượt {runs.length - i} · {statusText[run.status]} ·{' '}
+                    <time dateTime={run.createdAt}>{time(run.createdAt)}</time>
+                  </Button>
+                </li>
               ))}
-            </Select>
-          </label>
+            </ul>
+          </div>
           {selected && (
             <div className={styles.result}>
               <div className={styles.heading}>

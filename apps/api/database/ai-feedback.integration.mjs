@@ -351,6 +351,7 @@ try {
   assert.equal(initialQuota.blockReason, null);
   assert.ok(initialQuota.refreshAfterSeconds > 0);
   assert.equal((await call(u.teacher2, item.route + '/ai-suggestions')).status, 403);
+  assert.equal((await call(u.admin, item.route + '/ai-suggestions')).status, 403);
   const firstInput = consent(),
     beforeCalls = remoteCalls;
   const result = await ok(u.teacher, item.route + '/ai-suggestion', firstInput);
@@ -453,10 +454,16 @@ try {
   );
 
   await freshBudget();
-  assert.equal(
-    (await request(item, { ...consent(), regenerate: true })).data.status,
-    'succeeded',
-  );
+  const regenerated = (await request(item, { ...consent(), regenerate: true })).data;
+  assert.equal(regenerated.status, 'succeeded');
+  assert.notEqual(regenerated.id, result.id);
+  const beforeReads = remoteCalls;
+  const history = await ok(u.teacher, item.route + '/ai-suggestions');
+  assert.deepEqual(history.suggestions.map((run) => run.id), [regenerated.id, result.id]);
+  for (const saved of history.suggestions)
+    assert.deepEqual((await ok(u.teacher, item.route + '/ai-suggestions/' + saved.id)).feedback, saved.feedback);
+  assert.equal((await ok(u.teacher, item.route + '/ai-suggestions')).quota.remaining, history.quota.remaining);
+  assert.equal(remoteCalls, beforeReads);
   await freshBudget();
   assert.equal(
     (await request(item, { ...consent(), regenerate: true })).status,
@@ -469,15 +476,21 @@ try {
 
   await freshBudget();
   const failed = await source();
+  const successfulBeforeFailure = (await request(failed)).data;
+  await freshBudget();
   mode = 'rate-limit';
   const countBefore = remoteCalls;
-  const limited = await request(failed);
+  const limited = await request(failed, { ...consent(), regenerate: true });
   assert.equal(limited.data.status, 'failed');
   assert.equal(limited.data.errorCode, 'RATE_LIMITED');
   const failureQuota = await quota(failed);
   assert.equal(failureQuota.remaining, 9);
-  assert.equal(failureQuota.blockReason, 'cooldown');
+  assert.equal(failureQuota.blockReason, 'submission');
+  assert.equal((await quota(otherTeacherItem, u.teacher2)).blockReason, 'cooldown');
   assert.equal((await request(failed)).data.id, limited.data.id);
+  const afterFailure = await ok(u.teacher, failed.route + '/ai-suggestions');
+  assert.deepEqual(afterFailure.suggestions.map((run) => run.status), ['failed', 'succeeded']);
+  assert.deepEqual(afterFailure.suggestions[1].feedback, successfulBeforeFailure.feedback);
   assert.equal(remoteCalls, countBefore + 1);
   assert.ok(
     !JSON.stringify(limited.data).includes('synthetic-integration-key'),
@@ -684,6 +697,9 @@ try {
     revision: assistedDraft.review.revision,
     conclusion: 'revise',
   });
+  const completedHistory = await ok(u.teacher, item.route + '/ai-suggestions');
+  assert.deepEqual(completedHistory.suggestions.map((run) => run.id), [regenerated.id, result.id]);
+  assert.ok(completedHistory.suggestions.every((run) => !run.canApply));
   const learnerView = await ok(
     u.writer,
     '/api/writing/workspaces/' + item.profile,
@@ -761,6 +777,22 @@ try {
   check(
     'deadline extension invalidates new AI adoption but preserves the source of an already adopted manual draft without adding KPI',
   );
+
+  const priorKey = consent();
+  await freshBudget();
+  const handoff = await source();
+  const beforeHandoff = await ok(u.teacher, handoff.route + '/ai-suggestion', priorKey);
+  for (const owner of [u.teacher2, u.teacher]) {
+    const [[work]] = await c.execute('SELECT maCongViec,phienBan FROM CongViec WHERE baiNopId=?', [handoff.id]);
+    await ok(u.admin, '/api/assignments/' + work.maCongViec + '/change', {
+      action: 'assign', revision: work.phienBan, key: key(), assigneeId: owner.id,
+      dueAt: new Date(Date.now() + 86400000).toISOString(), reason: 'Synthetic ownership change',
+    });
+    assert.deepEqual((await ok(owner, handoff.route + '/ai-suggestions')).suggestions, []);
+    assert.equal((await call(owner, handoff.route + '/ai-suggestions/' + beforeHandoff.id)).status, 404);
+  }
+  assert.equal((await request(handoff, priorKey)).status, 409);
+  check('history and idempotent replay respect the current assignment, including reassignment back to a prior teacher');
 
   if (live) {
     testClock.mock.restore();
