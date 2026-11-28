@@ -18,6 +18,7 @@ import { parseAdministrationId } from '../administration/administration.validati
 import { ReportsService } from './reports.service.js';
 import {
   reportQuery,
+  activityQuery,
   rolePermissions,
   inactivityDays,
 } from './reports.validation.js';
@@ -48,6 +49,12 @@ export class ReportsController {
   @Header('Cache-Control', 'no-store')
   team(@Query() query: Record<string, unknown>) {
     return this.reports.team(reportQuery(query));
+  }
+  @Get('activity')
+  @RequirePermissions('VAN_HANH_HE_THONG')
+  @Header('Cache-Control', 'no-store')
+  activity(@Query() query: Record<string, unknown>) {
+    return this.reports.activity(activityQuery(query));
   }
   @Get('team/:id')
   @RequirePermissions('VAN_HANH_HE_THONG')

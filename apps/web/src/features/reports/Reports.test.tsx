@@ -86,6 +86,7 @@ const team: TeamReport = {
       email: 'teacher@example.test',
       open: 2,
       overdue: 1,
+      ai: { requested: 3, charged: 3, succeeded: 2, failed: 1, cancelled: 0, processing: 0 },
     },
   ],
 };
@@ -136,6 +137,33 @@ function open(role: ReportRole, path?: string, sidebar = false) {
   render(<RouterProvider router={router} />);
   return router;
 }
+it('shows AI usage in the team report and filters the staff journal by account, role, event and date', async () => {
+  const api = vi.spyOn(reportsApi, 'load').mockImplementation(async (mode) =>
+    mode === 'activity' ? {
+      kind: 'activity', asOf: person.asOf, total: 25, page: 1, pageSize: 20,
+      events: [{
+        actor: 'Giáo viên An', actorId: 'teacher-1', role: 'teacher', action: 'ai',
+        type: 'writing', eventId: 'recorded-run', status: 'failed', at: '2026-11-03T01:02:39Z',
+      }],
+    } : { kind: 'team', ...team },
+  );
+  open('admin');
+  expect(await screen.findByText('3 yêu cầu · 3 tính hạn mức')).toBeInTheDocument();
+  expect(screen.getByText('2 thành công · 1 thất bại')).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Nhật ký hoạt động' }));
+  await screen.findByRole('region', { name: 'Bảng nhật ký hoạt động' });
+  expect(screen.getByText(/08:02:39/)).toBeInTheDocument();
+  expect(screen.getByText('Thất bại')).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText('Từ ngày · giờ Việt Nam'), { target: { value: '2026-11-03' } });
+  fireEvent.change(screen.getByLabelText('Vai trò nghiệp vụ'), { target: { value: 'teacher' } });
+  fireEvent.change(screen.getByLabelText('Hoạt động'), { target: { value: 'ai' } });
+  fireEvent.click(await screen.findByRole('button', { name: 'Giáo viên An' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Trang sau' }));
+  const query = new URLSearchParams(api.mock.calls.at(-1)?.[1]);
+  expect(Object.fromEntries(query)).toMatchObject({
+    from: '2026-11-03', to: '2026-11-30', role: 'teacher', action: 'ai', actorId: 'teacher-1', page: '2',
+  });
+});
 it('lets an administrator switch the role and open a person while keeping the month', async () => {
   const request = vi
     .spyOn(reportsApi, 'load')

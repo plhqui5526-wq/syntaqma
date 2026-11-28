@@ -1,14 +1,62 @@
 import { Link } from 'react-router-dom';
 import { Button } from '../../shared/components/Button';
 import { MetricCard } from '../../shared/components/MetricCard';
-import { actionLabels, duration, reportTime } from './api';
+import { actionLabels, duration, reportTime, roleLabels } from './api';
+import { roleLabels as accountRoleLabels } from '../administration/labels';
 import type {
   ReportRole,
   PersonalReport,
   TeamReport,
   LearnerReport,
+  ActivityReport,
 } from './api';
 import styles from './Reports.module.css';
+const activityTypes: Record<string, string> = {
+  writing: 'Bài viết', lesson: 'Bài học', task: 'Đề viết', role: 'Vai trò',
+};
+const aiStates: Record<string, string> = {
+  succeeded: 'Thành công', failed: 'Thất bại', cancelled: 'Đã dừng', processing: 'Đang xử lý',
+};
+export function StaffActivityTable({ data, onPerson }: {
+  data: ActivityReport;
+  onPerson: (id: string) => void;
+}) {
+  if (!data.events.length)
+    return <p className={styles.emptyState}>Chưa có hoạt động phù hợp.</p>;
+  return (
+    <div className={styles.table} role="region" aria-label="Bảng nhật ký hoạt động" tabIndex={0}>
+      <table>
+        <caption>Hoạt động nghiệp vụ đã ghi nhận · giờ Việt Nam</caption>
+        <thead><tr>
+          <th scope="col">Thời điểm</th>
+          <th scope="col">Người thực hiện</th>
+          <th scope="col">Hoạt động</th>
+          <th scope="col">Thông tin</th>
+        </tr></thead>
+        <tbody>
+          {data.events.map((event) => (
+            <tr key={[event.role, event.type, event.action, event.eventId].join(':')}>
+              <td><time dateTime={event.at}>{reportTime(event.at)}</time></td>
+              <td>
+                {event.actorId ? (
+                  <Button onClick={() => onPerson(event.actorId!)}>{event.actor ?? 'Tài khoản chưa có tên'}</Button>
+                ) : 'Hệ thống'}
+                <small>{roleLabels[event.role]}</small>
+              </td>
+              <td>{actionLabels[event.action]}</td>
+              <td>
+                {activityTypes[event.type]}
+                {event.status && (
+                  <small>{(event.action === 'ai' ? aiStates : accountRoleLabels)[event.status]}</small>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 export function EventTable({
   data,
   admin,
@@ -149,6 +197,9 @@ export function TeamTable({
       <p className={styles.note}>
         Có cả nhân sự đã kết thúc quyền nếu còn lịch sử.
       </p>
+      {role === 'teacher' && (
+        <p className={styles.note}>Mỗi yêu cầu AI được ghi nhận tính một lượt hạn mức, kể cả khi thất bại hoặc bị dừng.</p>
+      )}
       {!data.people.length ? (
         <div className={styles.emptyState}>
           <strong>Chưa có nhân sự phù hợp</strong>
@@ -175,6 +226,7 @@ export function TeamTable({
                     <th scope="col" className={styles.numeric}>
                       Nội dung đã gửi
                     </th>
+                    <th scope="col">Lượt AI</th>
                   </>
                 ) : role === 'editor' ? (
                   <>
@@ -236,6 +288,13 @@ export function TeamTable({
                     <>
                       <td className={styles.numeric}>{person.graded}</td>
                       <td className={styles.numeric}>{person.submitted}</td>
+                      <td>
+                        <strong>{person.ai?.requested ?? 0} yêu cầu · {person.ai?.charged ?? 0} tính hạn mức</strong>
+                        <small>{person.ai?.succeeded ?? 0} thành công · {person.ai?.failed ?? 0} thất bại</small>
+                        {Boolean(person.ai?.cancelled || person.ai?.processing) && (
+                          <small>{person.ai?.cancelled ?? 0} đã dừng · {person.ai?.processing ?? 0} đang xử lý</small>
+                        )}
+                      </td>
                     </>
                   ) : role === 'editor' ? (
                     <>

@@ -16,6 +16,7 @@ import {
   TeamTable,
   LearnerTable,
   LearnerSummary,
+  StaffActivityTable,
 } from './ReportTables';
 import styles from './Reports.module.css';
 export function ReportsWorkspace({
@@ -29,7 +30,9 @@ export function ReportsWorkspace({
   const admin = role === 'admin';
   const history = navigationInSidebar && params.get('section') === 'history';
   const mode =
-    admin && params.get('report') === 'learners'
+    admin && params.get('report') === 'activity'
+      ? 'activity'
+      : admin && params.get('report') === 'learners'
       ? 'learners'
       : admin && params.get('report') !== 'mine'
         ? 'team'
@@ -47,16 +50,22 @@ export function ReportsWorkspace({
   const search = params.get('q') ?? '';
   const person = mode === 'team' ? (params.get('person') ?? '') : '';
   const days = params.get('days') ?? '7';
-  const action =
-    params.get('action') ?? (selectedRole === 'teacher' ? 'graded' : '');
+  const isActivity = mode === 'activity';
+  const activityRole = params.get('reportRole') ?? '';
+  const actorId = isActivity ? (params.get('actorId') ?? '') : '';
+  const [year, monthNumber] = month.split('-').map(Number);
+  const from = params.get('from') ?? month + '-01';
+  const to = params.get('to') ?? month + '-' + new Date(Date.UTC(year, monthNumber, 0)).getUTCDate();
+  const action = params.get('action') ?? (!isActivity && selectedRole === 'teacher' ? 'graded' : '');
   const query = new URLSearchParams({
-    role: selectedRole,
+    role: isActivity ? activityRole : selectedRole,
     month,
     space,
     page,
     q: search,
     days,
     action,
+    ...(isActivity ? { from, to, actorId } : {}),
   }).toString();
   const [attempt, setAttempt] = useState(0);
   const key = [mode, person, query, attempt].join('|');
@@ -91,17 +100,22 @@ export function ReportsWorkspace({
     const next = new URLSearchParams(params);
     next.set('view', 'overview');
     if (field !== 'page') next.delete('page');
-    if (field === 'report' || field === 'reportRole') {
+    if (field === 'report' || (field === 'reportRole' && !isActivity)) {
       next.delete('person');
       next.delete('action');
       next.delete('q');
+      next.delete('actorId');
+      next.delete('from');
+      next.delete('to');
     }
     if (value || field === 'action') next.set(field, value);
     else next.delete(field);
     setParams(next);
   }
   const actions =
-    selectedRole === 'teacher'
+    isActivity
+      ? Object.keys(actionLabels)
+      : selectedRole === 'teacher'
       ? ['graded', 'submitted']
       : selectedRole === 'editor'
         ? ['approved', 'revision', 'published']
@@ -144,7 +158,7 @@ export function ReportsWorkspace({
     <nav className={styles.pagination} aria-label="Trang báo cáo">
       <p aria-live="polite">
         <strong>{data.total.toLocaleString('vi-VN')}</strong>{' '}
-        {data.kind === 'person'
+        {data.kind === 'person' || data.kind === 'activity'
           ? 'hoạt động'
           : data.kind === 'team'
             ? 'nhân sự'
@@ -178,6 +192,7 @@ export function ReportsWorkspace({
             ['team', 'Đội ngũ'],
             ['mine', 'Việc quản trị của tôi'],
             ['learners', 'Học viên'],
+            ['activity', 'Nhật ký hoạt động'],
           ].map(([value, label]) => (
             <Button
               key={value}
@@ -205,7 +220,26 @@ export function ReportsWorkspace({
           </Button>
         </div>
         <div className={styles.filters}>
-          {mode !== 'learners' ? (
+          {isActivity ? (
+            <>
+              <label>
+                Từ ngày · giờ Việt Nam
+                <Input type="date" value={from} onChange={(event) => change('from', event.target.value)} />
+              </label>
+              <label>
+                Đến ngày
+                <Input type="date" value={to} onChange={(event) => change('to', event.target.value)} />
+              </label>
+              <label>
+                Vai trò nghiệp vụ
+                <Select value={activityRole} onChange={(event) => change('reportRole', event.target.value)}>
+                  <option value="">Tất cả vai trò</option>
+                  {Object.entries(roleLabels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+                </Select>
+              </label>
+              {activityFilter}
+            </>
+          ) : mode !== 'learners' ? (
             <>
               <label>
                 Tháng báo cáo · giờ Việt Nam
@@ -269,12 +303,13 @@ export function ReportsWorkspace({
             </label>
           )}
         </div>
-        {mode === 'learners' && searchForm}
-        {space && mode !== 'learners' && (
+        {(mode === 'learners' || isActivity) && searchForm}
+        {actorId && <Button onClick={() => change('actorId', '')}>Bỏ lọc tài khoản đã chọn</Button>}
+        {space && mode !== 'learners' && !isActivity && (
           <p className={styles.note}>Không gồm thay đổi vai trò toàn hệ thống.</p>
         )}
       </section>
-      {data &&
+      {data && data.kind !== 'activity' &&
         (data.kind === 'learners' ? (
           <LearnerSummary data={data} />
         ) : (
@@ -316,7 +351,9 @@ export function ReportsWorkspace({
         ))}
       <section className={styles.panel} aria-label="Dữ liệu chi tiết">
         <h2 className={styles.detailTitle}>
-          {mode === 'learners'
+          {isActivity
+            ? 'Nhật ký hoạt động nhân sự'
+            : mode === 'learners'
             ? 'Danh sách học viên'
             : mode === 'mine' || person
               ? 'Chi tiết hoạt động trong tháng'
@@ -340,7 +377,9 @@ export function ReportsWorkspace({
           </div>
         ) : (
           <>
-            {data.kind === 'learners' ? (
+            {data.kind === 'activity' ? (
+              <StaffActivityTable data={data} onPerson={(id) => change('actorId', id)} />
+            ) : data.kind === 'learners' ? (
               <LearnerTable data={data} />
             ) : data.kind === 'person' ? (
               <EventTable data={data} admin={admin} />

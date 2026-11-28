@@ -65,6 +65,38 @@ export function reportFacts(role: ReportRole) {
  FROM NhatKyQuanTriVaiTro r JOIN PhanCongVaiTro p ON p.maPhanCong=r.phanCongVaiTroId
  JOIN VaiTro v ON v.maVaiTro=p.vaiTroId WHERE r.nguoiThucHienId IS NOT NULL`;
 }
+
+// Project only historical event metadata for the administrator's journal.
+// Completion/publication assignment logs duplicate the domain events below.
+export const staffActivityFacts = `
+ SELECT r.maLanGoi AS eventId,r.nguoiYeuCauId AS actorId,'teacher' AS role,
+   'ai' AS action,'writing' AS type,r.thoiDiemTao AS at,r.trangThai AS status
+ FROM LanGoiYAI r
+ UNION ALL SELECT d.maDanhGia,d.nguoiDanhGiaId,'teacher','graded','writing',d.thoiDiemCongBo,NULL
+ FROM DanhGiaBaiViet d WHERE d.trangThai='DaCongBo' AND d.thoiDiemCongBo IS NOT NULL
+ UNION ALL SELECT s.maLanGuiDuyet,s.nguoiGuiId,'teacher','submitted','lesson',s.thoiDiemGui,NULL
+ FROM LanGuiDuyetBaiHoc s
+ UNION ALL SELECT s.maLanGuiDuyet,s.nguoiGuiId,'teacher','submitted','task',s.thoiDiemGui,NULL
+ FROM LanGuiDuyetDeBaiViet s
+ UNION ALL SELECT d.maQuyetDinh,d.nguoiDuyetId,'editor',
+   IF(d.loaiQuyetDinh='PheDuyet','approved','revision'),'lesson',d.thoiDiemQuyetDinh,NULL
+ FROM QuyetDinhDuyetBaiHoc d
+ UNION ALL SELECT d.maQuyetDinh,d.nguoiDuyetId,'editor',
+   IF(d.loaiQuyetDinh='PheDuyet','approved','revision'),'task',d.thoiDiemQuyetDinh,NULL
+ FROM QuyetDinhDuyetDeBaiViet d
+ UNION ALL SELECT x.maXuatBan,x.nguoiXuatBanId,'editor','published','lesson',x.thoiDiemXuatBan,NULL
+ FROM XuatBanBaiHoc x
+ UNION ALL SELECT b.maBanNhapDeBai,b.nguoiXuatBanId,'editor','published','task',b.thoiDiemCongBo,NULL
+ FROM BanNhapDeBaiViet b WHERE b.nguoiXuatBanId IS NOT NULL AND b.thoiDiemCongBo IS NOT NULL
+ UNION ALL SELECT n.maNhatKy,n.nguoiThucHienId,'admin',n.hanhDong,j.loai,n.thoiDiem,NULL
+ FROM NhatKyPhanCongCongViec n JOIN CongViec j ON j.maCongViec=n.congViecId
+ WHERE n.hanhDong IN ('assign','reassign','unassign','extend') AND n.nguoiThucHienId IS NOT NULL
+ UNION ALL SELECT r.maNhatKy,r.nguoiThucHienId,'admin',
+   CASE r.hanhDong WHEN 'GanVaiTro' THEN 'grant' WHEN 'KetThucVaiTro' THEN 'end' ELSE 'bootstrap' END,
+   'role',r.thoiDiem,v.tenVaiTro
+ FROM NhatKyQuanTriVaiTro r JOIN VaiTro v ON v.maVaiTro=r.vaiTroId
+ WHERE r.nguoiThucHienId IS NOT NULL OR r.hanhDong='KhoiTaoQuanTriVien'`;
+
 export const measures = `COUNT(*) AS actions,
  SUM(f.action='graded') AS graded,SUM(f.action='submitted') AS submitted,
  SUM(f.action='approved') AS approved,SUM(f.action='revision') AS revision,

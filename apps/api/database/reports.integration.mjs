@@ -88,6 +88,13 @@ try {
   assert.equal((await call('team?role=teacher', '')).status, 401);
   assert.equal((await call('team?role=teacher', teacher.cookie)).status, 403);
   assert.equal((await call('learners', teacher.cookie)).status, 403);
+  assert.equal((await call('activity', '')).status, 401);
+  assert.equal((await call('activity', teacher.cookie)).status, 403);
+  assert.equal((await call('activity', learner.cookie)).status, 403);
+  for (const query of [
+    'from=2026-02-30', 'from=2026-11-02&to=2026-11-01', 'role=learner',
+    'action=secret', 'actorId=a&actorId=b', 'page=1&page=2',
+  ]) assert.equal((await call('activity?' + query)).status, 400, query);
   assert.equal((await call('mine?role=editor', teacher.cookie)).status, 403);
   for (const query of [
     'month=2026-13',
@@ -232,7 +239,7 @@ try {
     dueAt: new Date(Date.now() - 24 * 3600000).toISOString(),
     privateDraft: true,
   });
-  const noOwner = await writing(other, new Date().toISOString(), {
+  const noOwner = await writing(other, new Date(Date.now() - (9 * 24 - 6) * 3600000).toISOString(), {
     done: false,
     person: await extraLearner(),
   });
@@ -421,6 +428,18 @@ try {
   const past = (await call('mine?role=admin&month=2026-09')).data;
   assert.equal(past.summary.actions, 0);
   assert.equal(past.load.overdue, 1);
+  assert.ok(Math.abs(adminReport.load.longestWaitHours - 216) < 0.1);
+  assert.ok(Math.abs(adminReport.load.longestWaitHours - past.load.longestWaitHours) < 0.01);
+  await c.execute(
+    "UPDATE CongViec SET nguoiPhuTrachId=?,trangThai='assigned',thoiDiemGiao=NOW(3) WHERE maCongViec=?",
+    [teacher.id, noOwner.jobId],
+  );
+  const afterAssignment = (await call('team?role=teacher&month=2026-10')).data;
+  assert.ok(Math.abs(afterAssignment.load.longestWaitHours - 216) < 0.1);
+  await c.execute('UPDATE CongViec SET nguoiPhuTrachId=?,thoiDiemGiao=NOW(3) WHERE maCongViec=?',
+    [other.id, noOwner.jobId]);
+  const afterReassignment = (await call('team?role=teacher&month=2026-11')).data;
+  assert.ok(Math.abs(afterReassignment.load.longestWaitHours - 216) < 0.1);
   check(
     '126 historical rows: totals exceed the 100-row boundary, pages do not change totals, and backlog is independent of month',
   );
@@ -440,6 +459,51 @@ try {
   const team = (await call('team?role=teacher&month=2026-11')).data;
   assert.ok(team.people.some((p) => p.id === teacher.id && !p.activeRole));
   assert.equal(team.summary.graded, 3);
+  for (const [status, at] of [
+    ['succeeded', '2026-10-31 17:00:00'],
+    ['failed', '2026-11-01 02:00:00'],
+    ['cancelled', '2026-11-01 02:00:00'],
+    ['processing', '2026-11-01 02:00:00'],
+    ['failed', '2026-11-01 17:00:00'],
+    ['succeeded', '2026-11-30 17:00:00'],
+  ]) {
+    await c.execute(
+      `INSERT INTO LanGoiYAI
+      (maLanGoi,baiNopId,nguoiYeuCauId,congViecId,phienBanPhanCong,khoaYeuCau,dauVaoHash,nhaCungCap,model,phienBanPrompt,phienBanCauTruc,trangThai,ketQua,maLoi,thoiDiemTao,hetHanXuLy)
+      VALUES (?,?,?,?,0,?,?,'groq','SECRET model','SECRET prompt','v1',?,?,?,?,?)`,
+      [randomUUID(), first.submission, teacher.id, first.jobId, randomUUID(), '0'.repeat(64),
+        status, status === 'succeeded' ? JSON.stringify({ overall: 'SECRET AI output' }) : null,
+        status === 'failed' ? 'SECRET error' : null, at, '2027-01-01 00:00:00'],
+    );
+  }
+  const aiTeam = await call('team?role=teacher&month=2026-11&space=study');
+  assert.equal(aiTeam.status, 200, JSON.stringify(aiTeam.data));
+  assert.deepEqual(aiTeam.data.people.find((p) => p.id === teacher.id).ai, {
+    requested: 5, charged: 5, succeeded: 1, failed: 2, cancelled: 1, processing: 1,
+  });
+  assert.ok(!JSON.stringify(aiTeam.data).includes('SECRET'));
+  const filter = 'activity?from=2026-11-01&to=2026-11-01';
+  const all = await call(filter);
+  assert.equal(all.status, 200, JSON.stringify(all.data));
+  assert.ok(all.data.events.every((item) => item.actorId !== learner.id));
+  const journal = await call(filter + '&role=teacher&action=ai&actorId=' + teacher.id + '&q=Gi%C3%A1o+vi%C3%AAn+An');
+  assert.equal(journal.status, 200, JSON.stringify(journal.data));
+  assert.equal(journal.data.total, 4);
+  assert.equal(journal.data.events[3].at, '2026-10-31T17:00:00.000Z');
+  for (const event of journal.data.events)
+    assert.deepEqual(Object.keys(event).sort(), ['action', 'actor', 'actorId', 'at', 'eventId', 'role', 'status', 'type']);
+  assert.ok(!JSON.stringify(journal.data).includes('SECRET'));
+  const gradedEvents = (await call(filter + '&action=graded')).data.events;
+  assert.equal(gradedEvents.filter((event) => event.eventId === first.review).length, 1);
+  const adminFilter = filter + '&role=admin&action=extend';
+  const page1 = (await call(adminFilter)).data;
+  const page2 = (await call(adminFilter + '&page=2')).data;
+  assert.equal(page1.total, 125);
+  assert.equal(page2.total, page1.total);
+  const ids = [...page1.events, ...page2.events].map((event) => event.eventId);
+  assert.equal(new Set(ids).size, 40);
+  assert.deepEqual(ids, [...ids].sort().reverse());
+  check('staff journal filters and paginates source events once; aggregate AI counts expose only metadata');
   assert.equal(
     (await call('team?role=teacher&month=2026-11&q=NO_MATCH')).data.total,
     0,

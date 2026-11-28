@@ -58,6 +58,9 @@ it('keeps old administrator overview and job detail URLs mapped to the right men
       new URLSearchParams('view=overview&report=mine&section=history'),
     ).id,
   ).toBe('history');
+  expect(
+    currentStaffPage(admin, user, new URLSearchParams('view=overview&report=activity')).label,
+  ).toBe('Nhật ký hoạt động');
 });
 
 it('carries month and space across reports without retaining a stale person or page', () => {

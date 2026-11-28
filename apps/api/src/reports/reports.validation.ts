@@ -1,4 +1,5 @@
 import { BadRequestException } from '@nestjs/common';
+import { parseAdministrationId } from '../administration/administration.validation.js';
 export type ReportRole = 'teacher' | 'editor' | 'admin';
 export const rolePermissions = {
   teacher: ['DANH_GIA_BAI_VIET', 'BIEN_SOAN_NOI_DUNG'],
@@ -60,6 +61,37 @@ export function reportQuery(query: Record<string, unknown>) {
   };
 }
 export type ReportQuery = ReturnType<typeof reportQuery>;
+const staffActions = [
+  'ai', 'graded', 'submitted', 'approved', 'revision', 'published',
+  'assign', 'reassign', 'unassign', 'extend', 'grant', 'end', 'bootstrap',
+];
+
+export function activityQuery(query: Record<string, unknown>) {
+  const { month, start, end, page, q } = reportQuery({
+    month: query.month, page: query.page, q: query.q,
+  });
+  const role = query.role ?? '';
+  const action = query.action ?? '';
+  if ((role !== '' && (typeof role !== 'string' || !Object.hasOwn(rolePermissions, role))) ||
+      (action !== '' && (typeof action !== 'string' || !staffActions.includes(action))))
+    throw new BadRequestException('Vai trò hoặc loại hoạt động chưa hợp lệ.');
+  function day(value: unknown) {
+    if (typeof value !== 'string' || !/^(20\d{2}|2100)-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(value))
+      throw new BadRequestException('Ngày lọc nhật ký chưa hợp lệ.');
+    const utc = new Date(value + 'T00:00:00Z');
+    if (utc.toISOString().slice(0, 10) !== value)
+      throw new BadRequestException('Ngày lọc nhật ký chưa hợp lệ.');
+    return new Date(value + 'T00:00:00+07:00');
+  }
+  const from = query.from ? day(query.from) : start;
+  const to = query.to ? new Date(day(query.to).getTime() + 86400000) : end;
+  if (to <= from) throw new BadRequestException('Ngày kết thúc phải từ ngày bắt đầu trở đi.');
+  return {
+    month, start: from, end: to, page, q, role: role as ReportRole | '', action: action as string,
+    actorId: query.actorId ? parseAdministrationId(query.actorId) : '',
+  };
+}
+export type ActivityQuery = ReturnType<typeof activityQuery>;
 export function inactivityDays(value: unknown) {
   if (value === undefined || value === '') return 7;
   if (

@@ -75,6 +75,9 @@ const team = z.object({
       ...summary.shape,
       open: count,
       overdue: count,
+      ai: z.object({
+        requested: count, charged: count, succeeded: count, failed: count, cancelled: count, processing: count,
+      }).optional(),
     }),
   ),
 });
@@ -104,12 +107,31 @@ const learners = z.object({
     }),
   ),
 });
+const activity = z.object({
+  ...base,
+  events: z.array(z.object({
+    eventId: z.string(),
+    actorId: z.string().nullable(),
+    actor: z.string().nullable(),
+    role: z.enum(['teacher', 'editor', 'admin']),
+    action: z.string(),
+    type: z.string(),
+    at: z.string(),
+    status: z.string().nullable(),
+  })),
+});
+export type ActivityReport = z.infer<typeof activity>;
 export type PersonalReport = z.infer<typeof personal>;
 export type TeamReport = z.infer<typeof team>;
 export type LearnerReport = z.infer<typeof learners>;
 export type Summary = z.infer<typeof summary>;
 export const reportsApi = {
-  async load(mode: 'mine' | 'team' | 'learners', query: string, id: string) {
+  async load(mode: 'mine' | 'team' | 'learners' | 'activity', query: string, id: string) {
+    if (mode === 'activity')
+      return {
+        kind: 'activity' as const,
+        ...activity.parse(await request('/api/reports/activity?' + query)),
+      };
     if (mode === 'learners')
       return {
         kind: 'learners' as const,
@@ -147,6 +169,8 @@ export function duration(value: number | null) {
       : `${value.toLocaleString('vi-VN', { maximumFractionDigits: 1 })} giờ`;
 }
 export const actionLabels: Record<string, string> = {
+  ai: 'Gọi gợi ý AI',
+  bootstrap: 'Khởi tạo quản trị viên',
   graded: 'Bài viết đã chấm',
   submitted: 'Nội dung đã gửi',
   approved: 'Phê duyệt',

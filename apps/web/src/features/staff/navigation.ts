@@ -70,9 +70,9 @@ export function staffNavigation(area: StaffArea, user: StaffUser) {
     );
     add(
       'history',
-      'Nhật ký thao tác của tôi',
+      'Nhật ký hoạt động',
       'Báo cáo',
-      'view=overview&report=mine&section=history',
+      'view=overview&report=activity',
     );
   }
   return items;
@@ -94,7 +94,9 @@ export function currentStaffPage(
       id =
         params.get('report') === 'learners'
           ? 'learners'
-          : params.get('report') === 'mine'
+          : params.get('report') === 'activity'
+            ? 'history'
+            : params.get('report') === 'mine'
             ? 'overview'
             : 'team';
     }

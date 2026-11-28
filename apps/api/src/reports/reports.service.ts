@@ -2,9 +2,9 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import type { PoolConnection, RowDataPacket } from 'mysql2/promise';
 import { DatabaseService } from '../database/database.service.js';
 import { eligibleOwner } from '../assignments/assignment.service.js';
-import { reportFacts, measures, numbers } from './reports.queries.js';
+import { reportFacts, measures, numbers, staffActivityFacts } from './reports.queries.js';
 import { rolePermissions } from './reports.validation.js';
-import type { ReportQuery, ReportRole } from './reports.validation.js';
+import type { ActivityQuery, ReportQuery, ReportRole } from './reports.validation.js';
 
 function permissionSql(role: ReportRole, current: boolean) {
   const permissions = rolePermissions[role].map((p) => `'${p}'`).join(',');
@@ -118,12 +118,25 @@ export class ReportsService {
   async team(q: ReportQuery) {
     return this.db.transaction(async (c) => {
       const where = conditions(q);
-      const population = `(${permissionSql(q.role, false)} OR EXISTS (SELECT 1 FROM stats s WHERE s.actorId=a.maTaiKhoan) OR EXISTS (SELECT 1 FROM loads l WHERE l.actorId=a.maTaiKhoan))
+      const withAi = q.role === 'teacher';
+      const aiStats = `, ai AS (
+        SELECT r.nguoiYeuCauId AS actorId,COUNT(*) AS requested,
+          SUM(r.trangThai='succeeded') AS succeeded,SUM(r.trangThai='failed') AS failed,
+          SUM(r.trangThai='cancelled') AS cancelled,SUM(r.trangThai='processing') AS processing
+        FROM LanGoiYAI r JOIN CongViec j ON j.maCongViec=r.congViecId
+        WHERE r.thoiDiemTao>=? AND r.thoiDiemTao<? ${q.space ? 'AND j.khongGian=?' : ''}
+        GROUP BY r.nguoiYeuCauId
+      )`;
+      const population = `(${permissionSql(q.role, false)} OR EXISTS (SELECT 1 FROM stats s WHERE s.actorId=a.maTaiKhoan)
+    OR EXISTS (SELECT 1 FROM loads l WHERE l.actorId=a.maTaiKhoan)
+    ${withAi ? 'OR EXISTS (SELECT 1 FROM ai WHERE actorId=a.maTaiKhoan)' : ''})
     AND (LOCATE(?,COALESCE(u.tenHienThi,''))>0 OR LOCATE(?,a.email)>0)`;
       const cte = `WITH facts AS (${reportFacts(q.role)}),stats AS (SELECT f.actorId,${measures} FROM facts f WHERE ${where.sql} GROUP BY f.actorId),
     loads AS (SELECT j.nguoiPhuTrachId AS actorId,COUNT(*) AS open,SUM(j.trangThai='assigned' AND j.hanXuLy<NOW(3)) AS overdue
-    FROM CongViec j WHERE j.trangThai IN ('assigned','reviewed') AND ${kind(q.role)} ${q.space ? 'AND j.khongGian=?' : ''} GROUP BY j.nguoiPhuTrachId)`;
-      const values = [...where.values, ...(q.space ? [q.space] : []), q.q, q.q];
+    FROM CongViec j WHERE j.trangThai IN ('assigned','reviewed') AND ${kind(q.role)} ${q.space ? 'AND j.khongGian=?' : ''} GROUP BY j.nguoiPhuTrachId)
+    ${withAi ? aiStats : ''}`;
+      const values = [...where.values, ...(q.space ? [q.space] : []),
+        ...(withAi ? where.values : []), q.q, q.q];
       const [[count]] = await c.execute<RowDataPacket[]>(
         `${cte} SELECT COUNT(*) AS total FROM TaiKhoan a LEFT JOIN HoSoNguoiDung u ON u.taiKhoanId=a.maTaiKhoan WHERE ${population}`,
         values,
@@ -131,8 +144,10 @@ export class ReportsService {
       const [rows] = await c.execute<RowDataPacket[]>(
         `${cte} SELECT a.maTaiKhoan AS id,u.tenHienThi AS name,a.email,
     ${permissionSql(q.role, true)} AS activeRole,s.*,COALESCE(l.open,0) AS open,COALESCE(l.overdue,0) AS overdue
+    ${withAi ? ', ai.requested,ai.succeeded,ai.failed,ai.cancelled,ai.processing' : ''}
     FROM TaiKhoan a LEFT JOIN HoSoNguoiDung u ON u.taiKhoanId=a.maTaiKhoan
     LEFT JOIN stats s ON s.actorId=a.maTaiKhoan LEFT JOIN loads l ON l.actorId=a.maTaiKhoan
+    ${withAi ? 'LEFT JOIN ai ON ai.actorId=a.maTaiKhoan' : ''}
     WHERE ${population} ORDER BY COALESCE(s.completed,0) DESC,COALESCE(s.actions,0) DESC,a.maTaiKhoan
     LIMIT 20 OFFSET ${(q.page - 1) * 20}`,
         values,
@@ -150,11 +165,44 @@ export class ReportsService {
           ...numbers(r),
           open: Number(r.open),
           overdue: Number(r.overdue),
+          ...(withAi ? {
+            ai: {
+              requested: Number(r.requested ?? 0),
+              // Each persisted reservation counts once, regardless of its outcome.
+              charged: Number(r.requested ?? 0),
+              succeeded: Number(r.succeeded ?? 0),
+              failed: Number(r.failed ?? 0),
+              cancelled: Number(r.cancelled ?? 0),
+              processing: Number(r.processing ?? 0),
+            },
+          } : {}),
         })),
         total: Number(count.total),
         page: q.page,
         pageSize: 20,
       };
+    });
+  }
+  async activity(q: ActivityQuery) {
+    return this.db.transaction(async (c) => {
+      const from = `FROM events e LEFT JOIN TaiKhoan a ON a.maTaiKhoan=e.actorId
+        LEFT JOIN HoSoNguoiDung u ON u.taiKhoanId=e.actorId
+        WHERE e.at>=? AND e.at<?
+        ${q.role ? 'AND e.role=?' : ''}
+        ${q.action ? 'AND e.action=?' : ''}
+        ${q.actorId ? 'AND e.actorId=?' : ''}
+        ${q.q ? "AND (LOCATE(?,COALESCE(u.tenHienThi,''))>0 OR LOCATE(?,a.email)>0)" : ''}`;
+      const values = [q.start, q.end, ...(q.role ? [q.role] : []), ...(q.action ? [q.action] : []),
+        ...(q.actorId ? [q.actorId] : []), ...(q.q ? [q.q, q.q] : [])];
+      const cte = `WITH events AS (${staffActivityFacts})`;
+      const [[count]] = await c.execute<RowDataPacket[]>(`${cte} SELECT COUNT(*) AS total ${from}`, values);
+      const [events] = await c.execute<RowDataPacket[]>(
+        `${cte} SELECT e.eventId,e.actorId,u.tenHienThi AS actor,e.role,e.action,e.type,e.at,e.status
+         ${from}
+         ORDER BY e.at DESC,e.role,e.action,e.type,e.eventId DESC LIMIT 20 OFFSET ?`,
+        [...values, (q.page - 1) * 20],
+      );
+      return { asOf: new Date(), events, total: Number(count!.total), page: q.page, pageSize: 20 };
     });
   }
   async learners(q: ReportQuery, days: number) {
