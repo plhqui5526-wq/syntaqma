@@ -22,9 +22,9 @@ export function HomeExploration() {
 
       <ExploreSection
         id="lesson-rhythms"
-        marker="Nhịp của một bài học"
-        title="Từ nhận biết đến tự viết"
-        description="Người học sẽ được làm quen với lý thuyết và làm các câu bài tập để có đủ nền tảng viết một bài luận."
+        marker="Nhà phát triển"
+        title="Phan Lê Hoàng Quí"
+        description="Hơn 15 năm học tiếng Anh và tham gia vào các cuộc thi tiếng Anh học thuật. Hơn 3 năm kinh nghiệm giảng dạy/gia sư tiếng Anh."
         visual={<FlowVisual />}
       />
     </section>
@@ -56,15 +56,7 @@ function LearningSpacesVisual() {
 function FlowVisual() {
   return (
     <div className={styles.flowObject}>
-      <div className={styles.flowNumberingContainer}>
-        <span className={styles.flowNumbering}>1</span>
-        <span className={styles.flowNumbering}>2</span>
-      </div>
-      <div className={styles.flowLineContainer}>
-        <span className={styles.flowLine}></span>
-        <span className={styles.flowLine}></span>
-        <span className={styles.flowLine}></span>
-      </div>
+      <img className={styles.images} src="../../../../public/Shrimp-Working-at-a-Laptop.png"></img>
     </div>
   );
 }

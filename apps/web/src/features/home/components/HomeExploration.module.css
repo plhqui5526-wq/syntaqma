@@ -114,10 +114,13 @@
   position: relative;
 
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
+  place-items: center;
 
   aspect-ratio: 1;
+}
+
+.images {
+  width: 25vw;
 }
 
 .flowNumberingContainer {
