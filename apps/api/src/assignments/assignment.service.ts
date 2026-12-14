@@ -11,7 +11,7 @@ import type { RowDataPacket } from 'mysql2/promise';
 import { DatabaseService } from '../database/database.service.js';
 import { jsonValue } from '../learning/learning.contracts.js';
 import { requireWorkPermission } from './job-flow.js';
-import { jobAttempt, jobSender, jobSourceJoins, jobSubmittedAt } from './job-source.js';
+import { jobAttempt, jobCourse, jobSpace, jobTitle, jobUnit, jobSender, jobSourceJoins, jobSubmittedAt } from './job-source.js';
 import type { AssignmentInput } from './assignment.validation.js';
 
 export const eligibleOwner = `EXISTS (
@@ -21,8 +21,8 @@ export const eligibleOwner = `EXISTS (
  AND a.thoiDiemXacMinhEmail IS NOT NULL AND p.trangThai='DangHieuLuc'
  AND p.ngayBatDau<=NOW(3) AND (p.ngayKetThuc IS NULL OR p.ngayKetThuc>NOW(3))
  AND q.tenQuyen=IF(j.loai='writing','DANH_GIA_BAI_VIET','KIEM_DUYET_NOI_DUNG'))`;
-const fields = `j.maCongViec AS id,j.loai AS type,j.tieuDe AS title,
- j.khongGian AS space,j.khoaHoc AS course,j.soUnit AS unitNumber,${jobAttempt} AS attempt,
+const fields = `j.maCongViec AS id,j.loai AS type,${jobTitle} AS title,
+ ${jobSpace} AS space,${jobCourse} AS course,${jobUnit} AS unitNumber,${jobAttempt} AS attempt,
  ${jobSender} AS senderId,s.tenHienThi AS sender,${jobSubmittedAt} AS submittedAt,
  j.nguoiPhuTrachId AS ownerId,o.tenHienThi AS owner,j.thoiDiemGiao AS assignedAt,
  j.hanXuLy AS dueAt,j.trangThai AS status,j.thoiDiemHoanThanh AS completedAt,
@@ -44,7 +44,7 @@ export class AssignmentService {
     const values: (string | number)[] = [];
     const filters = [
       ['queue', ['writing', 'content'], ''],
-      ['space', ['study', 'practice'], 'j.khongGian'],
+      ['space', ['study', 'practice'], jobSpace],
       [
         'status',
         [
@@ -93,7 +93,7 @@ export class AssignmentService {
       if (typeof query.q !== 'string' || query.q.length > 100)
         throw new BadRequestException('Nội dung tìm kiếm quá dài.');
       where.push(
-        '(LOCATE(?,j.maCongViec)>0 OR LOCATE(?,j.tieuDe)>0 OR LOCATE(?,s.tenHienThi)>0)',
+        `(LOCATE(?,j.maCongViec)>0 OR LOCATE(?,${jobTitle})>0 OR LOCATE(?,s.tenHienThi)>0)`,
       );
       values.push(query.q, query.q, query.q);
     }

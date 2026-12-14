@@ -181,7 +181,7 @@ export async function importUnit(connection, content, { rubricId = null } = {}) 
         );
         if (answer)
           await connection.execute(
-            `INSERT INTO ChinhSachChamDiemHoatDong (hoatDongId, dapAn, soLanThuToiDa) VALUES (?, ?, 0)`,
+            `INSERT INTO ChinhSachChamDiemHoatDong (hoatDongId, dapAn) VALUES (?, ?)`,
             [activityId, JSON.stringify(answer)],
           );
       }

@@ -1,3 +1,4 @@
+import { jobSourceJoins, jobSpace } from '../assignments/job-source.js';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import type { PoolConnection, RowDataPacket } from 'mysql2/promise';
 import { DatabaseService } from '../database/database.service.js';
@@ -53,8 +54,8 @@ export class ReportsService {
    COALESCE(SUM(j.trangThai='assigned' AND j.hanXuLy<NOW(3)),0) AS overdue,
    COALESCE(SUM(j.trangThai='reviewed'),0) AS awaitingPublication,
    COALESCE(SUM(j.trangThai IN ('assigned','reviewed') AND NOT ${eligibleOwner}),0) AS needsAttention,
-   MAX(IF(j.loai='writing' AND j.trangThai IN ('waiting','assigned'),TIMESTAMPDIFF(SECOND,n.thoiDiemNop,NOW(3))/3600,NULL)) AS longestWaitHours
-   FROM CongViec j LEFT JOIN BaiNopViet n ON n.maBaiNop=j.baiNopId WHERE ${kind(q.role)} ${q.space ? 'AND j.khongGian=?' : ''}
+   MAX(IF(j.loai='writing' AND j.trangThai IN ('waiting','assigned'),TIMESTAMPDIFF(SECOND,sourceWriting.thoiDiemNop,NOW(3))/3600,NULL)) AS longestWaitHours
+   FROM CongViec j ${jobSourceJoins} WHERE ${kind(q.role)} ${q.space ? `AND ${jobSpace}=?` : ''}
    ${person && q.role !== 'admin' ? 'AND j.nguoiPhuTrachId=?' : ''}`,
       [
         ...(q.space ? [q.space] : []),
@@ -124,7 +125,8 @@ export class ReportsService {
           SUM(r.trangThai='succeeded') AS succeeded,SUM(r.trangThai='failed') AS failed,
           SUM(r.trangThai='cancelled') AS cancelled,SUM(r.trangThai='processing') AS processing
         FROM LanGoiYAI r JOIN CongViec j ON j.maCongViec=r.congViecId
-        WHERE r.thoiDiemTao>=? AND r.thoiDiemTao<? ${q.space ? 'AND j.khongGian=?' : ''}
+        ${jobSourceJoins}
+        WHERE r.thoiDiemTao>=? AND r.thoiDiemTao<? ${q.space ? `AND ${jobSpace}=?` : ''}
         GROUP BY r.nguoiYeuCauId
       )`;
       const population = `(${permissionSql(q.role, false)} OR EXISTS (SELECT 1 FROM stats s WHERE s.actorId=a.maTaiKhoan)
@@ -133,7 +135,7 @@ export class ReportsService {
     AND (LOCATE(?,COALESCE(u.tenHienThi,''))>0 OR LOCATE(?,a.email)>0)`;
       const cte = `WITH facts AS (${reportFacts(q.role)}),stats AS (SELECT f.actorId,${measures} FROM facts f WHERE ${where.sql} GROUP BY f.actorId),
     loads AS (SELECT j.nguoiPhuTrachId AS actorId,COUNT(*) AS open,SUM(j.trangThai='assigned' AND j.hanXuLy<NOW(3)) AS overdue
-    FROM CongViec j WHERE j.trangThai IN ('assigned','reviewed') AND ${kind(q.role)} ${q.space ? 'AND j.khongGian=?' : ''} GROUP BY j.nguoiPhuTrachId)
+    FROM CongViec j ${jobSourceJoins} WHERE j.trangThai IN ('assigned','reviewed') AND ${kind(q.role)} ${q.space ? `AND ${jobSpace}=?` : ''} GROUP BY j.nguoiPhuTrachId)
     ${withAi ? aiStats : ''}`;
       const values = [...where.values, ...(q.space ? [q.space] : []),
         ...(withAi ? where.values : []), q.q, q.q];

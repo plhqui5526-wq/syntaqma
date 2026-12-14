@@ -54,55 +54,18 @@ export async function requireAssigned(
   return job;
 }
 
-const sourceQueries: Record<JobKind, string> = {
-  writing: `SELECT n.maBaiNop AS source, h.nguoiHocId AS sender,
-    JSON_UNQUOTE(JSON_EXTRACT(h.anhChupDeBai,'$.title')) AS title,
-    k.khongGian AS space,k.tenKhoaHoc AS course,
-    COALESCE(JSON_EXTRACT(h.anhChupDeBai,'$.unitNumber'),0) AS unit,
-    n.soLanNop AS attempt,n.thoiDiemNop AS sentAt
-    FROM BaiNopViet n JOIN HoSoBaiViet h ON h.maHoSoBaiViet=n.hoSoBaiVietId
-    JOIN DeBaiViet d ON d.maDeBai=h.deBaiId JOIN KhoaHoc k ON k.maKhoaHoc=d.khoaHocId
-    WHERE n.maBaiNop=?`,
-  lesson: `SELECT s.maLanGuiDuyet AS source,s.nguoiGuiId AS sender,
-    JSON_UNQUOTE(JSON_EXTRACT(s.banChup,'$.data.title')) AS title,
-    k.khongGian AS space,k.tenKhoaHoc AS course,h.thuTu AS unit,
-    s.soLanGui AS attempt,s.thoiDiemGui AS sentAt
-    FROM LanGuiDuyetBaiHoc s JOIN BanNhapBaiHoc b ON b.maBanNhap=s.banNhapBaiHocId
-    JOIN HocPhan h ON h.maHocPhan=b.hocPhanDichId
-    JOIN PhienBanKhoaHoc p ON p.maPhienBanKhoaHoc=h.phienBanKhoaHocId
-    JOIN KhoaHoc k ON k.maKhoaHoc=p.khoaHocId WHERE s.maLanGuiDuyet=?`,
-  task: `SELECT s.maLanGuiDuyet AS source,s.nguoiGuiId AS sender,
-    JSON_UNQUOTE(JSON_EXTRACT(s.banChup,'$.data.title')) AS title,
-    k.khongGian AS space,k.tenKhoaHoc AS course,h.thuTu AS unit,
-    s.soLanGui AS attempt,s.thoiDiemGui AS sentAt
-    FROM LanGuiDuyetDeBaiViet s JOIN BanNhapDeBaiViet b ON b.maBanNhapDeBai=s.banNhapDeBaiId
-    JOIN HocPhan h ON h.maHocPhan=b.hocPhanDuKienId
-    JOIN PhienBanKhoaHoc p ON p.maPhienBanKhoaHoc=h.phienBanKhoaHocId
-    JOIN KhoaHoc k ON k.maKhoaHoc=p.khoaHocId WHERE s.maLanGuiDuyet=?`,
-};
-
 export async function enqueueJob(
   c: PoolConnection,
   kind: JobKind,
   source: string,
 ) {
-  const [[row]] = await c.execute<RowDataPacket[]>(sourceQueries[kind], [
-    source,
-  ]);
   await c.execute(
-    `INSERT INTO CongViec (maCongViec,loai,${sourceColumns[kind]},nguoiGuiId,tieuDe,khongGian,khoaHoc,soUnit,lanGui,thoiDiemGui)
-     VALUES (?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE maCongViec=maCongViec`,
+    `INSERT INTO CongViec (maCongViec,loai,${sourceColumns[kind]})
+     VALUES (?,?,?) ON DUPLICATE KEY UPDATE maCongViec=maCongViec`,
     [
       randomUUID(),
       kind,
       source,
-      row.sender,
-      row.title ?? '',
-      row.space,
-      row.course,
-      Number(row.unit),
-      row.attempt,
-      row.sentAt,
     ],
   );
 }

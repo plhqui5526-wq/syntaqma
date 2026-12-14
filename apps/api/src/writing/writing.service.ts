@@ -303,12 +303,9 @@ export class WritingService {
       if (!content.trim())
         throw new BadRequestException('Hãy viết nội dung trước khi nộp.');
       const task = jsonValue<{
-        rubric: { id: string } | null;
         minWords: number | null;
         maxWords: number | null;
       }>(row.anhChupDeBai);
-      // Bài nộp giữ bộ tiêu chí đã chụp khi người học mở hồ sơ.
-      const rubricId = task.rubric?.id ?? null;
       const words = wordCount(content);
       if (
         (task.minWords != null && words < task.minWords) ||
@@ -327,13 +324,12 @@ export class WritingService {
         [versionId, id, count.version, content, row.danY, words],
       );
       await connection.execute(
-        `INSERT INTO BaiNopViet (maBaiNop, hoSoBaiVietId, phienBanBaiVietId, boTieuChiDanhGiaId, soLanNop, khoaLanGui, phienBanChinhSuaKhiNop)
-        VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO BaiNopViet (maBaiNop, hoSoBaiVietId, phienBanBaiVietId, soLanNop, khoaLanGui, phienBanChinhSuaKhiNop)
+        VALUES (?, ?, ?, ?, ?, ?)`,
         [
           submissionId,
           id,
           versionId,
-          rubricId,
           count.version,
           input.key,
           input.revision,

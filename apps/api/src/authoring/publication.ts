@@ -140,14 +140,6 @@ export async function cloneCourse(
             });
         }
       }
-      const [mastery] = await c.execute<RowDataPacket[]>(
-        'SELECT * FROM ChinhSachThongThaoBaiHoc WHERE baiHocId=? FOR SHARE',
-        [lesson.maBaiHoc],
-      );
-      for (const row of mastery)
-        await copyRow(c, 'ChinhSachThongThaoBaiHoc', row, {
-          baiHocId: newLesson,
-        });
     }
     const [tasks] = await c.execute<RowDataPacket[]>(
       'SELECT * FROM DeBaiViet WHERE hocPhanId=? FOR SHARE',
@@ -265,8 +257,8 @@ async function writeActivities(c: PoolConnection, lessonId: string, activities: 
       ? base.row.phanHoi
       : activity.explanation?.trim() ? { explanation: activity.explanation } : null;
     await c.execute(
-      'INSERT INTO ChinhSachChamDiemHoatDong (hoatDongId,dapAn,phanHoi,soLanThuToiDa) VALUES (?,?,?,?)',
-      [id, JSON.stringify(answer), feedback == null ? null : JSON.stringify(feedback), base?.row.soLanThuToiDa ?? 0],
+      'INSERT INTO ChinhSachChamDiemHoatDong (hoatDongId,dapAn,phanHoi) VALUES (?,?,?)',
+      [id, JSON.stringify(answer), feedback == null ? null : JSON.stringify(feedback)],
     );
   }
 }

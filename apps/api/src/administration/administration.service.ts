@@ -285,11 +285,9 @@ export class AdministrationService {
     action: 'GanVaiTro' | 'KetThucVaiTro',
     reason: string,
   ) {
-    // Legacy NOT NULL columns remain for compatibility. Derive both from the
-    // assignment in the same transaction; readers use the assignment relation.
     await connection.execute(
-      `INSERT INTO NhatKyQuanTriVaiTro (maNhatKy,nguoiThucHienId,taiKhoanDoiTuongId,vaiTroId,phanCongVaiTroId,hanhDong,lyDo)
-       SELECT ?,?,p.taiKhoanId,p.vaiTroId,p.maPhanCong,?,? FROM PhanCongVaiTro p WHERE p.maPhanCong=?`,
+      `INSERT INTO NhatKyQuanTriVaiTro (maNhatKy,nguoiThucHienId,phanCongVaiTroId,hanhDong,lyDo)
+       SELECT ?,?,p.maPhanCong,?,? FROM PhanCongVaiTro p WHERE p.maPhanCong=?`,
       [randomUUID(), actorId, action, reason, assignmentId],
     );
   }

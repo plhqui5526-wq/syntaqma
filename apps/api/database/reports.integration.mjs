@@ -396,12 +396,10 @@ try {
     [other.id],
   );
   await c.execute(
-    "INSERT INTO NhatKyQuanTriVaiTro (maNhatKy,nguoiThucHienId,taiKhoanDoiTuongId,vaiTroId,phanCongVaiTroId,hanhDong,lyDo,thoiDiem) VALUES (?,?,?,?,?,'GanVaiTro','QA role history','2026-11-01 02:00:00')",
+    "INSERT INTO NhatKyQuanTriVaiTro (maNhatKy,nguoiThucHienId,phanCongVaiTroId,hanhDong,lyDo,thoiDiem) VALUES (?,?,?,'GanVaiTro','QA role history','2026-11-01 02:00:00')",
     [
       randomUUID(),
       admin.id,
-      other.id,
-      assignedRole.vaiTroId,
       assignedRole.maPhanCong,
     ],
   );
@@ -469,9 +467,9 @@ try {
   ]) {
     await c.execute(
       `INSERT INTO LanGoiYAI
-      (maLanGoi,baiNopId,nguoiYeuCauId,congViecId,phienBanPhanCong,khoaYeuCau,dauVaoHash,nhaCungCap,model,phienBanPrompt,phienBanCauTruc,trangThai,ketQua,maLoi,thoiDiemTao,hetHanXuLy)
-      VALUES (?,?,?,?,0,?,?,'groq','SECRET model','SECRET prompt','v1',?,?,?,?,?)`,
-      [randomUUID(), first.submission, teacher.id, first.jobId, randomUUID(), '0'.repeat(64),
+      (maLanGoi,nguoiYeuCauId,congViecId,phienBanPhanCong,khoaYeuCau,dauVaoHash,nhaCungCap,model,phienBanPrompt,phienBanCauTruc,trangThai,ketQua,maLoi,thoiDiemTao,hetHanXuLy)
+      VALUES (?,?,?,0,?,?,'groq','SECRET model','SECRET prompt','v1',?,?,?,?,?)`,
+      [randomUUID(), teacher.id, first.jobId, randomUUID(), '0'.repeat(64),
         status, status === 'succeeded' ? JSON.stringify({ overall: 'SECRET AI output' }) : null,
         status === 'failed' ? 'SECRET error' : null, at, '2027-01-01 00:00:00'],
     );

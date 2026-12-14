@@ -1,4 +1,4 @@
-import { jobAttempt, jobSender, jobSourceJoins, jobSubmittedAt } from '../assignments/job-source.js';
+import { jobAttempt, jobCourse, jobSpace, jobTitle, jobUnit, jobSender, jobSourceJoins, jobSubmittedAt } from '../assignments/job-source.js';
 import type { ReportRole } from './reports.validation.js';
 
 // Assignment snapshots preserve the deadline/person at completion, even after publication hand-offs.
@@ -13,8 +13,8 @@ function jobFields(
   timed = false,
 ) {
   return `${event} AS eventId,j.maCongViec AS jobId,${actor} AS actorId,j.loai AS type,
- '${action}' AS action,${time} AS at,j.tieuDe AS title,j.khongGian AS space,
- j.khoaHoc AS course,j.soUnit AS unitNumber,${jobAttempt} AS attempt,${jobSender} AS subjectId,
+ '${action}' AS action,${time} AS at,${jobTitle} AS title,${jobSpace} AS space,
+ ${jobCourse} AS course,${jobUnit} AS unitNumber,${jobAttempt} AS attempt,${jobSender} AS subjectId,
  ${jobSubmittedAt} AS submittedAt,${timed ? recordedDate('assignedAt') : 'NULL'} AS assignedAt,
  ${timed ? recordedDate('dueAt') : 'NULL'} AS dueAt`;
 }
@@ -56,8 +56,8 @@ export function reportFacts(role: ReportRole) {
     ].join(' UNION ALL ');
   }
   return `SELECT n.maNhatKy AS eventId,j.maCongViec AS jobId,n.nguoiThucHienId AS actorId,j.loai AS type,
- n.hanhDong AS action,n.thoiDiem AS at,j.tieuDe AS title,j.khongGian AS space,
- j.khoaHoc AS course,j.soUnit AS unitNumber,${jobAttempt} AS attempt,${jobSender} AS subjectId,
+ n.hanhDong AS action,n.thoiDiem AS at,${jobTitle} AS title,${jobSpace} AS space,
+ ${jobCourse} AS course,${jobUnit} AS unitNumber,${jobAttempt} AS attempt,${jobSender} AS subjectId,
  ${jobSubmittedAt} AS submittedAt,NULL AS assignedAt,NULL AS dueAt
  FROM NhatKyPhanCongCongViec n JOIN CongViec j ON j.maCongViec=n.congViecId ${jobSourceJoins}
  WHERE n.hanhDong IN ('assign','reassign','unassign','extend')

@@ -27,7 +27,6 @@ export type PublishedActivity = RowDataPacket & {
   noiDungCongKhai: Activity;
   dapAn: ActivityPolicy | null;
   phanHoi: unknown;
-  soLanThuToiDa: number | null;
 };
 
 function draftActivity(row: PublishedActivity, index: number): DraftActivity {
@@ -60,11 +59,9 @@ export async function readLessonSource(
   const [rows] = await c.execute<RowDataPacket[]>(
     `SELECT b.maBaiHoc AS id,b.soBaiHoc AS number,b.thuTu AS position,b.tieuDe AS title,
       b.moTa AS description,b.thoiLuongDuKienPhut AS minutes,
-      p.maPhienBanKhoaHoc AS versionId,p.soPhienBan AS version,
-      m.tongSoMuc AS masteryItems,m.nguongDat AS masteryThreshold
+      p.maPhienBanKhoaHoc AS versionId,p.soPhienBan AS version
     FROM BaiHoc b JOIN HocPhan h ON h.maHocPhan=b.hocPhanId
     JOIN PhienBanKhoaHoc p ON p.maPhienBanKhoaHoc=h.phienBanKhoaHocId
-    LEFT JOIN ChinhSachThongThaoBaiHoc m ON m.baiHocId=b.maBaiHoc
     WHERE b.hocPhanId=? AND b.trangThai='SanSang'
       AND ${byId ? 'b.maBaiHoc=?' : 'b.soBaiHoc=? AND b.thuTu=?'} LIMIT 2 FOR SHARE`,
     byId ? [unitId, selector.id] : [unitId, selector.number, selector.order],
@@ -73,7 +70,7 @@ export async function readLessonSource(
   const row = rows[0];
   const [activities] = await c.execute<PublishedActivity[]>(
     `SELECT a.loaiHoatDong,a.tieuDe,a.huongDan,a.goiY,a.thuTu,a.noiDungCongKhai,
-      p.dapAn,p.phanHoi,p.soLanThuToiDa
+      p.dapAn,p.phanHoi
     FROM HoatDongBaiHoc a LEFT JOIN ChinhSachChamDiemHoatDong p ON p.hoatDongId=a.maHoatDong
     WHERE a.baiHocId=? ORDER BY a.thuTu,a.maHoatDong FOR SHARE`,
     [row.id],
@@ -90,14 +87,13 @@ export async function readLessonSource(
   // Clone changes identifiers, but keeps the slot, teaching text and grading policy.
   const fingerprint = createHash('sha256').update(JSON.stringify([
     row.number, row.position, row.title, row.description, row.minutes,
-    row.masteryItems, row.masteryThreshold,
     activities.map(({ noiDungCongKhai, dapAn, phanHoi, ...fields }) => ({
       ...fields, noiDungCongKhai: jsonValue(noiDungCongKhai), dapAn: jsonValue(dapAn), phanHoi,
     })),
   ])).digest('hex');
   const source: LessonSource = {
     lessonId: row.id, title: row.title, number: row.number, order: row.position,
-    versionId: row.versionId, version: row.version, fingerprint: `activities:${fingerprint}`,
+    versionId: row.versionId, version: row.version, fingerprint: `lesson:${fingerprint}`,
     objectiveWasMissing: !data.objective.trim(),
   };
   return { source, data, activities, description: row.description as string | null };
@@ -105,7 +101,7 @@ export async function readLessonSource(
 
 export async function matchesLessonSource(c: PoolConnection, unitId: string, saved: LessonSource, current: LessonSource) {
   if (saved.fingerprint === current.fingerprint) return true;
-  if (!/^[a-f0-9]{64}$/.test(saved.fingerprint)) return false;
+  if (!/^(?:activities:)?[a-f0-9]{64}$/.test(saved.fingerprint)) return false;
   // Legacy snapshots retain their original digest. Compare the immutable source lesson
   // with the latest slot using the new representation on both sides.
   const original = await readLessonSource(c, unitId, { id: saved.lessonId });

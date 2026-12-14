@@ -42,8 +42,10 @@ export class FeedbackService {
   async list(teacher: string) {
     const [rows] = await this.database.getPool().execute<RowDataPacket[]>(
       `SELECT n.maBaiNop AS id, JSON_UNQUOTE(JSON_EXTRACT(h.anhChupDeBai,'$.title')) AS title,
-      u.tenHienThi AS learner, n.soLanNop AS attempt, n.trangThai AS status, n.thoiDiemNop AS submittedAt,j.hanXuLy AS dueAt,j.thoiDiemGiao AS assignedAt,j.khongGian AS space
+      u.tenHienThi AS learner, n.soLanNop AS attempt, n.trangThai AS status, n.thoiDiemNop AS submittedAt,j.hanXuLy AS dueAt,j.thoiDiemGiao AS assignedAt,course.khongGian AS space
       FROM BaiNopViet n JOIN HoSoBaiViet h ON h.maHoSoBaiViet=n.hoSoBaiVietId
+      JOIN DeBaiViet task ON task.maDeBai=h.deBaiId
+      JOIN KhoaHoc course ON course.maKhoaHoc=task.khoaHocId
       JOIN CongViec j ON j.baiNopId=n.maBaiNop
       JOIN HoSoNguoiDung u ON u.taiKhoanId=h.nguoiHocId LEFT JOIN DanhGiaBaiViet d ON d.baiNopVietId=n.maBaiNop AND d.nguoiDanhGiaId=j.nguoiPhuTrachId
       WHERE h.nguoiHocId<>? AND j.nguoiPhuTrachId=?
@@ -270,8 +272,8 @@ export class FeedbackService {
         }
         else
           await c.execute(
-            'INSERT INTO NhanXetNoiTuyenBaiViet (maNhanXet,danhGiaId,viTriBatDau,viTriKetThuc,doanDuocChon,noiDung,thuTu) VALUES (?,?,?,?,?,?,?)',
-            [randomUUID(), reviewId, note.start, note.end, row.content.slice(note.start, note.end), note.comment, index],
+            'INSERT INTO NhanXetNoiTuyenBaiViet (maNhanXet,danhGiaId,viTriBatDau,viTriKetThuc,noiDung,thuTu) VALUES (?,?,?,?,?,?)',
+            [randomUUID(), reviewId, note.start, note.end, note.comment, index],
           );
       }
       for (const prior of priorNotes)

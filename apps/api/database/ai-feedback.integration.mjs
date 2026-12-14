@@ -148,8 +148,8 @@ try {
       ],
     );
     await c.execute(
-      'INSERT INTO BaiNopViet (maBaiNop,hoSoBaiVietId,phienBanBaiVietId,boTieuChiDanhGiaId,soLanNop,khoaLanGui) VALUES (?,?,?,?,1,?)',
-      [id, profile, version, rubric ? base.boTieuChiDanhGiaId : null, key()],
+      'INSERT INTO BaiNopViet (maBaiNop,hoSoBaiVietId,phienBanBaiVietId,soLanNop,khoaLanGui) VALUES (?,?,?,1,?)',
+      [id, profile, version, key()],
     );
     await enqueueJob(c, 'writing', id);
     if (owner)
@@ -514,7 +514,7 @@ try {
   const stale = await source(),
     waiting = await held(stale);
   await c.execute(
-    "UPDATE LanGoiYAI SET hetHanXuLy='2000-01-01' WHERE baiNopId=? AND trangThai='processing'",
+    "UPDATE LanGoiYAI SET hetHanXuLy='2000-01-01' WHERE congViecId=(SELECT maCongViec FROM CongViec WHERE baiNopId=?) AND trangThai='processing'",
     [stale.id],
   );
   const expired = await ok(u.teacher, stale.route + '/ai-suggestions');
@@ -545,7 +545,7 @@ try {
   mode = 'normal';
   assert.equal((await inProgress.promise).status, 403);
   const [[cancelled]] = await c.execute(
-    'SELECT maLanGoi,trangThai,ketQua FROM LanGoiYAI WHERE baiNopId=?',
+    'SELECT maLanGoi,trangThai,ketQua FROM LanGoiYAI WHERE congViecId=(SELECT maCongViec FROM CongViec WHERE baiNopId=?)',
     [reassigned.id],
   );
   assert.equal(cancelled.trangThai, 'cancelled');
@@ -574,7 +574,7 @@ try {
   mode = 'normal';
   assert.equal((await awaiting.promise).status, 403);
   const [[revokedRun]] = await c.execute(
-    'SELECT trangThai,ketQua FROM LanGoiYAI WHERE baiNopId=?',
+    'SELECT trangThai,ketQua FROM LanGoiYAI WHERE congViecId=(SELECT maCongViec FROM CongViec WHERE baiNopId=?)',
     [revoked.id],
   );
   assert.equal(revokedRun.trangThai, 'cancelled');
@@ -610,11 +610,10 @@ try {
   // Ten failed reservations also consume the per-teacher allowance.
   for (let i = 0; i < 10; i++)
     await c.execute(
-      `INSERT INTO LanGoiYAI (maLanGoi,baiNopId,nguoiYeuCauId,congViecId,phienBanPhanCong,khoaYeuCau,dauVaoHash,nhaCungCap,model,phienBanPrompt,phienBanCauTruc,trangThai,thoiDiemTao,hetHanXuLy)
-    SELECT ?,?, ?,maCongViec,phienBan,?,?,'groq',?,'beginner-v2','teacher-feedback-v1','failed',UTC_TIMESTAMP(),UTC_TIMESTAMP() FROM CongViec WHERE baiNopId=?`,
+      `INSERT INTO LanGoiYAI (maLanGoi,nguoiYeuCauId,congViecId,phienBanPhanCong,khoaYeuCau,dauVaoHash,nhaCungCap,model,phienBanPrompt,phienBanCauTruc,trangThai,thoiDiemTao,hetHanXuLy)
+    SELECT ?,?,maCongViec,phienBan,?,?,'groq',?,'beginner-v2','teacher-feedback-v1','failed',UTC_TIMESTAMP(),UTC_TIMESTAMP() FROM CongViec WHERE baiNopId=?`,
       [
         key(),
-        failed.id,
         u.teacher.id,
         key(),
         '0'.repeat(64),

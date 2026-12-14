@@ -261,11 +261,10 @@ export class AiFeedbackService {
       }
       const id = randomUUID();
       await c.execute(
-        `INSERT INTO LanGoiYAI (maLanGoi,baiNopId,nguoiYeuCauId,congViecId,phienBanPhanCong,khoaYeuCau,dauVaoHash,taoLai,nhaCungCap,model,phienBanPrompt,phienBanCauTruc,trangThai,thoiDiemTao,hetHanXuLy)
-        VALUES (?,?,?,?,?,?,?,?,?,?,?,?, 'processing',?,?)`,
+        `INSERT INTO LanGoiYAI (maLanGoi,nguoiYeuCauId,congViecId,phienBanPhanCong,khoaYeuCau,dauVaoHash,taoLai,nhaCungCap,model,phienBanPrompt,phienBanCauTruc,trangThai,thoiDiemTao,hetHanXuLy)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?, 'processing',?,?)`,
         [
           id,
-          submission,
           teacher,
           assignment.maCongViec,
           assignment.phienBan,

@@ -71,8 +71,8 @@ export async function bootstrapAdministrator(
       [assignmentId, account.id, role.maVaiTro, key],
     );
     await connection.execute(
-      `INSERT INTO NhatKyQuanTriVaiTro (maNhatKy, nguoiThucHienId, taiKhoanDoiTuongId, vaiTroId, phanCongVaiTroId, hanhDong, lyDo)
-      SELECT ?,NULL,p.taiKhoanId,p.vaiTroId,p.maPhanCong,'KhoiTaoQuanTriVien',?
+      `INSERT INTO NhatKyQuanTriVaiTro (maNhatKy, nguoiThucHienId, phanCongVaiTroId, hanhDong, lyDo)
+      SELECT ?,NULL,p.maPhanCong,'KhoiTaoQuanTriVien',?
       FROM PhanCongVaiTro p WHERE p.maPhanCong=?`,
       [randomUUID(), reason, assignmentId],
     );
