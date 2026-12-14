@@ -635,11 +635,11 @@ try {
   );
   assert.equal((await call(path)).data.history[0].feedback, null);
   const [[storedReview]] = await connection.execute(
-    'SELECT noiDungPhanHoi, phienBanChinhSua, phienBanChiTiet FROM DanhGiaBaiViet WHERE baiNopVietId=?',
+    'SELECT diemManh, phienBanChinhSua FROM DanhGiaBaiViet WHERE baiNopVietId=?',
     [submission.id],
   );
-  assert.equal(storedReview.noiDungPhanHoi, null);
-  assert.equal(storedReview.phienBanChinhSua, storedReview.phienBanChiTiet);
+  assert.equal(typeof storedReview.diemManh, 'string');
+  assert.ok(storedReview.phienBanChinhSua > 0);
   const [[details]] = await connection.execute(
     `SELECT COUNT(k.tieuChiId) AS criteria,
        (SELECT COUNT(*) FROM NhanXetNoiTuyenBaiViet i WHERE i.danhGiaId=d.maDanhGia) AS notes

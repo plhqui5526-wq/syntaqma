@@ -96,10 +96,8 @@ export async function cloneCourse(
       'SELECT * FROM BaiHoc WHERE hocPhanId=? ORDER BY thuTu FOR SHARE',
       [unit.maHocPhan],
     );
-    const lessonMap = new Map<string, string>();
     for (const lesson of lessons) {
       const newLesson = randomUUID();
-      lessonMap.set(lesson.maBaiHoc, newLesson);
       const edit = currentLesson?.source.lessonId === lesson.maBaiHoc ? replacement : undefined;
       await copyRow(c, 'BaiHoc', lesson, {
         maBaiHoc: newLesson,
@@ -150,7 +148,6 @@ export async function cloneCourse(
       await copyRow(c, 'DeBaiViet', task, {
         maDeBai: taskId,
         hocPhanId: newUnit,
-        baiHocId: task.baiHocId ? (lessonMap.get(task.baiHocId) ?? null) : null,
         maCongKhai: taskId,
         maDeBaiGocId: null,
         noiDungGocId: task.noiDungGocId ?? task.maDeBaiGocId ?? task.maDeBai,

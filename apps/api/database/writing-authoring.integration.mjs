@@ -352,11 +352,11 @@ try {
   state = (await call(path + '/save', save)).data;
   assert.equal(state.revision, 3);
   const [[form]] = await connection.execute(
-    'SELECT noiDungBienSoan, phienBanCotDe FROM BanNhapDeBaiViet WHERE maBanNhapDeBai=?',
+    'SELECT tieuDe, phienBanChinhSua FROM BanNhapDeBaiViet WHERE maBanNhapDeBai=?',
     [state.id],
   );
-  assert.equal(form.noiDungBienSoan, null);
-  assert.equal(form.phienBanCotDe, state.revision);
+  assert.equal(form.tieuDe, state.data.title);
+  assert.equal(form.phienBanChinhSua, state.revision);
   assert.equal((await call(path + '/save', save)).data.revision, 3);
   assert.equal(
     (

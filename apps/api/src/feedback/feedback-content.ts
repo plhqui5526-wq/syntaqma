@@ -1,5 +1,4 @@
 import type { PoolConnection, RowDataPacket } from 'mysql2/promise';
-import { jsonValue } from '../learning/learning.contracts.js';
 import type { Feedback } from './feedback.validation.js';
 
 export async function readFeedback(
@@ -8,9 +7,6 @@ export async function readFeedback(
   submittedText: string,
   includeLevelIds = false,
 ): Promise<Feedback> {
-  // Older releases write only the JSON. A revision mismatch keeps their edits readable.
-  if (review.phienBanChiTiet == null || review.phienBanChiTiet !== review.phienBanChinhSua)
-    return jsonValue<Feedback>(review.noiDungPhanHoi);
   const [criteria] = await connection.execute<RowDataPacket[]>(
     `SELECT k.tieuChiId AS criterionId, ${includeLevelIds ? 'k.mucDanhGiaId AS levelId, ' : ''}m.diem AS score, COALESCE(k.nhanXet,'') AS comment
      FROM KetQuaTieuChi k JOIN MucDanhGia m ON m.maMucDanhGia=k.mucDanhGiaId

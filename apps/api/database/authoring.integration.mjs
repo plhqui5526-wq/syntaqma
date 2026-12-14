@@ -321,7 +321,7 @@ try {
   state = (await call(path + '/save', save)).data;
   assert.equal(state.revision, 2);
   const [[form]] = await connection.execute(
-    "SELECT JSON_CONTAINS_PATH(noiDungBienSoan, 'one', '$.activities') AS duplicated FROM BanNhapBaiHoc WHERE maBanNhap=?",
+    "SELECT COALESCE(JSON_CONTAINS_PATH(anhChupNguon, 'one', '$.activities'),0) AS duplicated FROM BanNhapBaiHoc WHERE maBanNhap=?",
     [state.id],
   );
   assert.equal(form.duplicated, 0);

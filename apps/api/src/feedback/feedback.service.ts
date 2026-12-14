@@ -184,15 +184,7 @@ export class FeedbackService {
         if (review.phienBanChinhSua === input.revision + 1 &&
             (review.goiYAIId ?? null) === aiRunId) {
           const saved = await readFeedback(c, review, row.content, true);
-          const comparable = review.phienBanChiTiet === review.phienBanChinhSua
-            ? canonical
-            : {
-                ...canonical,
-                criteria: canonical.criteria.map(({ levelId, ...item }) =>
-                  input.feedback.criteria.find((criterion) => criterion.criterionId === item.criterionId)?.levelId
-                    ? { ...item, levelId } : item),
-              };
-          if (isDeepStrictEqual(orderedFeedback(saved), orderedFeedback(comparable)))
+          if (isDeepStrictEqual(orderedFeedback(saved), orderedFeedback(canonical)))
             return this.present(c, row, review);
         }
         throw new ConflictException('Mã lưu đã được dùng cho nội dung khác.');
@@ -232,7 +224,7 @@ export class FeedbackService {
       const reviewId = review?.maDanhGia ?? randomUUID();
       if (review)
         await c.execute(
-          `UPDATE DanhGiaBaiViet SET noiDungPhanHoi=NULL,khoaLanLuu=?,goiYAIId=?,phienBanChinhSua=phienBanChinhSua+1,thoiDiemCapNhat=NOW(3) WHERE maDanhGia=?`,
+          `UPDATE DanhGiaBaiViet SET khoaLanLuu=?,goiYAIId=?,phienBanChinhSua=phienBanChinhSua+1,thoiDiemCapNhat=NOW(3) WHERE maDanhGia=?`,
           [input.key, aiRunId, review.maDanhGia],
         );
       else
@@ -241,7 +233,7 @@ export class FeedbackService {
           [reviewId, id, teacher, input.key, aiRunId],
         );
       await c.execute(
-        'UPDATE DanhGiaBaiViet SET diemManh=?,uuTienChinhSua=?,nhanXetTongQuan=?,phienBanChiTiet=phienBanChinhSua WHERE maDanhGia=?',
+        'UPDATE DanhGiaBaiViet SET diemManh=?,uuTienChinhSua=?,nhanXetTongQuan=? WHERE maDanhGia=?',
         [input.feedback.strengths, input.feedback.priorities, input.feedback.overall, reviewId],
       );
       const [priorCriteria] = await c.execute<RowDataPacket[]>(
@@ -327,7 +319,7 @@ export class FeedbackService {
           'Hãy đánh giá đủ các tiêu chí trước khi công bố.',
         );
       await c.execute(
-        "UPDATE DanhGiaBaiViet SET trangThai='DaCongBo',ketLuan=?,phienBanChiTiet=IF(phienBanChiTiet=phienBanChinhSua,phienBanChiTiet+1,phienBanChiTiet),phienBanChinhSua=phienBanChinhSua+1,thoiDiemCongBo=NOW(3),thoiDiemCapNhat=NOW(3) WHERE maDanhGia=?",
+        "UPDATE DanhGiaBaiViet SET trangThai='DaCongBo',ketLuan=?,phienBanChinhSua=phienBanChinhSua+1,thoiDiemCongBo=NOW(3),thoiDiemCapNhat=NOW(3) WHERE maDanhGia=?",
         [conclusion, review.maDanhGia],
       );
       await c.execute(

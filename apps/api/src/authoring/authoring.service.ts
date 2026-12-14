@@ -23,8 +23,7 @@ import { readLessonSnapshot } from './lesson-snapshot.js';
 import { matchesLessonSource, readLessonSource } from './lesson-source.js';
 import type { LessonSource } from './lesson-source.js';
 
-type StoredLessonDraft = LessonDraft & { source?: LessonSource };
-const draftSource = (row: RowDataPacket) => jsonValue<StoredLessonDraft | null>(row.noiDungBienSoan)?.source;
+const draftSource = (row: RowDataPacket) => jsonValue<LessonSource | null>(row.anhChupNguon);
 
 @Injectable()
 export class AuthoringService {
@@ -112,13 +111,13 @@ export class AuthoringService {
         throw new NotFoundException('Bài học nguồn không thuộc Unit hiện hành.');
       if (published) {
         const [ongoing] = await c.execute<RowDataPacket[]>(
-          `SELECT b.maBanNhap AS id,b.hocPhanDichId,b.noiDungBienSoan FROM BanNhapBaiHoc b
+          `SELECT b.maBanNhap AS id,b.hocPhanDichId,b.anhChupNguon FROM BanNhapBaiHoc b
            JOIN HocPhan h ON h.maHocPhan=b.hocPhanDichId
            JOIN PhienBanKhoaHoc p ON p.maPhienBanKhoaHoc=h.phienBanKhoaHocId
            WHERE b.nguoiSoanId=? AND p.khoaHocId=? AND h.maCongKhai=?
              AND b.trangThai IN ('BanNhap','CanChinhSua','ChoDuyet','DaPheDuyet')
-             AND JSON_UNQUOTE(JSON_EXTRACT(b.noiDungBienSoan,'$.source.number'))=?
-             AND JSON_EXTRACT(b.noiDungBienSoan,'$.source.order')=?
+             AND JSON_UNQUOTE(JSON_EXTRACT(b.anhChupNguon,'$.number'))=?
+             AND JSON_EXTRACT(b.anhChupNguon,'$.order')=?
              AND NOT EXISTS (SELECT 1 FROM LanGuiDuyetBaiHoc s JOIN XuatBanBaiHoc x ON x.lanGuiDuyetId=s.maLanGuiDuyet
                WHERE s.banNhapBaiHocId=b.maBanNhap)
            ORDER BY b.thoiDiemCapNhat DESC,b.maBanNhap`,
@@ -130,14 +129,15 @@ export class AuthoringService {
             return draft.id as string;
         }
       }
-      const data: StoredLessonDraft = published
-        ? { ...published.data, source: published.source }
+      const data: LessonDraft = published
+        ? published.data
         : { title: '', objective: '', description: '', minutes: 10, activities: [] };
       await c.execute(
-        `INSERT INTO BanNhapBaiHoc (maBanNhap,nguoiSoanId,tieuDe,moTa,mucTieuBaiHoc,thoiLuongDuKienPhut,hocPhanDichId,noiDungBienSoan,thoiDiemCapNhat)
+        `INSERT INTO BanNhapBaiHoc (maBanNhap,nguoiSoanId,tieuDe,moTa,mucTieuBaiHoc,thoiLuongDuKienPhut,hocPhanDichId,anhChupNguon,thoiDiemCapNhat)
          VALUES (?,?,?,?,?,?,?,?,NOW(3))`,
-        [id, actor, data.title, data.description, data.objective, data.minutes, unitId, JSON.stringify(data)],
+        [id, actor, data.title, data.description, data.objective, data.minutes, unitId, published ? JSON.stringify(published.source) : null],
       );
+      await this.writeDraftActivities(c, id, data.activities);
       return id;
     });
     return this.get(actor, draftId);
@@ -173,7 +173,6 @@ export class AuthoringService {
       throw new NotFoundException('Bài chưa được gửi duyệt.');
     const submitted = editor ? readLessonSnapshot(history[0].snapshot) : null;
     const data = submitted ? submitted.data : await this.draftData(c, row);
-    if (!data) throw new ConflictException('Bản nháp cũ cần chuyển đổi trước khi biên soạn.');
     const source = submitted ? submitted.source : draftSource(row);
     const [targets] = await c.execute<RowDataPacket[]>(
       `SELECT k.khongGian AS space,k.tenKhoaHoc AS course,h.thuTu AS number,h.tenHocPhan AS title
@@ -207,14 +206,7 @@ export class AuthoringService {
       this.view(c, await this.row(c, actor, id, editor), editor),
     );
   }
-  private async draftData(c: PoolConnection, row: RowDataPacket): Promise<LessonDraft | null> {
-    const stored = jsonValue<StoredLessonDraft | null>(row.noiDungBienSoan);
-    if (!stored) return null;
-    // Older releases and newly opened drafts keep their form in JSON.
-    if (row.phienBanChiTiet == null || row.phienBanChiTiet !== row.phienBanHoatDong) {
-      const { source: _source, ...data } = stored;
-      return data;
-    }
+  private async draftData(c: PoolConnection, row: RowDataPacket): Promise<LessonDraft> {
     const [activities] = await c.execute<RowDataPacket[]>(
       'SELECT noiDung FROM HoatDongBanNhapBaiHoc WHERE banNhapBaiHocId=? ORDER BY thuTu',
       [row.maBanNhap],
@@ -235,7 +227,6 @@ export class AuthoringService {
     return this.db.transaction(async (c) => {
       await requireWorkPermission(c, actor, 'BIEN_SOAN_NOI_DUNG');
       const row = await this.row(c, actor, id, false, true);
-      const source = draftSource(row);
       if (row.khoaLanLuu === input.key) {
         if (
           row.phienBanChinhSua === input.revision + 1 &&
@@ -252,40 +243,42 @@ export class AuthoringService {
           'Bản nháp đã đổi hoặc đang khóa. Nội dung bạn nhập vẫn được giữ.',
         );
       await c.execute(
-        'UPDATE BanNhapBaiHoc SET tieuDe=?,moTa=?,mucTieuBaiHoc=?,thoiLuongDuKienPhut=?,noiDungBienSoan=?,khoaLanLuu=?,phienBanChinhSua=phienBanChinhSua+1,phienBanHoatDong=phienBanHoatDong+1,phienBanChiTiet=phienBanHoatDong,thoiDiemCapNhat=NOW(3) WHERE maBanNhap=?',
+        'UPDATE BanNhapBaiHoc SET tieuDe=?,moTa=?,mucTieuBaiHoc=?,thoiLuongDuKienPhut=?,khoaLanLuu=?,phienBanChinhSua=phienBanChinhSua+1,phienBanHoatDong=phienBanHoatDong+1,thoiDiemCapNhat=NOW(3) WHERE maBanNhap=?',
         [
           input.data.title,
           input.data.description,
           input.data.objective,
           input.data.minutes,
-          JSON.stringify(source ? { source } : {}),
           input.key,
           id,
         ],
       );
-      await c.execute(
-        'UPDATE HoatDongBanNhapBaiHoc SET thuTu=-thuTu WHERE banNhapBaiHocId=?',
-        [id],
-      );
-      const labels = ['Doc', 'LuaChon', 'NhanDien', 'DienChoTrong', 'SuaLoi', 'SapXep'];
-      for (const [i, activity] of input.data.activities.entries()) {
-        const kind = labels[kinds.indexOf(activity.kind)];
-        const content = JSON.stringify(activity);
-        await c.execute(
-          `INSERT INTO HoatDongBanNhapBaiHoc
-           (maHoatDongBanNhap,banNhapBaiHocId,maKhoi,loaiHoatDong,tieuDe,huongDan,noiDung,thuTu,thoiDiemCapNhat)
-           VALUES (?,?,?,?,?,?,?,?,NOW(3))
-           ON DUPLICATE KEY UPDATE loaiHoatDong=?,tieuDe=?,huongDan=?,noiDung=?,thuTu=?,thoiDiemCapNhat=NOW(3)`,
-          [randomUUID(), id, activity.id, kind, activity.title, activity.prompt, content, i + 1,
-           kind, activity.title, activity.prompt, content, i + 1],
-        );
-      }
-      await c.execute(
-        'DELETE FROM HoatDongBanNhapBaiHoc WHERE banNhapBaiHocId=? AND thuTu<0',
-        [id],
-      );
+      await this.writeDraftActivities(c, id, input.data.activities);
       return this.view(c, await this.row(c, actor, id));
     });
+  }
+  private async writeDraftActivities(c: PoolConnection, id: string, activities: LessonDraft['activities']) {
+    await c.execute(
+      'UPDATE HoatDongBanNhapBaiHoc SET thuTu=-thuTu WHERE banNhapBaiHocId=?',
+      [id],
+    );
+    const labels = ['Doc', 'LuaChon', 'NhanDien', 'DienChoTrong', 'SuaLoi', 'SapXep'];
+    for (const [i, activity] of activities.entries()) {
+      const kind = labels[kinds.indexOf(activity.kind)];
+      const content = JSON.stringify(activity);
+      await c.execute(
+        `INSERT INTO HoatDongBanNhapBaiHoc
+         (maHoatDongBanNhap,banNhapBaiHocId,maKhoi,loaiHoatDong,tieuDe,huongDan,noiDung,thuTu,thoiDiemCapNhat)
+         VALUES (?,?,?,?,?,?,?,?,NOW(3))
+         ON DUPLICATE KEY UPDATE loaiHoatDong=?,tieuDe=?,huongDan=?,noiDung=?,thuTu=?,thoiDiemCapNhat=NOW(3)`,
+        [randomUUID(), id, activity.id, kind, activity.title, activity.prompt, content, i + 1,
+         kind, activity.title, activity.prompt, content, i + 1],
+      );
+    }
+    await c.execute(
+      'DELETE FROM HoatDongBanNhapBaiHoc WHERE banNhapBaiHocId=? AND thuTu<0',
+      [id],
+    );
   }
   async submit(actor: string, id: string, revision: number) {
     return this.db.transaction(async (c) => {

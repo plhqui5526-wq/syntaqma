@@ -208,7 +208,7 @@ export class WritingService {
     const [history] = await connection.execute<RowDataPacket[]>(
       `SELECT p.maPhienBan AS id, n.soLanNop AS version, p.noiDung AS content, p.danY AS outline,
         p.soTu AS words, n.trangThai AS status, n.thoiDiemNop AS submittedAt,
-        d.maDanhGia,d.noiDungPhanHoi,d.phienBanChiTiet,d.phienBanChinhSua,d.diemManh,d.uuTienChinhSua,d.nhanXetTongQuan,
+        d.maDanhGia,d.diemManh,d.uuTienChinhSua,d.nhanXetTongQuan,
         d.ketLuan AS conclusion, d.thoiDiemCongBo AS publishedAt,
         (d.goiYAIId IS NOT NULL) AS assistedByAi,j.trangThai AS assignmentStatus
         FROM BaiNopViet n JOIN PhienBanBaiViet p ON p.maPhienBan = n.phienBanBaiVietId
@@ -238,9 +238,9 @@ export class WritingService {
         id: row.deBaiId as string,
         courseId: context.courseId as string,
       },
-      history: await Promise.all(history.map(async ({ maDanhGia, noiDungPhanHoi, phienBanChiTiet, phienBanChinhSua, diemManh, uuTienChinhSua, nhanXetTongQuan, ...item }) => ({
+      history: await Promise.all(history.map(async ({ maDanhGia, diemManh, uuTienChinhSua, nhanXetTongQuan, ...item }) => ({
         ...item,
-        feedback: maDanhGia ? await readFeedback(connection, { maDanhGia, noiDungPhanHoi, phienBanChiTiet, phienBanChinhSua, diemManh, uuTienChinhSua, nhanXetTongQuan } as RowDataPacket, item.content) : null,
+        feedback: maDanhGia ? await readFeedback(connection, { maDanhGia, diemManh, uuTienChinhSua, nhanXetTongQuan } as RowDataPacket, item.content) : null,
         assistedByAi: Boolean(item.assistedByAi),
       }))),
     };
