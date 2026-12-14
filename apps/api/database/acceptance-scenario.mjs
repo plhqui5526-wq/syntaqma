@@ -137,7 +137,6 @@ export async function acceptanceScenario(ctx) {
     options: [],
     groups: [],
     accepted: [],
-    references: [],
   };
   const data = {
     title: 'DEMO · Practice: meet Minh',
@@ -145,14 +144,6 @@ export async function acceptanceScenario(ctx) {
     description:
       'Nội dung mẫu để kiểm tra phần mềm; không phải bộ Practice chính thức.',
     minutes: 3,
-    centralText: {
-      title: 'DEMO · Meet Minh',
-      sentences: [
-        { number: 1, text: 'Minh is a student.' },
-        { number: 2, text: 'He likes drawing.' },
-      ],
-      notes: ['Nội dung minh họa riêng của bản demo.'],
-    },
     activities: [
       {
         ...base,
@@ -172,7 +163,7 @@ export async function acceptanceScenario(ctx) {
           { id: 'B', text: 'Swimming' },
         ],
         accepted: ['A'],
-        references: [2],
+        readingContext: 'DEMO · Meet Minh\n1. Minh is a student.\n2. He likes drawing.\nNội dung minh họa riêng của bản demo.',
       },
     ],
   };
@@ -410,7 +401,6 @@ export async function prepareDemo(ctx, state) {
     options: [],
     groups: [],
     accepted: [],
-    references: [],
   };
   const data = {
     title: 'DEMO · Bài học chờ phân công',

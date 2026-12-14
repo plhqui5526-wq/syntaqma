@@ -12,11 +12,6 @@ const identity = z.object({
   activities: z.array(alias),
 });
 const option = z.object({ id: z.string(), text: z.string() });
-const centralText = z.object({
-  title: z.string(),
-  sentences: z.array(z.object({ number: z.number(), text: z.string() })),
-  notes: z.array(z.string()),
-});
 const activity = z.object({
   id: z.string(),
   title: z.string(),
@@ -25,7 +20,7 @@ const activity = z.object({
   paragraphs: z.array(z.string()).optional(),
   markupVersion: z.literal(1).optional(),
   pages: z.array(z.string()).optional(),
-  references: z.array(z.number()).optional(),
+  readingContext: z.string().optional(),
   options: z.array(option).optional(),
   groups: z.array(option).optional(),
 });
@@ -42,7 +37,6 @@ const lesson = z.object({
   unitNumber: z.number(),
   contentVersion: z.string(),
   notes: z.string(),
-  centralText,
   activities: z.array(activity).min(1),
 });
 export const heartStatus = z.object({
@@ -93,7 +87,6 @@ const catalog = z.object({
           id: z.string(),
           title: z.string(),
           number: z.number(),
-          centralText,
           writingTask: z
             .object({
               id: z.string(),
@@ -146,7 +139,6 @@ const writingTask = z.object({
   courseTitle: z.string(),
   unitTitle: z.string(),
   unitNumber: z.number(),
-  centralText,
 });
 export type WritingTask = z.infer<typeof writingTask>;
 export interface Mutation {

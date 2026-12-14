@@ -12,7 +12,7 @@ export interface Activity {
   paragraphs?: string[];
   markupVersion?: 1;
   pages?: string[];
-  references?: number[];
+  readingContext?: string;
   options?: Option[];
   groups?: Option[];
 }
@@ -31,11 +31,6 @@ export interface Lesson {
   contentVersion: string;
   notes: string;
   activities: Activity[];
-  centralText: {
-    title: string;
-    sentences: { number: number; text: string }[];
-    notes: string[];
-  };
 }
 
 export interface AnswerState {

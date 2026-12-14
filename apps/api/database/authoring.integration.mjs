@@ -249,7 +249,7 @@ try {
     options: [],
     groups: [],
     accepted: [],
-    references: [1],
+    readingContext: '1. I am a student.',
   };
   const activities = [
     {
@@ -422,30 +422,7 @@ try {
   assert.equal(reviewedRow.course, 'Writing 1');
   assert.equal(reviewedRow.unitNumber, 1);
   assert.equal(frozen.target.course, 'Writing 1');
-  // The central text belongs to the submission, even if its source is changed later.
-  const [[originalText]] = await connection.execute(
-    'SELECT cacCau FROM NguLieuHocPhan WHERE hocPhanId=?',
-    [unitId],
-  );
-  await connection.execute(
-    'UPDATE NguLieuHocPhan SET cacCau=? WHERE hocPhanId=?',
-    [JSON.stringify([{ number: 1, text: 'Unsubmitted source edit' }]), unitId],
-  );
-  assert.deepEqual(
-    (await call(editorPath, undefined, editor.cookie)).data.centralText,
-    frozen.centralText,
-  );
-  await connection.execute(
-    'UPDATE NguLieuHocPhan SET cacCau=? WHERE hocPhanId=?',
-    [
-      JSON.stringify(
-        typeof originalText.cacCau === 'string'
-          ? JSON.parse(originalText.cacCau)
-          : originalText.cacCau,
-      ),
-      unitId,
-    ],
-  );
+  assert.deepEqual(frozen.data.activities, data.activities);
   check(
     'fixed submission, no self-approval, no premature publication, and rejected drafts stay private while editing',
   );
@@ -763,22 +740,18 @@ try {
     objective: 'Read the Practice text.',
     description: '',
     minutes: 5,
-    centralText: {
-      title: 'QA practice text',
-      sentences: [{ number: 1, text: 'I study in Can Tho.' }],
-      notes: [],
-    },
     activities: [
       {
         ...base,
         id: 'practice-read',
         kind: 'reading',
         title: 'Read',
-        paragraphs: ['Read the central text.'],
+        paragraphs: ['Read the passage.'],
+        readingContext: 'QA practice text\n1. I study in Can Tho.',
       },
     ],
   };
-  async function publishPractice(draft, data) {
+  async function publishPractice(draft, data, legacy = false) {
     const authorPath = author + '/' + draft.id;
     const reviewPath = review + '/' + draft.id;
     let response = await call(authorPath + '/save', {
@@ -792,6 +765,19 @@ try {
       key: randomUUID(),
     });
     assert.equal(response.status, 200, JSON.stringify(response.data));
+    let snapshotBefore;
+    const submission = response.data.history[0].id;
+    if (legacy) {
+      const sentences = Array.from({ length: 12 }, (_, i) => ({ number: i + 1, text: `Sentence ${i + 1}.` }));
+      const activities = data.activities.map(({ readingContext: _passage, ...activity }) => ({ ...activity, references: [1, 12] }));
+      await connection.execute('UPDATE LanGuiDuyetBaiHoc SET banChup=? WHERE maLanGuiDuyet=?',
+        [JSON.stringify({ data: { ...data, activities }, centralText: { title: 'Legacy approved context', sentences } }), submission]);
+      [[snapshotBefore]] = await connection.execute('SELECT SHA2(CAST(banChup AS CHAR),256) AS digest FROM LanGuiDuyetBaiHoc WHERE maLanGuiDuyet=?', [submission]);
+      const waiting = await call(reviewPath, undefined, editor.cookie);
+      assert.equal(waiting.data.status, 'ChoDuyet');
+      assert.equal(waiting.data.data.activities[0].readingContext.match(/^\d+\. /gm).length, 12);
+      assert.match(waiting.data.data.activities[0].readingContext, /1, 12/);
+    }
     response = await call(
       reviewPath + '/decision',
       {
@@ -803,11 +789,17 @@ try {
       editor.cookie,
     );
     assert.equal(response.status, 200, JSON.stringify(response.data));
-    return call(
+    const published = await call(
       reviewPath + '/publish',
       { revision: response.data.revision, key: randomUUID() },
       editor.cookie,
     );
+    if (legacy) {
+      const [[snapshotAfter]] = await connection.execute('SELECT SHA2(CAST(banChup AS CHAR),256) AS digest FROM LanGuiDuyetBaiHoc WHERE maLanGuiDuyet=?', [submission]);
+      assert.equal(snapshotAfter.digest, snapshotBefore.digest);
+      assert.match(published.data.history[0].data.activities[0].readingContext, /12\. Sentence 12/);
+    }
+    return published;
   }
   const practicePublished = await publishPractice(practiceDraft, practiceData);
   assert.equal(
@@ -822,9 +814,9 @@ try {
   assert.equal(practiceWithoutTask.lessons[0].access, 'available');
   const collision = await publishPractice(competing, {
     ...practiceData,
-    centralText: { ...practiceData.centralText, title: 'Conflicting text' },
-  });
-  assert.equal(collision.status, 409);
+    activities: [{ ...practiceData.activities[0], readingContext: 'Independent passage' }],
+  }, true);
+  assert.equal(collision.status, 200);
   const currentContexts = (await call(author + '/contexts')).data.units;
   const currentUnit = currentContexts.find(
     (unit) =>
@@ -876,7 +868,7 @@ try {
   );
   assert.equal(taskResponse.status, 200, JSON.stringify(taskResponse.data));
   check(
-    'Practice structure, reviewed central text, task publication and conflicting initial text protection',
+    'Practice structure, independent reviewed passages and task publication',
   );
 
   const practiceLearner = await account('NguoiHoc');
@@ -904,37 +896,41 @@ try {
     ).status,
     200,
   );
-  assert.equal(liveUnit.centralText.title, practiceData.centralText.title);
+  const publishedPractice = await call(practiceLesson + '?space=practice', undefined, practiceLearner.cookie);
+  assert.equal(publishedPractice.data.activities[0].readingContext, practiceData.activities[0].readingContext);
   assert.equal(liveUnit.writingTask.access, 'locked');
-  let practiceProgress = (
-    await call(
-      practiceLesson + '/open?space=practice',
-      {},
-      practiceLearner.cookie,
-    )
-  ).data;
-  const liveLesson = (
-    await call(
-      practiceLesson + '?space=practice',
-      undefined,
-      practiceLearner.cookie,
-    )
-  ).data;
-  for (const action of ['read', 'continue']) {
-    const response = await call(
-      practiceLesson + '/progress?space=practice',
-      {
-        revision: practiceProgress.revision,
-        requestId: randomUUID(),
-        action,
-        activityId: liveLesson.activities[0].id,
-      },
-      practiceLearner.cookie,
-    );
-    assert.equal(response.status, 200, JSON.stringify(response.data));
-    practiceProgress = response.data;
+  for (const { id } of liveUnit.lessons) {
+    const practicePath = '/api/learning/lessons/' + id;
+    let practiceProgress = (
+      await call(
+        practicePath + '/open?space=practice',
+        {},
+        practiceLearner.cookie,
+      )
+    ).data;
+    const liveLesson = (
+      await call(
+        practicePath + '?space=practice',
+        undefined,
+        practiceLearner.cookie,
+      )
+    ).data;
+    for (const action of ['read', 'continue']) {
+      const response = await call(
+        practicePath + '/progress?space=practice',
+        {
+          revision: practiceProgress.revision,
+          requestId: randomUUID(),
+          action,
+          activityId: liveLesson.activities[0].id,
+        },
+        practiceLearner.cookie,
+      );
+      assert.equal(response.status, 200, JSON.stringify(response.data));
+      practiceProgress = response.data;
+    }
+    assert.equal(practiceProgress.completed, true);
   }
-  assert.equal(practiceProgress.completed, true);
   const taskId = liveUnit.writingTask.id;
   assert.equal(
     (
@@ -957,10 +953,7 @@ try {
     JSON.stringify(practiceWriting.data),
   );
   assert.equal(practiceWriting.data.task.space, 'practice');
-  assert.equal(
-    practiceWriting.data.task.centralText.title,
-    practiceData.centralText.title,
-  );
+  assert.equal(practiceWriting.data.task.readingContext, null);
   assert.deepEqual(
     (await call('/api/learning/catalog', undefined, learner.cookie)).data,
     studyBefore,
@@ -1081,7 +1074,7 @@ try {
     const explanation = 'Lời giải dạng văn bản <b>dùng am</b>.';
     const addedActivity = {
       id: 'fixture-added', kind: 'fill', title: 'Điền động từ', prompt: 'I ___ here.', explanation,
-      paragraphs: [], options: [], groups: [], accepted: ['am'], references: [1],
+      paragraphs: [], options: [], groups: [], accepted: ['am'],
     };
     const beforeActivities = editA.data.activities;
     const changedA = {

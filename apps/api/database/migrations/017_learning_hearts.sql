@@ -1,5 +1,3 @@
--- Draft Hearts DDL for the isolated learning integration test.
--- Assign an official migration number after the CL-CP1 sequence is finalized.
 CREATE TABLE `TrangThaiTraiTim` (
   `taiKhoanId` VARCHAR(191) NOT NULL,
   `soHeart` TINYINT UNSIGNED NOT NULL,

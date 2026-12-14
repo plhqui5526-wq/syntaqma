@@ -60,10 +60,10 @@ try {
   const [[counts]] =
     await connection.query(`SELECT (SELECT COUNT(*) FROM BaiHoc) AS lessons,
     (SELECT COUNT(*) FROM HoatDongBaiHoc) AS activities, (SELECT COUNT(*) FROM ChinhSachChamDiemHoatDong) AS policies,
-    (SELECT COUNT(*) FROM NguLieuHocPhan n JOIN HocPhan h ON h.maHocPhan=n.hocPhanId JOIN PhienBanKhoaHoc p ON p.maPhienBanKhoaHoc=h.phienBanKhoaHocId JOIN KhoaHoc k ON k.maKhoaHoc=p.khoaHocId WHERE k.khongGian='study') AS texts, (SELECT COUNT(*) FROM DeBaiViet) AS tasks`);
+    (SELECT COUNT(*) FROM DeBaiViet) AS tasks`);
   assert.deepEqual(
     { ...counts },
-    { lessons: 7, activities: 77, policies: 56, texts: 1, tasks: 1 },
+    { lessons: 7, activities: 77, policies: 56, tasks: 1 },
   );
   const [[task]] = await connection.query(
     'SELECT maDeBai, soTuToiThieu, soTuToiDa, soCauToiThieu, soCauToiDa, boTieuChiDanhGiaId FROM DeBaiViet',
@@ -205,7 +205,7 @@ try {
   assert.equal(catalog.data.courses[0].units[0].writingTask.maxSentences, 6);
   const publicLesson = await call(path);
   assert.equal(publicLesson.data.activities.length, 11);
-  assert.equal(publicLesson.data.centralText.sentences.length, 12);
+  assert.equal(publicLesson.data.activities[0].readingContext.match(/^\d+\. /gm).length, 12);
   assert.equal(JSON.stringify(publicLesson.data).includes('accepted'), false);
   assert.equal(
     JSON.stringify(publicLesson.data).includes('answerSourceBlock'),
@@ -588,7 +588,7 @@ try {
     writingBrief.data.requirements,
     content.unit.writingTask.requirements,
   );
-  assert.equal(writingBrief.data.centralText.sentences.length, 12);
+  assert.equal(writingBrief.data.readingContext.match(/^\d+\. /gm).length, 12);
   assert.equal((await call(writingPath, undefined, other.cookie)).status, 403);
   check(
     'three real course entries remain visible; the Unit writing brief unlocks after all lessons and stays isolated by account',

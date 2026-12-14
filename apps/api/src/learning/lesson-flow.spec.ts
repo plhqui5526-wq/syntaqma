@@ -22,7 +22,7 @@ const lesson: Lesson = {
   title: 'Lesson',
   contentVersion: 'v4',
   notes: '',
-  centralText: { title: 'Text', sentences: [], notes: [] },
+
   activities: [
     {
       id: 'reading',

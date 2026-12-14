@@ -1,6 +1,6 @@
 import { Button } from '../../shared/components/Button';
 import { Input, Select, Textarea } from '../../shared/components/FormControls';
-import type { DraftActivity, DraftDetail } from './api';
+import type { DraftActivity } from './api';
 const activityNames = {
   reading: 'Đọc lý thuyết',
   choice: 'Trắc nghiệm',
@@ -11,11 +11,9 @@ const activityNames = {
 };
 export function ActivityEditor({
   activity: a,
-  text,
   onChange,
 }: {
   activity: DraftActivity;
-  text: DraftDetail['centralText'];
   onChange: (next: DraftActivity) => void;
 }) {
   const choices = a.kind === 'choice' ? a.options : a.groups;
@@ -202,26 +200,11 @@ export function ActivityEditor({
           </label>
         </>
       )}
-      <details>
-        <summary>Các câu ngữ liệu được dùng trong hoạt động</summary>
-        {text.sentences.map((s) => (
-          <label key={s.number}>
-            <Input
-              type="checkbox"
-              checked={a.references.includes(s.number)}
-              onChange={(e) =>
-                onChange({
-                  ...a,
-                  references: e.target.checked
-                    ? [...a.references, s.number].sort((x, y) => x - y)
-                    : a.references.filter((n) => n !== s.number),
-                })
-              }
-            />{' '}
-            [{s.number}] {s.text}
-          </label>
-        ))}
-      </details>
+      <label>
+        Đoạn đọc tham khảo của hoạt động
+        <Textarea rows={4} maxLength={65535} value={a.readingContext ?? ''}
+          onChange={(event) => onChange({ ...a, readingContext: event.target.value || undefined })} />
+      </label>
     </section>
   );
 }

@@ -19,52 +19,23 @@ const data: LessonDraft = {
       ],
       groups: [],
       accepted: ['A'],
-      references: [1],
+      readingContext: '1. I study English.',
     },
   ],
 };
 describe('lesson publication readiness', () => {
-  it('preserves initial Unit text and rejects malformed sentence numbering', () => {
-    const input = {
-      revision: 1,
-      key: '1234567890123456',
-      data: {
-        ...data,
-        centralText: {
-          title: 'Practice text',
-          notes: [],
-          sentences: [{ number: 1, text: 'I study English.' }],
-        },
-      },
-    };
-    expect(parseLesson(input).data.centralText).toEqual(input.data.centralText);
-    expect(() =>
-      parseLesson({
-        ...input,
-        data: {
-          ...input.data,
-          centralText: {
-            ...input.data.centralText,
-            sentences: [{ number: 2, text: 'Wrong numbering.' }],
-          },
-        },
-      }),
-    ).toThrow();
-  });
-
   it('allows incomplete content to save while identifying readiness problems', () => {
     const draft = { ...data, title: '', objective: '', activities: [] };
     expect(
       parseLesson({ revision: 1, key: '1234567890123456', data: draft }).data,
     ).toEqual(draft);
-    expect(readiness(draft, 12)).toHaveLength(3);
+    expect(readiness(draft)).toHaveLength(3);
   });
-  it('rejects ambiguous answers, invalid references and invalid order permutations', () => {
-    expect(readiness(data, 12)).toEqual([]);
+  it('rejects ambiguous answers and invalid order permutations', () => {
+    expect(readiness(data)).toEqual([]);
     const bad = structuredClone(data);
     bad.activities[0].accepted = ['A', 'B'];
-    bad.activities[0].references = [13];
-    expect(readiness(bad, 12)).toHaveLength(2);
+    expect(readiness(bad)).toHaveLength(1);
     bad.activities[0] = {
       ...bad.activities[0],
       kind: 'order',
@@ -73,9 +44,8 @@ describe('lesson publication readiness', () => {
         { id: 'B', text: 'am.' },
       ],
       accepted: ['A', 'A'],
-      references: [],
     };
-    expect(readiness(bad, 12).join(' ')).toContain('mỗi nhóm đúng một lần');
+    expect(readiness(bad).join(' ')).toContain('mỗi nhóm đúng một lần');
   });
   it('rejects malformed input, excessive duration and duplicate activity IDs', () => {
     expect(() => parseLesson(null)).toThrow();

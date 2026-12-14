@@ -48,11 +48,7 @@ const workspace = z.object({
     minWords: z.number().nullable(),
     maxWords: z.number().nullable(),
     rubric: rubric.nullable(),
-    centralText: z.object({
-      title: z.string(),
-      sentences: z.array(z.object({ number: z.number(), text: z.string() })),
-      notes: z.array(z.string()),
-    }),
+    readingContext: z.string().nullish(),
   }),
   history: z.array(
     z.object({

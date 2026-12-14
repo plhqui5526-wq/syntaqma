@@ -40,11 +40,7 @@ const initial: Workspace = {
     minWords: null,
     maxWords: null,
     rubric: null,
-    centralText: {
-      title: 'Meet Bao',
-      sentences: [{ number: 1, text: 'My name is Bao.' }],
-      notes: [],
-    },
+    readingContext: 'Meet Bao\n1. My name is Bao.',
   },
 };
 const account = {

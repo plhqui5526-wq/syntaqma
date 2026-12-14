@@ -4,7 +4,7 @@ import { jsonValue } from '../learning/learning.contracts.js';
 import { randomUUID } from 'node:crypto';
 import type { PoolConnection, RowDataPacket } from 'mysql2/promise';
 import type { DraftActivity, LessonDraft } from './authoring.validation.js';
-import { readLessonSource } from './lesson-source.js';
+import { matchesLessonSource, readLessonSource } from './lesson-source.js';
 import type { LessonSource } from './lesson-source.js';
 
 type LoadedLesson = NonNullable<Awaited<ReturnType<typeof readLessonSource>>>;
@@ -64,7 +64,7 @@ export async function cloneCourse(
       [source.maPhienBanKhoaHoc, target.maCongKhai],
     );
     if (unit) currentLesson = await readLessonSource(c, unit.maHocPhan, replacement.source);
-    if (!currentLesson || currentLesson.source.fingerprint !== replacement.source.fingerprint)
+    if (!currentLesson || !await matchesLessonSource(c, targetUnitId, replacement.source, currentLesson.source))
       throw sourceChanged();
   }
   const versionId = randomUUID();
@@ -92,16 +92,6 @@ export async function cloneCourse(
       newTarget = newUnit;
       unitNumber = unit.thuTu;
     }
-    const [texts] = await c.execute<RowDataPacket[]>(
-      'SELECT * FROM NguLieuHocPhan WHERE hocPhanId=? FOR SHARE',
-      [unit.maHocPhan],
-    );
-    for (const row of texts)
-      await copyRow(c, 'NguLieuHocPhan', row, {
-        maNguLieu: randomUUID(),
-        hocPhanId: newUnit,
-        phienBanNoiDung: version,
-      });
     const [lessons] = await c.execute<RowDataPacket[]>(
       'SELECT * FROM BaiHoc WHERE hocPhanId=? ORDER BY thuTu FOR SHARE',
       [unit.maHocPhan],
@@ -194,7 +184,6 @@ export async function publishLesson(
   c: PoolConnection,
   targetUnitId: string,
   data: LessonDraft,
-  approvedText?: { title: string; sentences: unknown[] },
   source?: LessonSource,
 ) {
   const { newTarget, replacedLessonId, unitNumber, nextOrder, version } = await cloneCourse(
@@ -205,44 +194,6 @@ export async function publishLesson(
   if (source) {
     if (!replacedLessonId) throw sourceChanged();
     return { lessonId: replacedLessonId, publicId: replacedLessonId, version };
-  }
-  if (approvedText && !data.centralText) {
-    const [[text]] = await c.execute<RowDataPacket[]>(
-      'SELECT tieuDe AS title,cacCau AS sentences FROM NguLieuHocPhan WHERE hocPhanId=?',
-      [newTarget],
-    );
-    if (!text || text.title !== approvedText.title ||
-      !isDeepStrictEqual(jsonValue(text.sentences), approvedText.sentences))
-      throw new ConflictException('Ngữ liệu đích đã đổi so với lần gửi được duyệt. Cần gửi lại để duyệt đúng nội dung.');
-  }
-  if (data.centralText) {
-    const [[current]] = await c.execute<RowDataPacket[]>(
-      'SELECT tieuDe,cacCau,thongTinBoSung FROM NguLieuHocPhan WHERE hocPhanId=? FOR UPDATE',
-      [newTarget],
-    );
-    if (!current)
-      throw new ConflictException('Unit chưa có cấu trúc ngữ liệu.');
-    const previous = {
-      title: String(current.tieuDe),
-      sentences: jsonValue<{ number: number; text: string }[]>(current.cacCau),
-      notes: jsonValue<string[]>(current.thongTinBoSung),
-    };
-    if (
-      previous.sentences.length &&
-      !isDeepStrictEqual(previous, data.centralText)
-    )
-      throw new ConflictException(
-        'Ngữ liệu Unit đã được công bố khác bản đang duyệt. Hãy tạo bản nháp từ Unit hiện hành.',
-      );
-    await c.execute(
-      'UPDATE NguLieuHocPhan SET tieuDe=?,cacCau=?,thongTinBoSung=? WHERE hocPhanId=?',
-      [
-        data.centralText.title,
-        JSON.stringify(data.centralText.sentences),
-        JSON.stringify(data.centralText.notes),
-        newTarget,
-      ],
-    );
   }
   const lessonId = randomUUID();
   const publicId = lessonId;
@@ -296,7 +247,7 @@ async function writeActivities(c: PoolConnection, lessonId: string, activities: 
         markupVersion: activity.markupVersion,
         options: activity.options,
         groups: activity.groups,
-        references: activity.references,
+        readingContext: activity.readingContext,
       };
       if (!isDeepStrictEqual(activity.paragraphs, base?.data.paragraphs)) delete content.pages;
     }

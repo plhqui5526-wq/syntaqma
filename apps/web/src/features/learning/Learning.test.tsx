@@ -28,13 +28,8 @@ const lesson: Lesson = {
   unitNumber: 1,
   contentVersion: 'v4',
   notes: 'Giữ chữ hoa và dấu câu theo yêu cầu.',
-  centralText: {
-    title: 'Meet Bao',
-    sentences: [{ number: 1, text: 'My name is Bao Le.' }],
-    notes: [],
-  },
   activities: [
-    { id: 'fill', title: 'Điền từ', kind: 'fill', prompt: 'Bao is ___ Hue.' },
+    { id: 'fill', title: 'Điền từ', kind: 'fill', readingContext: '1. Meet Bao.', prompt: 'Bao is ___ Hue.' },
   ],
 };
 const initial: Progress = {
@@ -579,40 +574,11 @@ describe('learning journey', () => {
     await screen.findByText('Second short part.');
     expect(screen.queryByText('First short part.')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Tiếp tục' }));
-    await user.type(
-      await screen.findByLabelText('Phần điền vào chỗ trống'),
-      'from',
-    );
-    await user.click(screen.getByRole('tab', { name: 'Ngữ liệu' }));
-    await screen.findByRole('heading', { name: 'Meet Bao' });
-    expect(
-      screen.queryByLabelText('Phần điền vào chỗ trống'),
-    ).not.toBeInTheDocument();
-    await user.click(screen.getByRole('tab', { name: 'Hoạt động' }));
-    expect(await screen.findByLabelText('Phần điền vào chỗ trống')).toHaveValue(
-      'from',
-    );
+    const answer = await screen.findByLabelText('Phần điền vào chỗ trống');
+    await user.type(answer, 'from');
+    await user.click(screen.getByText('Đoạn đọc tham khảo'));
+    expect(screen.getByText(/1\. Meet Bao/)).toBeVisible();
+    expect(answer).toHaveValue('from');
   });
-  it('supports arrow keys and Home/End between learning modes without losing an answer', async () => {
-    render(<App />);
-    const user = userEvent.setup();
-    const input = await screen.findByLabelText('Phần điền vào chỗ trống');
-    await user.type(input, 'from');
-    const activity = screen.getByRole('tab', { name: 'Hoạt động' });
-    const text = screen.getByRole('tab', { name: 'Ngữ liệu' });
-    activity.focus();
-    await user.keyboard('{ArrowRight}');
-    await screen.findByRole('heading', { name: 'Meet Bao' });
-    expect(text).toHaveFocus();
-    expect(text).toHaveAttribute('tabindex', '0');
-    expect(activity).toHaveAttribute('tabindex', '-1');
-    await user.keyboard('{Home}');
-    expect(await screen.findByLabelText('Phần điền vào chỗ trống')).toHaveValue(
-      'from',
-    );
-    expect(activity).toHaveFocus();
-    await user.keyboard('{End}');
-    await screen.findByRole('heading', { name: 'Meet Bao' });
-    expect(text).toHaveFocus();
-  });
+
 });

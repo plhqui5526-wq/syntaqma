@@ -1,20 +1,14 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
 import { readingDisclosure } from '../dist/learning/activity-presentation.js';
 
 export async function checkLearningHearts({
   connection, call, user, startApp, check, studyLesson, writer, writingId,
 }) {
-  // The caller has already acquired the isolated test-database lock and loaded 001–015.
-  await connection.query(await readFile(new URL('./hearts-test-schema.sql', import.meta.url), 'utf8'));
+  // The caller has already acquired the isolated test-database lock and loaded official migrations.
   const practiceId = 'hearts-practice-qa';
   const readingId = 'hearts-practice-read';
   const fillId = 'hearts-practice-fill';
-  await connection.execute(
-    "UPDATE NguLieuHocPhan SET tieuDe='Hearts QA',cacCau=? WHERE hocPhanId='practice-writing-1-unit-1'",
-    [JSON.stringify([{ number: 1, text: 'I am ready.' }])],
-  );
   const practiceFill = { id: fillId, kind: 'fill', prompt: 'I ___ ready.', answer: { accepted: ['am'] } };
   await connection.execute(
     'INSERT INTO BaiHoc (maBaiHoc,hocPhanId,maCongKhai,duongDan,soBaiHoc,tieuDe,thoiLuongDuKienPhut,phienBanNoiDung,trangThai,thuTu) ' +

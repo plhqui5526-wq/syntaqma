@@ -10,7 +10,7 @@ function fixture(kind: 'fill' | 'choice' | 'order', accepted: string[]) {
     id: 'lesson', contentVersion: 'lesson', unitId: 'unit', courseId: 'course',
     courseTitle: 'Writing', unitTitle: 'Unit', unitNumber: 1, number: '1.1',
     title: 'Introduction', notes: '',
-    centralText: { title: '', sentences: [], notes: [] },
+
     identity: {
       format: 'pk', lesson: { id: 'lesson', legacyId: 'old' },
       course: { id: 'course', legacyId: 'writing-1' }, legacyVersion: 'v1',

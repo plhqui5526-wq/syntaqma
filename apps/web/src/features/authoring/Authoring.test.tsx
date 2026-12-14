@@ -35,13 +35,8 @@ const state: DraftDetail = {
         options: [],
         groups: [],
         accepted: [],
-        references: [1],
       },
     ],
-  },
-  centralText: {
-    title: 'Meet Bao',
-    sentences: [{ number: 1, text: 'I am Bao.' }],
   },
   issues: [],
   history: [],
@@ -516,12 +511,10 @@ it('adds an activity, changes its type and previews the same answer widget used 
   expect(screen.getByLabelText('Đáp án duy nhất')).toHaveValue('am');
 });
 
-it('saves a first Practice Unit text as numbered sentences with the lesson draft', async () => {
+it('saves a passage with its own Practice activity', async () => {
   const practice = {
     ...structuredClone(state),
     target: { ...state.target!, space: 'practice' as const },
-    canSetCentralText: true,
-    centralText: { title: '', sentences: [] },
   };
   vi.mocked(authoringApi.list).mockResolvedValue({
     drafts: [
@@ -557,21 +550,11 @@ it('saves a first Practice Unit text as numbered sentences with the lesson draft
     target: { value: 'practice' },
   });
   fireEvent.click(await screen.findByRole('button', { name: /^Mở/ }));
-  fireEvent.change(await screen.findByLabelText('Tên ngữ liệu'), {
-    target: { value: 'New text' },
+  fireEvent.change(await screen.findByLabelText('Đoạn đọc tham khảo của hoạt động'), {
+    target: { value: '1. I am An.\n2. I study English.' },
   });
-  fireEvent.change(
-    screen.getByLabelText('Các câu trong ngữ liệu · mỗi dòng một câu'),
-    { target: { value: 'I am An.\nI study English.' } },
-  );
   fireEvent.click(screen.getByRole('button', { name: 'Lưu nháp bài học' }));
   await waitFor(() => expect(authoringApi.save).toHaveBeenCalled());
-  expect(vi.mocked(authoringApi.save).mock.calls[0][2].centralText).toEqual({
-    title: 'New text',
-    notes: [],
-    sentences: [
-      { number: 1, text: 'I am An.' },
-      { number: 2, text: 'I study English.' },
-    ],
-  });
+  expect(vi.mocked(authoringApi.save).mock.calls[0][2].activities[0].readingContext)
+    .toBe('1. I am An.\n2. I study English.');
 });

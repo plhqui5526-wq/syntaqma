@@ -18,7 +18,6 @@ import { spacePath } from "./learning-space";
 import type { LearningSpace } from "./learning-space";
 import { heartStatus, learningApi } from "./api";
 import type { Lesson, Mutation, Progress } from "./api";
-import { CentralText } from "./LearningLayout";
 import { LessonActivity, LessonResult } from "./LessonActivity";
 import { readingDisclosure } from "../../../../api/src/learning/activity-presentation";
 import { useLessonTransition } from "./useLessonTransition";
@@ -104,7 +103,6 @@ function LessonWorkspace({
   const { transition, phase, fading } = useLessonTransition();
   const [attempt, setAttempt] = useState(0);
   const [storageAvailable, setStorageAvailable] = useState(true);
-  const [mode, setMode] = useState<"activity" | "text">("activity");
   const [reviewing, setReviewing] = useState(false);
   const requestBusy = useRef(false);
   const pending = useRef<Mutation | null>(null);
@@ -321,7 +319,6 @@ function LessonWorkspace({
       ? !Array.isArray(value) || value.length !== activity.groups?.length
       : typeof value !== "string" || !value.trim();
   const canCheck =
-    mode === "activity" &&
     !finished &&
     !isReading &&
     isCurrentTurn &&
@@ -329,10 +326,6 @@ function LessonWorkspace({
 
   function next() {
     if (!activity || !lesson || !progress || (canCheck && heartsEmpty)) return;
-    if (mode === "text") {
-      transition(() => setMode("activity"));
-      return;
-    }
     if (isReading && !progress.awaitingContinue && disclosure.next !== null) {
       void mutate("reading-reveal", activity.id);
       return;
@@ -405,65 +398,6 @@ function LessonWorkspace({
         </div>
       </div>
 
-      {lesson && progress && !finished && (
-        <div
-          className={styles.tabs}
-          role="tablist"
-          aria-label="Chế độ học"
-          onKeyDown={(event) => {
-            if (
-              busy ||
-              fading ||
-              !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)
-            )
-              return;
-            event.preventDefault();
-            const nextMode =
-              event.key === "Home"
-                ? "activity"
-                : event.key === "End"
-                  ? "text"
-                  : mode === "activity"
-                    ? "text"
-                    : "activity";
-            event.currentTarget
-              .querySelector<HTMLButtonElement>(`#${nextMode}-tab`)
-              ?.focus();
-            if (mode !== nextMode) transition(() => setMode(nextMode));
-          }}
-        >
-          <button
-            role="tab"
-            id="activity-tab"
-            aria-controls="activity-panel"
-            aria-selected={mode === "activity"}
-            tabIndex={mode === "activity" ? 0 : -1}
-            disabled={busy}
-            aria-disabled={fading || undefined}
-            onClick={() => {
-              if (!fading && mode !== "activity")
-                transition(() => setMode("activity"));
-            }}
-          >
-            Hoạt động
-          </button>
-          <button
-            role="tab"
-            id="text-tab"
-            aria-controls="text-panel"
-            aria-selected={mode === "text"}
-            tabIndex={mode === "text" ? 0 : -1}
-            disabled={busy}
-            aria-disabled={fading || undefined}
-            onClick={() => {
-              if (!fading && mode !== "text") transition(() => setMode("text"));
-            }}
-          >
-            Ngữ liệu
-          </button>
-        </div>
-      )}
-
       <main className={styles.body}>
         {heartsEmpty && !finished && (
           <p className={styles.heartNotice}>
@@ -503,28 +437,8 @@ function LessonWorkspace({
                   Xem lại bài
                 </Button>
               </section>
-            ) : mode === "text" ? (
-              <section
-                role="tabpanel"
-                id="text-panel"
-                aria-labelledby="text-tab"
-                className={styles.passage}
-              >
-                <CentralText
-                  text={lesson.centralText}
-                  references={activity.references}
-                />
-                <details>
-                  <summary>Hướng dẫn hoạt động</summary>
-                  <p>{lesson.notes}</p>
-                </details>
-              </section>
             ) : (
-              <section
-                role="tabpanel"
-                id="activity-panel"
-                aria-labelledby="activity-tab"
-              >
+              <section>
                 <LessonActivity
                   activity={activity}
                   pages={pages}
@@ -539,6 +453,7 @@ function LessonWorkspace({
                   onChange={(nextValue) => storeDrafts({ ...drafts, [activity.id]: nextValue })}
                   onCheck={() => { if (canCheck && !empty && !locked) next(); }}
                 />
+                {lesson.notes && <details><summary>Ghi chú bài học</summary><p className={styles.reading}>{lesson.notes}</p></details>}
                 {!storageAvailable && Object.keys(drafts).length > 0 && (
                   <p className={styles.storageWarning}>
                     Chưa lưu được bản nháp trong tab. Hãy giữ trang mở cho đến
@@ -558,8 +473,7 @@ function LessonWorkspace({
               {feedback ? (
                 <LessonResult feedback={feedback} />
               ) : (
-                !finished &&
-                mode === "activity" && (
+                !finished && (
                   <button
                     className={styles.back}
                     disabled={
@@ -593,9 +507,7 @@ function LessonWorkspace({
               >
                 {busy
                   ? "Đang lưu…"
-                  : mode === "text"
-                    ? "Về hoạt động"
-                    : canCheck
+                  : canCheck
                       ? "Kiểm tra"
                       : "Tiếp tục"}
               </button>

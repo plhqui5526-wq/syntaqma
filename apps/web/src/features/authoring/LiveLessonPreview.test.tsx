@@ -7,7 +7,7 @@ import type { DraftActivity } from './api';
 const reading: DraftActivity = {
   id: 'read', kind: 'reading', title: 'Lý thuyết', prompt: '', markupVersion: 1,
   paragraphs: ['**Chủ ngữ**\n---\n[I am a student.]', 'Trang hai'],
-  accepted: [], options: [], groups: [], references: [],
+  accepted: [], options: [], groups: [],
 };
 
 afterEach(() => {

@@ -19,7 +19,8 @@ import { jsonValue } from '../learning/learning.contracts.js';
 import { kinds, readiness } from './authoring.validation.js';
 import type { LessonDraft } from './authoring.validation.js';
 import { publishLesson } from './publication.js';
-import { readLessonSource } from './lesson-source.js';
+import { readLessonSnapshot } from './lesson-snapshot.js';
+import { matchesLessonSource, readLessonSource } from './lesson-source.js';
 import type { LessonSource } from './lesson-source.js';
 
 type StoredLessonDraft = LessonDraft & { source?: LessonSource };
@@ -110,19 +111,24 @@ export class AuthoringService {
       if (lessonId && !published)
         throw new NotFoundException('Bài học nguồn không thuộc Unit hiện hành.');
       if (published) {
-        const [[ongoing]] = await c.execute<RowDataPacket[]>(
-          `SELECT b.maBanNhap AS id FROM BanNhapBaiHoc b
+        const [ongoing] = await c.execute<RowDataPacket[]>(
+          `SELECT b.maBanNhap AS id,b.hocPhanDichId,b.noiDungBienSoan FROM BanNhapBaiHoc b
            JOIN HocPhan h ON h.maHocPhan=b.hocPhanDichId
            JOIN PhienBanKhoaHoc p ON p.maPhienBanKhoaHoc=h.phienBanKhoaHocId
            WHERE b.nguoiSoanId=? AND p.khoaHocId=? AND h.maCongKhai=?
              AND b.trangThai IN ('BanNhap','CanChinhSua','ChoDuyet','DaPheDuyet')
-             AND JSON_UNQUOTE(JSON_EXTRACT(b.noiDungBienSoan,'$.source.fingerprint'))=?
+             AND JSON_UNQUOTE(JSON_EXTRACT(b.noiDungBienSoan,'$.source.number'))=?
+             AND JSON_EXTRACT(b.noiDungBienSoan,'$.source.order')=?
              AND NOT EXISTS (SELECT 1 FROM LanGuiDuyetBaiHoc s JOIN XuatBanBaiHoc x ON x.lanGuiDuyetId=s.maLanGuiDuyet
                WHERE s.banNhapBaiHocId=b.maBanNhap)
-           ORDER BY b.thoiDiemCapNhat DESC,b.maBanNhap LIMIT 1`,
-          [actor, unit.khoaHocId, unit.code, published.source.fingerprint],
+           ORDER BY b.thoiDiemCapNhat DESC,b.maBanNhap`,
+          [actor, unit.khoaHocId, unit.code, published.source.number, published.source.order],
         );
-        if (ongoing) return ongoing.id as string;
+        for (const draft of ongoing) {
+          const saved = draftSource(draft);
+          if (saved && await matchesLessonSource(c, draft.hocPhanDichId, saved, published.source))
+            return draft.id as string;
+        }
       }
       const data: StoredLessonDraft = published
         ? { ...published.data, source: published.source }
@@ -165,39 +171,10 @@ export class AuthoringService {
     );
     if (editor && !history.length)
       throw new NotFoundException('Bài chưa được gửi duyệt.');
-    const [texts] = await c.execute<RowDataPacket[]>(
-      'SELECT tieuDe AS title,cacCau AS sentences FROM NguLieuHocPhan WHERE hocPhanId=?',
-      [row.hocPhanDichId],
-    );
-    const submitted = editor
-      ? jsonValue<{
-          data: LessonDraft;
-          source?: LessonSource;
-          centralText?: {
-            title: string;
-            sentences: { number: number; text: string }[];
-          };
-        }>(history[0].snapshot)
-      : null;
-    const sourceText =
-      submitted?.centralText ??
-      (texts[0]
-        ? {
-            title: texts[0].title,
-            sentences: jsonValue<{ number: number; text: string }[]>(
-              texts[0].sentences,
-            ),
-          }
-        : { title: '', sentences: [] });
-    const data = editor
-      ? submitted!.data
-      : await this.draftData(c, row);
-    if (!data)
-      throw new ConflictException(
-        'Bản nháp cũ cần chuyển đổi trước khi biên soạn.',
-      );
-    const source = editor ? submitted!.source : draftSource(row);
-    const centralText = data.centralText ?? sourceText;
+    const submitted = editor ? readLessonSnapshot(history[0].snapshot) : null;
+    const data = submitted ? submitted.data : await this.draftData(c, row);
+    if (!data) throw new ConflictException('Bản nháp cũ cần chuyển đổi trước khi biên soạn.');
+    const source = submitted ? submitted.source : draftSource(row);
     const [targets] = await c.execute<RowDataPacket[]>(
       `SELECT k.khongGian AS space,k.tenKhoaHoc AS course,h.thuTu AS number,h.tenHocPhan AS title
        FROM HocPhan h JOIN PhienBanKhoaHoc p ON p.maPhienBanKhoaHoc=h.phienBanKhoaHocId
@@ -211,11 +188,8 @@ export class AuthoringService {
       unitId: row.hocPhanDichId,
       target: targets[0] ?? null,
       data,
-      centralText,
       source: source ?? null,
-      canSetCentralText:
-        !source && targets[0]?.space === 'practice' && !sourceText.sentences.length,
-      issues: readiness(data, centralText.sentences.length, !source?.objectiveWasMissing),
+      issues: readiness(data, !source?.objectiveWasMissing),
       history: history.map((item) => ({
         id: String(item.id),
         attempt: Number(item.attempt),
@@ -224,7 +198,7 @@ export class AuthoringService {
         publishedAt: item.publishedAt as Date | null,
         lessonId: item.lessonId as string | null,
         submittedAt: item.submittedAt as Date,
-        data: jsonValue<{ data: LessonDraft }>(item.snapshot).data,
+        data: readLessonSnapshot(item.snapshot).data,
       })),
     };
   }
@@ -246,7 +220,6 @@ export class AuthoringService {
       [row.maBanNhap],
     );
     return {
-      ...(stored?.centralText ? { centralText: stored.centralText } : {}),
       title: row.tieuDe,
       description: row.moTa ?? '',
       objective: row.mucTieuBaiHoc,
@@ -263,13 +236,6 @@ export class AuthoringService {
       await requireWorkPermission(c, actor, 'BIEN_SOAN_NOI_DUNG');
       const row = await this.row(c, actor, id, false, true);
       const source = draftSource(row);
-      if (input.data.centralText) {
-        const current = await this.view(c, row);
-        if (!current.canSetCentralText)
-          throw new BadRequestException(
-            'Ngữ liệu đã được cố định cho Unit này.',
-          );
-      }
       if (row.khoaLanLuu === input.key) {
         if (
           row.phienBanChinhSua === input.revision + 1 &&
@@ -292,10 +258,7 @@ export class AuthoringService {
           input.data.description,
           input.data.objective,
           input.data.minutes,
-          JSON.stringify({
-            ...(source ? { source } : {}),
-            ...(input.data.centralText ? { centralText: input.data.centralText } : {}),
-          }),
+          JSON.stringify(source ? { source } : {}),
           input.key,
           id,
         ],
@@ -337,13 +300,6 @@ export class AuthoringService {
       )
         throw new ConflictException('Bản nháp đã đổi hoặc đã gửi duyệt.');
       if (state.issues.length) throw new BadRequestException(state.issues);
-      if (
-        state.target?.space === 'practice' &&
-        !state.centralText.sentences.length
-      )
-        throw new BadRequestException(
-          'Cần nhập ngữ liệu trung tâm cho Unit Practice.',
-        );
       const submissionId = randomUUID();
       await c.execute(
         'INSERT INTO LanGuiDuyetBaiHoc (maLanGuiDuyet,banNhapBaiHocId,nguoiGuiId,soLanGui,phienBanChinhSua,phienBanHoatDong,banChup) VALUES (?,?,?,?,?,?,?)',
@@ -354,7 +310,7 @@ export class AuthoringService {
           state.history.length + 1,
           row.phienBanChinhSua,
           row.phienBanHoatDong,
-          JSON.stringify({ data: state.data, centralText: state.centralText, source: state.source ?? undefined }),
+          JSON.stringify({ data: state.data, source: state.source ?? undefined }),
         ],
       );
       await enqueueJob(c, 'lesson', submissionId);
@@ -426,7 +382,7 @@ export class AuthoringService {
         );
       if (!isDeepStrictEqual(state.source, draftSource(row) ?? null))
         throw new ConflictException('Nguồn bài học không khớp bản đã duyệt.');
-      const result = await publishLesson(c, row.hocPhanDichId, last.data, state.centralText, state.source ?? undefined);
+      const result = await publishLesson(c, row.hocPhanDichId, last.data, state.source ?? undefined);
       await c.execute(
         'INSERT INTO XuatBanBaiHoc (maXuatBan,lanGuiDuyetId,baiHocId,nguoiXuatBanId) VALUES (?,?,?,?)',
         [randomUUID(), last.id, result.lessonId, actor],

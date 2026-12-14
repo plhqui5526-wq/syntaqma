@@ -33,7 +33,7 @@ const lesson: Lesson = {
   unitNumber: 1,
   contentVersion: "content:lesson",
   notes: "",
-  centralText: { title: "", sentences: [], notes: [] },
+
   activities: [
     { id: "content:q", title: "Fill", kind: "fill", prompt: "A ___" },
   ],

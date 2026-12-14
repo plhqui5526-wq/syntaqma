@@ -1,5 +1,4 @@
 import type { Workspace } from './api';
-import { CentralText } from '../learning/LearningLayout';
 import styles from './Writing.module.css';
 
 export function WritingBrief({ task }: { task: Workspace['task'] }) {
@@ -35,10 +34,12 @@ export function WritingBrief({ task }: { task: Workspace['task'] }) {
           Số từ: {task.minWords ?? 0}–{task.maxWords ?? 'không giới hạn'}.
         </p>
       )}
-      <details>
-        <summary>Ngữ liệu trung tâm · {task.centralText.title}</summary>
-        <CentralText text={task.centralText} />
-      </details>
+      {task.readingContext && (
+        <details>
+          <summary>Đoạn đọc tham khảo</summary>
+          <p className={styles.preserved}>{task.readingContext}</p>
+        </details>
+      )}
     </aside>
   );
 }

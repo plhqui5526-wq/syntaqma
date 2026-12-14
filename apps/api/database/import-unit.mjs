@@ -87,15 +87,15 @@ export async function importUnit(connection, content, { rubricId = null } = {}) 
     if (course.maKhoaHoc !== courseId)
       throw new Error('Mã khóa học đang thuộc dữ liệu khác; không tự ghi đè.');
     const [existing] = await connection.execute(
-      'SELECT nguon FROM NguLieuHocPhan WHERE hocPhanId = ?',
+      'SELECT nguonNhap FROM HocPhan WHERE maHocPhan = ?',
       [unitId],
     );
     if (existing.length) {
       const source =
-        typeof existing[0].nguon === 'string'
-          ? JSON.parse(existing[0].nguon)
-          : existing[0].nguon;
-      if (source.packageChecksum !== checksum)
+        typeof existing[0].nguonNhap === 'string'
+          ? JSON.parse(existing[0].nguonNhap)
+          : existing[0].nguonNhap;
+      if (source?.packageChecksum !== checksum)
         throw new Error(
           'Nội dung đã nhập khác gói hiện tại. Hãy tạo phiên bản mới để giữ tiến độ.',
         );
@@ -108,31 +108,23 @@ export async function importUnit(connection, content, { rubricId = null } = {}) 
       [versionId, courseId, content.version],
     );
     await connection.execute(
-      `INSERT INTO HocPhan (maHocPhan, phienBanKhoaHocId, maCongKhai, tenHocPhan, thuTu) VALUES (?, ?, ?, ?, ?)`,
+      `INSERT INTO HocPhan (maHocPhan, phienBanKhoaHocId, maCongKhai, tenHocPhan, thuTu, nguonNhap) VALUES (?, ?, ?, ?, ?, ?)`,
       [
         unitId,
         versionId,
         content.unit.id,
         content.unit.title,
         content.unit.number,
-      ],
-    );
-    await connection.execute(
-      `INSERT INTO NguLieuHocPhan (maNguLieu, hocPhanId, phienBanNoiDung, tieuDe, cacCau, thongTinBoSung, nguon) VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [
-        `${unitId}:text`,
-        unitId,
-        content.version,
-        content.unit.centralText.title,
-        JSON.stringify(content.unit.centralText.sentences),
-        JSON.stringify(content.unit.notes),
         JSON.stringify({ ...content.source, packageChecksum: checksum }),
       ],
     );
+    const { title, sentences } = content.unit.centralText;
+    const readingContext = [title, ...sentences.map(({ number, text }) => `${number}. ${text}`), ...content.unit.notes]
+      .filter(Boolean).join('\n');
     const task = content.unit.writingTask;
     await connection.execute(
-      `INSERT INTO DeBaiViet (maDeBai, khoaHocId, hocPhanId, maCongKhai, tieuDe, deBai, huongDan, soCauToiThieu, soCauToiDa, yeuCau, boTieuChiDanhGiaId, thoiDiemCapNhat)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(3))`,
+      `INSERT INTO DeBaiViet (maDeBai, khoaHocId, hocPhanId, maCongKhai, tieuDe, deBai, huongDan, soCauToiThieu, soCauToiDa, yeuCau, boTieuChiDanhGiaId, doanThamKhao, thoiDiemCapNhat)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(3))`,
       [
         `${unitId}:writing`,
         courseId,
@@ -145,6 +137,7 @@ export async function importUnit(connection, content, { rubricId = null } = {}) 
         task.maxSentences,
         JSON.stringify(task.requirements),
         rubricId,
+        readingContext,
       ],
     );
     for (const [index, lesson] of content.lessons.entries()) {
@@ -168,7 +161,10 @@ export async function importUnit(connection, content, { rubricId = null } = {}) 
       for (const [position, activity] of lesson.activities.entries()) {
         const activityId = `${lessonId}:${activity.id}`;
         // Never put answer keys in the public JSON column.
-        const { answer, ...publicContent } = activity;
+        const { answer, references, ...publicContent } = activity;
+        publicContent.readingContext = references?.length
+          ? `${readingContext}\nCác câu đang được khai thác: ${references.join(', ')}.`
+          : readingContext;
         await connection.execute(
           `INSERT INTO HoatDongBaiHoc (maHoatDong, baiHocId, maCongKhai, loaiHoatDong, tieuDe, huongDan, noiDungCongKhai, thuTu)
           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,

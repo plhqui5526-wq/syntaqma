@@ -11,16 +11,10 @@ export const draftActivity = z.object({
   options: z.array(option),
   groups: z.array(option),
   accepted: z.array(z.string()),
-  references: z.array(z.number()),
+  readingContext: z.string().optional(),
   explanation: z.string().optional(),
 });
-const centralTextDraft = z.object({
-  title: z.string(),
-  sentences: z.array(z.object({ number: z.number(), text: z.string() })),
-  notes: z.array(z.string()),
-});
 export const lessonDraft = z.object({
-  centralText: centralTextDraft.optional(),
   title: z.string(),
   objective: z.string(),
   description: z.string(),
@@ -45,12 +39,7 @@ const detail = z.object({
     .optional(),
   data: lessonDraft,
   source: z.object({ lessonId: z.string(), title: z.string(), number: z.string(), version: z.string() }).nullable().optional(),
-  centralText: z.object({
-    title: z.string(),
-    sentences: z.array(z.object({ number: z.number(), text: z.string() })),
-  }),
   issues: z.array(z.string()),
-  canSetCentralText: z.boolean().optional(),
   history: z.array(
     z.object({
       id: z.string(),

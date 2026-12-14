@@ -312,7 +312,6 @@ function DraftEditor({
   const editable =
     !editor && ['BanNhap', 'CanChinhSua'].includes(server.status);
   const shownData = !editor && !editable ? server.data : data;
-  const shownText = shownData.centralText ?? server.centralText;
   const hasDraftChanges =
     !editor && JSON.stringify(data) !== JSON.stringify(server.data);
   let recoveryData = null;
@@ -533,65 +532,9 @@ function DraftEditor({
       )}
       <div className={styles.authoringGrid}>
         <aside className={`${workStyles.panel} ${styles.brief}`}>
-          <details>
-            <summary>Ngữ liệu trung tâm · {shownText.title}</summary>
-            {shownText.sentences.map((s) => (
-              <p key={s.number}>
-                [{s.number}] {s.text}
-              </p>
-            ))}
-          </details>
           {editable ? (
             <fieldset disabled={busy}>
               <legend>Thông tin bài học</legend>
-              {server.canSetCentralText && (
-                <fieldset>
-                  <legend>Ngữ liệu trung tâm của Unit</legend>
-                  <label>
-                    Tên ngữ liệu
-                    <Input
-                      maxLength={250}
-                      value={data.centralText?.title ?? ''}
-                      onChange={(event) =>
-                        change({
-                          ...data,
-                          centralText: {
-                            title: event.target.value,
-                            sentences: data.centralText?.sentences ?? [],
-                            notes: data.centralText?.notes ?? [],
-                          },
-                        })
-                      }
-                    />
-                  </label>
-                  <label>
-                    Các câu trong ngữ liệu · mỗi dòng một câu
-                    <Textarea
-                      value={
-                        data.centralText?.sentences
-                          .map((s) => s.text)
-                          .join('\n') ?? ''
-                      }
-                      onChange={(event) =>
-                        change({
-                          ...data,
-                          centralText: {
-                            title: data.centralText?.title ?? '',
-                            notes: data.centralText?.notes ?? [],
-                            sentences: event.target.value
-                              .split('\n')
-                              .map((text, i) => ({ number: i + 1, text })),
-                          },
-                        })
-                      }
-                    />
-                  </label>
-                  <p>
-                    Ngữ liệu được duyệt cùng bài học đầu tiên và dùng chung cho
-                    các bài trong Unit.
-                  </p>
-                </fieldset>
-              )}
               <label>
                 Tên bài học
                 <Input
@@ -670,7 +613,6 @@ function DraftEditor({
                   options: [],
                   groups: [],
                   accepted: [],
-                  references: [],
                 };
                 change({
                   ...data,
@@ -727,7 +669,6 @@ function DraftEditor({
                     <ActivityEditor
                       key={activity.id}
                       activity={activity}
-                      text={shownText}
                       onChange={updateActivity}
                     />
                   </fieldset>

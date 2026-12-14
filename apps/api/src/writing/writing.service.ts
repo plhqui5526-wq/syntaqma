@@ -217,6 +217,14 @@ export class WritingService {
         WHERE n.hoSoBaiVietId = ? ORDER BY n.soLanNop DESC`,
       [id],
     );
+    const { centralText, ...task } = jsonValue<Record<string, unknown> & {
+      centralText?: { title: string; sentences: { number: number; text: string }[]; notes?: string[] };
+    }>(row.anhChupDeBai);
+    const oldPassage = centralText?.sentences.length ? [
+      centralText.title,
+      ...centralText.sentences.map(({ number, text }) => `${number}. ${text}`),
+      ...(centralText.notes ?? []),
+    ].filter(Boolean).join('\n') : null;
     return {
       id,
       revision: row.phienBanChinhSua,
@@ -225,7 +233,8 @@ export class WritingService {
       outline: row.danY ?? '',
       updatedAt: row.thoiDiemCapNhat,
       task: {
-        ...jsonValue<Record<string, unknown>>(row.anhChupDeBai),
+        ...task,
+        readingContext: task.readingContext ?? oldPassage,
         id: row.deBaiId as string,
         courseId: context.courseId as string,
       },

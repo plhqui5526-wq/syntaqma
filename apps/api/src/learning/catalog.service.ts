@@ -104,13 +104,11 @@ export class CatalogService {
       h.maCongKhai AS unitId, h.tenHocPhan AS unitTitle, h.thuTu AS unitNumber,
       b.maBaiHoc AS lessonId, b.maCongKhai AS lessonLegacyId, b.soBaiHoc AS lessonNumber, b.tieuDe AS lessonTitle,
       b.thoiLuongDuKienPhut AS estimatedMinutes, b.trangThai AS lessonState, t.trangThai AS progressStatus,
-      n.tieuDe AS textTitle, n.cacCau AS sentences, n.thongTinBoSung AS textNotes,
       d.maDeBai AS writingId, d.maCongKhai AS writingLegacyId, d.tieuDe AS writingTitle, w.trangThai AS writingStatus,
-      d.deBai AS writingPrompt, d.huongDan AS writingInstructions, d.yeuCau AS requirements, d.soCauToiThieu AS minSentences, d.soCauToiDa AS maxSentences
+      d.deBai AS writingPrompt, d.doanThamKhao AS readingContext, d.huongDan AS writingInstructions, d.yeuCau AS requirements, d.soCauToiThieu AS minSentences, d.soCauToiDa AS maxSentences
       FROM KhoaHoc k JOIN PhienBanKhoaHoc p ON p.khoaHocId = k.maKhoaHoc
       JOIN HocPhan h ON h.phienBanKhoaHocId = p.maPhienBanKhoaHoc
       LEFT JOIN BaiHoc b ON b.hocPhanId = h.maHocPhan
-      JOIN NguLieuHocPhan n ON n.hocPhanId = h.maHocPhan
       LEFT JOIN DeBaiViet d ON d.hocPhanId = h.maHocPhan AND d.hienThi = true
       LEFT JOIN HoSoBaiViet w ON w.deBaiId = d.maDeBai AND w.nguoiHocId = ?
       LEFT JOIN HanhTrinhHocTap j ON j.phienBanKhoaHocId = p.maPhienBanKhoaHoc AND j.taiKhoanId = ?
@@ -128,7 +126,6 @@ export class CatalogService {
       id: string;
       title: string;
       number: number;
-      centralText: Lesson['centralText'];
       writingTask: {
         id: string;
         legacyId: string;
@@ -138,6 +135,7 @@ export class CatalogService {
         prompt: string;
         instructions: string;
         requirements: string[];
+        readingContext: string | null;
         minSentences: number | null;
         maxSentences: number | null;
       } | null;
@@ -176,9 +174,6 @@ export class CatalogService {
         .filter(
           (row) =>
             row.lessonState === 'SanSang' &&
-            jsonValue<{ text: string }[]>(row.sentences).some((sentence) =>
-              typeof sentence?.text === 'string' && sentence.text.trim(),
-            ) &&
             (space === 'practice' || Boolean(row.writingPrompt?.trim())),
         )
         .map((row) => JSON.stringify([row.courseId, row.unitId])),
@@ -201,11 +196,6 @@ export class CatalogService {
           id: row.unitId,
           title: row.unitTitle,
           number: row.unitNumber,
-          centralText: {
-            title: row.textTitle,
-            sentences: jsonValue(row.sentences),
-            notes: jsonValue(row.textNotes),
-          },
           writingTask: row.writingPrompt
             ? {
                 id: row.writingId,
@@ -214,6 +204,7 @@ export class CatalogService {
                 access: 'locked',
                 status: row.writingStatus,
                 prompt: row.writingPrompt,
+                readingContext: row.readingContext,
                 instructions: row.writingInstructions ?? '',
                 requirements: jsonValue(row.requirements),
                 minSentences: row.minSentences,
@@ -295,7 +286,6 @@ export class CatalogService {
           courseTitle: course.title,
           unitTitle: unit.title,
           unitNumber: unit.number,
-          centralText: unit.centralText,
         };
       }
     }
@@ -331,11 +321,10 @@ export class CatalogService {
     id = identity.lesson.id;
     const [rows] = await this.database.getPool().execute<RowDataPacket[]>(
       `SELECT b.*, h.maCongKhai AS unitPublicId,
-      k.khongGian AS space, k.maKhoaHoc AS coursePublicId, k.tenKhoaHoc AS courseTitle, h.tenHocPhan AS unitTitle, h.thuTu AS unitNumber,
-      n.tieuDe AS textTitle, n.cacCau AS sentences, n.thongTinBoSung AS textNotes
+      k.khongGian AS space, k.maKhoaHoc AS coursePublicId, k.tenKhoaHoc AS courseTitle, h.tenHocPhan AS unitTitle, h.thuTu AS unitNumber
       FROM BaiHoc b JOIN HocPhan h ON h.maHocPhan = b.hocPhanId
       JOIN PhienBanKhoaHoc p ON p.maPhienBanKhoaHoc = h.phienBanKhoaHocId
-      JOIN KhoaHoc k ON k.maKhoaHoc = p.khoaHocId JOIN NguLieuHocPhan n ON n.hocPhanId = h.maHocPhan
+      JOIN KhoaHoc k ON k.maKhoaHoc = p.khoaHocId
       WHERE b.maBaiHoc = ? AND b.trangThai = 'SanSang' AND k.hienThi = true AND p.trangThai = 'DaXuatBan'`,
       [id],
     );
@@ -363,11 +352,6 @@ export class CatalogService {
       contentVersion: id,
       identity,
       notes: row.moTa ?? '',
-      centralText: {
-        title: row.textTitle,
-        sentences: jsonValue(row.sentences),
-        notes: jsonValue(row.textNotes),
-      },
       activities: activities.map((activity) => {
         const content = jsonValue<Activity>(activity.noiDungCongKhai);
         return {
@@ -381,7 +365,7 @@ export class CatalogService {
             content.kind === 'reading'
               ? readingPages(content.paragraphs, content.markupVersion)
               : undefined,
-          references: content.references,
+          readingContext: content.readingContext,
           options: content.options,
           groups: content.groups,
         };

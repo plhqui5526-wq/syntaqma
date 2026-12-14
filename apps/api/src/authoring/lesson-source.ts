@@ -46,7 +46,7 @@ function draftActivity(row: PublishedActivity, index: number): DraftActivity {
     options: content.options ?? [],
     groups: content.groups ?? [],
     accepted: jsonValue<ActivityPolicy | null>(row.dapAn)?.accepted ?? [],
-    references: content.references ?? [],
+    ...(content.readingContext ? { readingContext: content.readingContext } : {}),
     ...(explanation !== undefined ? { explanation } : {}),
   };
 }
@@ -61,11 +61,9 @@ export async function readLessonSource(
     `SELECT b.maBaiHoc AS id,b.soBaiHoc AS number,b.thuTu AS position,b.tieuDe AS title,
       b.moTa AS description,b.thoiLuongDuKienPhut AS minutes,
       p.maPhienBanKhoaHoc AS versionId,p.soPhienBan AS version,
-      t.tieuDe AS textTitle,t.cacCau AS sentences,t.thongTinBoSung AS textNotes,
       m.tongSoMuc AS masteryItems,m.nguongDat AS masteryThreshold
     FROM BaiHoc b JOIN HocPhan h ON h.maHocPhan=b.hocPhanId
     JOIN PhienBanKhoaHoc p ON p.maPhienBanKhoaHoc=h.phienBanKhoaHocId
-    LEFT JOIN NguLieuHocPhan t ON t.hocPhanId=h.maHocPhan
     LEFT JOIN ChinhSachThongThaoBaiHoc m ON m.baiHocId=b.maBaiHoc
     WHERE b.hocPhanId=? AND b.trangThai='SanSang'
       AND ${byId ? 'b.maBaiHoc=?' : 'b.soBaiHoc=? AND b.thuTu=?'} LIMIT 2 FOR SHARE`,
@@ -92,7 +90,6 @@ export async function readLessonSource(
   // Clone changes identifiers, but keeps the slot, teaching text and grading policy.
   const fingerprint = createHash('sha256').update(JSON.stringify([
     row.number, row.position, row.title, row.description, row.minutes,
-    row.textTitle, jsonValue(row.sentences), jsonValue(row.textNotes),
     row.masteryItems, row.masteryThreshold,
     activities.map(({ noiDungCongKhai, dapAn, phanHoi, ...fields }) => ({
       ...fields, noiDungCongKhai: jsonValue(noiDungCongKhai), dapAn: jsonValue(dapAn), phanHoi,
@@ -100,8 +97,17 @@ export async function readLessonSource(
   ])).digest('hex');
   const source: LessonSource = {
     lessonId: row.id, title: row.title, number: row.number, order: row.position,
-    versionId: row.versionId, version: row.version, fingerprint,
+    versionId: row.versionId, version: row.version, fingerprint: `activities:${fingerprint}`,
     objectiveWasMissing: !data.objective.trim(),
   };
   return { source, data, activities, description: row.description as string | null };
+}
+
+export async function matchesLessonSource(c: PoolConnection, unitId: string, saved: LessonSource, current: LessonSource) {
+  if (saved.fingerprint === current.fingerprint) return true;
+  if (!/^[a-f0-9]{64}$/.test(saved.fingerprint)) return false;
+  // Legacy snapshots retain their original digest. Compare the immutable source lesson
+  // with the latest slot using the new representation on both sides.
+  const original = await readLessonSource(c, unitId, { id: saved.lessonId });
+  return original?.source.versionId === saved.versionId && original.source.fingerprint === current.fingerprint;
 }

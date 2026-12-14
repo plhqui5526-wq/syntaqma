@@ -6,7 +6,7 @@ import { unitTone } from "./learning-space";
 import type { LearningSpace } from "./learning-space";
 import { learningApi } from "./api";
 import type { Catalog } from "./api";
-import { CentralText, LearningLayout } from "./LearningLayout";
+import { LearningLayout } from "./LearningLayout";
 import { LessonTrail } from "./LessonTrail";
 import styles from "./Learning.module.css";
 import courseStyles from "./CourseCatalog.module.css";
@@ -201,14 +201,7 @@ function CatalogContent({ space }: { space: LearningSpace }) {
                       /{unit.lessons.length} bài hoàn thành
                     </p>
                   </div>
-                  {unit.centralText.title && (
-                    <details>
-                      <summary>
-                        Ngữ liệu trung tâm · {unit.centralText.title}
-                      </summary>
-                      <CentralText text={unit.centralText} />
-                    </details>
-                  )}
+
                   {!unit.lessons.length && (
                     <p>Chưa có bài học được công bố trong Unit này.</p>
                   )}

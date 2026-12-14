@@ -32,6 +32,12 @@ export function LessonActivity({
           : <LessonText text={activity.title} version={version} />}
       </p>
       <h1><LessonText text={reading ? activity.title : (activity.prompt ?? '')} version={version} /></h1>
+      {activity.readingContext && (
+        <details key={activity.id}>
+          <summary>Đoạn đọc tham khảo</summary>
+          <p className={styles.reading}>{activity.readingContext}</p>
+        </details>
+      )}
       {reading ? (
         version === 1 ? (
           <RevealedReading key={activity.id + ':' + part} disclosure={disclosure} />
