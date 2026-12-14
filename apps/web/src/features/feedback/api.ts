@@ -7,6 +7,7 @@ export const feedbackSchema = z.object({
   criteria: z.array(
     z.object({
       criterionId: z.string(),
+      levelId: z.string().optional(),
       score: z.number(),
       comment: z.string(),
     }),
@@ -47,6 +48,7 @@ const detail = z.object({
             description: z.string(),
             levels: z.array(
               z.object({
+                id: z.string().optional(),
                 score: z.number(),
                 label: z.string(),
                 description: z.string(),
@@ -105,7 +107,17 @@ export const feedbackApi = {
     return detail.parse(
       await request(
         `/api/feedback/submissions/${encodeURIComponent(id)}/draft`,
-        input,
+        {
+          ...input,
+          feedback: {
+            ...input.feedback,
+            criteria: input.feedback.criteria.map((criterion) =>
+              criterion.levelId
+                ? { criterionId: criterion.criterionId, levelId: criterion.levelId, comment: criterion.comment }
+                : criterion,
+            ),
+          },
+        },
       ),
     );
   },

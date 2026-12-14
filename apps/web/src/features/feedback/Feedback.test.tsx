@@ -24,6 +24,7 @@ const detail: FeedbackDetail = {
           description: 'Answer the task.',
           levels: [
             {
+              id: 'level-meets',
               score: 3,
               label: 'Đạt yêu cầu',
               description: 'Meets requirements.',
@@ -349,7 +350,7 @@ it('saves criterion and exact quote, then publishes only after confirmation', as
     target: { value: 'Add your goal' },
   });
   fireEvent.change(screen.getByLabelText('Mức đánh giá · Đáp ứng yêu cầu'), {
-    target: { value: '3' },
+    target: { value: 'level-meets' },
   });
   const text = screen.getByLabelText('Bài viết đã nộp') as HTMLTextAreaElement;
   text.setSelectionRange(0, 7);
@@ -366,7 +367,7 @@ it('saves criterion and exact quote, then publishes only after confirmation', as
   await waitFor(() =>
     expect(publish).toHaveBeenCalledWith('submission', 1, 'revise'),
   );
-  expect(save.mock.calls[0][1].feedback.criteria[0].score).toBe(3);
+  expect(save.mock.calls[0][1].feedback.criteria[0]).toMatchObject({ score: 3, levelId: 'level-meets' });
   expect(save.mock.calls[0][1].feedback.inline[0]).toMatchObject({
     start: 0,
     end: 7,

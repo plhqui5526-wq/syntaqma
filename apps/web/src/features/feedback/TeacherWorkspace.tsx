@@ -269,7 +269,16 @@ function ReviewEditor({
       const next = await feedbackApi.save(initial.id, {
         revision: server.review?.revision ?? 0,
         key: saveKey.current,
-        feedback: data,
+        feedback: {
+          ...data,
+          criteria: data.criteria.map((item) => {
+            if (item.levelId) return item;
+            const levels = server.task.rubric?.criteria
+              .find((criterion) => criterion.id === item.criterionId)?.levels
+              .filter((level) => level.score === item.score);
+            return levels?.length === 1 && levels[0].id ? { ...item, levelId: levels[0].id } : item;
+          }),
+        },
         ...(aiRunId !== (server.review?.aiRunId ?? null) ? { aiRunId } : {}),
       });
       setServer(next);
@@ -588,6 +597,9 @@ function ReviewEditor({
               const selected = visibleData.criteria.find(
                 (x) => x.criterionId === c.id,
               );
+              const matching = c.levels.filter((level) => level.score === selected?.score);
+              const selectedValue = selected?.levelId
+                ?? (matching.length === 1 ? matching[0].id ?? matching[0].score : '');
               return (
                 <section key={c.id}>
                   <h4>{c.title}</h4>
@@ -595,30 +607,29 @@ function ReviewEditor({
                   <label>
                     Mức đánh giá · {c.title}
                     <Select
-                      value={selected?.score ?? ''}
-                      onChange={(e) =>
+                      value={selectedValue}
+                      onChange={(e) => {
+                        const level = c.levels.find((candidate) =>
+                          (candidate.id ?? String(candidate.score)) === e.target.value);
                         change({
                           ...data,
                           criteria: [
                             ...visibleData.criteria.filter(
                               (x) => x.criterionId !== c.id,
                             ),
-                            ...(e.target.value
-                              ? [
-                                  {
-                                    criterionId: c.id,
-                                    score: Number(e.target.value),
-                                    comment: selected?.comment ?? '',
-                                  },
-                                ]
-                              : []),
+                            ...(level ? [{
+                              criterionId: c.id,
+                              ...(level.id ? { levelId: level.id } : {}),
+                              score: level.score,
+                              comment: selected?.comment ?? '',
+                            }] : []),
                           ],
-                        })
-                      }
+                        });
+                      }}
                     >
                       <option value="">Chưa chọn</option>
                       {c.levels.map((l) => (
-                        <option key={l.score} value={l.score}>
+                        <option key={l.id ?? l.score} value={l.id ?? l.score}>
                           {l.score} · {l.label} — {l.description}
                         </option>
                       ))}

@@ -4,14 +4,18 @@ export type Feedback = {
   strengths: string;
   priorities: string;
   overall: string;
-  criteria: { criterionId: string; score: number; comment: string }[];
+  criteria: { criterionId: string; levelId?: string; score: number; comment: string }[];
   inline: { start: number; end: number; quote: string; comment: string }[];
 };
+export type FeedbackDraft = Omit<Feedback, 'criteria'> & {
+  criteria: { criterionId: string; levelId?: string; score?: number; comment: string }[];
+};
+
 export function parseFeedback(value: unknown) {
   const input = value as {
     revision: number;
     key: string;
-    feedback: Feedback;
+    feedback: FeedbackDraft;
     aiRunId?: string | null;
   };
   const fail = () => {
@@ -49,7 +53,10 @@ export function parseFeedback(value: unknown) {
     if (
       !c ||
       !text(c.criterionId, 191) ||
-      !Number.isFinite(c.score) ||
+      (c.levelId === undefined
+        ? !Number.isFinite(c.score)
+        : !text(c.levelId, 191) || !c.levelId.trim() ||
+          (c.score !== undefined && !Number.isFinite(c.score))) ||
       !text(c.comment, 2000)
     )
       fail();
@@ -75,7 +82,8 @@ export function parseFeedback(value: unknown) {
       overall: data.overall,
       criteria: data.criteria.map((c) => ({
         criterionId: c.criterionId,
-        score: c.score,
+        ...(c.levelId !== undefined ? { levelId: c.levelId } : {}),
+        ...(c.score !== undefined ? { score: c.score } : {}),
         comment: c.comment,
       })),
       inline: data.inline.map((c) => ({

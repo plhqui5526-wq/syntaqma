@@ -11,9 +11,30 @@ import { isDeepStrictEqual } from 'node:util';
 import type { PoolConnection, RowDataPacket } from 'mysql2/promise';
 import { DatabaseService } from '../database/database.service.js';
 import { jsonValue } from '../learning/learning.contracts.js';
-import type { Feedback } from './feedback.validation.js';
+import type { Feedback, FeedbackDraft } from './feedback.validation.js';
 import { aiInputHash, type AiTask } from '../ai-feedback/ai-contract.js';
 import { readFeedback } from './feedback-content.js';
+
+type FrozenLevel = { id?: string; score: number; label: string; description: string };
+type FrozenTask = {
+  rubric: null | {
+    id: string;
+    criteria: { id: string; levels: FrozenLevel[] }[];
+  };
+};
+
+function orderedFeedback(feedback: Feedback): Feedback {
+  return {
+    ...feedback,
+    criteria: [...feedback.criteria].sort((a, b) => a.criterionId.localeCompare(b.criterionId)),
+  };
+}
+
+function matchesFrozenLevel(frozen: FrozenLevel, candidate: FrozenLevel) {
+  return frozen.score === candidate.score &&
+    (frozen.id ? frozen.id === candidate.id
+      : frozen.label === candidate.label && frozen.description === candidate.description);
+}
 
 @Injectable()
 export class FeedbackService {
@@ -61,19 +82,48 @@ export class FeedbackService {
       return this.present(c, row, review);
     });
   }
+  private async taskWithLevelIds(c: PoolConnection, task: FrozenTask) {
+    const rubric = task.rubric;
+    if (!rubric || rubric.criteria.every((criterion) => criterion.levels.every((level) => level.id))) {
+      return task;
+    }
+    const [levels] = await c.execute<(RowDataPacket & FrozenLevel & { criterionId: string })[]>(
+      `SELECT m.maMucDanhGia AS id, m.tieuChiId AS criterionId, m.diem AS score,
+              m.nhan AS label, m.moTa AS description
+       FROM MucDanhGia m JOIN TieuChiDanhGia t ON t.maTieuChi=m.tieuChiId
+       WHERE t.boTieuChiId=?`,
+      [rubric.id],
+    );
+    return {
+      ...task,
+      rubric: {
+        ...rubric,
+        criteria: rubric.criteria.map((criterion) => ({
+          ...criterion,
+          levels: criterion.levels.map((level) => {
+            if (level.id) return level;
+            const candidates = levels.filter((candidate) => candidate.criterionId === criterion.id &&
+              matchesFrozenLevel(level, candidate));
+            return candidates.length === 1 ? { ...level, id: candidates[0].id } : level;
+          }),
+        })),
+      },
+    };
+  }
+
   private async present(c: PoolConnection, row: RowDataPacket, review?: RowDataPacket) {
     return {
       id: row.maBaiNop,
       content: row.content,
       outline: row.outline ?? '',
-      task: jsonValue(row.anhChupDeBai),
+      task: await this.taskWithLevelIds(c, jsonValue<FrozenTask>(row.anhChupDeBai)),
       attempt: row.soLanNop,
       review: review
         ? {
             revision: review.phienBanChinhSua,
             status: review.trangThai,
             conclusion: review.ketLuan,
-            feedback: await readFeedback(c, review, row.content),
+            feedback: await readFeedback(c, review, row.content, true),
             aiRunId: review.goiYAIId ?? null,
           }
         : null,
@@ -85,24 +135,64 @@ export class FeedbackService {
     input: {
       revision: number;
       key: string;
-      feedback: Feedback;
+      feedback: FeedbackDraft;
       aiRunId?: string | null;
     },
   ) {
     return this.database.transaction(async (c) => {
       const { row, review, assignment } = await this.load(c, teacher, id, true);
-      const serialized = JSON.stringify(input.feedback);
+      const task = jsonValue<FrozenTask>(row.anhChupDeBai);
+      const ids = new Set<string>();
+      const criteria: Feedback['criteria'] = [];
+      const results: { criterionId: string; levelId: string; comment: string }[] = [];
+      for (const item of input.feedback.criteria) {
+        const criterion = task.rubric?.criteria.find((x) => x.id === item.criterionId);
+        const levelKey = item.levelId ?? item.score;
+        if (!task.rubric || !criterion || ids.has(item.criterionId) || levelKey === undefined)
+          throw new BadRequestException('Mức đánh giá không thuộc bộ tiêu chí của bài nộp.');
+        const [levels] = await c.execute<(RowDataPacket & FrozenLevel & { id: string })[]>(
+          `SELECT m.maMucDanhGia AS id, m.diem AS score, m.nhan AS label, m.moTa AS description
+           FROM MucDanhGia m JOIN TieuChiDanhGia t ON t.maTieuChi=m.tieuChiId
+           WHERE m.tieuChiId=? AND t.boTieuChiId=?
+             AND ${item.levelId ? 'm.maMucDanhGia' : 'm.diem'}=?`,
+          [item.criterionId, task.rubric.id, levelKey],
+        );
+        const level = levels[0];
+        const frozenMatch = level && criterion.levels.some((frozen) =>
+          item.levelId ? matchesFrozenLevel(frozen, level) : frozen.score === level.score);
+        if (!frozenMatch || !level || (item.score !== undefined && level.score !== item.score))
+          throw new BadRequestException('Mức đánh giá không thuộc bộ tiêu chí của bài nộp.');
+        if (levels.length !== 1)
+          throw new ConflictException('Không xác định được duy nhất mức đánh giá của bộ tiêu chí đã lưu.');
+        ids.add(item.criterionId);
+        results.push({ criterionId: item.criterionId, levelId: level.id, comment: item.comment });
+        criteria.push({
+          criterionId: item.criterionId,
+          levelId: level.id,
+          score: level.score,
+          comment: item.comment,
+        });
+      }
+      const canonical = { ...input.feedback, criteria };
       const aiRunId =
         input.aiRunId === undefined
           ? (review?.goiYAIId ?? null)
           : input.aiRunId;
       if (review?.khoaLanLuu === input.key) {
-        if (
-          review.phienBanChinhSua === input.revision + 1 &&
-          isDeepStrictEqual(jsonValue(review.noiDungPhanHoi), input.feedback) &&
-          (review.goiYAIId ?? null) === aiRunId
-        )
-          return this.present(c, row, review);
+        if (review.phienBanChinhSua === input.revision + 1 &&
+            (review.goiYAIId ?? null) === aiRunId) {
+          const saved = await readFeedback(c, review, row.content, true);
+          const comparable = review.phienBanChiTiet === review.phienBanChinhSua
+            ? canonical
+            : {
+                ...canonical,
+                criteria: canonical.criteria.map(({ levelId, ...item }) =>
+                  input.feedback.criteria.find((criterion) => criterion.criterionId === item.criterionId)?.levelId
+                    ? { ...item, levelId } : item),
+              };
+          if (isDeepStrictEqual(orderedFeedback(saved), orderedFeedback(comparable)))
+            return this.present(c, row, review);
+        }
         throw new ConflictException('Mã lưu đã được dùng cho nội dung khác.');
       }
       if (row.trangThai === 'DaDanhGia')
@@ -131,36 +221,6 @@ export class FeedbackService {
             'Gợi ý AI không thuộc bài nộp, phân công hoặc phiên bản hiện tại của bạn.',
           );
       }
-      const task = jsonValue<{
-        rubric: null | {
-          id: string;
-          criteria: { id: string; levels: { score: number }[] }[];
-        };
-      }>(row.anhChupDeBai);
-      const ids = new Set<string>();
-      const results: { criterionId: string; levelId: string; comment: string }[] = [];
-      for (const item of input.feedback.criteria) {
-        const criterion = task.rubric?.criteria.find(
-          (x) => x.id === item.criterionId,
-        );
-        if (
-          ids.has(item.criterionId) ||
-          !criterion?.levels.some((x) => x.score === item.score)
-        )
-          throw new BadRequestException(
-            'Mức đánh giá không thuộc bộ tiêu chí của bài nộp.',
-          );
-        ids.add(item.criterionId);
-        const [levels] = await c.execute<RowDataPacket[]>(
-          `SELECT m.maMucDanhGia AS id FROM MucDanhGia m
-           JOIN TieuChiDanhGia t ON t.maTieuChi=m.tieuChiId
-           WHERE m.tieuChiId=? AND t.boTieuChiId=? AND m.diem=?`,
-          [item.criterionId, task.rubric!.id, item.score],
-        );
-        if (levels.length !== 1)
-          throw new ConflictException('Không xác định được duy nhất mức đánh giá của bộ tiêu chí đã lưu.');
-        results.push({ criterionId: item.criterionId, levelId: levels[0].id, comment: item.comment });
-      }
       for (const item of input.feedback.inline)
         if (
           row.content.slice(item.start, item.end) !== item.quote ||
@@ -170,13 +230,13 @@ export class FeedbackService {
       const reviewId = review?.maDanhGia ?? randomUUID();
       if (review)
         await c.execute(
-          `UPDATE DanhGiaBaiViet SET noiDungPhanHoi=?,khoaLanLuu=?,goiYAIId=?,phienBanChinhSua=phienBanChinhSua+1,thoiDiemCapNhat=NOW(3) WHERE maDanhGia=?`,
-          [serialized, input.key, aiRunId, review.maDanhGia],
+          `UPDATE DanhGiaBaiViet SET noiDungPhanHoi=NULL,khoaLanLuu=?,goiYAIId=?,phienBanChinhSua=phienBanChinhSua+1,thoiDiemCapNhat=NOW(3) WHERE maDanhGia=?`,
+          [input.key, aiRunId, review.maDanhGia],
         );
       else
         await c.execute(
-          `INSERT INTO DanhGiaBaiViet (maDanhGia,baiNopVietId,nguoiDanhGiaId,noiDungPhanHoi,khoaLanLuu,goiYAIId,thoiDiemCapNhat) VALUES (?,?,?,?,?,?,NOW(3))`,
-          [reviewId, id, teacher, serialized, input.key, aiRunId],
+          `INSERT INTO DanhGiaBaiViet (maDanhGia,baiNopVietId,nguoiDanhGiaId,khoaLanLuu,goiYAIId,thoiDiemCapNhat) VALUES (?,?,?,?,?,NOW(3))`,
+          [reviewId, id, teacher, input.key, aiRunId],
         );
       await c.execute(
         'UPDATE DanhGiaBaiViet SET diemManh=?,uuTienChinhSua=?,nhanXetTongQuan=?,phienBanChiTiet=phienBanChinhSua WHERE maDanhGia=?',

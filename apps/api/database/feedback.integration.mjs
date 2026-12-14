@@ -545,14 +545,21 @@ try {
     'admin-only queues, eligible candidates, no self-assignment, deadline validation, concurrent assignment and exact retry',
   );
 
+  // An older frozen rubric did not record level IDs. Derive only its matching levels.
+  await connection.execute(
+    "UPDATE HoSoBaiViet h JOIN BaiNopViet n ON n.hoSoBaiVietId=h.maHoSoBaiViet " +
+    "SET h.anhChupDeBai=JSON_REMOVE(h.anhChupDeBai,'$.rubric.criteria[0].levels[2].id') WHERE n.maBaiNop=?",
+    [submission.id],
+  );
   let detail = (await feedback('/' + submission.id)).data;
+  assert.ok(detail.task.rubric.criteria[0].levels[2].id);
   const review = {
     strengths: 'Clear introduction.',
     priorities: 'Check punctuation.',
     overall: 'Good first draft. Revise the last sentence.',
     criteria: detail.task.rubric.criteria.map((c) => ({
       criterionId: c.id,
-      score: c.levels[2].score,
+      levelId: c.levels[2].id,
       comment: 'Meets the main requirement.',
     })),
     inline: [
@@ -583,7 +590,7 @@ try {
         ...draft,
         feedback: {
           ...review,
-          criteria: [{ criterionId: 'foreign', score: 99, comment: '' }],
+          criteria: [{ criterionId: review.criteria[0].criterionId, levelId: review.criteria[1].levelId, comment: '' }],
         },
       })
     ).status,
@@ -598,6 +605,9 @@ try {
     ),
   );
   assert.deepEqual(claims.map((x) => x.status).sort(), [200, 403]);
+  const successful = claims.find((x) => x.status === 200).data.review.feedback.criteria;
+  assert.equal(successful[0].levelId, review.criteria[0].levelId);
+  assert.equal(successful[0].score, detail.task.rubric.criteria[0].levels[2].score);
   const winner = teachers[claims.findIndex((x) => x.status === 200)];
   const loser = teachers.find((x) => x !== winner);
   assert.equal(
@@ -624,6 +634,12 @@ try {
     409,
   );
   assert.equal((await call(path)).data.history[0].feedback, null);
+  const [[storedReview]] = await connection.execute(
+    'SELECT noiDungPhanHoi, phienBanChinhSua, phienBanChiTiet FROM DanhGiaBaiViet WHERE baiNopVietId=?',
+    [submission.id],
+  );
+  assert.equal(storedReview.noiDungPhanHoi, null);
+  assert.equal(storedReview.phienBanChinhSua, storedReview.phienBanChiTiet);
   const [[details]] = await connection.execute(
     `SELECT COUNT(k.tieuChiId) AS criteria,
        (SELECT COUNT(*) FROM NhanXetNoiTuyenBaiViet i WHERE i.danhGiaId=d.maDanhGia) AS notes

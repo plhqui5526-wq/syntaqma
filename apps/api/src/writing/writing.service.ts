@@ -159,7 +159,7 @@ export class WritingService {
     const result = [];
     for (const criterion of criteria) {
       const [levels] = await connection.execute<RowDataPacket[]>(
-        'SELECT nhan AS label, moTa AS description, diem AS score FROM MucDanhGia WHERE tieuChiId = ? ORDER BY thuTu',
+        'SELECT maMucDanhGia AS id, nhan AS label, moTa AS description, diem AS score FROM MucDanhGia WHERE tieuChiId = ? ORDER BY thuTu',
         [criterion.id],
       );
       result.push({ ...criterion, levels });

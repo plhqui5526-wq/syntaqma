@@ -6,12 +6,13 @@ export async function readFeedback(
   connection: PoolConnection,
   review: RowDataPacket,
   submittedText: string,
+  includeLevelIds = false,
 ): Promise<Feedback> {
   // Older releases write only the JSON. A revision mismatch keeps their edits readable.
   if (review.phienBanChiTiet == null || review.phienBanChiTiet !== review.phienBanChinhSua)
     return jsonValue<Feedback>(review.noiDungPhanHoi);
   const [criteria] = await connection.execute<RowDataPacket[]>(
-    `SELECT k.tieuChiId AS criterionId, m.diem AS score, COALESCE(k.nhanXet,'') AS comment
+    `SELECT k.tieuChiId AS criterionId, ${includeLevelIds ? 'k.mucDanhGiaId AS levelId, ' : ''}m.diem AS score, COALESCE(k.nhanXet,'') AS comment
      FROM KetQuaTieuChi k JOIN MucDanhGia m ON m.maMucDanhGia=k.mucDanhGiaId
      JOIN TieuChiDanhGia t ON t.maTieuChi=k.tieuChiId
      WHERE k.danhGiaId=? ORDER BY t.thuTu`,

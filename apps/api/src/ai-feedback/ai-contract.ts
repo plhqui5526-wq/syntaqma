@@ -230,7 +230,13 @@ export function parseAiFeedback(value: unknown, input: AiInput): Feedback {
       feedback: { ...root, criteria, inline },
     }).feedback;
     if (!parsed.overall.trim()) return fail();
-    return parsed;
+    return {
+      ...parsed,
+      criteria: parsed.criteria.map((criterion) => {
+        if (criterion.score === undefined) return fail();
+        return { ...criterion, score: criterion.score };
+      }),
+    };
   } catch {
     return fail();
   }
