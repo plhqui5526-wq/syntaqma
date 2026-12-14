@@ -51,7 +51,7 @@ export class AuthService {
     if (!active || !valid) throw failure();
 
     let hash = account.matKhauBam;
-    if (this.passwords.needsUpgrade(hash)) {
+    if (this.passwords.needsRehash(hash)) {
       const upgraded = await this.passwords.hash(input.password);
       const [updated] = await pool.execute<ResultSetHeader>(
         `UPDATE TaiKhoan SET matKhauBam = ?

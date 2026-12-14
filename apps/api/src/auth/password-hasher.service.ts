@@ -1,6 +1,5 @@
 import { Injectable } from '@nestjs/common';
 import * as argon2 from 'argon2';
-import { verifyLegacyPassword } from './legacy-scrypt.js';
 
 @Injectable()
 export class PasswordHasherService {
@@ -17,8 +16,7 @@ export class PasswordHasherService {
       await argon2.verify(await this.dummyHash, password);
       return false;
     }
-    if (encoded.startsWith('scrypt$'))
-      return verifyLegacyPassword(password, encoded);
+    if (!encoded.startsWith('$argon2id$')) return false;
     try {
       return await argon2.verify(encoded, password);
     } catch {
@@ -26,7 +24,7 @@ export class PasswordHasherService {
     }
   }
 
-  needsUpgrade(encoded: string): boolean {
-    return !encoded.startsWith('$argon2id$') || argon2.needsRehash(encoded);
+  needsRehash(encoded: string): boolean {
+    return argon2.needsRehash(encoded);
   }
 }

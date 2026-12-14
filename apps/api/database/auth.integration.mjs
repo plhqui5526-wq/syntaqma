@@ -400,6 +400,22 @@ try {
   assert.equal((await call('/api/auth/login', { email: account.email, password: newPassword })).status, 200);
   check('recovery tokens are purpose-bound, single-use, and reset revokes existing sessions');
 
+  await connection.query('DELETE FROM HanMucBaoMat');
+  const loginAfterReset = () => call('/api/auth/login', { email: account.email, password: newPassword });
+  const currentSession = fixtureCookie(await loginAfterReset(), SESSION_COOKIE);
+  const otherSession = fixtureCookie(await loginAfterReset(), SESSION_COOKIE);
+  const changedPassword = 'a light comes through the valley';
+  const change = (currentPassword) => call('/api/auth/change-password', {
+    currentPassword, password: changedPassword,
+  }, currentSession);
+  assert.equal((await change('wrong current password')).status, 401);
+  assert.equal((await change(newPassword)).status, 204);
+  assert.equal((await call('/api/auth/me', undefined, currentSession)).status, 200);
+  assert.equal((await call('/api/auth/me', undefined, otherSession)).status, 401);
+  assert.equal((await loginAfterReset()).status, 401);
+  assert.equal((await call('/api/auth/login', { email: account.email, password: changedPassword })).status, 200);
+  check('changing an Argon2id password keeps the current session and revokes the others');
+
   mail.fail = true;
   const failedDelivery = await call('/api/auth/register', {
     ...account,
@@ -448,7 +464,7 @@ try {
      VALUES (?, ?, ?, NOW(3))`,
     [randomUUID(), promotedId, 'MFA fixture'],
   );
-  const loginPromoted = () => call('/api/auth/login', { email: promotedEmail, password: newPassword });
+  const loginPromoted = () => call('/api/auth/login', { email: promotedEmail, password: changedPassword });
   const ordinaryLogin = await loginPromoted();
   assert.equal(ordinaryLogin.status, 200);
   const ordinarySession = fixtureCookie(ordinaryLogin, SESSION_COOKIE);
