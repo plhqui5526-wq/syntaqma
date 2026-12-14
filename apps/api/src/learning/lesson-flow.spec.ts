@@ -5,8 +5,11 @@ import {
   readingPages,
   requireCurrentTurn,
   restoreFlow,
+  requirePageRevealed,
+  revealReadingBlock,
 } from './lesson-flow.js';
-import type { Lesson } from './learning.contracts.js';
+import type { Activity, Lesson } from './learning.contracts.js';
+import { readingDisclosure } from './activity-presentation.js';
 
 const lesson: Lesson = {
   id: 'one',
@@ -82,6 +85,51 @@ describe('lesson turns', () => {
     expect(state.currentActivityId).toBe('b');
     expect(state.queueOrder).toEqual(['reading', 'b', 'c', 'a']);
     expect(state.completed).toBe(false);
+  });
+
+  it('keeps normal lines in one block, ignores empty separators and preserves old reading', () => {
+    const source = '---\r\n**First**\r\nSame block\r\n---\r\n---\r\n[Card]\r\n---\r\n\r\n{circle:A}';
+    const pages = readingPages([source], 1);
+    expect(pages).toHaveLength(2);
+    expect(readingDisclosure(pages[0], 1)).toEqual({
+      blocks: ['**First**\r\nSame block', '[Card]'], visible: 1, next: 2,
+    });
+    expect(readingDisclosure(pages[1], 1)).toEqual({
+      blocks: ['{circle:A}'], visible: 1, next: null,
+    });
+    expect(readingDisclosure('---\n---', 1).next).toBeNull();
+    expect(readingDisclosure('First\n---\nSecond')).toEqual({
+      blocks: ['First\n---\nSecond'], visible: 1, next: null,
+    });
+    expect(readingDisclosure('First\n\\---\nSecond', 1).next).toBeNull();
+  });
+
+  it('requires all reading blocks before advancing and restores the exact count per page', () => {
+    const activity: Activity = {
+      ...lesson.activities[0],
+      markupVersion: 1,
+      pages: ['First\n---\nSecond\n---\nThird', 'A\n---\nB'],
+    };
+    const markupLesson = { ...lesson, activities: [activity, ...lesson.activities.slice(1)] };
+    const state = restoreFlow(markupLesson, null);
+    expect(() => requirePageRevealed(state, activity)).toThrow();
+    revealReadingBlock(state, activity);
+    expect(state.readingReveals?.reading?.[0]).toBe(2);
+    expect(() => requirePageRevealed(state, activity)).toThrow();
+    revealReadingBlock(state, activity);
+    expect(() => requirePageRevealed(state, activity)).not.toThrow();
+    expect(() => revealReadingBlock(state, activity)).toThrow();
+    state.readingPositions.reading = 1;
+    const reopened = restoreFlow(markupLesson, JSON.parse(JSON.stringify(state)));
+    expect(reopened.readingPositions.reading).toBe(1);
+    expect(reopened.readingReveals?.reading).toEqual({ 0: 3 });
+    expect(() => continueFlow(reopened, activity)).toThrow();
+    revealReadingBlock(reopened, activity);
+    expect(reopened.readingReveals?.reading).toEqual({ 0: 3, 1: 2 });
+    continueFlow(reopened, activity);
+    expect(reopened.completedActivityIds).toEqual(['reading']);
+    expect(reopened.currentActivityId).toBe('a');
+    expect(reopened.answers).toEqual({});
   });
 
   it('splits explanations at sentence boundaries and preserves all teaching text', () => {

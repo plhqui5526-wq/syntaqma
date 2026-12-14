@@ -161,3 +161,33 @@
 .preview > h3:first-child {
   margin-top: 0;
 }
+
+.activityColumns {
+  display: grid;
+  align-items: start;
+  gap: var(--space-4);
+}
+.activityFields,
+.activityPreview {
+  min-width: 0;
+}
+@media (max-width: 1279px) {
+  .activityColumns[data-view='editor'] .activityPreview[data-editable='true'],
+  .activityColumns[data-view='preview'] .activityFields {
+    display: none;
+  }
+}
+@media (min-width: 1280px) {
+  .authoringGrid:has(.activityFields) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .activityColumns:has(.activityFields) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .activityColumns > .activityFields {
+    margin: 0;
+  }
+  .previewToggle {
+    display: none;
+  }
+}

@@ -42,6 +42,7 @@ function draftActivity(row: PublishedActivity, index: number): DraftActivity {
     title: row.tieuDe,
     prompt: content.prompt ?? (content.kind === 'reading' ? '' : row.huongDan),
     paragraphs: content.paragraphs ?? [],
+    ...(content.markupVersion === 1 ? { markupVersion: 1 as const } : {}),
     options: content.options ?? [],
     groups: content.groups ?? [],
     accepted: jsonValue<ActivityPolicy | null>(row.dapAn)?.accepted ?? [],

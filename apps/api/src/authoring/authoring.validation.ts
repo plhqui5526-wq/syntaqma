@@ -13,6 +13,7 @@ export type DraftActivity = {
   title: string;
   prompt: string;
   paragraphs: string[];
+  markupVersion?: 1;
   options: { id: string; text: string }[];
   groups: { id: string; text: string }[];
   accepted: string[];
@@ -91,6 +92,7 @@ export function parseLesson(body: unknown) {
       !kinds.includes(a.kind) ||
       !text(a.title, 250) ||
       !text(a.prompt, 10000) ||
+      (a.markupVersion !== undefined && a.markupVersion !== 1) ||
       (a.explanation !== undefined && !text(a.explanation, 10000))
     )
       fail();
@@ -122,6 +124,7 @@ export function parseLesson(body: unknown) {
       title: a.title,
       prompt: a.prompt,
       paragraphs: a.paragraphs,
+      ...(a.markupVersion === 1 ? { markupVersion: 1 as const } : {}),
       options: a.options.map((x) => ({ id: x.id, text: x.text })),
       groups: a.groups.map((x) => ({ id: x.id, text: x.text })),
       accepted: a.accepted,

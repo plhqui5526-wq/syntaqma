@@ -10,6 +10,7 @@ export interface Activity {
   title: string;
   prompt?: string;
   paragraphs?: string[];
+  markupVersion?: 1;
   pages?: string[];
   references?: number[];
   options?: Option[];
@@ -54,14 +55,24 @@ export interface LessonProgress {
   completed: boolean;
   queueOrder: string[];
   readingPositions: Record<string, number>;
+  readingReveals?: Record<string, Record<string, number>>;
   navigationHistory: string[];
   awaitingContinue: boolean;
 }
 
+export interface HeartStatus {
+  remaining: number;
+  capacity: number;
+  nextRecoveryAt: number | null;
+  serverNow: number;
+}
+
+export type LessonProgressResponse = LessonProgress & { hearts?: HeartStatus };
+
 export interface ProgressInput {
   revision: number;
   requestId: string;
-  action: 'visit' | 'read' | 'answer' | 'continue' | 'reading-part' | 'back';
+  action: 'visit' | 'read' | 'answer' | 'continue' | 'reading-part' | 'reading-reveal' | 'back';
   activityId: string;
   value?: string | string[];
   readingPart?: number;

@@ -3,6 +3,7 @@ export class ApiError extends Error {
   fieldErrors: Record<string, string>;
   code?: string;
   retryAfterSeconds?: number;
+  details?: unknown;
 
   constructor(
     message: string,
@@ -10,12 +11,14 @@ export class ApiError extends Error {
     fieldErrors: Record<string, string> = {},
     code?: string,
     retryAfterSeconds?: number,
+    details?: unknown,
   ) {
     super(message);
     this.status = status;
     this.fieldErrors = fieldErrors;
     this.code = code;
     this.retryAfterSeconds = retryAfterSeconds;
+    this.details = details;
   }
 }
 
@@ -62,6 +65,7 @@ export async function request(
           fieldErrors?: Record<string, string>;
           code?: string;
           retryAfterSeconds?: number;
+          details?: unknown;
         })
       : {};
   const retryAfter = error.retryAfterSeconds;
@@ -75,5 +79,6 @@ export async function request(
     typeof retryAfter === "number" && Number.isFinite(retryAfter)
       ? Math.min(3600, Math.max(0, retryAfter))
       : undefined,
+    error.details,
   );
 }

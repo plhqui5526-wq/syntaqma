@@ -1,21 +1,27 @@
 import type { Activity } from './api';
 import styles from './Lesson.module.css';
+import { LessonText } from './LessonMarkup';
+
+export type LessonFeedback = '' | 'right' | 'wrong';
 
 export function ActivityAnswer({
   activity,
   value,
   disabled,
+  feedback = '',
   onChange,
 }: {
   activity: Activity;
   value: string | string[];
   disabled: boolean;
+  feedback?: LessonFeedback;
   onChange: (value: string | string[]) => void;
 }) {
   if (activity.kind === 'choice')
     return (
       <fieldset
         className={styles.choices}
+        data-feedback={feedback}
         disabled={disabled}
       >
         <legend>Chọn một phương án</legend>
@@ -29,7 +35,7 @@ export function ActivityAnswer({
               onChange={() => onChange(option.id)}
             />
             <span>
-              {option.id}. {option.text}
+              {option.id}. <LessonText text={option.text} version={activity.markupVersion} />
             </span>
           </label>
         ))}
@@ -38,7 +44,7 @@ export function ActivityAnswer({
   if (activity.kind === 'order') {
     const selected = Array.isArray(value) ? value : [];
     return (
-      <div className={styles.order}>
+      <div className={styles.order} data-feedback={feedback}>
         <p>Sắp xếp các nhóm theo yêu cầu.</p>
         <div className={styles.groups}>
           {activity.groups?.map((group) => (
@@ -48,7 +54,7 @@ export function ActivityAnswer({
               disabled={disabled || selected.includes(group.id)}
               onClick={() => onChange([...selected, group.id])}
             >
-              {group.text}
+              <LessonText text={group.text} version={activity.markupVersion} />
             </button>
           ))}
         </div>
@@ -60,7 +66,7 @@ export function ActivityAnswer({
                 disabled={disabled}
                 onClick={() => onChange(selected.filter((item) => item !== id))}
               >
-                {activity.groups?.find((group) => group.id === id)?.text} ×
+                <LessonText text={activity.groups?.find((group) => group.id === id)?.text ?? ''} version={activity.markupVersion} /> ×
               </button>
             </li>
           ))}
@@ -75,7 +81,7 @@ export function ActivityAnswer({
         ? 'Câu sau khi sửa lỗi'
         : 'Số câu, từ hoặc cụm từ cần xác định';
   return (
-    <label className={styles.answerField}>
+    <label className={styles.answerField} data-feedback={feedback}>
       {label}
       {activity.kind === 'correct' ? (
         <textarea

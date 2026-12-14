@@ -16,6 +16,8 @@ import { WritingDialog } from '../writing/WritingDialog';
 import { authoringApi, lessonDraft } from './api';
 import type { DraftActivity, DraftDetail, LessonDraft } from './api';
 import { ActivityEditor } from './ActivityEditor';
+import { LiveLessonPreview } from './LiveLessonPreview';
+import { LessonText } from '../learning/LessonMarkup';
 import styles from './Authoring.module.css';
 import { PublicationTarget } from '../../shared/components/PublicationTarget';
 const statusName = (s: string) =>
@@ -501,13 +503,7 @@ function DraftEditor({
           <p>{recoveryData.description}</p>
           <p>{recoveryData.minutes} phút</p>
           {recoveryData.activities.map((a) => (
-            <ActivityEditor
-              key={a.id}
-              activity={a}
-              text={shownText}
-              onChange={() => {}}
-              preview
-            />
+            <LiveLessonPreview key={a.id} activity={a} space={server.target?.space} />
           ))}
         </details>
       )}
@@ -657,7 +653,7 @@ function DraftEditor({
                 aria-pressed={index === i}
                 onClick={() => setIndex(i)}
               >
-                {i + 1}. {a.title || 'Hoạt động mới'}
+                {i + 1}. <LessonText text={a.title || 'Hoạt động mới'} version={a.markupVersion} />
               </Button>
             ))}
           </div>
@@ -691,7 +687,7 @@ function DraftEditor({
               <div>
                 {editable && (
                   <>
-                    <Button onClick={() => setPreview(!preview)}>
+                    <Button className={styles.previewToggle} onClick={() => setPreview(!preview)}>
                       {preview ? 'Quay lại soạn' : 'Xem trước hoạt động'}
                     </Button>
                     <Button
@@ -725,15 +721,27 @@ function DraftEditor({
                   </>
                 )}
               </div>
-              <fieldset disabled={busy}>
-                <ActivityEditor
-                  key={`${activity.id}:${preview}`}
-                  activity={activity}
-                  text={shownText}
-                  onChange={updateActivity}
-                  preview={preview || !editable}
-                />
-              </fieldset>
+              <div className={styles.activityColumns} data-view={preview ? 'preview' : 'editor'}>
+                {editable && (
+                  <fieldset className={styles.activityFields} disabled={busy}>
+                    <ActivityEditor
+                      key={activity.id}
+                      activity={activity}
+                      text={shownText}
+                      onChange={updateActivity}
+                    />
+                  </fieldset>
+                )}
+                <div className={styles.activityPreview} data-editable={editable}>
+                  <LiveLessonPreview
+                    activity={activity}
+                    index={index}
+                    count={shownData.activities.length}
+                    space={server.target?.space}
+                    onNavigate={setIndex}
+                  />
+                </div>
+              </div>
             </>
           )}
         </section>
@@ -842,27 +850,10 @@ function DraftEditor({
             <h4>{h.data.title}</h4>
             <p>{h.data.objective}</p>
             {h.data.activities.map((a, i) => (
-              <div key={a.id}>
-                <h4>
-                  {i + 1}. {a.title}
-                </h4>
-                <p>{a.prompt}</p>
-                {a.paragraphs.map((p, n) => (
-                  <p key={n}>{p}</p>
-                ))}
-                <p>
-                  Đáp án:{' '}
-                  {a.accepted
-                    .map(
-                      (id) =>
-                        a.options.find((o) => o.id === id)?.text ??
-                        a.groups.find((o) => o.id === id)?.text ??
-                        id,
-                    )
-                    .join(' → ')}
-                </p>
-                {a.explanation && <p>Lời giải · {a.explanation}</p>}
-              </div>
+              <details key={a.id}>
+                <summary>{i + 1}. <LessonText text={a.title} version={a.markupVersion} /></summary>
+                <LiveLessonPreview activity={a} index={i} count={h.data.activities.length} space={server.target?.space} />
+              </details>
             ))}
           </details>
         ))}

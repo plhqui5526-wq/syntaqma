@@ -1,8 +1,6 @@
 import { Button } from '../../shared/components/Button';
 import { Input, Select, Textarea } from '../../shared/components/FormControls';
-import { useState } from 'react';
 import type { DraftActivity, DraftDetail } from './api';
-import { ActivityAnswer } from '../learning/ActivityAnswer';
 const activityNames = {
   reading: 'Đọc lý thuyết',
   choice: 'Trắc nghiệm',
@@ -15,81 +13,11 @@ export function ActivityEditor({
   activity: a,
   text,
   onChange,
-  preview,
 }: {
   activity: DraftActivity;
   text: DraftDetail['centralText'];
   onChange: (next: DraftActivity) => void;
-  preview: boolean;
 }) {
-  const [value, setValue] = useState<string | string[]>('');
-  const [result, setResult] = useState('');
-  if (preview)
-    return (
-      <section aria-label="Xem trước hoạt động">
-        <h3>{a.title}</h3>
-        <p>{a.prompt}</p>
-        {a.kind === 'reading' ? (
-          a.paragraphs.map((p, i) => (
-            <p key={i} style={{ whiteSpace: 'pre-wrap' }}>
-              {p}
-            </p>
-          ))
-        ) : (
-          <>
-            <ActivityAnswer
-              activity={a}
-              value={value}
-              disabled={false}
-              onChange={(x) => {
-                setValue(x);
-                setResult('');
-              }}
-            />
-            <Button
-              onClick={() => {
-                const normalize = (x: string) =>
-                  x
-                    .normalize('NFC')
-                    .replace(/[’‘]/g, "'")
-                    .replace(/\s+/g, ' ')
-                    .trim();
-                setResult(
-                  (
-                    a.kind === 'order'
-                      ? Array.isArray(value) &&
-                        JSON.stringify(value) === JSON.stringify(a.accepted)
-                      : typeof value === 'string' &&
-                        a.accepted.some(
-                          (x) => normalize(x) === normalize(value),
-                        )
-                  )
-                    ? 'Đúng'
-                    : 'Chưa đúng',
-                );
-              }}
-            >
-              Kiểm tra thử
-            </Button>
-            <p role="status">{result}</p>
-          </>
-        )}
-        <details>
-          <summary>Đáp án dành cho người soạn/duyệt</summary>
-          <p>
-            {a.accepted
-              .map(
-                (x) =>
-                  a.options.find((o) => o.id === x)?.text ??
-                  a.groups.find((o) => o.id === x)?.text ??
-                  x,
-              )
-              .join(' → ')}
-          </p>
-          {a.explanation && <p>Lời giải · {a.explanation}</p>}
-        </details>
-      </section>
-    );
   const choices = a.kind === 'choice' ? a.options : a.groups;
   const field = a.kind === 'choice' ? 'options' : 'groups';
   return (
@@ -131,6 +59,21 @@ export function ActivityEditor({
           onChange={(e) => onChange({ ...a, prompt: e.target.value })}
         />
       </label>
+      <label>
+        <input
+          type="checkbox"
+          checked={a.markupVersion === 1}
+          onChange={(e) => onChange({ ...a, markupVersion: e.target.checked ? 1 : undefined })}
+        />
+        Bật định dạng nội dung
+      </label>
+      {a.markupVersion === 1 && (
+        <details>
+          <summary>Cú pháp định dạng</summary>
+          <p><code>**đậm**</code>, <code>*nghiêng*</code>, <code>***đậm và nghiêng***</code>, <code>==đánh dấu==</code>, <code>{'{red:chữ}'}</code>, <code>{'{green:chữ}'}</code>, <code>{'{blue:chữ}'}</code>.</p>
+          <p>Trong phần lý thuyết, đặt <code>[thẻ]</code>, <code>{'{circle:từ}'}</code> trên một dòng riêng để tạo thẻ hoặc vòng tròn. Dòng <code>---</code> chia các khối trên cùng trang để mở dần khi bấm Tiếp tục. Một dòng trống chia trang. Thêm <code>{'\\'}</code> trước ký tự để hiển thị nguyên văn.</p>
+        </details>
+      )}
       {a.kind === 'reading' ? (
         <label>
           Các đoạn lý thuyết — ngăn cách bằng một dòng trống

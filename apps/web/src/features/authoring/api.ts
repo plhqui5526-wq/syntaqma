@@ -7,6 +7,7 @@ export const draftActivity = z.object({
   title: z.string(),
   prompt: z.string(),
   paragraphs: z.array(z.string()),
+  markupVersion: z.literal(1).optional(),
   options: z.array(option),
   groups: z.array(option),
   accepted: z.array(z.string()),

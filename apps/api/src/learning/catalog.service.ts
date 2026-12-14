@@ -11,7 +11,7 @@ import type { LearningSpace } from './learning-space.js';
 import { readingPages } from './lesson-flow.js';
 import { ContentIdentifiers } from './content-identifiers.js';
 import { mapProgressIdentity } from './content-identity.js';
-import type { LessonProgress } from './learning.contracts.js';
+import type { LessonProgressResponse } from './learning.contracts.js';
 
 @Injectable()
 export class CatalogService {
@@ -63,7 +63,7 @@ export class CatalogService {
   }
   async responseProgress(
     id: string,
-    state: LessonProgress,
+    state: LessonProgressResponse,
     canonical: boolean,
   ) {
     return canonical
@@ -376,9 +376,10 @@ export class CatalogService {
           kind: content.kind,
           prompt: content.prompt,
           paragraphs: content.paragraphs,
+          markupVersion: content.markupVersion === 1 ? 1 as const : undefined,
           pages:
             content.kind === 'reading'
-              ? readingPages(content.paragraphs)
+              ? readingPages(content.paragraphs, content.markupVersion)
               : undefined,
           references: content.references,
           options: content.options,

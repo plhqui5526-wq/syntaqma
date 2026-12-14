@@ -14,7 +14,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../../App';
 import { accountApi } from '../account/api';
 import { learningApi } from './api';
-import type { Lesson, Progress } from './api';
+import type { HeartStatus, Lesson, Progress } from './api';
 import { ApiError } from '../../shared/api/request';
 
 const lesson: Lesson = {
@@ -110,6 +110,100 @@ describe('learning journey', () => {
   });
   afterEach(() => {
     vi.restoreAllMocks();
+  });
+
+  it('shows wrong-answer feedback on the last heart, preserves progress and refreshes on focus', async () => {
+    const now = Date.now();
+    const one: HeartStatus = { remaining: 1, capacity: 5, serverNow: now, nextRecoveryAt: now + 4 * 3600_000 };
+    const empty = { ...one, remaining: 0 };
+    vi.mocked(learningApi.open).mockResolvedValue({ ...initial, hearts: one });
+    const afterWrong: Progress = {
+      ...initial, revision: 1, hearts: empty, awaitingContinue: true,
+      answers: { fill: { value: 'in', correct: false, attempts: 1 } },
+    };
+    let finishAnswer!: (response: Progress) => void;
+    const save = vi.spyOn(learningApi, 'save')
+      .mockImplementationOnce(() => new Promise((resolve) => { finishAnswer = resolve; }))
+      .mockResolvedValueOnce({ ...afterWrong, revision: 2, awaitingContinue: false });
+    const refresh = vi.spyOn(learningApi, 'hearts')
+      .mockResolvedValueOnce({ ...one, serverNow: now + 1 })
+      .mockResolvedValue({
+        ...one, serverNow: now + 4 * 3600_000, nextRecoveryAt: now + 9 * 3600_000,
+      });
+    memoryLesson();
+    expect(await screen.findByRole('status', { name: 'Trái tim còn lại' })).toHaveTextContent('1/5');
+    fireEvent.change(screen.getByLabelText('Phần điền vào chỗ trống'), { target: { value: 'in' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }));
+    await act(async () => { fireEvent(window, new Event('focus')); });
+    expect(refresh).toHaveBeenCalledTimes(1);
+    await act(async () => finishAnswer(afterWrong));
+    expect(await screen.findByText('Chưa đúng')).toBeVisible();
+    expect(screen.getByRole('status', { name: 'Trái tim còn lại' })).toHaveTextContent('0/5');
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }));
+    expect(await screen.findByRole('button', { name: 'Kiểm tra' })).toBeDisabled();
+    fireEvent.change(screen.getByLabelText('Phần điền vào chỗ trống'), { target: { value: 'from' } });
+    fireEvent.submit(screen.getByLabelText('Phần điền vào chỗ trống').closest('form')!);
+    expect(save).toHaveBeenCalledTimes(2);
+    fireEvent(window, new Event('focus'));
+    await waitFor(() => expect(refresh).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Kiểm tra' })).toBeEnabled());
+    expect(screen.getByLabelText('Phần điền vào chỗ trống')).toHaveValue('from');
+  });
+
+  it('uses a server rejection when a different device has spent the last heart', async () => {
+    const now = Date.now();
+    const one: HeartStatus = { remaining: 1, capacity: 5, serverNow: now, nextRecoveryAt: now + 60_000 };
+    vi.mocked(learningApi.open).mockResolvedValue({ ...initial, hearts: one });
+    const save = vi.spyOn(learningApi, 'save').mockRejectedValue(new ApiError(
+      'Tạm dừng trả lời', 409, {}, 'HEARTS_EMPTY', undefined, { ...one, remaining: 0, serverNow: now + 1 },
+    ));
+    memoryLesson();
+    const input = await screen.findByLabelText('Phần điền vào chỗ trống');
+    fireEvent.change(input, { target: { value: 'from' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra' }));
+    expect(await screen.findByText(/Tiến độ đã lưu/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Kiểm tra' })).toBeDisabled();
+    expect(screen.queryByText('Chưa đúng')).toBeNull();
+    expect(input).toHaveValue('from');
+    expect(save).toHaveBeenCalledTimes(1);
+  });
+
+  it('responds to Tiếp tục with one reveal, restores the block after reload, and then moves pages', async () => {
+    vi.mocked(learningApi.lesson).mockResolvedValue({
+      ...lesson,
+      activities: [
+        { id: 'reading', title: 'Lý thuyết', kind: 'reading', markupVersion: 1,
+          pages: ['**Nội dung đầu**\n---\n[Thẻ thứ hai]\n---\n{circle:A}', 'Trang tiếp theo'] },
+        lesson.activities[0],
+      ],
+    });
+    const state: Progress = { ...initial, currentActivityId: 'reading', queueOrder: ['reading', 'fill'] };
+    const firstReveal: Progress = { ...state, revision: 1, readingReveals: { reading: { '0': 2 } } };
+    const allRevealed: Progress = { ...state, revision: 2, readingReveals: { reading: { '0': 3 } } };
+    vi.mocked(learningApi.open).mockResolvedValueOnce(state).mockResolvedValue(firstReveal);
+    const save = vi.spyOn(learningApi, 'save')
+      .mockResolvedValueOnce(firstReveal)
+      .mockResolvedValueOnce(allRevealed)
+      .mockResolvedValueOnce({ ...allRevealed, revision: 3, readingPositions: { reading: 1 } });
+    const { view } = memoryLesson();
+    const first = await screen.findByText('Nội dung đầu');
+    expect(screen.queryByText('Thẻ thứ hai')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }));
+    await screen.findByText('Thẻ thứ hai');
+    expect(screen.getByText('Nội dung đầu')).toBe(first);
+    expect(screen.queryByText('A', { exact: true })).toBeNull();
+    expect(save.mock.calls[0][1].action).toBe('reading-reveal');
+    view.unmount();
+    memoryLesson();
+    expect(await screen.findByText('Thẻ thứ hai')).toBeInTheDocument();
+    expect(screen.queryByText('A', { exact: true })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }));
+    await screen.findByText('A', { exact: true });
+    expect(save.mock.calls[1][1].action).toBe('reading-reveal');
+    expect(screen.queryByText('Trang tiếp theo')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Tiếp tục' }));
+    expect(await screen.findByText('Trang tiếp theo')).toBeInTheDocument();
+    expect(save.mock.calls[2][1]).toMatchObject({ action: 'reading-part', readingPart: 1 });
   });
 
   it('protects Back and restores an answer on Forward after a confirmed exit', async () => {

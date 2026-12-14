@@ -1,22 +1,9 @@
 import { BadRequestException } from '@nestjs/common';
 import type { Activity, Lesson, LessonProgress } from './learning.contracts.js';
 
-export function readingPages(paragraphs: string[] = []): string[] {
-  const segmenter = new Intl.Segmenter('vi', { granularity: 'sentence' });
-  const pages: string[] = [];
-  for (const paragraph of paragraphs) {
-    let page = '';
-    for (const { segment } of segmenter.segment(paragraph)) {
-      if (page && (page + segment).length > 420) {
-        pages.push(page.trim());
-        page = '';
-      }
-      page += segment;
-    }
-    if (page.trim()) pages.push(page.trim());
-  }
-  return pages;
-}
+import { readingDisclosure } from './activity-presentation.js';
+
+export { readingPages } from './activity-presentation.js';
 
 export function restoreFlow(
   lesson: Lesson,
@@ -39,6 +26,12 @@ export function restoreFlow(
     ...deferred,
   ];
   const queueOrder = [...new Set([...order.filter(valid), ...ids])];
+  const readingReveals = Object.fromEntries(
+    lesson.activities
+      .filter((activity) => activity.kind === 'reading' && activity.markupVersion === 1)
+      .filter((activity) => stored.readingReveals?.[activity.id])
+      .map((activity) => [activity.id, stored.readingReveals![activity.id]]),
+  );
   return {
     revision: stored.revision ?? 0,
     contentVersion: lesson.contentVersion,
@@ -66,6 +59,7 @@ export function restoreFlow(
           ];
         }),
     ),
+    ...(Object.keys(readingReveals).length > 0 && { readingReveals }),
     navigationHistory: (stored.navigationHistory ?? []).filter(valid),
     awaitingContinue: stored.awaitingContinue ?? false,
   };
@@ -87,6 +81,29 @@ export function requireCurrentTurn(state: LessonProgress, activity: Activity) {
   }
 }
 
+function currentDisclosure(state: LessonProgress, activity: Activity) {
+  const part = state.readingPositions[activity.id] ?? 0;
+  return readingDisclosure(activity.pages?.[part], activity.markupVersion, state.readingReveals?.[activity.id]?.[part]);
+}
+
+export function revealReadingBlock(state: LessonProgress, activity: Activity) {
+  if (state.currentActivityId !== activity.id || activity.kind !== 'reading' ||
+      activity.markupVersion !== 1 || state.awaitingContinue)
+    throw new BadRequestException('Không thể mở thêm nội dung ở vị trí này.');
+  const { next } = currentDisclosure(state, activity);
+  if (next === null)
+    throw new BadRequestException('Đã mở toàn bộ nội dung trên trang này.');
+  const part = state.readingPositions[activity.id] ?? 0;
+  state.readingReveals ??= {};
+  const pages = state.readingReveals[activity.id] ??= {};
+  pages[part] = next;
+}
+
+export function requirePageRevealed(state: LessonProgress, activity: Activity) {
+  if (currentDisclosure(state, activity).next !== null)
+    throw new BadRequestException('Hãy mở hết các phần nội dung trên trang này trước khi tiếp tục.');
+}
+
 export function markRead(state: LessonProgress, activity: Activity) {
   if (activity.kind !== 'reading')
     throw new BadRequestException('Câu hỏi cần được trả lời.');
@@ -95,6 +112,7 @@ export function markRead(state: LessonProgress, activity: Activity) {
     (activity.pages?.length ?? 1) - 1
   )
     throw new BadRequestException('Chưa tới phần cuối của hoạt động đọc.');
+  requirePageRevealed(state, activity);
   if (!state.completedActivityIds.includes(activity.id))
     state.completedActivityIds.push(activity.id);
 }

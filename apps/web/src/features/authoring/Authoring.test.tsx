@@ -510,7 +510,10 @@ it('adds an activity, changes its type and previews the same answer widget used 
     target: { value: 'am' },
   });
   fireEvent.click(screen.getByRole('button', { name: 'Kiểm tra thử' }));
-  expect(screen.getByRole('status')).toHaveTextContent('Đúng');
+  expect(within(screen.getByRole('region', { name: 'Xem trước hoạt động' })).getByRole('status')).toHaveTextContent('Chính xác');
+  fireEvent.click(screen.getByRole('button', { name: 'Quay lại soạn' }));
+  expect(screen.getByLabelText('Hướng dẫn / Câu hỏi')).toHaveValue('I ___ a student.');
+  expect(screen.getByLabelText('Đáp án duy nhất')).toHaveValue('am');
 });
 
 it('saves a first Practice Unit text as numbered sentences with the lesson draft', async () => {

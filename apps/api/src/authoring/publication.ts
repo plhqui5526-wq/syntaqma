@@ -293,6 +293,7 @@ async function writeActivities(c: PoolConnection, lessonId: string, activities: 
         kind: activity.kind,
         prompt: activity.prompt,
         paragraphs: activity.paragraphs,
+        markupVersion: activity.markupVersion,
         options: activity.options,
         groups: activity.groups,
         references: activity.references,

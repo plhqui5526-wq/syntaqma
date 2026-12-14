@@ -4,6 +4,7 @@ import { Test } from '@nestjs/testing';
 import { AppModule } from '../dist/app.module.js';
 import { SessionService } from '../dist/auth/session.service.js';
 import { createTestSession } from './test-session.mjs';
+import { checkLearningHearts } from './learning-hearts.integration.mjs';
 import {
   databaseUrl,
   openTestDatabase,
@@ -74,6 +75,7 @@ try {
     'imports seven real lessons with private answers; repeated import is safe and changed content is refused',
   );
 
+  process.env.LEARNING_HEARTS_ENABLED = 'false';
   process.env.DATABASE_URL = testUrl;
   process.env.WEB_ORIGIN = 'http://localhost:5173';
   let origin;
@@ -606,6 +608,10 @@ try {
     'all five exercise types and 21 reading activities complete and reload across all seven lessons',
   );
 
+  await checkLearningHearts({
+    connection, call, user, startApp, check, studyLesson: content.lessons[0], writer: learner, writingId,
+  });
+
   await connection.execute(
     "UPDATE PhanCongVaiTro SET trangThai = 'DaKetThuc', ngayKetThuc = NOW(3), khoaDangHieuLuc = NULL WHERE taiKhoanId = ?",
     [learner.id],
@@ -628,7 +634,7 @@ try {
       );
       await connection.query('SET FOREIGN_KEY_CHECKS = 0');
       try {
-        for (const table of [...names, '_SyntaqmaMigration'])
+        for (const table of ['TrangThaiTraiTim', ...names, '_SyntaqmaMigration'])
           await connection.query(
             `DROP TABLE IF EXISTS ${quoteIdentifier(table)}`,
           );

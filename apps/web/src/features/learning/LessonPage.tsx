@@ -16,11 +16,14 @@ import { useAccount } from "../account/AccountContext";
 import { ApiError } from "../../shared/api/request";
 import { spacePath } from "./learning-space";
 import type { LearningSpace } from "./learning-space";
-import { learningApi } from "./api";
+import { heartStatus, learningApi } from "./api";
 import type { Lesson, Mutation, Progress } from "./api";
 import { CentralText } from "./LearningLayout";
-import { ActivityAnswer } from "./ActivityAnswer";
+import { LessonActivity, LessonResult } from "./LessonActivity";
+import { readingDisclosure } from "../../../../api/src/learning/activity-presentation";
 import { useLessonTransition } from "./useLessonTransition";
+import { useLessonHearts } from "./useLessonHearts";
+import { LessonHeartBadge } from "./LessonHeartBadge";
 import styles from "./Lesson.module.css";
 
 type Drafts = Record<string, string | string[]>;
@@ -93,6 +96,8 @@ function LessonWorkspace({
   } | null>(null);
   const [lesson, setLesson] = useState<Lesson | null>(null);
   const [progress, setProgress] = useState<Progress | null>(null);
+  const { sample: hearts, receiveHearts } = useLessonHearts();
+  const heartsEmpty = hearts?.status.remaining === 0;
   const [drafts, setDrafts] = useState<Drafts>({});
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -128,6 +133,7 @@ function LessonWorkspace({
         if (cancelled) return;
         setLesson(nextLesson);
         setProgress(nextProgress);
+        receiveHearts(nextProgress.hearts);
         try {
           const loaded = loadDraftBackup(
             sessionStorage,
@@ -164,7 +170,7 @@ function LessonWorkspace({
     return () => {
       cancelled = true;
     };
-  }, [id, draftKey, attempt, space, accountId]);
+  }, [id, draftKey, attempt, space, accountId, receiveHearts]);
 
   useEffect(() => {
     if (canonicalPath && draftStore.current?.allowed) {
@@ -220,6 +226,7 @@ function LessonWorkspace({
     setError("");
     try {
       const next = await learningApi.save(id, request, space);
+      receiveHearts(next.hearts);
       if (["continue", "reading-part", "back", "visit"].includes(action)) {
         transition(() => {
           setProgress(next);
@@ -233,6 +240,13 @@ function LessonWorkspace({
         storeDrafts(remaining);
       } else storeDrafts(drafts);
     } catch (failure) {
+      if (failure instanceof ApiError && failure.code === "HEARTS_EMPTY") {
+        const blocked = heartStatus.safeParse(failure.details);
+        if (blocked.success) {
+          receiveHearts(blocked.data);
+          return;
+        }
+      }
       setError(
         failure instanceof ApiError
           ? failure.message
@@ -252,6 +266,7 @@ function LessonWorkspace({
     try {
       const next = await learningApi.open(id, space);
       setProgress(next);
+      receiveHearts(next.hearts);
       pending.current = null;
       storeDrafts(unansweredDrafts(drafts, next));
     } catch {
@@ -281,6 +296,11 @@ function LessonWorkspace({
   const isReading = activity?.kind === "reading";
   const pages = activity?.pages ?? activity?.paragraphs ?? [];
   const part = activity ? (progress?.readingPositions[activity.id] ?? 0) : 0;
+  const disclosure = readingDisclosure(
+    pages[part],
+    activity?.markupVersion,
+    activity && progress?.readingReveals?.[activity.id]?.[part],
+  );
   const feedback =
     progress?.awaitingContinue && answer
       ? answer.correct
@@ -308,9 +328,13 @@ function LessonWorkspace({
     !progress?.awaitingContinue;
 
   function next() {
-    if (!activity || !lesson || !progress) return;
+    if (!activity || !lesson || !progress || (canCheck && heartsEmpty)) return;
     if (mode === "text") {
       transition(() => setMode("activity"));
+      return;
+    }
+    if (isReading && !progress.awaitingContinue && disclosure.next !== null) {
+      void mutate("reading-reveal", activity.id);
       return;
     }
     if (isReading && part < pages.length - 1 && !progress.awaitingContinue) {
@@ -372,10 +396,13 @@ function LessonWorkspace({
               : "Syntaqma"}
           </p>
         </div>
-        <span className={styles.count}>
-          {progress?.completedActivityIds.length ?? 0}/
-          {lesson?.activities.length ?? "—"}
-        </span>
+        <div className={styles.lessonStatus}>
+          <span className={styles.count}>
+            {progress?.completedActivityIds.length ?? 0}/
+            {lesson?.activities.length ?? "—"}
+          </span>
+          {hearts && <LessonHeartBadge sample={hearts} />}
+        </div>
       </div>
 
       {lesson && progress && !finished && (
@@ -438,6 +465,11 @@ function LessonWorkspace({
       )}
 
       <main className={styles.body}>
+        {heartsEmpty && !finished && (
+          <p className={styles.heartNotice}>
+            Bạn có thể trả lời tiếp khi hồi một trái tim. Tiến độ đã lưu, bạn vẫn có thể đọc và xem lại phần đã mở.
+          </p>
+        )}
         {error && (
           <div className={styles.error} role="alert">
             <p>{error}</p>
@@ -493,52 +525,20 @@ function LessonWorkspace({
                 id="activity-panel"
                 aria-labelledby="activity-tab"
               >
-                <p className={styles.context}>
-                  {isReading
-                    ? `Kiến thức · ${part + 1}/${pages.length}`
-                    : activity.title}
-                </p>
-                {isReading ? (
-                  <>
-                    <h1>{activity.title}</h1>
-                    <p className={styles.reading}>{pages[part]}</p>
-                  </>
-                ) : (
-                  <>
-                    <h1>{activity.prompt}</h1>
-                    <form
-                      id="activity-answer"
-                      onSubmit={(event) => {
-                        event.preventDefault();
-                        if (canCheck && !empty && !locked) next();
-                      }}
-                    >
-                      <ActivityAnswer
-                        activity={activity}
-                        value={value}
-                        disabled={locked}
-                        onChange={(nextValue) =>
-                          storeDrafts({ ...drafts, [activity.id]: nextValue })
-                        }
-                      />
-                    </form>
-                    {feedback === "wrong" && answer?.acceptedAnswers?.length ? (
-                      <p className={styles.correctAnswer} role="status">
-                        <strong>
-                          {answer.acceptedAnswers.length === 1
-                            ? "Đáp án đúng"
-                            : "Các đáp án được chấp nhận"}
-                        </strong>
-                        {" · "}{answer.acceptedAnswers.join(" / ")}
-                      </p>
-                    ) : null}
-                    {feedback && answer?.explanation && (
-                      <p className={styles.reading}>
-                        <strong>Lời giải</strong><br />{answer.explanation}
-                      </p>
-                    )}
-                  </>
-                )}
+                <LessonActivity
+                  activity={activity}
+                  pages={pages}
+                  part={part}
+                  disclosure={disclosure}
+                  formId="activity-answer"
+                  value={value}
+                  locked={locked}
+                  feedback={feedback}
+                  acceptedAnswers={answer?.acceptedAnswers}
+                  explanation={answer?.explanation}
+                  onChange={(nextValue) => storeDrafts({ ...drafts, [activity.id]: nextValue })}
+                  onCheck={() => { if (canCheck && !empty && !locked) next(); }}
+                />
                 {!storageAvailable && Object.keys(drafts).length > 0 && (
                   <p className={styles.storageWarning}>
                     Chưa lưu được bản nháp trong tab. Hãy giữ trang mở cho đến
@@ -556,12 +556,7 @@ function LessonWorkspace({
           <div className={styles.footerInner}>
             <div className={styles.footerLeft}>
               {feedback ? (
-                <span className={styles.result} role="status">
-                  <span aria-hidden="true">
-                    {feedback === "right" ? "✓" : "×"}
-                  </span>
-                  {feedback === "right" ? "Chính xác" : "Chưa đúng"}
-                </span>
+                <LessonResult feedback={feedback} />
               ) : (
                 !finished &&
                 mode === "activity" && (
@@ -593,7 +588,7 @@ function LessonWorkspace({
                 className={styles.primary}
                 type={canCheck ? "submit" : "button"}
                 form={canCheck ? "activity-answer" : undefined}
-                disabled={busy || fading || (canCheck && empty)}
+                disabled={busy || fading || (canCheck && (empty || heartsEmpty))}
                 onClick={canCheck ? undefined : next}
               >
                 {busy

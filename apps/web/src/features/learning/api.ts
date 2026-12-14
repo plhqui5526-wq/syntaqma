@@ -23,6 +23,7 @@ const activity = z.object({
   kind: z.enum(["reading", "choice", "identify", "fill", "correct", "order"]),
   prompt: z.string().optional(),
   paragraphs: z.array(z.string()).optional(),
+  markupVersion: z.literal(1).optional(),
   pages: z.array(z.string()).optional(),
   references: z.array(z.number()).optional(),
   options: z.array(option).optional(),
@@ -44,7 +45,17 @@ const lesson = z.object({
   centralText,
   activities: z.array(activity).min(1),
 });
+export const heartStatus = z.object({
+  remaining: z.number().int().nonnegative(),
+  capacity: z.number().int().positive(),
+  nextRecoveryAt: z.number().int().nullable(),
+  serverNow: z.number().int(),
+});
+export type HeartStatus = z.infer<typeof heartStatus>;
+
+const heartsResponse = z.object({ hearts: heartStatus.nullable() });
 const progress = z.object({
+  hearts: heartStatus.optional(),
   revision: z.number(),
   contentVersion: z.string(),
   currentActivityId: z.string(),
@@ -52,6 +63,7 @@ const progress = z.object({
   completed: z.boolean(),
   queueOrder: z.array(z.string()),
   readingPositions: z.record(z.string(), z.number()),
+  readingReveals: z.record(z.string(), z.record(z.string(), z.number())).optional(),
   navigationHistory: z.array(z.string()),
   awaitingContinue: z.boolean(),
   answers: z.record(
@@ -140,13 +152,16 @@ export type WritingTask = z.infer<typeof writingTask>;
 export interface Mutation {
   revision: number;
   requestId: string;
-  action: "visit" | "read" | "answer" | "continue" | "reading-part" | "back";
+  action: "visit" | "read" | "answer" | "continue" | "reading-part" | "reading-reveal" | "back";
   activityId: string;
   value?: string | string[];
   readingPart?: number;
 }
 
 export const learningApi = {
+  async hearts(signal?: AbortSignal) {
+    return heartsResponse.parse(await request("/api/learning/hearts", undefined, signal)).hearts;
+  },
   async writingTask(id: string, space: LearningSpace = "study") {
     return writingTask.parse(
       await request(

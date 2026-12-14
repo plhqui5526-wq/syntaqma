@@ -2,14 +2,8 @@ import { validContentId } from './content-identity.js';
 import { BadRequestException } from '@nestjs/common';
 import type { Activity, ProgressInput } from './learning.contracts.js';
 
-// Preserve case and punctuation: some source questions test exactly those.
-export function normalizeAnswer(value: string): string {
-  return value
-    .normalize('NFC')
-    .replace(/[’‘]/g, "'")
-    .replace(/\s+/g, ' ')
-    .trim();
-}
+import { normalizeAnswer } from './activity-presentation.js';
+export { normalizeAnswer } from './activity-presentation.js';
 
 export function gradeAnswer(
   activity: Activity,
@@ -48,7 +42,7 @@ export function parseProgressInput(body: unknown): ProgressInput {
     input.revision < 0 ||
     typeof input.requestId !== 'string' ||
     !/^[a-f0-9-]{36}$/i.test(input.requestId) ||
-    !['visit', 'read', 'answer', 'continue', 'reading-part', 'back'].includes(
+    !['visit', 'read', 'answer', 'continue', 'reading-part', 'reading-reveal', 'back'].includes(
       input.action,
     ) ||
     (input.readingPart !== undefined &&

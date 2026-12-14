@@ -89,7 +89,7 @@ export function mapProgressIdentity<T extends object>(
       );
     }
   }
-  for (const key of ['answers', 'readingPositions']) {
+  for (const key of ['answers', 'readingPositions', 'readingReveals']) {
     if (state[key] !== undefined) {
       if (
         !state[key] ||

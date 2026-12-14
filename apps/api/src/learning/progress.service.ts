@@ -6,33 +6,79 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import type { OnModuleInit } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import type { PoolConnection, RowDataPacket } from 'mysql2/promise';
 import { DatabaseService } from '../database/database.service.js';
 import { CatalogService } from './catalog.service.js';
 import { answerExplanation, jsonValue } from './learning.contracts.js';
 import type {
+  HeartStatus,
   Lesson,
   LessonProgress,
+  LessonProgressResponse,
   ProgressInput,
 } from './learning.contracts.js';
 import type { LearningSpace } from './learning-space.js';
 import { gradeAnswer } from './grading.js';
+import { recoverHearts, spendHeart } from './hearts.js';
 import {
   restoreFlow,
   firstPending,
   requireCurrentTurn,
   markRead,
+  revealReadingBlock,
+  requirePageRevealed,
   deferQuestion,
   continueFlow,
 } from './lesson-flow.js';
 
 @Injectable()
-export class ProgressService {
+export class ProgressService implements OnModuleInit {
+  private readonly heartsEnabled = process.env.LEARNING_HEARTS_ENABLED === 'true';
+
   constructor(
     private readonly database: DatabaseService,
     private readonly catalog: CatalogService,
   ) {}
+
+  async onModuleInit() {
+    if (this.heartsEnabled) {
+      await this.database.getPool().query('SELECT taiKhoanId, soHeart, hoiTiepLuc FROM TrangThaiTraiTim LIMIT 0');
+    }
+  }
+
+  async hearts(accountId: string, connection?: PoolConnection): Promise<HeartStatus | undefined> {
+    if (!this.heartsEnabled) return;
+    const [[stored]] = await (connection ?? this.database.getPool())
+      .execute<(RowDataPacket & { soHeart: number; hoiTiepLuc: Date | null })[]>(
+        'SELECT soHeart, hoiTiepLuc FROM TrangThaiTraiTim WHERE taiKhoanId = ?',
+        [accountId],
+      );
+    return recoverHearts(stored);
+  }
+
+  private async lockAccount(
+    connection: PoolConnection,
+    accountId: string,
+    answering: boolean,
+  ) {
+    if (!this.heartsEnabled) return;
+    // Lock the existing parent row first, so a missing heart row needs no gap lock.
+    await connection.execute(
+      'SELECT maTaiKhoan FROM TaiKhoan WHERE maTaiKhoan = ? ' + (answering ? 'FOR UPDATE' : 'FOR SHARE'),
+      [accountId],
+    );
+  }
+
+  private async response(
+    connection: PoolConnection,
+    lesson: Lesson,
+    state: LessonProgress,
+    hearts?: HeartStatus,
+  ): Promise<LessonProgressResponse> {
+    return { ...(await this.withAnswerFeedback(connection, lesson, state)), ...(hearts && { hearts }) };
+  }
 
   private normalize(state: LessonProgress, lesson: Lesson): LessonProgress {
     try {
@@ -149,9 +195,10 @@ export class ProgressService {
       space,
     );
     return this.database.transaction(async (connection) => {
+      await this.lockAccount(connection, accountId, false);
       const progress = await this.lockProgress(connection, accountId, lesson);
       await recordLearningActivity(connection, accountId, space, 'lesson');
-      return this.withAnswerFeedback(connection, lesson, progress.state);
+      return this.response(connection, lesson, progress.state, await this.hearts(accountId, connection));
     });
   }
 
@@ -185,6 +232,7 @@ export class ProgressService {
     if (!activity)
       throw new BadRequestException('Hoạt động không thuộc bài học.');
     return this.database.transaction(async (connection) => {
+      await this.lockAccount(connection, accountId, input.action === 'answer');
       const { row, state, journeyId } = await this.lockProgress(
         connection,
         accountId,
@@ -195,7 +243,8 @@ export class ProgressService {
         [row.baiHocId, activity.id],
       );
       const activityId = storedActivity.maHoatDong as string;
-      const [previous] = await connection.execute<RowDataPacket[]>(
+      const revealing = input.action === 'reading-reveal';
+      const [previous] = revealing ? [[]] : await connection.execute<RowDataPacket[]>(
         'SELECT cauTraLoi FROM LanTraLoiHoatDong WHERE tienDoBaiHocId = ? AND hoatDongId = ? AND mucCham = ? AND khoaLanGui = ?',
         [row.maTienDoBaiHoc, activityId, input.action, input.requestId],
       );
@@ -216,7 +265,7 @@ export class ProgressService {
           throw new ConflictException(
             'Mã lần gửi đã được dùng với nội dung khác.',
           );
-        return this.withAnswerFeedback(connection, lesson, state);
+        return this.response(connection, lesson, state, await this.hearts(accountId, connection));
       }
       if (input.revision !== state.revision)
         throw new ConflictException({
@@ -225,7 +274,10 @@ export class ProgressService {
           code: 'STALE_PROGRESS',
         });
       let correct: boolean | null = null;
-      if (input.action === 'read') {
+      let hearts: HeartStatus | undefined;
+      if (revealing) {
+        revealReadingBlock(state, activity);
+      } else if (input.action === 'read') {
         requireCurrentTurn(state, activity);
         markRead(state, activity);
         state.awaitingContinue = true;
@@ -241,8 +293,26 @@ export class ProgressService {
         );
         if (!policy)
           throw new BadRequestException('Câu hỏi chưa được chuẩn bị đáp án.');
+        hearts = await this.hearts(accountId, connection);
+        if (hearts?.remaining === 0) {
+          throw new ConflictException({
+            code: 'HEARTS_EMPTY',
+            message: 'Bạn có thể trả lời tiếp khi hồi một trái tim.',
+            details: hearts,
+          });
+        }
         const answer = jsonValue<{ accepted: string[] }>(policy.dapAn);
         correct = gradeAnswer(activity, input.value, answer.accepted);
+        if (!correct && hearts) {
+          const spent = spendHeart(hearts);
+          const recovery = new Date(spent.nextRecoveryAt);
+          await connection.execute(
+            'INSERT INTO TrangThaiTraiTim (taiKhoanId, soHeart, hoiTiepLuc) VALUES (?, ?, ?) ' +
+              'ON DUPLICATE KEY UPDATE soHeart = ?, hoiTiepLuc = ?',
+            [accountId, spent.remaining, recovery, spent.remaining, recovery],
+          );
+          hearts = spent;
+        }
         state.answers[activity.id] = {
           value: input.value!,
           correct,
@@ -269,6 +339,7 @@ export class ProgressService {
           input.readingPart >= (activity.pages?.length ?? 1)
         )
           throw new BadRequestException('Vị trí phần đọc chưa hợp lệ.');
+        if (input.readingPart > position) requirePageRevealed(state, activity);
         state.readingPositions[activity.id] = input.readingPart;
       } else if (input.action === 'back') {
         if (state.currentActivityId !== activity.id || state.awaitingContinue)
@@ -293,24 +364,26 @@ export class ProgressService {
         state.completedActivityIds.includes(item.id),
       );
       state.revision++;
-      const [[attempt]] = await connection.execute<RowDataPacket[]>(
-        'SELECT COALESCE(MAX(soLanThu), 0) + 1 AS nextAttempt FROM LanTraLoiHoatDong WHERE tienDoBaiHocId = ? AND hoatDongId = ? AND mucCham = ?',
-        [row.maTienDoBaiHoc, activityId, input.action],
-      );
-      await connection.execute(
-        `INSERT INTO LanTraLoiHoatDong (maLanTraLoi, tienDoBaiHocId, hoatDongId, mucCham, khoaLanGui, soLanThu, cauTraLoi, ketQua)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-        [
-          randomUUID(),
-          row.maTienDoBaiHoc,
-          activityId,
-          input.action,
-          input.requestId,
-          attempt.nextAttempt,
-          JSON.stringify(submitted),
-          correct === null ? null : correct ? 'Dung' : 'Sai',
-        ],
-      );
+      if (!revealing) {
+        const [[attempt]] = await connection.execute<RowDataPacket[]>(
+          'SELECT COALESCE(MAX(soLanThu), 0) + 1 AS nextAttempt FROM LanTraLoiHoatDong WHERE tienDoBaiHocId = ? AND hoatDongId = ? AND mucCham = ?',
+          [row.maTienDoBaiHoc, activityId, input.action],
+        );
+        await connection.execute(
+          `INSERT INTO LanTraLoiHoatDong (maLanTraLoi, tienDoBaiHocId, hoatDongId, mucCham, khoaLanGui, soLanThu, cauTraLoi, ketQua)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            randomUUID(),
+            row.maTienDoBaiHoc,
+            activityId,
+            input.action,
+            input.requestId,
+            attempt.nextAttempt,
+            JSON.stringify(submitted),
+            correct === null ? null : correct ? 'Dung' : 'Sai',
+          ],
+        );
+      }
       const questions = lesson.activities.filter(
         (item) => item.kind !== 'reading',
       );
@@ -344,7 +417,7 @@ export class ProgressService {
       );
       await recordLearningActivity(connection, accountId, space, 'lesson');
       // A completed lesson does not complete the course's separate writing tasks.
-      return this.withAnswerFeedback(connection, lesson, state);
+      return this.response(connection, lesson, state, hearts ?? await this.hearts(accountId, connection));
     });
   }
 }

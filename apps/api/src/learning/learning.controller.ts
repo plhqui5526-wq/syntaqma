@@ -61,6 +61,12 @@ export class LearningController {
       );
   }
 
+  @Get('hearts')
+  @Header('Cache-Control', 'no-store')
+  async hearts(@Req() request: AuthenticatedRequest) {
+    return { hearts: await this.progress.hearts(request.authenticatedUser.id) ?? null };
+  }
+
   @Get('writing-tasks/:id')
   @Header('Cache-Control', 'no-store')
   writingTask(

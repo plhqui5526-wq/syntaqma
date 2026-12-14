@@ -256,16 +256,18 @@ try {
       id: 'read',
       kind: 'reading',
       title: 'Theory',
-      paragraphs: ['A sentence has a subject and a verb.'],
+      markupVersion: 1,
+      paragraphs: ['**A sentence**\n---\n[It has a subject and a verb.]', 'A second page.'],
     },
     {
       ...base,
       id: 'choice',
       kind: 'choice',
       title: 'Choose',
-      prompt: 'Choose am.',
+      prompt: 'Choose **am**.',
+      markupVersion: 1,
       options: [
-        { id: 'A', text: 'am' },
+        { id: 'A', text: '**am**' },
         { id: 'B', text: 'is' },
       ],
       accepted: ['A'],
@@ -647,6 +649,12 @@ try {
     )
   ).data;
   assert.equal(publicLesson.activities.length, 6);
+  assert.equal(state.history[0].data.activities[0].markupVersion, 1);
+  assert.deepEqual(state.history[0].data.activities[0].paragraphs, activities[0].paragraphs);
+  assert.equal(publicLesson.activities[0].markupVersion, 1);
+  assert.deepEqual(publicLesson.activities[0].pages, activities[0].paragraphs);
+  assert.equal(publicLesson.activities[1].options[0].text, '**am**');
+  assert.equal(publicLesson.activities[2].markupVersion, undefined);
   assert.equal(JSON.stringify(publicLesson).includes('accepted'), false);
   assert.equal(
     (
