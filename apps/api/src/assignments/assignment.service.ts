@@ -11,6 +11,7 @@ import type { RowDataPacket } from 'mysql2/promise';
 import { DatabaseService } from '../database/database.service.js';
 import { jsonValue } from '../learning/learning.contracts.js';
 import { requireWorkPermission } from './job-flow.js';
+import { jobAttempt, jobSender, jobSourceJoins, jobSubmittedAt } from './job-source.js';
 import type { AssignmentInput } from './assignment.validation.js';
 
 export const eligibleOwner = `EXISTS (
@@ -20,20 +21,15 @@ export const eligibleOwner = `EXISTS (
  AND a.thoiDiemXacMinhEmail IS NOT NULL AND p.trangThai='DangHieuLuc'
  AND p.ngayBatDau<=NOW(3) AND (p.ngayKetThuc IS NULL OR p.ngayKetThuc>NOW(3))
  AND q.tenQuyen=IF(j.loai='writing','DANH_GIA_BAI_VIET','KIEM_DUYET_NOI_DUNG'))`;
-const senderId = 'COALESCE(w.nguoiHocId, sl.nguoiGuiId, st.nguoiGuiId)';
-const sourceJoins = `LEFT JOIN BaiNopViet n ON n.maBaiNop=j.baiNopId
- LEFT JOIN HoSoBaiViet w ON w.maHoSoBaiViet=n.hoSoBaiVietId
- LEFT JOIN LanGuiDuyetBaiHoc sl ON sl.maLanGuiDuyet=j.lanGuiBaiHocId
- LEFT JOIN LanGuiDuyetDeBaiViet st ON st.maLanGuiDuyet=j.lanGuiDeBaiId`;
 const fields = `j.maCongViec AS id,j.loai AS type,j.tieuDe AS title,
- j.khongGian AS space,j.khoaHoc AS course,j.soUnit AS unitNumber,j.lanGui AS attempt,
- ${senderId} AS senderId,s.tenHienThi AS sender,j.thoiDiemGui AS submittedAt,
+ j.khongGian AS space,j.khoaHoc AS course,j.soUnit AS unitNumber,${jobAttempt} AS attempt,
+ ${jobSender} AS senderId,s.tenHienThi AS sender,${jobSubmittedAt} AS submittedAt,
  j.nguoiPhuTrachId AS ownerId,o.tenHienThi AS owner,j.thoiDiemGiao AS assignedAt,
  j.hanXuLy AS dueAt,j.trangThai AS status,j.thoiDiemHoanThanh AS completedAt,
  j.thoiDiemXuatBan AS publishedAt,j.phienBan AS revision,j.duLieuCu AS legacy,
  (j.trangThai='assigned' AND j.hanXuLy<NOW(3)) AS overdue,
  (j.trangThai IN ('assigned','reviewed') AND NOT ${eligibleOwner}) AS needsAttention`;
-const peopleJoin = `${sourceJoins} LEFT JOIN HoSoNguoiDung s ON s.taiKhoanId=${senderId}
+const peopleJoin = `${jobSourceJoins} LEFT JOIN HoSoNguoiDung s ON s.taiKhoanId=${jobSender}
  LEFT JOIN HoSoNguoiDung o ON o.taiKhoanId=j.nguoiPhuTrachId`;
 
 @Injectable()
@@ -110,7 +106,7 @@ export class AssignmentService {
       );
     const [jobs] = await this.db.getPool().execute<RowDataPacket[]>(
       `SELECT ${fields} FROM CongViec j ${peopleJoin} ${condition}
-    ORDER BY j.trangThai='completed',j.trangThai='reviewed',j.thoiDiemGui,j.maCongViec
+    ORDER BY j.trangThai='completed',j.trangThai='reviewed',${jobSubmittedAt},j.maCongViec
     LIMIT 20 OFFSET ${(page - 1) * 20}`,
       values,
     );
@@ -172,8 +168,8 @@ export class AssignmentService {
     await this.db.transaction(async (c) => {
       await requireWorkPermission(c, actor, 'VAN_HANH_HE_THONG');
       const [[row]] = await c.execute<RowDataPacket[]>(
-        `SELECT j.*, ${senderId} AS nguoiGuiNguonId FROM CongViec j
-         ${sourceJoins} WHERE j.maCongViec=? FOR UPDATE`,
+        `SELECT j.*, ${jobSender} AS nguoiGuiNguonId FROM CongViec j
+         ${jobSourceJoins} WHERE j.maCongViec=? FOR UPDATE`,
         [id],
       );
       if (!row) throw new NotFoundException('Không tìm thấy công việc.');

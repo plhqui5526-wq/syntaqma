@@ -1,3 +1,4 @@
+import { jobAttempt, jobSender, jobSourceJoins, jobSubmittedAt } from '../assignments/job-source.js';
 import type { ReportRole } from './reports.validation.js';
 
 // Assignment snapshots preserve the deadline/person at completion, even after publication hand-offs.
@@ -13,19 +14,19 @@ function jobFields(
 ) {
   return `${event} AS eventId,j.maCongViec AS jobId,${actor} AS actorId,j.loai AS type,
  '${action}' AS action,${time} AS at,j.tieuDe AS title,j.khongGian AS space,
- j.khoaHoc AS course,j.soUnit AS unitNumber,j.lanGui AS attempt,j.nguoiGuiId AS subjectId,
- j.thoiDiemGui AS submittedAt,${timed ? recordedDate('assignedAt') : 'NULL'} AS assignedAt,
+ j.khoaHoc AS course,j.soUnit AS unitNumber,${jobAttempt} AS attempt,${jobSender} AS subjectId,
+ ${jobSubmittedAt} AS submittedAt,${timed ? recordedDate('assignedAt') : 'NULL'} AS assignedAt,
  ${timed ? recordedDate('dueAt') : 'NULL'} AS dueAt`;
 }
 export function reportFacts(role: ReportRole) {
   if (role === 'teacher')
     return `
  SELECT ${jobFields('d.maDanhGia', 'graded', 'd.nguoiDanhGiaId', 'd.thoiDiemCongBo', true)}
- FROM DanhGiaBaiViet d JOIN CongViec j ON j.baiNopId=d.baiNopVietId
+ FROM DanhGiaBaiViet d JOIN CongViec j ON j.baiNopId=d.baiNopVietId ${jobSourceJoins}
  LEFT JOIN NhatKyPhanCongCongViec n ON n.congViecId=j.maCongViec AND n.hanhDong='completed' AND n.nguoiThucHienId=d.nguoiDanhGiaId
  WHERE d.trangThai='DaCongBo'
- UNION ALL SELECT ${jobFields('j.maCongViec', 'submitted', 'j.nguoiGuiId', 'j.thoiDiemGui')}
- FROM CongViec j WHERE j.loai IN ('lesson','task')`;
+ UNION ALL SELECT ${jobFields('j.maCongViec', 'submitted', jobSender, jobSubmittedAt)}
+ FROM CongViec j ${jobSourceJoins} WHERE j.loai IN ('lesson','task')`;
   if (role === 'editor') {
     const decisions = [
       ['QuyetDinhDuyetBaiHoc', 'lanGuiBaiHocId'],
@@ -35,13 +36,13 @@ export function reportFacts(role: ReportRole) {
         table,
         column,
       ]) => `SELECT ${jobFields('q.maQuyetDinh', 'approved', 'q.nguoiDuyetId', 'q.thoiDiemQuyetDinh', true).replace("'approved' AS action", "IF(q.loaiQuyetDinh='PheDuyet','approved','revision') AS action")}
- FROM ${table} q JOIN CongViec j ON j.${column}=q.lanGuiDuyetId
+ FROM ${table} q JOIN CongViec j ON j.${column}=q.lanGuiDuyetId ${jobSourceJoins}
  LEFT JOIN NhatKyPhanCongCongViec n ON n.congViecId=j.maCongViec AND n.hanhDong IN ('approved','completed') AND n.nguoiThucHienId=q.nguoiDuyetId`,
     );
     return [
       ...decisions,
       `SELECT ${jobFields('x.maXuatBan', 'published', 'x.nguoiXuatBanId', 'x.thoiDiemXuatBan')}
- FROM XuatBanBaiHoc x JOIN CongViec j ON j.lanGuiBaiHocId=x.lanGuiDuyetId`,
+ FROM XuatBanBaiHoc x JOIN CongViec j ON j.lanGuiBaiHocId=x.lanGuiDuyetId ${jobSourceJoins}`,
       `SELECT ${jobFields('b.maBanNhapDeBai', 'published', 'b.nguoiXuatBanId', 'b.thoiDiemCongBo')}
  FROM BanNhapDeBaiViet b JOIN LanGuiDuyetDeBaiViet s ON s.banNhapDeBaiId=b.maBanNhapDeBai
  AND s.maLanGuiDuyet=COALESCE(b.lanGuiCanCuId, (
@@ -50,15 +51,15 @@ export function reportFacts(role: ReportRole) {
    JOIN QuyetDinhDuyetDeBaiViet q2 ON q2.lanGuiDuyetId=s2.maLanGuiDuyet AND q2.loaiQuyetDinh='PheDuyet'
    WHERE s2.banNhapDeBaiId=b.maBanNhapDeBai
  ))
- JOIN CongViec j ON j.lanGuiDeBaiId=s.maLanGuiDuyet
+ JOIN CongViec j ON j.lanGuiDeBaiId=s.maLanGuiDuyet ${jobSourceJoins}
  WHERE b.trangThai='DaCongBo' AND b.nguoiXuatBanId IS NOT NULL`,
     ].join(' UNION ALL ');
   }
   return `SELECT n.maNhatKy AS eventId,j.maCongViec AS jobId,n.nguoiThucHienId AS actorId,j.loai AS type,
  n.hanhDong AS action,n.thoiDiem AS at,j.tieuDe AS title,j.khongGian AS space,
- j.khoaHoc AS course,j.soUnit AS unitNumber,j.lanGui AS attempt,j.nguoiGuiId AS subjectId,
- j.thoiDiemGui AS submittedAt,NULL AS assignedAt,NULL AS dueAt
- FROM NhatKyPhanCongCongViec n JOIN CongViec j ON j.maCongViec=n.congViecId
+ j.khoaHoc AS course,j.soUnit AS unitNumber,${jobAttempt} AS attempt,${jobSender} AS subjectId,
+ ${jobSubmittedAt} AS submittedAt,NULL AS assignedAt,NULL AS dueAt
+ FROM NhatKyPhanCongCongViec n JOIN CongViec j ON j.maCongViec=n.congViecId ${jobSourceJoins}
  WHERE n.hanhDong IN ('assign','reassign','unassign','extend')
  UNION ALL SELECT r.maNhatKy,NULL,r.nguoiThucHienId,'role',
  IF(r.hanhDong='KetThucVaiTro','end','grant'),r.thoiDiem,CONCAT('Vai trò ',CASE v.tenVaiTro WHEN 'GiaoVien' THEN 'Giáo viên' WHEN 'BienTapVien' THEN 'Biên tập viên' WHEN 'QuanTriVien' THEN 'Quản trị viên' ELSE 'Người học' END),NULL,NULL,NULL,NULL,p.taiKhoanId,NULL,NULL,NULL
@@ -94,7 +95,8 @@ export const staffActivityFacts = `
  UNION ALL SELECT r.maNhatKy,r.nguoiThucHienId,'admin',
    CASE r.hanhDong WHEN 'GanVaiTro' THEN 'grant' WHEN 'KetThucVaiTro' THEN 'end' ELSE 'bootstrap' END,
    'role',r.thoiDiem,v.tenVaiTro
- FROM NhatKyQuanTriVaiTro r JOIN VaiTro v ON v.maVaiTro=r.vaiTroId
+ FROM NhatKyQuanTriVaiTro r JOIN PhanCongVaiTro p ON p.maPhanCong=r.phanCongVaiTroId
+ JOIN VaiTro v ON v.maVaiTro=p.vaiTroId
  WHERE r.nguoiThucHienId IS NOT NULL OR r.hanhDong='KhoiTaoQuanTriVien'`;
 
 export const measures = `COUNT(*) AS actions,

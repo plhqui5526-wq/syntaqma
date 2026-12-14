@@ -142,7 +142,7 @@ export class AiFeedbackService {
   ) {
     return {
       id: run.maLanGoi,
-      submissionId: run.baiNopId,
+      submissionId: row.maBaiNop,
       status: run.trangThai,
       provider: run.nhaCungCap,
       model: run.model,
@@ -174,8 +174,9 @@ export class AiFeedbackService {
         true,
       );
       const [runs] = await c.execute<RowDataPacket[]>(
-        `SELECT * FROM LanGoiYAI WHERE baiNopId=? AND congViecId=? AND nguoiYeuCauId=?
-         AND phienBanPhanCong BETWEEN ? AND ? ORDER BY thoiDiemTao DESC,maLanGoi DESC`,
+        `SELECT r.* FROM LanGoiYAI r JOIN CongViec j ON j.maCongViec=r.congViecId
+         WHERE j.baiNopId=? AND r.congViecId=? AND r.nguoiYeuCauId=?
+         AND r.phienBanPhanCong BETWEEN ? AND ? ORDER BY r.thoiDiemTao DESC,r.maLanGoi DESC`,
         [submission, assignment.maCongViec, teacher, await this.historyStart(c, assignment.maCongViec), assignment.phienBan],
       );
       return {
@@ -195,8 +196,9 @@ export class AiFeedbackService {
         true,
       );
       const [[run]] = await c.execute<RowDataPacket[]>(
-        `SELECT * FROM LanGoiYAI WHERE maLanGoi=? AND baiNopId=? AND congViecId=? AND nguoiYeuCauId=?
-         AND phienBanPhanCong BETWEEN ? AND ?`,
+        `SELECT r.* FROM LanGoiYAI r JOIN CongViec j ON j.maCongViec=r.congViecId
+         WHERE r.maLanGoi=? AND j.baiNopId=? AND r.congViecId=? AND r.nguoiYeuCauId=?
+         AND r.phienBanPhanCong BETWEEN ? AND ?`,
         [id, submission, assignment.maCongViec, teacher, await this.historyStart(c, assignment.maCongViec), assignment.phienBan],
       );
       if (!run) throw new NotFoundException('Không tìm thấy gợi ý AI của bạn.');

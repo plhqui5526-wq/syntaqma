@@ -53,8 +53,8 @@ export class ReportsService {
    COALESCE(SUM(j.trangThai='assigned' AND j.hanXuLy<NOW(3)),0) AS overdue,
    COALESCE(SUM(j.trangThai='reviewed'),0) AS awaitingPublication,
    COALESCE(SUM(j.trangThai IN ('assigned','reviewed') AND NOT ${eligibleOwner}),0) AS needsAttention,
-   MAX(IF(j.loai='writing' AND j.trangThai IN ('waiting','assigned'),TIMESTAMPDIFF(SECOND,j.thoiDiemGui,NOW(3))/3600,NULL)) AS longestWaitHours
-   FROM CongViec j WHERE ${kind(q.role)} ${q.space ? 'AND j.khongGian=?' : ''}
+   MAX(IF(j.loai='writing' AND j.trangThai IN ('waiting','assigned'),TIMESTAMPDIFF(SECOND,n.thoiDiemNop,NOW(3))/3600,NULL)) AS longestWaitHours
+   FROM CongViec j LEFT JOIN BaiNopViet n ON n.maBaiNop=j.baiNopId WHERE ${kind(q.role)} ${q.space ? 'AND j.khongGian=?' : ''}
    ${person && q.role !== 'admin' ? 'AND j.nguoiPhuTrachId=?' : ''}`,
       [
         ...(q.space ? [q.space] : []),
