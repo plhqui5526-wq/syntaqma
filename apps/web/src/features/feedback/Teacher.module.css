@@ -1,4 +1,6 @@
 .editor {
+  --review-columns: minmax(0, 1fr);
+  --review-gap: var(--space-4);
   min-width: 0;
 }
 .panel,
@@ -59,7 +61,8 @@
 }
 .reviewGrid {
   display: grid;
-  gap: var(--space-4);
+  grid-template-columns: var(--review-columns);
+  gap: var(--review-gap);
   align-items: start;
 }
 .editor .notice {
@@ -72,7 +75,7 @@
   .queue { grid-template-columns: 1fr; }
 }
 @media (min-width: 1280px) {
-  .reviewGrid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  .editor {
+    --review-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   }
 }

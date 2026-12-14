@@ -195,16 +195,30 @@
   }
 }
 
+@media (max-width: 960px) {
+  .trail {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--orb-size)), 1fr));
+    gap: var(--space-6) var(--space-4);
+  }
+  .step:has(.detail) {
+    grid-column: 1 / -1;
+    gap: var(--space-2);
+  }
+  .detail {
+    position: relative;
+    inset: auto;
+    width: min(100%, 17rem);
+    transform: none;
+    overflow-wrap: anywhere;
+  }
+}
+
 @media (max-width: 600px) {
   .trail {
     --orb-size: 5.25rem;
   }
   .core {
     font-size: 1.2rem;
-  }
-  .node {
-    width: 48%;
-    max-width: 9rem;
   }
 }
 
@@ -237,10 +251,5 @@
 @media (hover: hover) {
   .trail .start:hover {
     filter: brightness(0.94);
-  }
-}
-@media (max-width: 600px) {
-  .detail {
-    left: 50%;
   }
 }
