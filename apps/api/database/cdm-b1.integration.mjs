@@ -96,23 +96,17 @@ try {
   await restore(source, old);
   await extendLegacy(source.connection, meta);
   const expectedEvents = await legacyEvents(source.connection);
-  ctx = await testContext(source);
-  const legacyCookie = await ctx.cookie(meta.users.learner.id);
-  const legacySession = await ctx.call(
-    '/api/auth/session',
-    undefined,
-    legacyCookie,
+  const [legacyChoices] = await source.connection.execute(
+    `SELECT l.chuDe FROM LuaChonChuDeNguoiDung l
+     JOIN HoSoNguoiDung h ON h.maHoSoNguoiDung=l.hoSoNguoiDungId
+     WHERE h.taiKhoanId=? ORDER BY l.chuDe`,
+    [meta.users.learner.id],
   );
-  assert.deepEqual(legacySession.data.user.survey.topics, [
+  assert.deepEqual(legacyChoices.map((row) => row.chuDe), [
     'CuocSongHangNgay',
     'HocTap',
     'CongViec',
   ]);
-  await ctx.close();
-  ctx = null;
-  check(
-    'B1-account-api: the pre-approval 011 schema remains readable without silently applying a migration',
-  );
   const populated = await capture(source.connection);
   await retire(source);
 

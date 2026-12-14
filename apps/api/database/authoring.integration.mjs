@@ -8,6 +8,7 @@ import { randomUUID } from 'node:crypto';
 import { AppModule } from '../dist/app.module.js';
 import { ProgressService } from '../dist/learning/progress.service.js';
 import { CatalogService } from '../dist/learning/catalog.service.js';
+import { readingDisclosure } from '../dist/learning/activity-presentation.js';
 import {
   databaseUrl,
   openTestDatabase,
@@ -100,13 +101,13 @@ try {
             ?.legacyId ?? current.id),
       );
       const part = state.readingPositions[current.id] ?? 0;
-      const action = state.awaitingContinue
-        ? 'continue'
-        : current.kind === 'reading'
-          ? part < current.pages.length - 1
-            ? 'reading-part'
-            : 'continue'
-          : 'answer';
+      const disclosure = readingDisclosure(current.pages?.[part], current.markupVersion, state.readingReveals?.[current.id]?.[part]);
+      let action = 'continue';
+      if (!state.awaitingContinue) {
+        if (current.kind !== 'reading') action = 'answer';
+        else if (disclosure.next !== null) action = 'reading-reveal';
+        else if (part < current.pages.length - 1) action = 'reading-part';
+      }
       state = await progress.save(id, lesson.id, {
         revision: state.revision,
         requestId: randomUUID(),
@@ -319,6 +320,12 @@ try {
   const save = { revision: 1, key: randomUUID(), data };
   state = (await call(path + '/save', save)).data;
   assert.equal(state.revision, 2);
+  const [[form]] = await connection.execute(
+    "SELECT JSON_CONTAINS_PATH(noiDungBienSoan, 'one', '$.activities') AS duplicated FROM BanNhapBaiHoc WHERE maBanNhap=?",
+    [state.id],
+  );
+  assert.equal(form.duplicated, 0);
+  assert.deepEqual(state.data.activities, data.activities);
   assert.equal((await call(path + '/save', save)).data.revision, 2);
   assert.equal(
     (
@@ -610,13 +617,13 @@ try {
         (a) => a.id === progress.currentActivityId,
       );
       const part = progress.readingPositions[activity.id] ?? 0;
-      const action = progress.awaitingContinue
-        ? 'continue'
-        : activity.kind === 'reading'
-          ? part < activity.pages.length - 1
-            ? 'reading-part'
-            : 'continue'
-          : 'answer';
+      const disclosure = readingDisclosure(activity.pages?.[part], activity.markupVersion, progress.readingReveals?.[activity.id]?.[part]);
+      let action = 'continue';
+      if (!progress.awaitingContinue) {
+        if (activity.kind !== 'reading') action = 'answer';
+        else if (disclosure.next !== null) action = 'reading-reveal';
+        else if (part < activity.pages.length - 1) action = 'reading-part';
+      }
       let value;
       if (action === 'answer') {
         const [[answer]] = await connection.execute(

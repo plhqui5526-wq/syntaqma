@@ -27,74 +27,28 @@ export async function readTopicCatalogue(db: Pool): Promise<SurveyTopicOption[]>
   return sortTopics(rows);
 }
 
-// Compatibility for the approval window: source code can be built while the
-// application DB is still at 011. Only a genuinely unapplied B1 may use the old
-// ENUM. Network errors or a missing table after B1 was applied must propagate.
-async function hasCatalogue(db: Pool | PoolConnection): Promise<boolean> {
-  try {
-    await db.query('SELECT maChuDe FROM ChuDe LIMIT 0');
-    return true;
-  } catch (error) {
-    if (
-      !(error instanceof Error) ||
-      !('code' in error) ||
-      error.code !== 'ER_NO_SUCH_TABLE'
-    )
-      throw error;
-    const [history] = await db.execute<RowDataPacket[]>(
-      "SELECT name FROM `_SyntaqmaMigration` WHERE name='012_cdm_topics.sql'",
-    );
-    if (history.length) throw error;
-    return false;
-  }
-}
-
 export async function validateTopicCatalogue(
   db: PoolConnection,
   topics: SurveyTopic[],
 ) {
   if (!topics.length) return;
-  const catalogue = await hasCatalogue(db);
-  const codes = catalogue
-    ? (
-        await db.execute<RowDataPacket[]>(
-          `SELECT maChuDe AS code FROM ChuDe WHERE maChuDe IN (${topics.map(() => '?').join(',')}) FOR SHARE`,
-          topics,
-        )
-      )[0].map((row) => row.code as string)
-    : await legacyTopicCodes(db);
-  if (topics.some((topic) => !codes.includes(topic)))
+  const [rows] = await db.execute<RowDataPacket[]>(
+    `SELECT maChuDe AS code FROM ChuDe WHERE maChuDe IN (${topics.map(() => '?').join(',')}) FOR SHARE`,
+    topics,
+  );
+  const codes = new Set(rows.map((row) => row.code));
+  if (topics.some((topic) => !codes.has(topic)))
     throw new BadRequestException({
       message: 'Câu trả lời khảo sát chưa hợp lệ.',
       fieldErrors: { topics: 'Chủ đề chưa có trong danh mục hiện tại.' },
     });
 }
 
-async function legacyTopicCodes(db: PoolConnection) {
-  const [[column]] = await db.query<RowDataPacket[]>(
-    "SHOW COLUMNS FROM LuaChonChuDeNguoiDung LIKE 'chuDe'",
-  );
-  const type = String(column?.Type ?? '');
-  if (!type.startsWith('enum(')) throw new Error('Missing legacy topic enum');
-  return [...type.matchAll(/'([^']+)'/g)].map((code) => code[1]);
-}
-
-export async function selectedTopics(
-  db: Pool,
-  profileId: string,
-) {
-  const catalogue = await hasCatalogue(db);
-  if (catalogue) {
-    const [rows] = await db.execute<TopicRow[]>(
-      'SELECT c.maChuDe AS code, c.tenChuDe AS name FROM LuaChonChuDeNguoiDung l JOIN ChuDe c ON c.maChuDe=l.chuDe WHERE l.hoSoNguoiDungId=? ORDER BY c.maChuDe',
-      [profileId],
-    );
-    const topicDetails = sortTopics(rows);
-    return { topics: topicDetails.map(({ code }) => code), topicDetails };
-  }
-  const [rows] = await db.execute<RowDataPacket[]>(
-    'SELECT chuDe FROM LuaChonChuDeNguoiDung WHERE hoSoNguoiDungId=? ORDER BY chuDe',
+export async function selectedTopics(db: Pool, profileId: string) {
+  const [rows] = await db.execute<TopicRow[]>(
+    'SELECT c.maChuDe AS code, c.tenChuDe AS name FROM LuaChonChuDeNguoiDung l JOIN ChuDe c ON c.maChuDe=l.chuDe WHERE l.hoSoNguoiDungId=? ORDER BY c.maChuDe',
     [profileId],
   );
-  return { topics: rows.map((row) => row.chuDe as string), topicDetails: [] };
+  const topicDetails = sortTopics(rows);
+  return { topics: topicDetails.map(({ code }) => code), topicDetails };
 }

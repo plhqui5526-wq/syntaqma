@@ -93,7 +93,7 @@ export class WritingAuthoringService {
               rubric: null,
             };
       await c.execute(
-        `INSERT INTO BanNhapDeBaiViet (maBanNhapDeBai,nguoiTaoId,deBaiNguonId,hocPhanDuKienId,maCongKhaiDuKien,tieuDe,deBai,huongDan,soTuToiThieu,soTuToiDa,tieuDeBoTieuChi,moTaBoTieuChi,cauTrucBoTieuChi,soCauToiThieu,soCauToiDa,yeuCau,noiDungBienSoan,anhChupNguon,soPhienBanDuKien,keThuaNguon,thoiDiemCapNhat) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,NOW(3))`,
+        `INSERT INTO BanNhapDeBaiViet (maBanNhapDeBai,nguoiTaoId,deBaiNguonId,hocPhanDuKienId,maCongKhaiDuKien,tieuDe,deBai,huongDan,soTuToiThieu,soTuToiDa,tieuDeBoTieuChi,moTaBoTieuChi,cauTrucBoTieuChi,soCauToiThieu,soCauToiDa,yeuCau,anhChupNguon,soPhienBanDuKien,keThuaNguon,phienBanCotDe,phienBanChinhSua,thoiDiemCapNhat) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,1,NOW(3))`,
         [
           id,
           actor,
@@ -111,7 +111,6 @@ export class WritingAuthoringService {
           data.minSentences,
           data.maxSentences,
           JSON.stringify(data.requirements),
-          JSON.stringify(data),
           JSON.stringify(source),
           (source?.version ?? 0) + 1,
           inherit,
@@ -208,8 +207,11 @@ export class WritingAuthoringService {
   }
   private draftData(row: RowDataPacket): TaskDraft | null {
     const stored = jsonValue<TaskDraft | null>(row.noiDungBienSoan);
-    // Older snapshots and revisions keep the exact form that was saved.
-    if (!stored || row.phienBanCotDe !== row.phienBanChinhSua) return stored;
+    // The row revision also changes on workflow decisions. New column-only forms
+    // remain valid across those decisions; older forms retain their JSON fallback.
+    if (row.phienBanCotDe == null || (stored && row.phienBanCotDe !== row.phienBanChinhSua))
+      return stored;
+    const hasRubric = stored ? stored.rubric !== null : row.moTaBoTieuChi !== null;
     return {
       title: row.tieuDe,
       prompt: row.deBai,
@@ -219,11 +221,11 @@ export class WritingAuthoringService {
       maxWords: row.soTuToiDa,
       minSentences: row.soCauToiThieu,
       maxSentences: row.soCauToiDa,
-      rubric: stored.rubric === null ? null : {
+      rubric: hasRubric ? {
         title: row.tieuDeBoTieuChi,
         description: row.moTaBoTieuChi ?? '',
         criteria: jsonValue(row.cauTrucBoTieuChi),
-      },
+      } : null,
     };
   }
   async save(
@@ -250,7 +252,7 @@ export class WritingAuthoringService {
         );
       const d = input.data;
       await c.execute(
-        'UPDATE BanNhapDeBaiViet SET tieuDe=?,deBai=?,huongDan=?,soTuToiThieu=?,soTuToiDa=?,soCauToiThieu=?,soCauToiDa=?,yeuCau=?,tieuDeBoTieuChi=?,moTaBoTieuChi=?,cauTrucBoTieuChi=?,noiDungBienSoan=?,khoaLanLuu=?,phienBanChinhSua=phienBanChinhSua+1,phienBanCotDe=phienBanChinhSua,thoiDiemCapNhat=NOW(3) WHERE maBanNhapDeBai=?',
+        'UPDATE BanNhapDeBaiViet SET tieuDe=?,deBai=?,huongDan=?,soTuToiThieu=?,soTuToiDa=?,soCauToiThieu=?,soCauToiDa=?,yeuCau=?,tieuDeBoTieuChi=?,moTaBoTieuChi=?,cauTrucBoTieuChi=?,noiDungBienSoan=NULL,khoaLanLuu=?,phienBanChinhSua=phienBanChinhSua+1,phienBanCotDe=phienBanChinhSua,thoiDiemCapNhat=NOW(3) WHERE maBanNhapDeBai=?',
         [
           d.title,
           d.prompt,
@@ -263,7 +265,6 @@ export class WritingAuthoringService {
           d.rubric?.title ?? '',
           d.rubric?.description ?? null,
           JSON.stringify(d.rubric?.criteria ?? []),
-          JSON.stringify(d),
           input.key,
           id,
         ],

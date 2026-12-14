@@ -292,7 +292,10 @@ export class AuthoringService {
           input.data.description,
           input.data.objective,
           input.data.minutes,
-          JSON.stringify({ ...input.data, ...(source ? { source } : {}) }),
+          JSON.stringify({
+            ...(source ? { source } : {}),
+            ...(input.data.centralText ? { centralText: input.data.centralText } : {}),
+          }),
           input.key,
           id,
         ],
