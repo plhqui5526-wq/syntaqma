@@ -82,24 +82,21 @@ export async function publishTask(
     );
     version = Number(versions[0].soPhienBan) + 1;
   }
-  const id = current?.taskId ?? randomUUID(),
-    publicId = id;
+  const id = current?.taskId ?? randomUUID();
   if (!current)
     await c.execute(
-      'INSERT INTO DeBaiViet (maDeBai,khoaHocId,hocPhanId,maCongKhai,tieuDe,deBai,thoiDiemCapNhat) VALUES (?,?,?,?,?,?,NOW(3))',
+      'INSERT INTO DeBaiViet (maDeBai,khoaHocId,hocPhanId,tieuDe,deBai,thoiDiemCapNhat) VALUES (?,?,?,?,?,NOW(3))',
       [
         id,
         cloned.courseId,
         cloned.newTarget,
-        publicId,
         data.title,
         data.prompt,
       ],
     );
   await c.execute(
-    `UPDATE DeBaiViet SET maCongKhai=?,maDeBaiGocId=?,noiDungGocId=?,soPhienBan=?,tieuDe=?,deBai=?,huongDan=?,yeuCau=?,soCauToiThieu=?,soCauToiDa=?,soTuToiThieu=?,soTuToiDa=?,boTieuChiDanhGiaId=?,hienThi=true,thoiDiemCapNhat=NOW(3) WHERE maDeBai=?`,
+    `UPDATE DeBaiViet SET maDeBaiGocId=?,noiDungGocId=?,soPhienBan=?,tieuDe=?,deBai=?,huongDan=?,yeuCau=?,soCauToiThieu=?,soCauToiDa=?,soTuToiThieu=?,soTuToiDa=?,boTieuChiDanhGiaId=?,hienThi=true,thoiDiemCapNhat=NOW(3) WHERE maDeBai=?`,
     [
-      publicId,
       root,
       root,
       version,
@@ -115,5 +112,5 @@ export async function publishTask(
       id,
     ],
   );
-  return { id, publicId, version };
+  return { id, version };
 }

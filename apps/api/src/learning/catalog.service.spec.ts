@@ -53,9 +53,7 @@ function service(rows: ReturnType<typeof row>[], staff = false) {
   const database = {
     getPool: () => ({ execute }),
   } as unknown as DatabaseService;
-  const identifiers = {
-    resolve: async (_kind: string, id: string) => ({ id, legacyId: id }),
-  } as ContentIdentifiers;
+  const identifiers = {} as ContentIdentifiers;
   return new CatalogService(database, identifiers);
 }
 

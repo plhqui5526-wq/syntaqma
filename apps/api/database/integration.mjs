@@ -10,7 +10,8 @@ import {
   schemaDescription,
   schemaHash,
   applySql,
-  accountSecurityBaselineFile,
+  currentBaselineFile,
+  sqlStatements,
 } from './schema.mjs';
 
 // Refuse to touch a database containing even one existing table.
@@ -39,31 +40,34 @@ try {
   owned = true;
   assert.equal((await migrationStatus(connection)).tables.length, 0);
   const expectedMigrations = await readMigrations();
-  const expectedTables = expectedMigrations.flatMap(({ sql }) => [
-    ...sql.matchAll(/CREATE TABLE `([^`]+)`/g),
-  ]).length;
+  const expectedTables = new Set();
+  for (const { sql } of expectedMigrations) {
+    for (const statement of sqlStatements(sql)) {
+      const match = /^(CREATE|DROP) TABLE `?([\w]+)`?\s*(?:\(|$)/i.exec(statement);
+      if (!match) continue;
+      if (match[1].toUpperCase() === 'CREATE') expectedTables.add(match[2].toLowerCase());
+      else expectedTables.delete(match[2].toLowerCase());
+    }
+  }
   assert.equal(
     (await runMigrations(connection)).applied,
     expectedMigrations.length,
   );
-  assert.equal(
-    (await migrationStatus(connection)).tables.length,
-    expectedTables,
-  );
+  assert.deepEqual((await migrationStatus(connection)).tables.toSorted(), [...expectedTables].sort());
   assert.equal((await runMigrations(connection)).applied, 0);
   check(
-    `create all ${expectedTables} tables; a second migration run makes no changes`,
+    `create all ${expectedTables.size} tables; a second migration run makes no changes`,
   );
 
   if (process.argv.includes('--write-baseline')) {
     const migrations = expectedMigrations.map(({ name, checksum }) => ({ name, checksum }));
-    const previous = JSON.parse(await readFile(accountSecurityBaselineFile, 'utf8'));
+    const previous = JSON.parse(await readFile(currentBaselineFile, 'utf8'));
     const schemaHashes = JSON.stringify(previous.migrations) === JSON.stringify(migrations)
       ? previous.schemaHashes
       : {};
     const [[{ tableNameMode }]] = await connection.query('SELECT @@lower_case_table_names AS tableNameMode');
     schemaHashes[tableNameMode] = schemaHash(await schemaDescription(connection, name));
-    await writeFile(accountSecurityBaselineFile, JSON.stringify({ migrations, schemaHashes }, null, 2) + '\n');
+    await writeFile(currentBaselineFile, JSON.stringify({ migrations, schemaHashes }, null, 2) + '\n');
   }
 
   await seedAccess(connection);

@@ -86,7 +86,7 @@ try {
     'AI schema is installed and re-running migrations is a no-op',
   );
 
-  const path = '/api/writing/tasks/writing-1-unit-1-docx-v4-writing/open';
+  const path = '/api/writing/tasks/content:writing-1:docx-v4:unit-1:writing/open';
   let workspace = await ok(u.admin2, path, {});
   workspace = await ok(
     u.admin2,

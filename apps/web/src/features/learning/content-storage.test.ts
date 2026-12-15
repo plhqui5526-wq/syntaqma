@@ -97,23 +97,6 @@ describe("B2 draft and pending request preservation", () => {
     ).toThrow("quota");
     expect(sessionStorage.getItem(oldKey)).toBe(raw);
   });
-  it("maps PK drafts back for the compatible rollback frontend without changing option/group IDs", () => {
-    sessionStorage.setItem(oldKey, raw);
-    const x = loadDraftBackup(sessionStorage, "alice", "study", "old", lesson);
-    const legacy = {
-      ...lesson,
-      id: "old",
-      contentVersion: "v1",
-      activities: [{ id: "q" }],
-      identity: { ...lesson.identity!, format: "legacy" as const },
-    } as Lesson;
-    expect(
-      loadDraftBackup(sessionStorage, "alice", "study", "pk:lesson", legacy)
-        .backup.drafts,
-    ).toEqual({ q: ["group-a"] });
-    expect(sessionStorage.getItem(oldKey)).toBe(raw);
-    expect(x.key).toContain("pk:lesson");
-  });
   it("rejects ambiguous/unknown course instead of picking a different course", () => {
     expect(
       resolveCourseId("writing-1", [{ id: "pk", legacyId: "writing-1" }]),

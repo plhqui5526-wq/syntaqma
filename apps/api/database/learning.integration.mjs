@@ -137,6 +137,12 @@ try {
     });
     return { status: response.status, data: await response.json() };
   }
+  const unitId = `content:${content.course.id}:${content.version}:${content.unit.id}`;
+  for (const lesson of content.lessons) {
+    lesson.id = `${unitId}:${lesson.id}`;
+    for (const activity of lesson.activities) activity.id = `${lesson.id}:${activity.id}`;
+  }
+  const firstActivity = (id) => `${content.lessons[0].id}:${id}`;
   const path = `/lessons/${content.lessons[0].id}`;
   await connection.execute('UPDATE DeBaiViet SET hienThi=false WHERE maDeBai=?', [task.maDeBai]);
   assert.equal((await call(path, undefined, learner.cookie)).status, 403);
@@ -177,7 +183,7 @@ try {
         revision: 0,
         requestId: randomUUID(),
         action: 'continue',
-        activityId: 'reading-1',
+        activityId: firstActivity('reading-1'),
       })
     ).status,
     403,
@@ -187,7 +193,7 @@ try {
   );
   assert.equal(beforeOpen.count, 0, 'Locked lesson must not create progress');
   await connection.execute(
-    "UPDATE BaiHoc SET trangThai = 'BiKhoa' WHERE maCongKhai = ?",
+    "UPDATE BaiHoc SET trangThai = 'BiKhoa' WHERE maBaiHoc = ?",
     [content.lessons[0].id],
   );
   assert.equal(
@@ -196,7 +202,7 @@ try {
   );
   assert.equal((await call(path)).status, 403);
   await connection.execute(
-    "UPDATE BaiHoc SET trangThai = 'SanSang' WHERE maCongKhai = ?",
+    "UPDATE BaiHoc SET trangThai = 'SanSang' WHERE maBaiHoc = ?",
     [content.lessons[0].id],
   );
   check(
@@ -349,12 +355,12 @@ try {
       saved.data.revision,
     );
     await connection.execute(
-      "UPDATE BaiHoc SET trangThai='BiKhoa' WHERE maCongKhai=?",
+      "UPDATE BaiHoc SET trangThai='BiKhoa' WHERE maBaiHoc=?",
       [content.lessons.at(-1).id],
     );
     assert.equal((await call(lastPath, undefined, person.cookie)).status, 403);
     await connection.execute(
-      "UPDATE BaiHoc SET trangThai='SanSang' WHERE maCongKhai=?",
+      "UPDATE BaiHoc SET trangThai='SanSang' WHERE maBaiHoc=?",
       [content.lessons.at(-1).id],
     );
   }
@@ -384,7 +390,7 @@ try {
         revision: state.revision,
         requestId: randomUUID(),
         action: 'answer',
-        activityId: 'question-1',
+        activityId: firstActivity('question-1'),
         value: 'A',
       })
     ).status,
@@ -413,15 +419,15 @@ try {
     revision: state.revision,
     requestId: randomUUID(),
     action: 'answer',
-    activityId: 'question-1',
+    activityId: firstActivity('question-1'),
     value: 'B',
   };
   const first = await call(path + '/progress', wrong);
   assert.equal(first.status, 200);
-  assert.equal(first.data.answers['question-1'].correct, false);
+  assert.equal(first.data.answers[firstActivity('question-1')].correct, false);
   const replay = await call(path + '/progress', wrong);
   assert.equal(replay.status, 200);
-  assert.equal(replay.data.answers['question-1'].attempts, 1);
+  assert.equal(replay.data.answers[firstActivity('question-1')].attempts, 1);
   assert.equal(replay.data.revision, beforeWrong + 1);
   assert.equal(
     (await call(path + '/progress', { ...wrong, value: 'C' })).status,
@@ -450,18 +456,18 @@ try {
     'wrong answers persist; a lost-response retry does not consume attempts; stale or changed retries cannot overwrite progress',
   );
 
-  assert.equal(state.queueOrder.at(-1), 'question-1');
-  assert.equal(state.currentActivityId, 'question-1');
+  assert.equal(state.queueOrder.at(-1), firstActivity('question-1'));
+  assert.equal(state.currentActivityId, firstActivity('question-1'));
   assert.equal(state.awaitingContinue, true);
-  state = await change(path, state, 'continue', 'question-1');
-  assert.equal(state.currentActivityId, 'question-2');
+  state = await change(path, state, 'continue', firstActivity('question-1'));
+  assert.equal(state.currentActivityId, firstActivity('question-2'));
   assert.equal(
     (
       await call(path + '/progress', {
         revision: state.revision,
         requestId: randomUUID(),
         action: 'answer',
-        activityId: 'question-1',
+        activityId: firstActivity('question-1'),
         value: 'A',
       })
     ).status,
@@ -473,7 +479,7 @@ try {
         revision: state.revision,
         requestId: randomUUID(),
         action: 'answer',
-        activityId: 'question-2',
+        activityId: firstActivity('question-2'),
         value: 'B',
       }),
     ),
@@ -486,12 +492,12 @@ try {
 
   const legacy = {
     revision: 8,
-    contentVersion: content.version,
-    currentActivityId: 'question-3',
-    completedActivityIds: ['reading-1', 'reading-2', 'reading-3', 'question-2'],
+    contentVersion: content.lessons[0].id,
+    currentActivityId: firstActivity('question-3'),
+    completedActivityIds: [firstActivity('reading-1'), firstActivity('reading-2'), firstActivity('reading-3'), firstActivity('question-2')],
     answers: {
-      'question-1': { value: 'B', correct: false, attempts: 2 },
-      'question-2': { value: 'B', correct: true, attempts: 1 },
+      [firstActivity('question-1')]: { value: 'B', correct: false, attempts: 2 },
+      [firstActivity('question-2')]: { value: 'B', correct: true, attempts: 1 },
     },
     completed: false,
   };
@@ -505,7 +511,7 @@ try {
   assert.deepEqual(recovered.answers, legacy.answers);
   assert.deepEqual(recovered.completedActivityIds, legacy.completedActivityIds);
   assert.equal(recovered.currentActivityId, legacy.currentActivityId);
-  assert.equal(recovered.queueOrder.at(-1), 'question-1');
+  assert.equal(recovered.queueOrder.at(-1), firstActivity('question-1'));
   check(
     'older saved progress opens with a retry queue while preserving answers, attempts and completed activities',
   );
@@ -548,7 +554,7 @@ try {
       }
     }
     if (lesson.id === content.lessons[0].id)
-      assert.equal(state.answers['question-1'].attempts, 2);
+      assert.equal(state.answers[firstActivity('question-1')].attempts, 2);
     assert.equal(state.completed, true);
     assert.equal(state.completedActivityIds.length, 11);
     assert.deepEqual((await call(lessonPath + '/open', {})).data, state);

@@ -37,10 +37,9 @@ export class LearningController {
     @Req() request: AuthenticatedRequest,
     @Query('space') space?: string,
   ) {
-    return this.catalog.responseCatalog(
+    return this.catalog.catalog(
       request.authenticatedUser.id,
       parseSpace(space),
-      request.headers['x-syntaqma-content-ids'] === 'pk',
     );
   }
 
@@ -52,13 +51,7 @@ export class LearningController {
     @Query('space') space?: string,
   ) {
     return this.catalog
-      .accessibleLesson(request.authenticatedUser.id, id, parseSpace(space))
-      .then((lesson) =>
-        this.catalog.responseLesson(
-          lesson,
-          request.headers['x-syntaqma-content-ids'] === 'pk',
-        ),
-      );
+      .accessibleLesson(request.authenticatedUser.id, id, parseSpace(space));
   }
 
   @Get('hearts')
@@ -74,11 +67,10 @@ export class LearningController {
     @Param('id') id: string,
     @Query('space') space?: string,
   ) {
-    return this.catalog.responseTask(
+    return this.catalog.writingTask(
       request.authenticatedUser.id,
       id,
       parseSpace(space),
-      request.headers['x-syntaqma-content-ids'] === 'pk',
     );
   }
 
@@ -91,14 +83,7 @@ export class LearningController {
     @Query('space') space?: string,
   ) {
     return this.progress
-      .open(request.authenticatedUser.id, id, parseSpace(space))
-      .then((state) =>
-        this.catalog.responseProgress(
-          id,
-          state,
-          request.headers['x-syntaqma-content-ids'] === 'pk',
-        ),
-      );
+      .open(request.authenticatedUser.id, id, parseSpace(space));
   }
 
   @Post('lessons/:id/progress')
@@ -116,13 +101,6 @@ export class LearningController {
         id,
         parseProgressInput(body),
         parseSpace(space),
-      )
-      .then((state) =>
-        this.catalog.responseProgress(
-          id,
-          state,
-          request.headers['x-syntaqma-content-ids'] === 'pk',
-        ),
       );
   }
 }

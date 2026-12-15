@@ -11,9 +11,9 @@ export async function checkLearningHearts({
   const fillId = 'hearts-practice-fill';
   const practiceFill = { id: fillId, kind: 'fill', prompt: 'I ___ ready.', answer: { accepted: ['am'] } };
   await connection.execute(
-    'INSERT INTO BaiHoc (maBaiHoc,hocPhanId,maCongKhai,duongDan,soBaiHoc,tieuDe,thoiLuongDuKienPhut,phienBanNoiDung,trangThai,thuTu) ' +
-    "VALUES (?,'practice-writing-1-unit-1',?,?,'1.1','Hearts QA',3,'hearts-qa','SanSang',1)",
-    [practiceId, practiceId, practiceId],
+    'INSERT INTO BaiHoc (maBaiHoc,hocPhanId,maCongKhai,soBaiHoc,tieuDe,thoiLuongDuKienPhut,phienBanNoiDung,trangThai,thuTu) ' +
+    "VALUES (?,'practice-writing-1-unit-1',?,'1.1','Hearts QA',3,'hearts-qa','SanSang',1)",
+    [practiceId, practiceId],
   );
   await connection.execute(
     'INSERT INTO HoatDongBaiHoc (maHoatDong,baiHocId,maCongKhai,loaiHoatDong,tieuDe,huongDan,noiDungCongKhai,thuTu) VALUES (?, ?, ?, ?, ?, ?, ?, 1), (?, ?, ?, ?, ?, ?, ?, 2)',

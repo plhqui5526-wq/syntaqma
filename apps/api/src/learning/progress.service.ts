@@ -1,4 +1,3 @@
-import { mapProgressIdentity, mapActivityId } from './content-identity.js';
 import { recordLearningActivity } from './learning-activity.js';
 import {
   BadRequestException,
@@ -80,18 +79,6 @@ export class ProgressService implements OnModuleInit {
     return { ...(await this.withAnswerFeedback(connection, lesson, state)), ...(hearts && { hearts }) };
   }
 
-  private normalize(state: LessonProgress, lesson: Lesson): LessonProgress {
-    try {
-      return mapProgressIdentity(state, lesson.identity!);
-    } catch {
-      throw new ConflictException({
-        code: 'PROGRESS_ID_MAPPING_REQUIRED',
-        message:
-          'Tiến độ chứa mã hoặc phiên bản chưa ánh xạ được. Dữ liệu gốc được giữ nguyên.',
-      });
-    }
-  }
-
   private async lockProgress(
     connection: PoolConnection,
     accountId: string,
@@ -131,12 +118,12 @@ export class ProgressService implements OnModuleInit {
       throw new ConflictException(
         'Phiên bản nội dung đã khác tiến độ đang lưu.',
       );
+    const saved = jsonValue<LessonProgress>(progress.duLieuPhien);
+    if (saved.contentVersion !== undefined && saved.contentVersion !== lesson.id)
+      throw new ConflictException('Phiên bản nội dung đã khác tiến độ đang lưu.');
     return {
       row: progress,
-      state: restoreFlow(
-        lesson,
-        this.normalize(jsonValue<LessonProgress>(progress.duLieuPhien), lesson),
-      ),
+      state: restoreFlow(lesson, saved),
       journeyId: journey.maHanhTrinh as string,
     };
   }
@@ -213,19 +200,6 @@ export class ProgressService implements OnModuleInit {
       lessonId,
       space,
     );
-    try {
-      input = {
-        ...input,
-        activityId: mapActivityId(
-          input.activityId,
-          lesson.identity!.activities,
-        ),
-      };
-    } catch {
-      throw new BadRequestException(
-        'Hoạt động không có ánh xạ duy nhất trong bài học.',
-      );
-    }
     const activity = lesson.activities.find(
       (item) => item.id === input.activityId,
     );

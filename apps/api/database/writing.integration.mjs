@@ -17,7 +17,7 @@ import {
 import { databaseTables, readMigrations } from './schema.mjs';
 import { runMigrations } from './migrate.mjs';
 import { seedAccess, seedCourses } from './seed.mjs';
-import { importUnit, readUnitPackage } from './import-unit.mjs';
+import { importUnit, readUnitPackage, unitPackageId } from './import-unit.mjs';
 const require = createRequire(new URL('../package.json', import.meta.url));
 const { Test } = require('@nestjs/testing');
 const argon2 = require('argon2');
@@ -108,7 +108,7 @@ try {
     });
     return { status: response.status, data: await response.json() };
   }
-  const taskPath = '/tasks/writing-1-unit-1-docx-v4-writing/open';
+  const taskPath = '/tasks/content:writing-1:docx-v4:unit-1:writing/open';
   assert.equal((await call('/workspaces', undefined, '')).status, 401);
   assert.equal((await call(taskPath, {}, cookie, false)).status, 403);
   assert.equal((await call(taskPath, {})).status, 403);
@@ -116,10 +116,11 @@ try {
     'requires a session, mutation header and completion of all preceding lessons',
   );
   // Complete one real lesson through the same service used by HTTP, only in the owned QA database.
-  for (const sourceLesson of (await readUnitPackage()).lessons) {
+  const studySource = await readUnitPackage();
+  for (const sourceLesson of studySource.lessons) {
     const lesson = await app
       .get(CatalogService)
-      .accessibleLesson(id, sourceLesson.id);
+      .accessibleLesson(id, `${unitPackageId(studySource)}:${sourceLesson.id}`);
     const progress = app.get(ProgressService);
     let state = await progress.open(id, lesson.id);
     let turns = 0;
@@ -395,7 +396,7 @@ try {
   assert.equal(second.data.history.length, 2);
   assert.equal(second.data.history[1].content, state.history[0].content);
   const [[noRubric]] = await connection.query(
-    'SELECT boTieuChiDanhGiaId AS rubric FROM BaiNopViet WHERE soLanNop=2',
+    "SELECT NULLIF(h.anhChupDeBai->>'$.rubric.id','null') AS rubric FROM BaiNopViet n JOIN HoSoBaiViet h ON h.maHoSoBaiViet=n.hoSoBaiVietId WHERE n.soLanNop=2",
   );
   assert.equal(noRubric.rubric, null);
   check(

@@ -55,6 +55,8 @@ function fixture(kind: 'fill' | 'choice' | 'order', accepted: string[]) {
 }
 
 describe('feedback for a graded activity', () => {
+  beforeEach(() => vi.stubEnv('LEARNING_HEARTS_ENABLED', 'false'));
+  afterEach(() => vi.unstubAllEnvs());
   it.each([
     { kind: 'fill' as const, accepted: ['from', 'From'], value: 'at', display: ['from', 'From'] },
     { kind: 'choice' as const, accepted: ['a'], value: 'b', display: ['I am here.'] },

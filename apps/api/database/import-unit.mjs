@@ -66,13 +66,15 @@ export async function readUnitPackage(
   return content;
 }
 
+export const unitPackageId = (content) => `content:${content.course.id}:${content.version}:${content.unit.id}`;
+
 export async function importUnit(connection, content, { rubricId = null } = {}) {
   const checksum = createHash('sha256')
     .update(JSON.stringify(content))
     .digest('hex');
   const courseId = `content:${content.course.id}`;
   const versionId = `${courseId}:${content.version}`;
-  const unitId = `${versionId}:${content.unit.id}`;
+  const unitId = unitPackageId(content);
   await connection.beginTransaction();
   try {
     await connection.execute(
@@ -123,13 +125,12 @@ export async function importUnit(connection, content, { rubricId = null } = {}) 
       .filter(Boolean).join('\n');
     const task = content.unit.writingTask;
     await connection.execute(
-      `INSERT INTO DeBaiViet (maDeBai, khoaHocId, hocPhanId, maCongKhai, tieuDe, deBai, huongDan, soCauToiThieu, soCauToiDa, yeuCau, boTieuChiDanhGiaId, doanThamKhao, thoiDiemCapNhat)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(3))`,
+      `INSERT INTO DeBaiViet (maDeBai, khoaHocId, hocPhanId, tieuDe, deBai, huongDan, soCauToiThieu, soCauToiDa, yeuCau, boTieuChiDanhGiaId, doanThamKhao, thoiDiemCapNhat)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(3))`,
       [
         `${unitId}:writing`,
         courseId,
         unitId,
-        `${content.course.id}-${content.unit.id}-${content.version}-writing`,
         task.title,
         task.prompt,
         task.requirements.join('\n'),
@@ -143,12 +144,11 @@ export async function importUnit(connection, content, { rubricId = null } = {}) 
     for (const [index, lesson] of content.lessons.entries()) {
       const lessonId = `${unitId}:${lesson.id}`;
       await connection.execute(
-        `INSERT INTO BaiHoc (maBaiHoc, hocPhanId, maCongKhai, duongDan, soBaiHoc, tieuDe, moTa, thoiLuongDuKienPhut, phienBanNoiDung, trangThai, thuTu)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'SanSang', ?)`,
+        `INSERT INTO BaiHoc (maBaiHoc, hocPhanId, maCongKhai, soBaiHoc, tieuDe, moTa, thoiLuongDuKienPhut, phienBanNoiDung, trangThai, thuTu)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'SanSang', ?)`,
         [
           lessonId,
           unitId,
-          lesson.id,
           lesson.id,
           lesson.number,
           lesson.title,

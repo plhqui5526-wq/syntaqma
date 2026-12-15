@@ -33,11 +33,6 @@ export async function request(
     headers["Content-Type"] = "application/json";
     headers["X-Syntaqma-Request"] = "1";
   }
-  // Các API học và viết trả mã nội dung chuẩn cho client này.
-  if (/^\/api\/(learning|writing)(?:\/|$)/.test(path)) {
-    headers["X-Syntaqma-Content-Ids"] = "pk";
-  }
-
   let response: Response;
   try {
     response = await fetch(path, {

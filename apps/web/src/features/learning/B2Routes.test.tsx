@@ -118,41 +118,17 @@ it("restores a remembered legacy course without erasing query/hash", async () =>
   expect(router.state.location.search).toContain("mode=keep");
   expect(router.state.location.hash).toBe("#remembered");
 });
-it("handles the compatible B1 catalog after rollback with a PK course query", async () => {
-  vi.spyOn(learningApi, "catalog").mockResolvedValue({
-    courses: [
-      {
-        id: "writing-1",
-        canonicalId: "content:course",
-        title: "Writing",
-        availability: "coming-soon",
-        units: [],
-      },
-    ],
-  });
-  const router = mount("/learn?course=content%3Acourse&mode=keep#rollback");
-  await waitFor(() =>
-    expect(
-      new URLSearchParams(router.state.location.search).get("course"),
-    ).toBe("writing-1"),
-  );
-  expect(router.state.location.search).toContain("mode=keep");
-  expect(router.state.location.hash).toBe("#rollback");
-});
-it("redirects a legacy lesson/course URL, preserving other query/hash and typed draft", async () => {
+it("restores a legacy draft on the canonical lesson URL and preserves the query and hash", async () => {
   const key = "syntaqma:learning-draft:alice:old",
     raw = JSON.stringify({ version: "v1", drafts: { q: "from" } });
   sessionStorage.setItem(key, raw);
   const router = mount(
-    "/learn/lessons/old?course=writing-1&mode=text#fragment",
+    "/learn/lessons/content%3Alesson?course=writing-1&mode=text#fragment",
   );
   await waitFor(() =>
-    expect(router.state.location.pathname).toBe(
-      "/learn/lessons/content%3Alesson",
+    expect(new URLSearchParams(router.state.location.search).get("course")).toBe(
+      "content:course",
     ),
-  );
-  expect(new URLSearchParams(router.state.location.search).get("course")).toBe(
-    "content:course",
   );
   expect(router.state.location.search).toContain("mode=text");
   expect(router.state.location.hash).toBe("#fragment");
@@ -175,7 +151,7 @@ it("keeps an incompatible backup even after the learner types another value", as
   const key = "syntaqma:learning-draft:alice:old",
     raw = JSON.stringify({ version: "different", drafts: { q: "old answer" } });
   sessionStorage.setItem(key, raw);
-  mount("/learn/lessons/old");
+  mount("/learn/lessons/content%3Alesson");
   const input = await screen.findByLabelText("Phần điền vào chỗ trống");
   fireEvent.change(input, { target: { value: "new local answer" } });
   expect(sessionStorage.getItem(key)).toBe(raw);

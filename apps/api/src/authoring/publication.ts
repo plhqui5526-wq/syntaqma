@@ -103,7 +103,6 @@ export async function cloneCourse(
         maBaiHoc: newLesson,
         hocPhanId: newUnit,
         maCongKhai: newLesson,
-        duongDan: newLesson,
         phienBanNoiDung: version,
         ...(edit ? {
           tieuDe: edit.data.title,
@@ -148,7 +147,6 @@ export async function cloneCourse(
       await copyRow(c, 'DeBaiViet', task, {
         maDeBai: taskId,
         hocPhanId: newUnit,
-        maCongKhai: taskId,
         maDeBaiGocId: null,
         noiDungGocId: task.noiDungGocId ?? task.maDeBaiGocId ?? task.maDeBai,
       });
@@ -182,17 +180,15 @@ export async function publishLesson(
   );
   if (source) {
     if (!replacedLessonId) throw sourceChanged();
-    return { lessonId: replacedLessonId, publicId: replacedLessonId, version };
+    return { lessonId: replacedLessonId, version };
   }
   const lessonId = randomUUID();
-  const publicId = lessonId;
   await c.execute(
-    `INSERT INTO BaiHoc (maBaiHoc,hocPhanId,maCongKhai,duongDan,soBaiHoc,tieuDe,moTa,thoiLuongDuKienPhut,phienBanNoiDung,trangThai,thuTu) VALUES (?,?,?,?,?,?,?,?,?,'SanSang',?)`,
+    `INSERT INTO BaiHoc (maBaiHoc,hocPhanId,maCongKhai,soBaiHoc,tieuDe,moTa,thoiLuongDuKienPhut,phienBanNoiDung,trangThai,thuTu) VALUES (?,?,?,?,?,?,?,?,'SanSang',?)`,
     [
       lessonId,
       newTarget,
-      publicId,
-      publicId,
+      lessonId,
       `${unitNumber}.${nextOrder}`,
       data.title,
       lessonDescription(data),
@@ -202,7 +198,7 @@ export async function publishLesson(
     ],
   );
   await writeActivities(c, lessonId, data.activities);
-  return { lessonId, publicId, version };
+  return { lessonId, version };
 }
 
 function lessonDescription(data: LessonDraft, previous?: LoadedLesson) {

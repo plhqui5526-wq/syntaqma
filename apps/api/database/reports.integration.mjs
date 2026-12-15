@@ -5,7 +5,7 @@ import { openTestDatabase, quoteIdentifier } from './connection.mjs';
 import { databaseTables, readMigrations } from './schema.mjs';
 import { runMigrations } from './migrate.mjs';
 import { seedAccess, seedCourses } from './seed.mjs';
-import { importUnit, readUnitPackage } from './import-unit.mjs';
+import { importUnit, readUnitPackage, unitPackageId } from './import-unit.mjs';
 import { AppModule } from '../dist/app.module.js';
 import { SessionService } from '../dist/auth/session.service.js';
 import { createTestSession } from './test-session.mjs';
@@ -177,19 +177,15 @@ try {
     );
     const review = randomUUID();
     await c.execute(
-      'INSERT INTO DanhGiaBaiViet (maDanhGia,baiNopVietId,nguoiDanhGiaId,trangThai,noiDungPhanHoi,thoiDiemCapNhat,thoiDiemCongBo) VALUES (?,?,?,?,?,NOW(3),?)',
+      'INSERT INTO DanhGiaBaiViet (maDanhGia,baiNopVietId,nguoiDanhGiaId,trangThai,diemManh,uuTienChinhSua,nhanXetTongQuan,thoiDiemCapNhat,thoiDiemCongBo) VALUES (?,?,?,?,?,?,?,NOW(3),?)',
       [
         review,
         submission,
         owner.id,
         done ? 'DaCongBo' : 'BanNhap',
-        JSON.stringify({
-          strengths: 'Clear',
-          priorities: 'Check punctuation',
-          overall: 'SECRET teacher feedback',
-          criteria: [],
-          inline: [],
-        }),
+        'Clear',
+        'Check punctuation',
+        'SECRET teacher feedback',
         done ? new Date(at) : null,
       ],
     );
@@ -334,13 +330,12 @@ try {
     const d = randomUUID(),
       s = randomUUID();
     await c.execute(
-      "INSERT INTO BanNhapDeBaiViet (maBanNhapDeBai,nguoiTaoId,khoaHocDuKienId,hocPhanDuKienId,maCongKhaiDuKien,tieuDe,deBai,tieuDeBoTieuChi,cauTrucBoTieuChi,trangThai,nguoiXuatBanId,thoiDiemCongBo,thoiDiemCapNhat) VALUES (?,?,?,?,?,'Task QA','SECRET prompt','Rubric','[]',?,?,?,NOW(3))",
+      "INSERT INTO BanNhapDeBaiViet (maBanNhapDeBai,nguoiTaoId,khoaHocDuKienId,hocPhanDuKienId,tieuDe,deBai,tieuDeBoTieuChi,cauTrucBoTieuChi,trangThai,nguoiXuatBanId,thoiDiemCongBo,thoiDiemCapNhat) VALUES (?,?,?,?,'Task QA','SECRET prompt','Rubric','[]',?,?,?,NOW(3))",
       [
         d,
         teacher.id,
         task.khoaHocId,
         task.hocPhanId,
-        randomUUID(),
         published ? 'DaCongBo' : 'CanChinhSua',
         published ? publisher.id : null,
         published ? new Date('2026-11-03T01:00:00Z') : null,
@@ -575,7 +570,8 @@ try {
   );
   assert.equal(activity.nguon, 'writing');
   assert.ok(activity.thoiDiem > old);
-  const initialLesson = (await readUnitPackage()).lessons[0].id;
+  const studySource = await readUnitPackage();
+  const initialLesson = `${unitPackageId(studySource)}:${studySource.lessons[0].id}`;
   await app.get(ProgressService).open(unrecorded.id, initialLesson, 'study');
   const [[opened]] = await c.execute(
     'SELECT nguon FROM HoatDongHocGanNhat WHERE taiKhoanId=?',

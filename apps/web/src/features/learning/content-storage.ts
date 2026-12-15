@@ -24,9 +24,7 @@ function mappedId(id: string, lesson: Lesson) {
     throw new Error(
       "Không thể ánh xạ bản nháp. Dữ liệu dự phòng được giữ nguyên.",
     );
-  return lesson.identity?.format === "legacy"
-    ? matches[0].legacyId
-    : matches[0].id;
+  return matches[0].id;
 }
 function normalize(value: DraftBackup, lesson: Lesson): DraftBackup {
   if (
@@ -70,7 +68,7 @@ function normalize(value: DraftBackup, lesson: Lesson): DraftBackup {
       value.pending.revision < 0 ||
       typeof value.pending.requestId !== "string" ||
       !/^[a-f0-9-]{36}$/i.test(value.pending.requestId) ||
-      !["visit", "read", "answer", "continue", "reading-part", "back"].includes(
+      !["visit", "read", "answer", "continue", "reading-part", "reading-reveal", "back"].includes(
         value.pending.action,
       ))
   )
@@ -159,10 +157,10 @@ export function saveDraftBackup(
 }
 export function resolveCourseId(
   id: string,
-  courses: { id: string; legacyId?: string; canonicalId?: string }[],
+  courses: { id: string; legacyId?: string }[],
 ) {
   const matches = courses.filter(
-    (c) => c.id === id || c.legacyId === id || c.canonicalId === id,
+    (c) => c.id === id || c.legacyId === id,
   );
   if (matches.length !== 1)
     throw new Error("Mã khóa học không có ánh xạ duy nhất.");

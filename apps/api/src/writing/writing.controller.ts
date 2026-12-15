@@ -29,9 +29,8 @@ export class WritingController {
   @Get('workspaces')
   @Header('Cache-Control', 'no-store')
   list(@Req() request: AuthenticatedRequest) {
-    return this.writing.responseList(
+    return this.writing.list(
       request.authenticatedUser.id,
-      request.headers['x-syntaqma-content-ids'] === 'pk',
     );
   }
   @Post('tasks/:id/open')
@@ -43,25 +42,13 @@ export class WritingController {
     @Query('space') space?: string,
   ) {
     return this.writing
-      .open(request.authenticatedUser.id, id, parseSpace(space))
-      .then((value) =>
-        this.writing.responseWorkspace(
-          value,
-          request.headers['x-syntaqma-content-ids'] === 'pk',
-        ),
-      );
+      .open(request.authenticatedUser.id, id, parseSpace(space));
   }
   @Get('workspaces/:id')
   @Header('Cache-Control', 'no-store')
   get(@Req() request: AuthenticatedRequest, @Param('id') id: string) {
     return this.writing
-      .get(request.authenticatedUser.id, id)
-      .then((value) =>
-        this.writing.responseWorkspace(
-          value,
-          request.headers['x-syntaqma-content-ids'] === 'pk',
-        ),
-      );
+      .get(request.authenticatedUser.id, id);
   }
   @Post('workspaces/:id/draft')
   @HttpCode(200)
@@ -72,13 +59,7 @@ export class WritingController {
     @Body() body: unknown,
   ) {
     return this.writing
-      .save(request.authenticatedUser.id, id, draftInput(body))
-      .then((value) =>
-        this.writing.responseWorkspace(
-          value,
-          request.headers['x-syntaqma-content-ids'] === 'pk',
-        ),
-      );
+      .save(request.authenticatedUser.id, id, draftInput(body));
   }
   @Post('workspaces/:id/submissions')
   @HttpCode(200)
@@ -89,12 +70,6 @@ export class WritingController {
     @Body() body: unknown,
   ) {
     return this.writing
-      .submit(request.authenticatedUser.id, id, writingInput(body))
-      .then((value) =>
-        this.writing.responseWorkspace(
-          value,
-          request.headers['x-syntaqma-content-ids'] === 'pk',
-        ),
-      );
+      .submit(request.authenticatedUser.id, id, writingInput(body));
   }
 }

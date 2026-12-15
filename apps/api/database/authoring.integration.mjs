@@ -17,7 +17,7 @@ import {
 import { databaseTables, readMigrations } from './schema.mjs';
 import { runMigrations } from './migrate.mjs';
 import { seedAccess, seedCourses } from './seed.mjs';
-import { importUnit, readUnitPackage } from './import-unit.mjs';
+import { importUnit, readUnitPackage, unitPackageId } from './import-unit.mjs';
 const require = createRequire(new URL('../package.json', import.meta.url));
 const { Test } = require('@nestjs/testing');
 const argon2 = require('argon2');
@@ -82,10 +82,11 @@ try {
   }
   await startApp();
   // Complete one real lesson through the same service used by HTTP, only in the owned QA database.
-  for (const sourceLesson of (await readUnitPackage()).lessons) {
+  const studySource = await readUnitPackage();
+  for (const sourceLesson of studySource.lessons) {
     const lesson = await app
       .get(CatalogService)
-      .accessibleLesson(id, sourceLesson.id);
+      .accessibleLesson(id, `${unitPackageId(studySource)}:${sourceLesson.id}`);
     const progress = app.get(ProgressService);
     let state = await progress.open(id, lesson.id);
     let turns = 0;
@@ -604,7 +605,7 @@ try {
       let value;
       if (action === 'answer') {
         const [[answer]] = await connection.execute(
-          'SELECT p.dapAn FROM ChinhSachChamDiemHoatDong p JOIN HoatDongBaiHoc a ON a.maHoatDong=p.hoatDongId JOIN BaiHoc b ON b.maBaiHoc=a.baiHocId WHERE b.maCongKhai=? AND a.maCongKhai=?',
+          'SELECT p.dapAn FROM ChinhSachChamDiemHoatDong p JOIN HoatDongBaiHoc a ON a.maHoatDong=p.hoatDongId JOIN BaiHoc b ON b.maBaiHoc=a.baiHocId WHERE b.maBaiHoc=? AND a.maHoatDong=?',
           [item.id, activity.id],
         );
         const policy =

@@ -5,7 +5,7 @@ import { request } from "../../shared/api/request";
 
 const alias = z.object({ id: z.string(), legacyId: z.string() });
 const identity = z.object({
-  format: z.enum(["pk", "legacy"]),
+  format: z.literal("pk"),
   lesson: alias,
   course: alias,
   legacyVersion: z.string(),
@@ -72,14 +72,10 @@ const progress = z.object({
   ),
 });
 const catalog = z.object({
-  identity: z
-    .object({ format: z.literal("pk"), courses: z.array(alias) })
-    .optional(),
   courses: z.array(
     z.object({
       id: z.string(),
       legacyId: z.string().optional(),
-      canonicalId: z.string().optional(),
       title: z.string(),
       availability: z.enum(["available", "coming-soon"]),
       units: z.array(

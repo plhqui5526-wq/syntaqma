@@ -1,4 +1,4 @@
-import { ContentIdentifiers } from '../learning/content-identifiers.js';
+import { contentId } from '../learning/content-identifiers.js';
 import { recordLearningActivity } from '../learning/learning-activity.js';
 import {
   ConflictException,
@@ -24,35 +24,7 @@ export class WritingService {
   constructor(
     private readonly database: DatabaseService,
     private readonly catalog: CatalogService,
-    private readonly ids: ContentIdentifiers,
   ) {}
-
-  async responseWorkspace(
-    value: Awaited<ReturnType<WritingService['get']>>,
-    canonical: boolean,
-  ) {
-    if (canonical) return value;
-    return {
-      ...value,
-      task: {
-        ...value.task,
-        id: await this.ids.legacyId('task', value.task.id),
-        courseId: await this.ids.legacyId('course', value.task.courseId),
-      },
-    };
-  }
-  async responseList(accountId: string, canonical: boolean) {
-    const value = await this.list(accountId);
-    if (canonical) return value;
-    return {
-      workspaces: await Promise.all(
-        value.workspaces.map(async (w) => ({
-          ...w,
-          taskId: await this.ids.legacyId('task', String(w.taskId)),
-        })),
-      ),
-    };
-  }
 
   async list(accountId: string) {
     const [rows] = await this.database.getPool().execute<RowDataPacket[]>(
@@ -60,8 +32,8 @@ export class WritingService {
       COALESCE(JSON_UNQUOTE(JSON_EXTRACT(h.anhChupDeBai, '$.title')), d.tieuDe) AS title,
       k.khongGian AS space, h.trangThai AS status, h.thoiDiemCapNhat AS updatedAt
       FROM HoSoBaiViet h JOIN DeBaiViet d ON d.maDeBai = h.deBaiId
-      LEFT JOIN HocPhan u ON u.maHocPhan=d.hocPhanId LEFT JOIN PhienBanKhoaHoc v ON v.maPhienBanKhoaHoc=u.phienBanKhoaHocId
-      JOIN KhoaHoc k ON k.maKhoaHoc=CASE WHEN d.hocPhanId IS NULL THEN d.khoaHocId ELSE v.khoaHocId END
+      JOIN HocPhan u ON u.maHocPhan=d.hocPhanId JOIN PhienBanKhoaHoc v ON v.maPhienBanKhoaHoc=u.phienBanKhoaHocId
+      JOIN KhoaHoc k ON k.maKhoaHoc=v.khoaHocId
       WHERE h.nguoiHocId = ? ORDER BY h.thoiDiemCapNhat DESC, h.maHoSoBaiViet`,
       [accountId],
     );
@@ -73,11 +45,11 @@ export class WritingService {
     publicId: string,
     space: LearningSpace = 'study',
   ) {
-    publicId = (await this.ids.resolve('task', publicId)).id;
+    contentId(publicId);
     const [existing] = await this.database.getPool().execute<RowDataPacket[]>(
       `SELECT h.maHoSoBaiViet AS id FROM HoSoBaiViet h JOIN DeBaiViet d ON d.maDeBai = h.deBaiId
-      LEFT JOIN HocPhan u ON u.maHocPhan=d.hocPhanId LEFT JOIN PhienBanKhoaHoc v ON v.maPhienBanKhoaHoc=u.phienBanKhoaHocId
-      JOIN KhoaHoc k ON k.maKhoaHoc=CASE WHEN d.hocPhanId IS NULL THEN d.khoaHocId ELSE v.khoaHocId END
+      JOIN HocPhan u ON u.maHocPhan=d.hocPhanId JOIN PhienBanKhoaHoc v ON v.maPhienBanKhoaHoc=u.phienBanKhoaHocId
+      JOIN KhoaHoc k ON k.maKhoaHoc=v.khoaHocId
       WHERE h.nguoiHocId = ? AND d.maDeBai = ? AND k.khongGian = ?`,
       [accountId, publicId, space],
     );

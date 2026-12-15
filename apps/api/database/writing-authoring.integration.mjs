@@ -16,7 +16,7 @@ import {
 import { databaseTables, readMigrations } from './schema.mjs';
 import { runMigrations } from './migrate.mjs';
 import { seedAccess, seedCourses } from './seed.mjs';
-import { importUnit, readUnitPackage } from './import-unit.mjs';
+import { importUnit, readUnitPackage, unitPackageId } from './import-unit.mjs';
 const require = createRequire(new URL('../package.json', import.meta.url));
 const { Test } = require('@nestjs/testing');
 const argon2 = require('argon2');
@@ -127,10 +127,11 @@ try {
   app = fixture.createNestApplication({ logger: false });
   await app.listen(0, '127.0.0.1');
   // Complete one real lesson through the same service used by HTTP, only in the owned QA database.
-  for (const sourceLesson of (await readUnitPackage()).lessons) {
+  const studySource = await readUnitPackage();
+  for (const sourceLesson of studySource.lessons) {
     const lesson = await app
       .get(CatalogService)
-      .accessibleLesson(id, sourceLesson.id);
+      .accessibleLesson(id, `${unitPackageId(studySource)}:${sourceLesson.id}`);
     const progress = app.get(ProgressService);
     let state = await progress.open(id, lesson.id);
     let turns = 0;
@@ -171,7 +172,7 @@ try {
     }
   }
   const writing = app.get(WritingService);
-  let ws = await writing.open(id, 'writing-1-unit-1-docx-v4-writing');
+  let ws = await writing.open(id, 'content:writing-1:docx-v4:unit-1:writing');
   ws = await writing.save(id, ws.id, {
     revision: ws.revision,
     key: randomUUID(),
@@ -576,7 +577,7 @@ try {
         let value;
         if (action === 'answer') {
           const [[row]] = await connection.execute(
-            'SELECT p.dapAn FROM ChinhSachChamDiemHoatDong p JOIN HoatDongBaiHoc a ON a.maHoatDong=p.hoatDongId JOIN BaiHoc b ON b.maBaiHoc=a.baiHocId WHERE b.maCongKhai=? AND a.maCongKhai=?',
+            'SELECT p.dapAn FROM ChinhSachChamDiemHoatDong p JOIN HoatDongBaiHoc a ON a.maHoatDong=p.hoatDongId JOIN BaiHoc b ON b.maBaiHoc=a.baiHocId WHERE b.maBaiHoc=? AND a.maHoatDong=?',
             [item.id, a.id],
           );
           const policy =

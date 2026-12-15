@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 
-export const accountSecurityBaselineFile = new URL('./schema-account-security-baseline.json', import.meta.url);
+const accountSecurityBaselineFile = new URL('./schema-account-security-baseline.json', import.meta.url);
+export const currentBaselineFile = new URL('./schema-content-cleanup-baseline.json', import.meta.url);
 import { readFile, readdir } from 'node:fs/promises';
 
 export async function readMigrations(
@@ -75,9 +76,9 @@ export async function schemaDescription(connection, database) {
 
 export async function verifyExistingSchema(connection, database, migrations) {
   // Generated only after applying the SQL to an empty test database.
-  const baselineFile = migrations.length >= 15
-    ? accountSecurityBaselineFile
-    : new URL('./schema-baseline.json', import.meta.url);
+  let baselineFile = new URL('./schema-baseline.json', import.meta.url);
+  if (migrations.length === 15) baselineFile = accountSecurityBaselineFile;
+  if (migrations.length > 15) baselineFile = currentBaselineFile;
   const reference = JSON.parse(await readFile(baselineFile, 'utf8'));
   if (JSON.stringify(reference.migrations) !==
       JSON.stringify(migrations.map(({ name, checksum }) => ({ name, checksum })))) {

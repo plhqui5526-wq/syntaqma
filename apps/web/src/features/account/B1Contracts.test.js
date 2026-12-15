@@ -11,12 +11,8 @@ describe("B1 real response compatibility with the existing frontend client", () 
     expect(samples.syntheticOnly).toBe(true);
     vi.mocked(request).mockResolvedValueOnce(samples.registration);
     await expect(
-      accountApi.register({
-        displayName: "Test",
-        email: "fixture@example.test",
-        password: "not sent to a real server",
-      }),
-    ).resolves.toEqual(samples.registration);
+      accountApi.register("fixture@example.test"),
+    ).resolves.toEqual({ status: samples.registration.status });
     vi.mocked(request).mockResolvedValueOnce(samples.authenticated);
     await expect(
       accountApi.login("fixture@example.test", "not sent"),

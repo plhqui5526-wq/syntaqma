@@ -93,13 +93,12 @@ export class WritingAuthoringService {
               rubric: null,
             };
       await c.execute(
-        `INSERT INTO BanNhapDeBaiViet (maBanNhapDeBai,nguoiTaoId,deBaiNguonId,hocPhanDuKienId,maCongKhaiDuKien,tieuDe,deBai,huongDan,soTuToiThieu,soTuToiDa,tieuDeBoTieuChi,moTaBoTieuChi,cauTrucBoTieuChi,soCauToiThieu,soCauToiDa,yeuCau,anhChupNguon,soPhienBanDuKien,keThuaNguon,phienBanChinhSua,thoiDiemCapNhat) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,NOW(3))`,
+        `INSERT INTO BanNhapDeBaiViet (maBanNhapDeBai,nguoiTaoId,deBaiNguonId,hocPhanDuKienId,tieuDe,deBai,huongDan,soTuToiThieu,soTuToiDa,tieuDeBoTieuChi,moTaBoTieuChi,cauTrucBoTieuChi,soCauToiThieu,soCauToiDa,yeuCau,anhChupNguon,soPhienBanDuKien,keThuaNguon,phienBanChinhSua,thoiDiemCapNhat) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,1,NOW(3))`,
         [
           id,
           actor,
           source?.taskId ?? null,
           unitId,
-          `draft-${randomUUID()}`,
           data.title,
           data.prompt,
           data.instructions,

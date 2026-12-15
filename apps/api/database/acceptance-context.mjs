@@ -1,3 +1,4 @@
+import { setTimeout as delay } from 'node:timers/promises';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
@@ -159,7 +160,11 @@ export async function acceptanceContext(webOrigin = 'http://127.0.0.1:5190') {
       };
     }
     async function ok(user, path, body) {
-      const response = await call(user, path, body);
+      let response = await call(user, path, body);
+      if (response.status === 429 && path.includes('/progress?')) {
+        await delay(60250 - (Date.now() % 60000));
+        response = await call(user, path, body);
+      }
       assert.equal(
         response.status,
         200,
@@ -179,8 +184,8 @@ export async function acceptanceContext(webOrigin = 'http://127.0.0.1:5190') {
         '/api/learning/lessons/' + encodeURIComponent(id) + suffix,
       );
       const [policies] = await c.execute(
-        'SELECT a.maCongKhai AS id,p.dapAn FROM ChinhSachChamDiemHoatDong p JOIN HoatDongBaiHoc a ON a.maHoatDong=p.hoatDongId JOIN BaiHoc b ON b.maBaiHoc=a.baiHocId WHERE b.maCongKhai=?',
-        [id],
+        'SELECT a.maHoatDong AS id,p.dapAn FROM ChinhSachChamDiemHoatDong p JOIN HoatDongBaiHoc a ON a.maHoatDong=p.hoatDongId JOIN BaiHoc b ON b.maBaiHoc=a.baiHocId WHERE b.maBaiHoc=?',
+        [lesson.id],
       );
       const answers = new Map(
         policies.map((p) => [

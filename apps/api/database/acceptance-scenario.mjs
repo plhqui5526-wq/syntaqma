@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
-import { readUnitPackage } from './import-unit.mjs';
+import { readUnitPackage, unitPackageId } from './import-unit.mjs';
 export async function acceptanceScenario(ctx) {
   const { users: u, c, ok, call, completeLesson } = ctx;
   const key = () => randomUUID();
   const check = (label) => console.log('PASS scenario: ' + label);
   const unit = await readUnitPackage();
+  const unitId = unitPackageId(unit);
   const login = await call(null, '/api/auth/login', {
     email: u.learner.email,
     password: 'Syntaqma-Demo-2026!',
@@ -22,18 +23,18 @@ export async function acceptanceScenario(ctx) {
     (
       await call(
         u.writer,
-        '/api/writing/tasks/writing-1-unit-1-docx-v4-writing/open',
+        '/api/writing/tasks/content:writing-1:docx-v4:unit-1:writing/open',
         {},
       )
     ).status,
     403,
   );
-  await completeLesson(u.learner, unit.lessons[0].id, 'study', true);
+  await completeLesson(u.learner, `${unitId}:${unit.lessons[0].id}`, 'study', true);
   check(
     'normal login, profile survey, real Study, empty Practice, retry queue and early writing lock',
   );
-  for (const lesson of unit.lessons) await completeLesson(u.writer, lesson.id);
-  const writePath = '/api/writing/tasks/writing-1-unit-1-docx-v4-writing/open';
+  for (const lesson of unit.lessons) await completeLesson(u.writer, `${unitId}:${lesson.id}`);
+  const writePath = '/api/writing/tasks/content:writing-1:docx-v4:unit-1:writing/open';
   let workspace = await ok(u.writer, writePath, {});
   const workspacePath = '/api/writing/workspaces/' + workspace.id;
   const content =
@@ -364,7 +365,7 @@ export async function acceptanceScenario(ctx) {
 
   return {
     workspaceId: workspace.id,
-    studyTaskId: 'writing-1-unit-1-docx-v4-writing',
+    studyTaskId: 'content:writing-1:docx-v4:unit-1:writing',
     practiceLessonId: publishedLesson.id,
     studyLessonId: unit.lessons[1].id,
     unit,
